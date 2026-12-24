@@ -1,48 +1,35 @@
 # HelixSkills
 
-A collection of original agent skills, starting with a workflow for designing distinctive web interfaces.
+A suite of portable agent skills for creative and technical workflows. Install a single skill or the full suite in **Codex**, **Claude Code**, and **Gemini CLI**.
 
-## Skills
-
-| Skill | What it does |
-| --- | --- |
-| [Helix Design](skills/helix-design/SKILL.md) | Turns a product brief into a visual direction, compares design options at key decisions, and checks the selected build in the browser. |
-
-### Helix Design
-
-Use it for landing pages, dashboards, product interfaces, portfolios, and redesigns. It starts with the audience and content, then draws on a [six-style atlas](skills/helix-design/atlas/) and [design fundamentals](skills/helix-design/fundamentals/) to develop a direction suited to the brief.
-
-The workflow compares two options at meaningful checkpoints and uses [browser checks](skills/helix-design/verification.md) to review the primary flow, responsive layout, accessibility, and performance. The [evaluation briefs and rubric](skills/helix-design/evals/) are available for testing the skill itself.
+| [HelixDesign](skills/helix-design/SKILL.md) | [HelixLuma](skills/helix-luma/SKILL.md) |
+| :--- | :--- |
+| ![Cedar Workshop booking screen with the Saturday 11:30 slot selected](skills/helix-design/assets/repair-bench.png) | ![Gold mathematical contour lines on a dark teal field](skills/helix-luma/assets/interference.png) |
+| Develop a visual direction from real content, compare alternatives, and verify the selected design. | Automate regional image edits and render procedural images from geometry, equations, or shaders. |
+| [Web, native GUI, and poster previews](skills/helix-design/references/examples.md) | [Vector-mask edit](skills/helix-luma/references/editing.md#worked-example--protect-a-colored-product) · [CPU and GLSL rendering](skills/helix-luma/references/procedural.md#worked-example--interference-plate) |
 
 ## Install
 
-Clone this private repository with an account that has access.
+With [GitHub CLI](https://cli.github.com/) authenticated to an account with access, copy and run:
 
 ```sh
-gh repo clone Helix128/HelixSkills
-cd HelixSkills
+gh repo clone Helix128/HelixSkills && cd HelixSkills && sh install.sh --all
 ```
 
-For a fresh installation, copy the entire skill folder into your client's user skills directory. Pick the command for your client.
+Already in the checkout? Run `sh install.sh --all` for the full suite or `sh install.sh` to choose skills and clients from the menu. Open a fresh client session after installing.
 
-```sh
-# Codex
-mkdir -p ~/.codex/skills
-cp -R skills/helix-design ~/.codex/skills/
+> [!TIP]
+> The installer copies packages from the checkout and asks before replacing a different installed copy. Codex and Gemini CLI share `~/.agents/skills/`. Claude Code reads `~/.claude/skills/`.
 
-# Claude Code
-mkdir -p ~/.claude/skills
-cp -R skills/helix-design ~/.claude/skills/
-```
+## Try a skill
 
-If you already have a copy or symlink there, update that installation in place. Start a new session and ask the agent to use `helix-design` on a specific brief.
+- **HelixDesign:** “Use `helix-design` to design the booking flow around this slot list. Compare an appointment-first option and a repair-first option with the same content.”
+- **HelixLuma:** “Use `helix-luma` to edit only the background of this image. Keep an editable vector mask and show the before and after.”
 
-> Use helix-design to redesign our inventory dashboard for warehouse operators. Compare two directions before building.
+Each skill is independently installable. A direction developed with HelixDesign can serve as the brief for a HelixLuma edit or procedural asset.
 
-## Add a skill
+## Guides
 
-1. Create `skills/<skill-name>/SKILL.md` with `name` and `description` in its YAML frontmatter.
-2. Keep the workflow in `SKILL.md` and put supporting files beside it. Link to them with relative paths so the folder can be installed as a unit.
-3. Add an entry to the Skills table and try the skill in a clean client session.
-
-The [research notes](.hypercoop/artifacts/) document the sources and synthesis behind Helix Design.
+- [Client setup and verification](docs/COMPATIBILITY.md)
+- [Visual tools for CPU and GPU environments](docs/VISUAL-TOOLS.md)
+- [Adding a skill](docs/ADDING-SKILLS.md)
