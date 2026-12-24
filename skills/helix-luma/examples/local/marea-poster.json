@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "size": [960, 1200],
+  "layers": [
+    {"type": "shape", "size": [960, 1200], "color": "#f4edd8"},
+    {"type": "shape", "shape": "ellipse", "size": [516, 516], "color": "#ff5c39", "position": [280, 204]},
+    {"type": "text", "size": [800, 54], "text": "ESTUDIOS DE MAREA    /    ESTAMPA NO. 01", "font_size": 25, "color": "#10203d", "position": [94, 52]},
+    {"type": "text", "size": [806, 274], "text": "MAREA", "font_size": 230, "color": "#10203d", "position": [87, 29]},
+    {
+      "type": "image",
+      "path": "marea-edited.png",
+      "crop": [143, 574, 1155, 739],
+      "transform": {"scale": 0.73, "rotate": -12},
+      "position": [120, 250],
+      "styles": [{"type": "shadow", "offset": [0, 6], "blur": 16, "color": "#10203d36"}]
+    },
+    {
+      "type": "image",
+      "path": "marea-edited.png",
+      "transform": {"scale": 0.64},
+      "position": [94, 494],
+      "styles": [{"type": "shadow", "offset": [0, 14], "blur": 16, "color": "#10203d45"}]
+    },
+    {
+      "type": "graphic",
+      "path": "marea-foam.png",
+      "crop": [40, 532, 1120, 652],
+      "transform": {"scale": 0.66, "rotate": -13},
+      "position": [130, 202],
+      "opacity": 0.82
+    },
+    {"type": "shape", "size": [768, 2], "color": "#10203d", "position": [94, 1070]},
+    {"type": "text", "size": [768, 68], "text": "LA LUZ QUE DEJA EL AGUA", "font_size": 36, "color": "#10203d", "position": [94, 1084]},
+    {"type": "text", "size": [85, 70], "text": "01", "font_size": 52, "color": "#bd3e2b", "position": [799, 1075]}
+  ]
+}

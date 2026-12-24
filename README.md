@@ -4,9 +4,9 @@ A suite of portable agent skills for creative and technical workflows. Install a
 
 | [HelixDesign](skills/helix-design/SKILL.md) | [HelixLuma](skills/helix-luma/SKILL.md) |
 | :--- | :--- |
-| ![Cedar Workshop booking screen with the Saturday 11:30 slot selected](skills/helix-design/assets/repair-bench.png) | ![Gold mathematical contour lines on a dark teal field](skills/helix-luma/assets/interference.png) |
+| ![Plume, an ultramarine interactive print with original vermilion betta artwork](skills/helix-design/examples/showcase/desktop.png) | ![Marea: the same moonlit tide before and after a selective color grade](skills/helix-luma/examples/local/previews/comparison.png) |
 | Develop a visual direction from real content, compare alternatives, and verify the selected design. | Automate regional image edits and render procedural images from geometry, equations, or shaders. |
-| [Web, native GUI, and poster previews](skills/helix-design/references/examples.md) | [Vector-mask edit](skills/helix-luma/references/editing.md#worked-example--protect-a-colored-product) · [CPU and GLSL rendering](skills/helix-luma/references/procedural.md#worked-example--interference-plate) |
+| [Open Plume](skills/helix-design/examples/showcase/index.html) · [Worked examples](skills/helix-design/references/examples.md) | [Render and edit Marea](skills/helix-luma/references/local.md#marea) · [CPU and GLSL rendering](skills/helix-luma/references/procedural.md#worked-example--interference-plate) |
 
 ## Install
 

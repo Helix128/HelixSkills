@@ -71,7 +71,7 @@ The worked examples include static visual previews. Target runtime and client be
 
 ## HelixLuma
 
-Run `sh install.sh` and select **helix-luma → Todos** to install it in the three supported clients. HelixDesign is optional. The installer copies the skill folder and examples. ImageMagick, Python and Photoshop are separate tools, used only by the relevant workflow.
+Run `sh install.sh` and select **helix-luma → Todos** to install it in the three supported clients. HelixDesign is optional. The installer copies the skill folder and examples. The local recipe CLI uses Python, Pillow and NumPy. Install them in a disposable virtual environment for package testing. The historical mask shell example uses ImageMagick. Photoshop, GIMP and wgpu are optional.
 
 | Client | Manual discovery and activation |
 | --- | --- |
@@ -79,6 +79,7 @@ Run `sh install.sh` and select **helix-luma → Todos** to install it in the thr
 | Claude Code with Claude | Select `/helix-luma` from the command picker and supply the prompt. |
 | Gemini CLI with Gemini | Check `/skills list`, give the prompt, then observe and approve `activate_skill` if prompted. |
 
+- **Recipes.** “Run Marea with the installed skill. Verify the protected sail and moon, then change the poster title and move the disk in the layer order. Deliver the published-size PNG and the edited recipe.” [Commands and expected results](../skills/helix-luma/references/local.md#marea)
 - **Editing.** “Run the masked edit example in a new working directory. Prove the amber badge was preserved and the background was desaturated. Leave the vector mask editable.”
 - **Procedural.** “Render the Interference Plate at 900 × 600 with phase 0.6. Generate two variants from equations, explain what changed, and give me the source and PNG. Use the CPU example when WebGL2 is unavailable.”
 - **Photoshop.** With the desktop application available, use the [PSD recipe](../skills/helix-luma/references/photoshop.md) on a duplicate. Reopen the PSD and verify the layer, path and protected pixels.
@@ -86,3 +87,5 @@ Run `sh install.sh` and select **helix-luma → Todos** to install it in the thr
 Manual discovery, activation and agent workflow checks are pending in each of the three clients. The Photoshop PSD workflow also requires a manual check. The repository tests exercise repeatable PNG output, refusal to overwrite and masked pixels when ImageMagick is available. The WebGL2 example rendered in headless Chromium with SwiftShader, reacted to phase changes and produced a 900 × 600 PNG. A scratch install matched the package in both user-level loaders.
 
 For portable tool and backend selection, see [Visual tool recommendations](VISUAL-TOOLS.md).
+
+The integrated temporary-install workflow tests both loader paths and renders Marea from the installed package, including an editable re-export. The optional exposure shader checks the full image against its CPU reference. Check the reported backend before calling a run accelerated. Manual PSD, XCF and client activation checks need their respective applications.

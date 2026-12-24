@@ -69,3 +69,9 @@ Each example uses a fictional fixture as if it were supplied by the client. It d
 **Build and critique.** Make a repeatable title/date rule with flush-left titles and a stable right-hand date column. Keep the title and venue positions fixed for later seasons. Use a deep neutral on a light paper field for the schedule. Reserve the curtain's sampled red for a small divider or label after proofing. If a thumbnail loses the venue, give “Mill Hall” more weight within its information block and tighten adjacent spacing. Test the longest title before settling column widths. At full size confirm the dates align and that the schedule remains legible when adjacent to the red crop.
 
 **Verify and hand off.** Open the exported PDF at thumbnail and 100%, compare every line to the fixture and confirm A3 trim (297×420 mm). Review crop, clipping, font handling and image resolution. Check print profile and bleed against the printer's spec, then proof at size and at noticeboard distance. Deliver the editable source and requested export with proof status. If there is no printer spec or physical proof, mark those checks pending and record the PDF's actual settings separately.
+
+## Offline showcase — Plume
+
+![Plume print with a silver betta weaving its scarlet tail between pearl letters on a deep blue ground](../examples/showcase/desktop.png)
+
+Open the [working print](../examples/showcase/index.html) locally. Choose **Fins** or **Scales** to inspect the same illustration up close. Two letterforms cross in front of the fish so the title stays legible at full size. See the [phone render](../examples/showcase/phone.png) and [design decision and reproduction steps](../examples/showcase/PRODUCT.md).

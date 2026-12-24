@@ -2,10 +2,12 @@
 Make HelixDesign a portable Agent Skill for original, high-craft web, native GUI, and static visual design. It should work through the brief, reference research, exploration, comparison, synthesis, implementation, critique and handoff using the capabilities of the current agent.
 
 ## Scope
-One skill package for Codex with GPT, Claude Code with Claude, and Gemini CLI with Gemini. The first release covers web, native GUI, and static visual design with one worked example each. Game UI is a research and technique area for GUI and interactive work, including Nintendo and Atlus examples. The historical web-only criteria below describe the earlier release.
+HelixLuma adds reproducible local image editing, layered composition and an executable effect catalog to the HelixSkills suite. The editor integrations are optional.
+
+HelixDesign uses one skill package for Codex with GPT, Claude Code with Claude, and Gemini CLI with Gemini. The first release covers web, native GUI, and static visual design with one worked example each. Game UI is a research and technique area for GUI and interactive work, including Nintendo and Atlus examples. The historical web-only criteria below describe the earlier release.
 
 ## Out of Scope
-Shipping a production site, app, or game as part of the skill. This discovery phase delivers research and contracts. Skill implementation is a later phase. Model benchmarks and automated evaluation runs against models are excluded, including the earlier comparison plan in AC-106.
+Shipping a production site, app, or game as part of the skill. The original HelixDesign discovery phase delivered research and contracts. Model benchmarks and automated evaluation runs against models are excluded, including the earlier comparison plan in AC-106.
 
 ## User Stories
 - As a designer-developer, I want ranked references with concrete, transferable design principles, so I can encode them in a skill.
@@ -58,3 +60,12 @@ The rollback test forces the final move to fail after the previous copy has been
 - AC-120: HelixDesign and HelixLuma each have an on-demand, independently usable tool guide based on primary documentation. Each guide explains tool selection by deliverable, runtime trade-offs, fallbacks and verification. Repository documentation gives a portable decision procedure for the current session, without storing a workstation inventory.
 - AC-121: A discoverable installer can install every packaged skill for all supported clients using `sh install.sh --all`, while preserving per-client and single-skill choices, per-copy confirmation and rollback behavior.
 - AC-122: The GitHub README describes the suite, gives a short copyable installation command, shows representative images from both skills, and links to detailed illustrated examples, compatibility and contributor documentation. The examples identify design previews and reproducible image outputs.
+
+**HelixLuma local recipes**
+
+- AC-123: From the installed skill, inspect an input, render a versioned JSON recipe to preview and PNG export, reopen it, change text or an operation, reorder layers and export again without writing to sources. Compose image, raster graphic, text and geometric layers with masks, crop, transforms, blend modes and layer styles.
+- AC-124: EXIF orientation precedes pixel coordinates, embedded ICC is converted to tagged sRGB, alpha processing avoids transparent fringes, and zero-coverage pixels in a protected area are preserved exactly in normalized RGBA, including hidden RGB, before unrelated layering or preview resizing. Preview and export share the full-size render before resizing.
+- AC-125: Local controls cover tone and color, blur, sharpening, denoise, clone and localized repair, distortion, texture and layer styles. Each distinct entry of the supplied Photoshop and GIMP inventory resolves to a tested local recipe, a tested approximation with its limits, or a named external dependency with a verification route.
+- AC-126: Backend research and implementation validate supported operations, format, numeric precision, limits and readback. Select a backend using end-to-end timings on the runtime device and report the backend and reason, using an independent CPU implementation for fallback. Compare supported backends with declared tolerances.
+- AC-127: Reproduce included edit and collage exports, exercise recipe changes and protect source files. Validate temporary installs and use independent executable QA for each task. Record available and pending hardware, native editor and manually operated client checks. A CPU-only run must pass the fallback checks and may skip the real-GPU dispatch test. Run the real-GPU test separately when a suitable adapter and runtime are available.
+- AC-128: Keep a distinctive, reproducible showcase for each skill. HelixDesign ships an original visual demo with a rendered preview and a documented design decision. HelixLuma ships editable worked examples with matching rendered previews that make edits, layer decisions and procedural effects visible. Astra 6.3 directs visual design for both.

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "size": [1200, 800],
+  "layers": [
+    {
+      "type": "image",
+      "path": "marea-source.png",
+      "operations": [
+        {
+          "op": "gradient_map",
+          "stops": [[0, "#12182a"], [0.18, "#5d2948"], [0.26, "#b94a45"], [0.38, "#ff7551"], [0.53, "#fecf82"], [1, "#fff2cd"]],
+          "mask": "marea-sky-mask.png"
+        },
+        {
+          "op": "gradient_map",
+          "stops": [[0, "#10203d"], [0.09, "#172b47"], [0.19, "#28596a"], [0.34, "#66c9c2"], [0.50, "#b4f5db"], [1, "#fff4d1"]],
+          "mask": "marea-water-mask.png"
+        }
+      ]
+    }
+  ]
+}
