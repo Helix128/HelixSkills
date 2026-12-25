@@ -64,4 +64,4 @@
 
 - [x] T134: Implement connected-color and optional assisted masks with composable coverage and PNG export | depends: T119 | accepts: AC-140 | files: skills/helix-luma/scripts/luma.py, skills/helix-luma/scripts/selection.py, tests/test_luma_selection.py | class: impl
 - [x] T135: Explain selection workflows and build the Last Train interface | depends: T133 | accepts: AC-140, AC-141 | files: skills/helix-luma/SKILL.md, skills/helix-luma/references/local.md, skills/helix-luma/references/editing.md, site/marea/, site/index.html, site/app.js, PRODUCT.md, DESIGN.md | class: impl
-- [ ] T136: Render and verify the reproducible Last Train stages and mask recipes | depends: T134, T135 | accepts: AC-141, AC-142, AC-143 | files: site/motion/, tests/test_site.py, skills/helix-luma/SKILL.md, skills/helix-luma/references/editing.md | class: impl
+- [ ] T136: Render and visually review Last Train, and verify its portable recipes | depends: T134, T135 | accepts: AC-141, AC-142, AC-143 | files: site/motion/, site/marea/, tests/test_site.py, skills/helix-luma/SKILL.md, skills/helix-luma/references/editing.md | class: impl
