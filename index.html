@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HelixSkills — Demos</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c141c;
+      --surface: #131f2b;
+      --ink: #f7efe0;
+      --muted: #b6b1a3;
+      --line: rgba(247, 239, 224, 0.14);
+      --accent: #eec37b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4.5rem;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      margin: 0;
+      font: 600 clamp(2rem, 4vw, 3rem)/1.05 Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0.65rem 0 0;
+      max-width: 58ch;
+      color: var(--muted);
+    }
+    .repo-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    .repo-link:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+      margin-top: 2.5rem;
+    }
+    article {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .thumb {
+      display: block;
+      aspect-ratio: 16 / 10;
+      background: #0a1016;
+      overflow: hidden;
+    }
+    .thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1.25rem 1.25rem 1.4rem;
+    }
+    .kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    h2 {
+      margin: 0.35rem 0 0.5rem;
+      font: 600 1.35rem/1.2 Georgia, serif;
+    }
+    .body p {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .open {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .open:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.25em; }
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>HelixSkills Demos</h1>
+        <p>Live interactive showcases and rendered recipe outputs from HelixDesign and HelixLuma.</p>
+      </div>
+      <a class="repo-link" href="https://github.com/Helix128/HelixSkills">GitHub Repository →</a>
+    </header>
+
+    <main class="grid">
+      <article>
+        <a class="thumb" href="./plume/">
+          <img src="./plume/desktop.png" alt="Plume, an ultramarine interactive print with vermilion betta artwork">
+        </a>
+        <div class="body">
+          <span class="kicker">HelixDesign · HTML &amp; CSS</span>
+          <h2>Plume</h2>
+          <p>Interactive print study using CSS <code>:has()</code> and layered SVG lettering to inspect fin and scale details of original betta artwork.</p>
+          <a class="open" href="./plume/">Open demo →</a>
+        </div>
+      </article>
+
+      <article>
+        <a class="thumb" href="./interference/">
+          <img src="./interference/preview.png" alt="Gold mathematical contour lines converging between two foci on a dark teal field">
+        </a>
+        <div class="body">
+          <span class="kicker">HelixLuma · WebGL2 Shader</span>
+          <h2>Interference Plate</h2>
+          <p>Real-time procedural GLSL fragment shader with interactive contour warp control and direct PNG export.</p>
+          <a class="open" href="./interference/">Open demo →</a>
+        </div>
+      </article>
+
+      <article>
+        <a class="thumb" href="./marea/">
+          <img src="./marea/comparison.png" alt="Marea: the same moonlit tide before and after a selective color grade">
+        </a>
+        <div class="body">
+          <span class="kicker">HelixLuma · Local Recipe Gallery</span>
+          <h2>Marea</h2>
+          <p>Selective grading with protected sail and moon masks plus an editable multi-layer collage rendered by the local Python CLI.</p>
+          <a class="open" href="./marea/">View gallery →</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      Source code, CLI scripts, and worked examples live in <a href="https://github.com/Helix128/HelixSkills">Helix128/HelixSkills</a>.
+    </footer>
+  </div>
+</body>
+</html>

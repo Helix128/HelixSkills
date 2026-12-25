@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interference Plate · HelixLuma</title>
+<style>
+  body { max-width: 900px; margin: 2rem auto; padding: 0 1rem; background: #0d1720; color: #f7e4c3; font: 1rem system-ui; }
+  canvas { display: block; width: 100%; height: auto; margin: 1.25rem 0; }
+  label { display: inline-flex; align-items: center; gap: .75rem; margin-right: 1.25rem; }
+  input { accent-color: #eec37b; }
+</style>
+<h1>Interference Plate</h1>
+<label for="phase">Contour warp <input id="phase" type="range" min="-4" max="4" step="0.05" value="0.6"></label>
+<output id="value" for="phase">0.60</output>
+<button id="save" type="button" disabled>Save PNG</button>
+<p id="status" role="status"></p>
+<canvas id="plate" width="900" height="600" role="img" aria-label="Gold contour lines converging between two foci on a dark teal field"></canvas>
+<script id="vertex" type="x-shader/x-vertex">#version 300 es
+void main() {
+  vec2 corner = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  gl_Position = vec4(corner * 2.0 - 1.0, 0.0, 1.0);
+}
+</script>
+<script id="fragment" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+uniform vec2 resolution;
+uniform float phase;
+out vec4 pixel;
+
+void main() {
+  vec2 p = (gl_FragCoord.xy - 0.5 * resolution) / resolution.y;
+  float left = length(p - vec2(-0.29, 0.10));
+  float right = length(p - vec2(0.25, -0.07));
+  float level = 12.0 * (left + 0.68 * right) + phase * sin(7.0 * p.y + 4.0 * p.x);
+  float distanceToLine = abs(level - floor(level + 0.5));
+  float line = 1.0 - smoothstep(0.035, 0.035 + 20.0 / resolution.y, distanceToLine);
+  float vignette = 1.0 - smoothstep(0.12, 0.82, length(p));
+  vec3 ink = vec3(13.0, 23.0, 32.0);
+  vec3 paper = vec3(36.0, 84.0, 89.0);
+  vec3 contour = vec3(238.0, 195.0, 123.0);
+  pixel = vec4(mix(mix(ink, paper, vignette), contour, line * vignette) / 255.0, 1.0);
+}
+</script>
+<script>
+  const canvas = document.querySelector("#plate");
+  const phase = document.querySelector("#phase");
+  const value = document.querySelector("#value");
+  const status = document.querySelector("#status");
+  const save = document.querySelector("#save");
+
+  try {
+    const gl = canvas.getContext("webgl2", { alpha: false });
+    if (!gl) throw new Error("WebGL2 unavailable. Run interference.py for the CPU render.");
+
+    function compile(type, id) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, document.getElementById(id).textContent);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+      return shader;
+    }
+
+    const program = gl.createProgram();
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, "vertex"));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, "fragment"));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    const phaseUniform = gl.getUniformLocation(program, "phase");
+    gl.uniform2f(gl.getUniformLocation(program, "resolution"), canvas.width, canvas.height);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+
+    function draw() {
+      const amount = Number(phase.value);
+      value.textContent = amount.toFixed(2);
+      gl.uniform1f(phaseUniform, amount);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+
+    phase.addEventListener("input", draw);
+    save.addEventListener("click", () => {
+      draw();
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          status.textContent = "PNG export failed.";
+          return;
+        }
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `interference-${Number(phase.value).toFixed(2)}.png`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      }, "image/png");
+    });
+
+    canvas.addEventListener("webglcontextlost", () => {
+      save.disabled = true;
+      status.textContent = "WebGL context lost. Reload or run interference.py.";
+    });
+    draw();
+    if (gl.getError() !== gl.NO_ERROR) throw new Error("WebGL could not draw the plate.");
+    save.disabled = false;
+  } catch (error) {
+    status.textContent = error.message;
+  }
+</script>
+</html>

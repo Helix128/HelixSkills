@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plume — Current Studies</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+    <path id="wave" d="M1 16C29 -20 35 48 63 12"/>
+    <use href="#wave" y="7"/><use href="#wave" y="14"/><use href="#wave" y="21"/>
+  </svg>
+  Current Studies
+  <i>Betta splendens</i>
+</header>
+<main>
+  <div class="print">
+    <h1>
+      <svg viewBox="0 0 1100 280" role="img" aria-label="Plume" fill="currentColor" fill-rule="evenodd">
+        <path d="M0 4H115C175 4 215 29 215 82S168 162 107 162H84V239Q84 271 123 271V276H0V271Q28 271 28 239V41Q28 9 0 9ZM84 11V155H102Q155 155 155 83T102 11Z"/>
+        <path d="M211 4H334V9Q295 9 295 41V269H316Q378 269 397 174H402L394 276H211V271Q239 271 239 239V41Q239 9 211 9Z"/>
+        <path id="u" d="M374 4H497V9Q463 9 463 41V180Q463 266 524 266Q593 266 593 180V80Q593 9 548 9V4H639V9Q602 9 602 80V180Q602 280 514 280Q407 280 407 180V41Q407 9 374 9Z"/>
+        <path id="m" d="M624 4H710L774 190L832 4H914V9Q886 9 886 41V239Q886 271 914 271V276H797V271Q830 271 830 239V36L753 279H747L660 32V201Q660 271 707 271V276H610V271Q651 271 651 201V46Q651 9 624 9Z"/>
+        <path d="M910 4H1088L1095 91H1090Q1070 11 1012 11H994V133H1006Q1050 133 1054 76H1059V197H1054Q1050 140 1006 140H994V269H1016Q1078 269 1095 184H1100L1092 276H910V271Q938 271 938 239V41Q938 9 910 9Z"/>
+      </svg>
+    </h1>
+    <img src="betta.webp" width="1536" height="1024" alt="A silver betta diving left, its red fins spreading behind it like fabric in a current.">
+    <!-- Let the tail pass behind the two middle letters. -->
+    <svg class="front" aria-hidden="true" viewBox="0 0 1100 280" fill="currentColor">
+      <use href="#u"/><use href="#m"/>
+    </svg>
+  </div>
+  <footer>
+    <p aria-live="polite">
+      <span class="whole">A study in silk and silver.</span>
+      <span class="fins">Fine threads follow the folds of the tail.</span>
+      <span class="scales">Silver scales catch flecks of blue.</span>
+    </p>
+    <div role="radiogroup" aria-label="View">
+      <label><input type="radio" name="view" value="whole" checked>Full print</label>
+      <label><input type="radio" name="view" value="fins">Fins</label>
+      <label><input type="radio" name="view" value="scales">Scales</label>
+    </div>
+  </footer>
+</main>
+</html>

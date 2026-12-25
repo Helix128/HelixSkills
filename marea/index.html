@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marea · HelixLuma</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c141c;
+      --surface: #131f2b;
+      --ink: #f7efe0;
+      --muted: #b6b1a3;
+      --line: rgba(247, 239, 224, 0.14);
+      --accent: #eec37b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+    h1 {
+      margin: 1rem 0 0.5rem;
+      font: 600 clamp(2rem, 4vw, 2.75rem)/1.08 Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 2rem;
+      max-width: 65ch;
+      color: var(--muted);
+    }
+    figure {
+      margin: 0 0 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      padding: 1rem 1.25rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    figcaption strong { color: var(--ink); }
+    pre {
+      background: #080e14;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      color: #f4e6cc;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-top: 1.25rem;
+    }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .links a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav><a href="../">← All demos</a></nav>
+    <h1>Marea</h1>
+    <p class="lead">Reproducible local image-editing and layered composition demo built with HelixLuma’s Python, Pillow, and NumPy recipe engine.</p>
+
+    <figure>
+      <img src="./comparison.png" alt="Two crops of the original cool-gray tide scene and the same composition graded to orange sky and celadon water">
+      <figcaption><strong>Selective grade.</strong> Linked sky and water masks protect the sail and moon while two editable gradient maps assign color by linear luminance. Pixels where both masks are zero stay identical in RGBA before and after grading.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="./poster.png" alt="Marea poster with oversized editable type, orange moon, a tilted strip of water and the full graded scene">
+      <figcaption><strong>Editable print.</strong> Keeps live text, disk, two image placements, crest graphic, shadows, and footer as separate layers in <code>marea-poster.json</code>.</figcaption>
+    </figure>
+
+    <h2>Run locally</h2>
+    <pre><code>python3 -m venv ./luma-env
+./luma-env/bin/python -m pip install -r scripts/requirements.txt
+./luma-env/bin/python -B examples/local/run_marea.py ./marea-demo</code></pre>
+
+    <div class="links">
+      <a href="https://github.com/Helix128/HelixSkills/blob/main/skills/helix-luma/references/local.md#marea">Guide &amp; documentation →</a>
+      <a href="https://github.com/Helix128/HelixSkills/tree/main/skills/helix-luma/examples/local">Recipes &amp; Python source →</a>
+      <a href="https://github.com/Helix128/HelixSkills/tree/main/skills/helix-luma/scripts">CLI engine →</a>
+    </div>
+  </div>
+</body>
+</html>
