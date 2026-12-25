@@ -75,7 +75,7 @@ Historical layout, superseded by AMOLED showcase update below.
 ### AMOLED showcase update
 
 - `site/` remains vanilla HTML, CSS and JavaScript. The hub uses `styles.css` for shared colors and type and swaps only its preview, without document transitions.
-- `site/marea/` keeps the existing URL for Frame Study. Its layered frames come from cumulative HelixLuma operations on a bundled CC0 input, with staged masks and provenance. The site build runs `site/motion/render.py OUTDIR` to emit sequential lossless `photo-N.webp` frames from `0` and paired `mask-N.webp` images for the changes, `steps.json` with dimensions, source attribution and ordered step names, descriptions and regions, and the reproducible `motion-study.zip`. The browser loads precomputed pixels from `/motion/` relative to its Pages mount.
+- `site/marea/` keeps the existing URL for Last Train. Its layered frames come from cumulative HelixLuma operations on a bundled original station still, with staged masks and provenance. The site build runs `site/motion/render.py OUTDIR` to emit sequential lossless `photo-N.webp` frames from `0` and paired `mask-N.webp` images for the changes, `steps.json` with dimensions, source attribution and ordered step names, descriptions and regions, and the reproducible `motion-study.zip`. The browser loads precomputed pixels from `/motion/` relative to its Pages mount.
 - `site/tidal/` renders an original fictional coast and vector field in Canvas 2D. A generated static preview ships with the bundle. Plume and Interference remain verbatim copies of the original skill examples.
 
 - The verified static bundle can update the existing `gh-pages` branch without changing the hosting configuration. Relative URLs keep the repository-mounted Pages site working.
@@ -83,4 +83,4 @@ Historical layout, superseded by AMOLED showcase update below.
 ### HelixLuma region selection
 
 - `luma.py mask spec.json output.png` accepts `size` and a `mask` from the recipe mask vocabulary. Connected-color selection runs with Pillow and NumPy. GrabCut imports OpenCV only when the selected mask calls for it. Selection and geometric/raster composition share the same coverage function as edit operations.
-- Frame Study uses a connected selection during the build and a reviewed, materialized GrabCut mask with its editable selection spec. OpenCV is optional for regeneration. The distributed archive includes exactly the input files needed to render the photo recipes with the base dependencies.
+- Last Train uses a connected selection during the build and a reviewed, materialized GrabCut mask with its editable selection spec. OpenCV is optional for regeneration. The distributed archive includes exactly the input files needed to render the photo recipes with the base dependencies.
