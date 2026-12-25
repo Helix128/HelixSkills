@@ -1,52 +1,627 @@
 {
-  "width": 1350,
-  "height": 900,
+  "width": 1200,
+  "height": 800,
   "source": {
-    "author": "Vladimir Kudinov",
-    "license": "CC0 1.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Vintage_car_parked._(Unsplash).jpg",
-    "alt": "A dark vintage car parked beneath a tree on a residential street."
+    "author": "HelixSkills",
+    "license": "Original generated still",
+    "alt": "A weathered commuter train stands beside a rain-soaked platform.",
+    "provenance": "Source still generated with OpenAI ImageGen. All shown edits were rendered locally with HelixLuma."
   },
   "steps": [
     {
       "name": "Original",
-      "description": "A parked vintage car photographed in daylight.",
-      "region": "Original photograph"
+      "description": "The station in flat afternoon light.",
+      "region": "Original still",
+      "tools": []
+    },
+    {
+      "name": "Dusk",
+      "description": "Lower the station into evening without losing the wet platform.",
+      "region": "Station and platform",
+      "tools": [
+        "Exposure −0.5 EV",
+        "GrabCut",
+        "Inverted mask"
+      ],
+      "selection": {
+        "label": "GrabCut + vector cues",
+        "description": "A search box and two drawn cues isolate the train from the station."
+      },
+      "guides": {
+        "polygons": [
+          [
+            [
+              194,
+              169
+            ],
+            [
+              1087,
+              169
+            ],
+            [
+              1087,
+              595
+            ],
+            [
+              194,
+              595
+            ]
+          ],
+          [
+            [
+              230,
+              238
+            ],
+            [
+              324,
+              206
+            ],
+            [
+              485,
+              217
+            ],
+            [
+              1023,
+              359
+            ],
+            [
+              1068,
+              370
+            ],
+            [
+              1068,
+              446
+            ],
+            [
+              548,
+              518
+            ],
+            [
+              273,
+              550
+            ],
+            [
+              230,
+              513
+            ]
+          ],
+          [
+            [
+              297,
+              584
+            ],
+            [
+              836,
+              504
+            ],
+            [
+              1055,
+              472
+            ],
+            [
+              1062,
+              497
+            ],
+            [
+              703,
+              584
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Focus",
+      "description": "Soften distant details while the train stays sharp.",
+      "region": "Distant station and near pavement",
+      "tools": [
+        "Box blur · 3 px",
+        "Depth Anything V2 Small",
+        "Protected GrabCut silhouette"
+      ],
+      "selection": {
+        "label": "Relative depth + GrabCut",
+        "description": "The depth map guides the focus falloff. A reviewed train mask keeps the body and its edges sharp."
+      },
+      "guides": {
+        "image": "depth.webp"
+      }
     },
     {
       "name": "Blue hour",
-      "description": "Lower the surroundings into a deeper evening exposure.",
-      "region": "Environment"
+      "description": "Shift the steel, sky and pavement toward the same cool evening light.",
+      "region": "Station and train",
+      "tools": [
+        "Color balance",
+        "Blended coverage"
+      ]
     },
     {
-      "name": "Set the depth",
-      "description": "Soften the distant street and near corners while the car stays crisp.",
-      "region": "Background and foreground"
+      "name": "Oxblood stripe",
+      "description": "Shift the teal paint toward muted oxblood while retaining its wear.",
+      "region": "Connected pixels inside the paint stripe",
+      "tools": [
+        "Color wand · tolerance 37",
+        "Vector limits",
+        "Gradient map"
+      ],
+      "selection": {
+        "label": "Color wand + intersection",
+        "description": "Seven seeds select connected blue paint. A vector band and the train mask clip the result."
+      },
+      "guides": {
+        "polygons": [
+          [
+            [
+              209,
+              397
+            ],
+            [
+              508,
+              397
+            ],
+            [
+              687,
+              404
+            ],
+            [
+              1077,
+              411
+            ],
+            [
+              1077,
+              428
+            ],
+            [
+              684,
+              434
+            ],
+            [
+              509,
+              441
+            ],
+            [
+              210,
+              438
+            ]
+          ]
+        ],
+        "points": [
+          [
+            226,
+            409
+          ],
+          [
+            432,
+            413
+          ],
+          [
+            562,
+            421
+          ],
+          [
+            601,
+            420
+          ],
+          [
+            613,
+            427
+          ],
+          [
+            737,
+            418
+          ],
+          [
+            990,
+            416
+          ]
+        ]
+      }
     },
     {
-      "name": "Cool the shadows",
-      "description": "Push the darker surroundings toward a cool cinema palette.",
-      "region": "Background shadows"
+      "name": "Windows",
+      "description": "Let a little warm light show through the side windows. The cab stays dark.",
+      "region": "Window glass",
+      "tools": [
+        "Vector panes",
+        "Luminance mask",
+        "Exposure +1.1 EV",
+        "Color balance"
+      ],
+      "guides": {
+        "polygons": [
+          [
+            [
+              711,
+              318
+            ],
+            [
+              734,
+              323
+            ],
+            [
+              734,
+              345
+            ],
+            [
+              711,
+              341
+            ]
+          ],
+          [
+            [
+              711,
+              346
+            ],
+            [
+              734,
+              351
+            ],
+            [
+              735,
+              388
+            ],
+            [
+              711,
+              384
+            ]
+          ],
+          [
+            [
+              752,
+              325
+            ],
+            [
+              772,
+              330
+            ],
+            [
+              773,
+              349
+            ],
+            [
+              752,
+              346
+            ]
+          ],
+          [
+            [
+              752,
+              352
+            ],
+            [
+              773,
+              355
+            ],
+            [
+              773,
+              388
+            ],
+            [
+              752,
+              386
+            ]
+          ],
+          [
+            [
+              786,
+              331
+            ],
+            [
+              805,
+              335
+            ],
+            [
+              805,
+              352
+            ],
+            [
+              787,
+              348
+            ]
+          ],
+          [
+            [
+              787,
+              355
+            ],
+            [
+              805,
+              358
+            ],
+            [
+              805,
+              391
+            ],
+            [
+              787,
+              388
+            ]
+          ],
+          [
+            [
+              817,
+              339
+            ],
+            [
+              833,
+              342
+            ],
+            [
+              833,
+              355
+            ],
+            [
+              817,
+              353
+            ]
+          ],
+          [
+            [
+              817,
+              359
+            ],
+            [
+              834,
+              361
+            ],
+            [
+              834,
+              391
+            ],
+            [
+              817,
+              390
+            ]
+          ],
+          [
+            [
+              847,
+              344
+            ],
+            [
+              858,
+              346
+            ],
+            [
+              858,
+              359
+            ],
+            [
+              847,
+              358
+            ]
+          ],
+          [
+            [
+              847,
+              362
+            ],
+            [
+              858,
+              364
+            ],
+            [
+              858,
+              392
+            ],
+            [
+              847,
+              391
+            ]
+          ],
+          [
+            [
+              870,
+              348
+            ],
+            [
+              880,
+              350
+            ],
+            [
+              880,
+              363
+            ],
+            [
+              870,
+              362
+            ]
+          ],
+          [
+            [
+              870,
+              367
+            ],
+            [
+              880,
+              367
+            ],
+            [
+              881,
+              393
+            ],
+            [
+              870,
+              393
+            ]
+          ],
+          [
+            [
+              895,
+              353
+            ],
+            [
+              905,
+              356
+            ],
+            [
+              905,
+              366
+            ],
+            [
+              895,
+              365
+            ]
+          ],
+          [
+            [
+              895,
+              370
+            ],
+            [
+              905,
+              371
+            ],
+            [
+              905,
+              395
+            ],
+            [
+              895,
+              394
+            ]
+          ]
+        ]
+      }
     },
     {
-      "name": "Warm the foliage",
-      "description": "Bring a warm directional light into the foliage at left.",
-      "region": "Left foliage"
+      "name": "Headlamps",
+      "description": "Switch on the headlamps and feather the light over their edges.",
+      "region": "Headlamps and nearby metal",
+      "tools": [
+        "Radial falloff",
+        "Screen blend"
+      ]
     },
     {
-      "name": "Sculpt the car",
-      "description": "Lift the body and grille against the darkened street.",
-      "region": "Car body and chrome"
+      "name": "Wet stone",
+      "description": "Bring out the sky already reflecting in the wet pavement.",
+      "region": "Pavement highlights",
+      "tools": [
+        "Luminance intersection",
+        "Vector clip",
+        "Curves",
+        "Color balance"
+      ],
+      "guides": {
+        "polygons": [
+          [
+            [
+              0,
+              648
+            ],
+            [
+              1199,
+              461
+            ],
+            [
+              1199,
+              799
+            ],
+            [
+              0,
+              799
+            ]
+          ]
+        ]
+      }
     },
     {
-      "name": "Light the lamps",
-      "description": "Add a warm practical-light glow over the headlamps.",
-      "region": "Headlamps and immediate surroundings"
-    },
-    {
-      "name": "Finish the frame",
-      "description": "Deepen the frame edges and concentrate attention on the car.",
-      "region": "Outer surroundings"
+      "name": "Night print",
+      "description": "Lower the corners and bring out detail on the metal.",
+      "region": "Outer frame and train",
+      "tools": [
+        "Radial falloff",
+        "Curves",
+        "Selective sharpen"
+      ],
+      "selection": {
+        "label": "GrabCut + vector cues",
+        "description": "A search box and two drawn cues isolate the train from the station."
+      },
+      "guides": {
+        "polygons": [
+          [
+            [
+              194,
+              169
+            ],
+            [
+              1087,
+              169
+            ],
+            [
+              1087,
+              595
+            ],
+            [
+              194,
+              595
+            ]
+          ],
+          [
+            [
+              230,
+              238
+            ],
+            [
+              324,
+              206
+            ],
+            [
+              485,
+              217
+            ],
+            [
+              1023,
+              359
+            ],
+            [
+              1068,
+              370
+            ],
+            [
+              1068,
+              446
+            ],
+            [
+              548,
+              518
+            ],
+            [
+              273,
+              550
+            ],
+            [
+              230,
+              513
+            ]
+          ],
+          [
+            [
+              297,
+              584
+            ],
+            [
+              836,
+              504
+            ],
+            [
+              1055,
+              472
+            ],
+            [
+              1062,
+              497
+            ],
+            [
+              703,
+              584
+            ]
+          ]
+        ]
+      }
     }
   ]
 }

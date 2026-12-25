@@ -5,8 +5,8 @@ const demos = [
     href: "./plume/",
   },
   {
-    name: "Frame Study",
-    description: "Shape depth, light, and color around a parked vintage car, one layer at a time.",
+    name: "Last Train",
+    description: "Transform a quiet platform into a blue-hour scene, one layer at a time.",
     href: "./marea/",
   },
   {

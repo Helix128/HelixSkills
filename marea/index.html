@@ -3,66 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="See how HelixLuma layers depth of field, selective lighting and color to turn a CC0 photograph into a cinematic still.">
+  <meta name="description" content="Explore the layers behind Last Train, a cinematic photo edit made with HelixLuma.">
   <meta name="theme-color" content="#000000">
-  <title>Frame Study — HelixSkills</title>
+  <title>Last Train — HelixSkills</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="./marea.css">
   <script src="./marea.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to the photo</a>
+  <a class="skip-link" href="#main">Skip to the photograph</a>
   <header class="site-header page-shell">
     <a class="wordmark" href="../">HelixSkills</a>
     <nav aria-label="Main"><a href="../">All demos</a><a href="../#install">Install</a></nav>
   </header>
   <main class="page-shell studio" id="main">
     <header class="studio-heading">
-      <h1>Frame Study</h1>
-      <p>Turn a parked-car photograph into a cinematic still, one layer at a time.</p>
+      <h1>Last Train</h1>
+      <p>A quiet platform, transformed at blue hour. Explore the edits that bring the last train to life.</p>
     </header>
-
     <div class="edit-workspace">
       <figure class="edit-figure">
         <div class="edit-image" id="edit-image">
-          <img id="before" src="../motion/photo-0.webp" width="1350" height="900" alt="Comparison reference" aria-hidden="true">
-          <img id="after" src="../motion/photo-0.webp" width="1350" height="900" alt="A parked vintage car framed by a foreground tree and a residential street">
+          <img id="before" src="../assets/frame-study.webp" width="1200" height="800" alt="" aria-hidden="true">
+          <img id="after" src="../assets/frame-study.webp" width="1200" height="800" alt="A commuter train at a quiet platform">
           <span class="frame-reference" id="frame-reference" hidden></span>
-          <img id="mask" src="../motion/mask-1.webp" width="1350" height="900" alt="Mask for the selected edit. White applies the full edit, gray applies a portion, and black protects the photo." hidden>
+          <img id="mask" src="../motion/mask-8.webp" loading="lazy" width="1200" height="800" alt="Mask for the selected edit. White applies the full edit, gray applies a portion, and black protects the photo." hidden>
+          <img id="guide-source" src="../motion/photo-0.webp" loading="lazy" width="1200" height="800" alt="" hidden>
+          <svg id="guides" aria-hidden="true" hidden></svg>
         </div>
         <div class="edit-compare" id="compare-controls">
-          <label class="compare-slider" for="split">
-            <span>Compare</span>
-            <input id="split" type="range" min="0" max="100" value="0" disabled>
-          </label>
+          <label class="compare-slider" for="split"><span>Compare</span><input id="split" type="range" min="0" max="100" value="0" disabled></label>
           <div class="reference" aria-label="Comparison reference">
             <button class="quiet-button" type="button" id="previous-reference" aria-pressed="true" disabled>Previous edit</button>
             <button class="quiet-button" type="button" id="original-reference" aria-pressed="false" disabled>Original</button>
           </div>
         </div>
         <p class="photo-credit" id="mask-legend" hidden>White applies the full edit. Gray applies a portion. Black protects the photo.</p>
-        <figcaption class="photo-credit" id="credit">
-          Photograph by <a href="https://commons.wikimedia.org/wiki/File:Vintage_car_parked._(Unsplash).jpg">Vladimir Kudinov · CC0 1.0</a>
-        </figcaption>
+        <figcaption class="photo-credit" id="credit">Original still generated with ImageGen. Edits rendered with HelixLuma.</figcaption>
       </figure>
-
       <section class="edit-panel" aria-labelledby="step-title">
+        <div class="panel-label"><span>THE EDIT</span><span id="step-count">0</span></div>
         <div class="step-summary" aria-live="polite">
-          <h2 id="step-title">Original</h2>
-          <p id="step-description">The source photograph before any edits.</p>
+          <h2 id="step-title">Loading the final image</h2>
+          <p id="step-description">Explore each layer of the transformation.</p>
           <p id="step-region" class="step-region"></p>
+          <p id="step-selection" class="step-selection" hidden></p>
+          <p id="step-tools" class="step-tools" hidden></p>
         </div>
         <div class="edit-actions">
           <button class="quiet-button" type="button" id="mask-toggle" aria-pressed="false" disabled>View mask</button>
-          <span class="edit-position" id="step-count">0</span>
+          <button class="quiet-button" type="button" id="guide-toggle" aria-pressed="false" disabled>Show guides</button>
           <button class="quiet-button" type="button" id="step-back" disabled>Back</button>
           <button class="quiet-button" type="button" id="step-next" disabled>Next</button>
         </div>
-        <ol class="step-list" id="steps" aria-label="Layer stack"></ol>
+        <p class="stack-label">SELECT A STAGE</p>
+        <ol class="step-list" id="steps" aria-label="Edit stages"></ol>
         <p class="status" id="edit-status" role="status"></p>
       </section>
     </div>
   </main>
-  <footer class="site-footer page-shell"><a href="../motion/motion-study.zip" download>Download the source, masks and recipes</a></footer>
+  <footer class="site-footer page-shell"><a href="../motion/motion-study.zip" download>Download the editable source, masks and recipes ↗</a></footer>
 </body>
 </html>
