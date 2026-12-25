@@ -3,220 +3,413 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marea Studio · HelixLuma</title>
-  <meta name="description" content="Interactive comparison bench and reproducible JSON recipes for Marea, built with HelixLuma.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1117'/%3E%3Cpath d='M7 22C12 10 20 22 25 10' fill='none' stroke='%23e8be74' stroke-width='2.6'/%3E%3C/svg%3E">
+  <title>Marea — Plate 02 · Helix Luma Studio</title>
+  <meta name="description" content="Marea studio: 3-mode interactive comparison bench for selective grading, protected masks, and +0.6 EV exposure, plus editable 10-layer poster anatomy and JSON recipes.">
+  <meta name="theme-color" content="#F4EDD8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310203D'/%3E%3Ccircle cx='19' cy='13' r='8' fill='%23C9381B'/%3E%3Cpath d='M0 20 L32 14 L32 32 L0 32 Z' fill='%231B7872'/%3E%3Crect x='2' y='26' width='28' height='2' fill='%23F4EDD8'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./marea.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to comparison bench</a>
+  <a class="skip-link" href="#main">Skip to studio bench</a>
 
-  <div class="wrap">
-    <header>
-      <a class="wordmark" href="../">HelixSkills <em>demos</em></a>
-      <nav aria-label="Primary">
-        <a href="../">← All demos</a>
+  <header class="hud-header">
+    <div class="hud-inner">
+      <div class="hud-left">
+        <a class="hud-back" href="../">
+          <span aria-hidden="true">←</span>
+          <span>Stage Select</span>
+        </a>
+        <div class="plate-badge" aria-label="Current studio plate">
+          <span class="plate-dot" aria-hidden="true"></span>
+          <span>PLATE 02 · MAREA</span>
+        </div>
+      </div>
+
+      <nav class="hud-nav" aria-label="Studio plates and source">
         <a href="../plume/">Plume</a>
         <a href="./" aria-current="page">Marea</a>
         <a href="../interference/">Interference</a>
-        <a href="https://github.com/Helix128/HelixSkills/tree/main/skills/helix-luma">GitHub</a>
+        <a class="hud-ext" href="https://github.com/Helix128/HelixSkills/tree/main/skills/helix-luma" target="_blank" rel="noopener noreferrer">
+          helix-luma
+          <span aria-hidden="true">↗</span>
+        </a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main id="main">
-      <section class="spread opening-enter" style="padding-top: clamp(2.25rem, 4.5vw, 3.75rem);">
-        <div class="spread-meta">
-          <span class="folio">Plate 02</span>
-          <span>HelixLuma · Reproducible Local Recipe Engine</span>
+  <main id="main" class="studio-main">
+    <!-- HERO + 3-MODE INTERACTIVE COMPARISON BENCH -->
+    <section class="hero-bench" aria-labelledby="marea-title">
+      <div class="construct-stripe" aria-hidden="true"></div>
+
+      <div class="hero-intro">
+        <div class="hero-eyebrow-row">
+          <span class="eyebrow">HELIX-LUMA · LOCAL PIPELINE</span>
+          <span class="shortcut-hint" aria-hidden="true">KEYS <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span>
         </div>
-        <h1 style="margin-bottom: 1rem;">Marea</h1>
-        <p class="spread-lead">Every output below is rendered locally by <code>luma.py</code> from version-1 JSON recipes using Pillow and NumPy in linear float32 RGBA. Drag the divider or switch the right-hand layer to verify protected pixels across three different operations.</p>
+        <h1 id="marea-title" class="hero-title">MAREA</h1>
+        <p class="hero-lead">
+          Selective gradient-map grading, pixel-locked masks, and linear <code>+0.6 EV</code> exposure on a single <code>1200×800</code> plate. Drag across the frame or use the slider to verify every boundary.
+        </p>
+      </div>
 
-        <div class="marea-spread">
-          <div>
-            <div class="compare" id="m-compare" style="--split: 50%;">
-              <img src="../assets/marea-source.webp" width="1200" height="800" alt="Ungraded cool-gray moonlit tide scene">
-              <img id="m-after" class="after" src="../assets/marea-edited.webp" width="1200" height="800" alt="Selectively graded tide scene with coral sky and celadon water">
-              <div class="line" aria-hidden="true"></div>
-              <div class="handle" aria-hidden="true">↔</div>
-              <span class="pill l">Source (marea-source.png)</span>
-              <span id="m-tag" class="pill r">Selective grade</span>
+      <div class="bench-shell">
+        <div class="bench-toolbar" role="tablist" aria-label="Comparison modes">
+          <button
+            type="button"
+            class="mode-btn"
+            role="tab"
+            id="tab-grade"
+            aria-selected="true"
+            aria-controls="compare-stage"
+            data-mode="grade"
+          >
+            <span class="mode-key" aria-hidden="true">1</span>
+            <span class="mode-name">Grade</span>
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            role="tab"
+            id="tab-masks"
+            aria-selected="false"
+            aria-controls="compare-stage"
+            data-mode="masks"
+          >
+            <span class="mode-key" aria-hidden="true">2</span>
+            <span class="mode-name">Protected masks</span>
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            role="tab"
+            id="tab-gain"
+            aria-selected="false"
+            aria-controls="compare-stage"
+            data-mode="gain"
+          >
+            <span class="mode-key" aria-hidden="true">3</span>
+            <span class="mode-name">+0.6 EV exposure</span>
+          </button>
+        </div>
+
+        <div class="compare-frame chamfer">
+          <div
+            class="compare-stage"
+            id="compare-stage"
+            role="tabpanel"
+            aria-labelledby="tab-grade"
+            style="--split: 50%;"
+          >
+            <!-- Base layer: Left (Source) -->
+            <img
+              class="compare-img compare-img-source"
+              src="../assets/marea-source.webp"
+              width="1200"
+              height="800"
+              alt="Original ungraded Marea coastal scene source plate"
+              decoding="async"
+            >
+            <!-- Overlay layer: Right (Active mode) clipped from the left edge -->
+            <div class="compare-after-wrap" aria-hidden="true">
+              <img
+                class="compare-img compare-img-after"
+                id="compare-after-img"
+                src="../assets/marea-edited.webp"
+                width="1200"
+                height="800"
+                alt="Selective grade Marea comparison output"
+                decoding="async"
+              >
             </div>
 
-            <div class="controls">
-              <label class="range-ctl" for="m-split">
-                Split <input id="m-split" type="range" min="0" max="100" value="50">
-                <output id="m-split-out" for="m-split">50%</output>
-              </label>
-              <div class="seg" role="group" aria-label="Comparison output">
-                <button data-mode="grade" aria-pressed="true" type="button">Grade</button>
-                <button data-mode="masks" aria-pressed="false" type="button">Protected masks</button>
-                <button data-mode="gain" aria-pressed="false" type="button">+0.55 EV exposure</button>
-              </div>
+            <span class="stage-tag stage-tag-left" aria-hidden="true">SOURCE</span>
+            <span class="stage-tag stage-tag-right" id="stage-tag-right" aria-hidden="true">SELECTIVE GRADE</span>
+
+            <div class="compare-divider" aria-hidden="true">
+              <span class="compare-handle">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true">
+                  <path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/>
+                </svg>
+              </span>
             </div>
-
-            <ul class="facts" style="margin-top: 1.25rem;">
-              <li><strong>Dimensions:</strong> 1200 × 800 px · straight sRGB PNG with embedded ICC profile</li>
-              <li><strong>Protected area:</strong> Sail and moon have <code>mask == 0</code> and stay bit-identical in RGBA</li>
-              <li><strong>Color math:</strong> Straight linear float32 RGBA, premultiplied for resampling and compositing</li>
-              <li><strong>Hardware fallback:</strong> Runs on CPU everywhere; optional <code>wgpu</code> WGSL parity check for exposure</li>
-            </ul>
           </div>
 
-          <div class="poster-col">
-            <figure class="plate-figure">
-              <img src="../assets/marea-poster.webp" width="960" height="1200" loading="lazy" alt="Marea multi-layer editable poster rendered at 960 by 1200 pixels">
-              <figcaption><strong>Editable print (<code>marea-poster.json</code>).</strong> Ten independent back-to-front layers: warm paper ground, coral ellipse, catalog header, oversized live title, rotated water crop with drop shadow, full graded scene, foam overlay, hairline rule, and footer.</figcaption>
-            </figure>
+          <div class="compare-controls">
+            <label class="range-label" for="compare-range">
+              <span>Split position</span>
+              <output id="compare-output" for="compare-range">50%</output>
+            </label>
+            <input
+              id="compare-range"
+              class="compare-range"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Comparison split percentage between source and active output"
+            >
+            <p class="mode-caption" id="mode-caption">
+              Sky and water receive independent 6-stop gradient maps while the moon and sail stay untouched.
+            </p>
           </div>
         </div>
-      </section>
 
-      <section class="spread calm">
-        <div class="spread-meta">
-          <span class="folio">Recipes</span>
-          <span>Version-1 JSON · Editable Source</span>
-        </div>
-        <h2>Inspect the recipes</h2>
-        <p class="spread-lead">Recipes stay human-readable JSON referencing local source files and masks. Reopen any recipe to change gradient stops, swap layer order, or edit title copy without regenerating the scene.</p>
-
-        <details class="recipe-box" open>
-          <summary>
-            <span>marea-edit.json — Selective sky &amp; water gradient maps</span>
-            <span class="meta">2 masked operations</span>
-          </summary>
-          <pre class="recipe"><code>{
-  "version": 1,
-  "size": [1200, 800],
-  "layers": [
-    {
-      "type": "image",
-      "path": "marea-source.png",
-      "operations": [
-        {
-          "op": "gradient_map",
-          "stops": [[0, "#12182a"], [0.18, "#5d2948"], [0.26, "#b94a45"], [0.38, "#ff7551"], [0.53, "#fecf82"], [1, "#fff2cd"]],
-          "mask": "marea-sky-mask.png"
-        },
-        {
-          "op": "gradient_map",
-          "stops": [[0, "#10203d"], [0.09, "#172b47"], [0.19, "#28596a"], [0.34, "#66c9c2"], [0.50, "#b4f5db"], [1, "#fff4d1"]],
-          "mask": "marea-water-mask.png"
-        }
-      ]
-    }
-  ]
-}</code></pre>
-        </details>
-
-        <details class="recipe-box">
-          <summary>
-            <span>marea-masks-viz.json — Mask overlay rendered for this showcase</span>
-            <span class="meta">3 layers · luma.py</span>
-          </summary>
-          <pre class="recipe"><code>{
-  "version": 1,
-  "size": [1200, 800],
-  "layers": [
-    { "type": "image", "path": "marea-source.png" },
-    { "type": "shape", "size": [1200, 800], "color": "#ff5c39", "opacity": 0.52, "mask": "marea-sky-mask.png" },
-    { "type": "shape", "size": [1200, 800], "color": "#44c2b8", "opacity": 0.48, "mask": "marea-water-mask.png" }
-  ]
-}</code></pre>
-        </details>
-      </section>
-
-      <section class="colophon">
-        <div>
-          <h2>Run Marea locally</h2>
-          <p>Run from the installed <code>helix-luma</code> folder to generate source, masks, recipes, and PNG exports into a new directory.</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1rem;">
-            <a class="quiet-link" href="https://github.com/Helix128/HelixSkills/blob/main/skills/helix-luma/references/local.md#marea">Full local guide →</a>
-            <a class="quiet-link" href="https://github.com/Helix128/HelixSkills/tree/main/skills/helix-luma/examples/local">Source &amp; recipes on GitHub →</a>
+        <dl class="telemetry-strip" aria-label="Plate telemetry">
+          <div class="telemetry-cell">
+            <dt>Dimensions</dt>
+            <dd>1200×800</dd>
           </div>
+          <div class="telemetry-cell">
+            <dt>Math</dt>
+            <dd>Linear float32 RGBA</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt>Protection rule</dt>
+            <dd>mask == 0 bit-exact</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt>Active recipe</dt>
+            <dd id="telemetry-recipe">marea-edit.json</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- EDITABLE POSTER & LAYER ANATOMY -->
+    <section class="poster-section" aria-labelledby="poster-title">
+      <div class="section-head">
+        <span class="section-index">02 // COMPOSITE</span>
+        <h2 id="poster-title">Editable Poster &amp; Layer Anatomy</h2>
+        <p class="section-desc">
+          <code>marea-poster.json</code> builds a <code>960×1200</code> archival print from 10 declarative layers. Select any layer below to inspect its bounding region and source properties.
+        </p>
+      </div>
+
+      <div class="poster-grid">
+        <figure class="poster-figure chamfer">
+          <div class="poster-stage" id="poster-stage">
+            <img
+              class="poster-img"
+              src="../assets/marea-poster.webp"
+              width="960"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+              alt="Rendered Marea poster combining warm paper ground, coral ellipse, oversized typography, rotated water strip, full graded scene, foam overlay, and catalog footer."
+            >
+            <div class="poster-reticle" id="poster-reticle" hidden aria-hidden="true">
+              <span class="poster-reticle-label" id="poster-reticle-label">01</span>
+            </div>
+          </div>
+          <figcaption class="poster-caption">
+            <span>marea-poster.png · 960×1200</span>
+            <span id="poster-active-readout">Click or hover a layer to highlight</span>
+          </figcaption>
+        </figure>
+
+        <div class="layer-panel">
+          <div class="layer-panel-head">
+            <h3>Back-to-Front Layer Stack</h3>
+            <span class="layer-count">10 LAYERS</span>
+          </div>
+          <ol class="layer-list" id="layer-list">
+            <li>
+              <button type="button" class="layer-item" data-layer="1" data-rect="0,0,100,100" data-label="01 · PAPER">
+                <span class="layer-num">01</span>
+                <span class="layer-body">
+                  <strong>Warm paper shape</strong>
+                  <span class="layer-meta">shape · 960×1200 · <code>#f4edd8</code></span>
+                </span>
+                <span class="layer-swatch" style="background:#f4edd8;" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="layer-item" data-layer="2" data-rect="29.17,17,53.75,43" data-label="02 · ELLIPSE">
+                <span class="layer-num">02</span>
+                <span class="layer-body">
+                  <strong>Coral ellipse</strong>
+                  <span class="layer-meta">ellipse · 516×516 · <code>#ff5c39</code></span>
+                </span>
+                <span class="layer-swatch" style="background:#ff5c39;" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="layer-item" data-layer="3" data-rect="9.79,4.33,83.33,4.5" data-label="03 · CATALOG">
+                <span class="layer-num">03</span>
+                <span class="layer-body">
+                  <strong>Catalog header</strong>
+                  <span class="layer-meta">text · 25px · “ESTUDIOS DE MAREA / ESTAMPA NO. 01”</span>
+                </span>
+                <span class="layer-swatch" style="background:#10203d;" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="layer-item" data-layer="4" data-rect="9.06,2.42,83.96,22.83" data-label="04 · MAREA">
+                <span class="layer-num">04</span>
+                <span class="layer-body">
+                  <strong>Oversized MAREA type</strong>
+                  <span class="layer-meta">text · 230px · <code>#10203d</code></span>
+                </span>
+                <span class="layer-swatch" style="background:#10203d;" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="layer-item" data-layer="5" data-rect="12.5,20.83,76.98,10.04" data-label="05 · STRIP">
+                <span class="layer-num">05</span>
+                <span class="layer-body">
+                  <strong>Rotated water strip + shadow</strong>
+                  <span class="layer-meta">image crop · scale 0.73 · rotate −12° · blur 16</span>
+                </span>
+                <span class="layer-swatch" style="background:#1b7872;" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="layer-item" data-layer="6" data-rect="9.79,41.17,80,42.67" data-label="06 · SCENE">
+                <span class="layer-num">06</span>
+                <span class="layer-body">
+                  <strong>Full graded scene + shadow</strong>
+                  <span class="layer-meta">image · scale 0.64 · pos [94, 494] · blur 16</span>
+                </span>
+                <span class="layer-swatch" style="background:#28596a;" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="layer-item" data-layer="7" data-rect="13.54,16.83,74.25,6.6" data-label="07 · FOAM">
+                <span class="layer-num">07</span>
+                <span class="layer-body">
+                  <strong>Foam overlay</strong>
+                  <span class="layer-meta">graphic · rotate −13° · opacity 0.82</span>
+                </span>
+                <span class="layer-swatch" style="background:#b4f5db;" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="layer-item" data-layer="8" data-rect="9.79,89.17,80,0.6" data-label="08 · RULE">
+                <span class="layer-num">08</span>
+                <span class="layer-body">
+                  <strong>Marine hairline rule</strong>
+                  <span class="layer-meta">shape · 768×2 · pos [94, 1070] · <code>#10203d</code></span>
+                </span>
+                <span class="layer-swatch" style="background:#10203d;" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="layer-item" data-layer="9" data-rect="9.79,90.33,80,5.67" data-label="09 · TITLE">
+                <span class="layer-num">09</span>
+                <span class="layer-body">
+                  <strong>Footer title</strong>
+                  <span class="layer-meta">text · 36px · “LA LUZ QUE DEJA EL AGUA”</span>
+                </span>
+                <span class="layer-swatch" style="background:#10203d;" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="layer-item" data-layer="10" data-rect="83.23,89.58,8.85,5.83" data-label="10 · ISSUE">
+                <span class="layer-num">10</span>
+                <span class="layer-body">
+                  <strong>Issue number 01</strong>
+                  <span class="layer-meta">text · 52px · pos [799, 1075] · <code>#bd3e2b</code></span>
+                </span>
+                <span class="layer-swatch" style="background:#bd3e2b;" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ol>
         </div>
-        <div class="cmd-box">
-          <code id="m-cmd">python3 -m venv ./luma-env &amp;&amp; ./luma-env/bin/python -m pip install -r scripts/requirements.txt &amp;&amp; ./luma-env/bin/python -B examples/local/run_marea.py ./marea-demo</code>
-          <button id="m-copy" type="button">Copy</button>
+      </div>
+    </section>
+
+    <!-- LIVE JSON RECIPE INSPECTOR -->
+    <section class="recipe-section" aria-labelledby="recipe-title">
+      <div class="section-head">
+        <span class="section-index">03 // RECIPES</span>
+        <h2 id="recipe-title">Live JSON Recipe Inspector</h2>
+        <p class="section-desc">
+          Loaded directly from <code>../recipes/</code> (with inline fallback when opened offline via <code>file://</code>).
+        </p>
+      </div>
+
+      <div class="recipe-console chamfer">
+        <div class="recipe-bar">
+          <div class="recipe-tabs" role="tablist" aria-label="Marea JSON recipes">
+            <button type="button" class="recipe-tab" role="tab" id="rtab-edit" aria-selected="true" aria-controls="recipe-panel" data-recipe="marea-edit.json">marea-edit.json</button>
+            <button type="button" class="recipe-tab" role="tab" id="rtab-masks" aria-selected="false" aria-controls="recipe-panel" data-recipe="marea-masks-viz.json">marea-masks-viz.json</button>
+            <button type="button" class="recipe-tab" role="tab" id="rtab-gain" aria-selected="false" aria-controls="recipe-panel" data-recipe="marea-gain.json">marea-gain.json</button>
+            <button type="button" class="recipe-tab" role="tab" id="rtab-poster" aria-selected="false" aria-controls="recipe-panel" data-recipe="marea-poster.json">marea-poster.json</button>
+          </div>
+
+          <button type="button" class="copy-btn" id="copy-json-btn">
+            <span>Copy JSON</span>
+          </button>
         </div>
-      </section>
-    </main>
 
-    <footer>
-      <span>HelixLuma · Marea Specimen</span>
-      <span><a href="../">← Back to HelixSkills Demos</a></span>
-    </footer>
-  </div>
+        <div class="recipe-panel" id="recipe-panel" role="tabpanel" aria-labelledby="rtab-edit">
+          <div class="recipe-meta-bar">
+            <span id="recipe-source-path">../recipes/marea-edit.json</span>
+            <span id="recipe-status">Loading…</span>
+          </div>
+          <pre class="code-scroll"><code id="recipe-code">{ }</code></pre>
+        </div>
+      </div>
+    </section>
 
-  <script>
-    const cmp = document.getElementById('m-compare');
-    const split = document.getElementById('m-split');
-    const splitOut = document.getElementById('m-split-out');
-    const after = document.getElementById('m-after');
-    const tag = document.getElementById('m-tag');
-    const buttons = document.querySelectorAll('[data-mode]');
+    <!-- LOCAL CLI EXECUTION DOCK -->
+    <section class="cli-section" aria-labelledby="cli-title">
+      <div class="section-head">
+        <span class="section-index">04 // REPRODUCE LOCALLY</span>
+        <h2 id="cli-title">Local CLI Execution Dock</h2>
+        <p class="section-desc">
+          Rebuild every Marea image and poster locally using the CPU reference pipeline. Pass <code>--gpu</code> to compare the optional WGSL exposure pass against CPU output.
+        </p>
+      </div>
 
-    const modes = {
-      grade: {
-        src: '../assets/marea-edited.webp',
-        alt: 'Selectively graded tide scene with coral sky and celadon water while moon and sail stay untouched',
-        label: 'Selective grade'
-      },
-      masks: {
-        src: '../assets/marea-masks-viz.webp',
-        alt: 'Regional mask overlay showing coral sky mask and teal water mask with moon and sail untinted',
-        label: 'Protected masks'
-      },
-      gain: {
-        src: '../assets/marea-gain.webp',
-        alt: 'Masked +0.55 EV exposure adjustment applied via HelixLuma CPU backend',
-        label: 'Masked +0.55 EV'
-      }
-    };
+      <div class="cli-dock chamfer">
+        <div class="cli-card">
+          <div class="cli-card-head">
+            <span class="cli-step">STEP 1 · VENV &amp; DEPS</span>
+            <button type="button" class="copy-btn copy-cmd" data-target="cmd-setup">Copy</button>
+          </div>
+          <pre class="code-scroll"><code id="cmd-setup">python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r skills/helix-luma/scripts/requirements.txt</code></pre>
+        </div>
 
-    function setSplit(pct) {
-      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-      cmp.style.setProperty('--split', clamped + '%');
-      split.value = String(clamped);
-      splitOut.textContent = clamped + '%';
-    }
-    split.addEventListener('input', e => setSplit(Number(e.target.value)));
+        <div class="cli-card">
+          <div class="cli-card-head">
+            <span class="cli-step">STEP 2 · RENDER MAREA</span>
+            <button type="button" class="copy-btn copy-cmd" data-target="cmd-run">Copy</button>
+          </div>
+          <pre class="code-scroll"><code id="cmd-run">python -B skills/helix-luma/examples/local/run_marea.py ./marea-demo</code></pre>
+        </div>
 
-    let dragging = false;
-    function updateFromPointer(e) {
-      const rect = cmp.getBoundingClientRect();
-      setSplit(((e.clientX - rect.left) / rect.width) * 100);
-    }
-    cmp.addEventListener('pointerdown', e => {
-      dragging = true;
-      cmp.setPointerCapture(e.pointerId);
-      updateFromPointer(e);
-    });
-    cmp.addEventListener('pointermove', e => { if (dragging) updateFromPointer(e); });
-    cmp.addEventListener('pointerup', () => { dragging = false; });
-    cmp.addEventListener('pointercancel', () => { dragging = false; });
+        <div class="cli-links">
+          <a class="dock-link" href="https://github.com/Helix128/HelixSkills/blob/main/skills/helix-luma/references/local.md#marea" target="_blank" rel="noopener noreferrer">
+            <span>Read local.md#marea</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="dock-link dock-link-secondary" href="https://github.com/Helix128/HelixSkills/tree/main/skills/helix-luma/examples/local" target="_blank" rel="noopener noreferrer">
+            <span>Browse examples/local</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const m = modes[btn.dataset.mode];
-        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        after.src = m.src;
-        after.alt = m.alt;
-        tag.textContent = m.label;
-      });
-    });
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <p>HelixSkills · Plate 02 · Marea — deterministic local rendering with <code>helix-luma</code>.</p>
+      <div class="footer-links">
+        <a href="../">← Stage Select</a>
+        <a href="../plume/">Plume</a>
+        <a href="../interference/">Interference</a>
+      </div>
+    </div>
+  </footer>
 
-    const cp = document.getElementById('m-copy');
-    cp.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(document.getElementById('m-cmd').textContent);
-        cp.textContent = 'Copied';
-        setTimeout(() => { cp.textContent = 'Copy'; }, 1600);
-      } catch {}
-    });
-  </script>
+  <script src="./marea.js" defer></script>
 </body>
 </html>

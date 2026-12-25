@@ -1,281 +1,466 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="plume">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HelixSkills — Demos</title>
-  <meta name="description" content="Live specimens from HelixDesign and HelixLuma: Plume interactive print, Marea reproducible local image recipes, and Interference Plate WebGL2 shader.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1117'/%3E%3Cpath d='M7 22C12 10 20 22 25 10' fill='none' stroke='%23e8be74' stroke-width='2.6'/%3E%3C/svg%3E">
+  <title>HelixSkills — Kinetic Stage Select</title>
+  <meta name="description" content="HelixDesign and HelixLuma: two open skills for distinctive web interfaces and local visual rendering, presented as an interactive stage select.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B1768'/%3E%3Cpath d='M7 24L13.5 8H18.5L12 24H7Z' fill='%23FF5733'/%3E%3Cpath d='M14 24L20.5 8H25L18.5 24H14Z' fill='%23FFE28A'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body id="top">
-  <a class="skip" href="#main">Skip to demos</a>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="wrap">
-    <header>
-      <a class="wordmark" href="#top">HelixSkills <em>demos</em></a>
-      <nav aria-label="Primary">
+  <header class="hud-bar">
+    <div class="hud-inner">
+      <a class="hud-brand" href="#top" aria-label="HelixSkills home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 26L12 6H18L10 26H4Z" fill="var(--accent)"/>
+          <path d="M14 26L22 6H28L20 26H14Z" fill="var(--accent-2)"/>
+        </svg>
+        <span class="brand-word">HELIXSKILLS</span>
+      </a>
+
+      <div class="hud-telemetry" aria-live="polite">
+        <span class="hud-dot" aria-hidden="true"></span>
+        <span id="hud-stage-label">STAGE 01 / 03 &middot; PLUME</span>
+      </div>
+
+      <span class="hud-keys" aria-hidden="true">KEYS 1&ndash;3 &middot; &uarr;&darr;</span>
+
+      <nav class="hud-nav" aria-label="Primary sections">
         <a href="#plume">Plume</a>
         <a href="#marea">Marea</a>
         <a href="#interference">Interference</a>
         <a href="#install">Install</a>
-        <a href="https://github.com/Helix128/HelixSkills">GitHub</a>
+        <a href="https://github.com/Helix128/HelixSkills" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main id="main">
-      <section class="opening opening-enter" aria-label="Introduction">
-        <div class="opening-grid">
-          <div class="opening-copy">
-            <h1>Visual craft built from <em>real content</em>, not templates.</h1>
-            <p>Live specimens from <strong>HelixDesign</strong> and <strong>HelixLuma</strong>—portable Agent Skills for original visual direction, reproducible masked image editing, and procedural GLSL shaders.</p>
-            <div class="opening-actions">
-              <a class="cta" href="./plume/">Launch Plume →</a>
-              <a class="quiet-link" href="#marea">Inspect Marea &amp; Shader</a>
-            </div>
+  <main id="main">
+    <section id="top" class="stage-hero" aria-label="Kinetic Stage Select">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="slash slash-a"></div>
+        <div class="slash slash-b"></div>
+        <div class="slash slash-c"></div>
+        <div class="ghost-numeral" id="ghost-numeral">01</div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-roster">
+          <h1 class="hero-title">Three crafts.<br>One stage.</h1>
+          <p class="hero-thesis">Two open skills for expressive web interfaces and local visual rendering, inspectable down to the pixel.</p>
+
+          <div class="stage-tablist" role="tablist" aria-label="Select demo stage" aria-orientation="vertical">
+            <button
+              class="stage-tab is-active"
+              type="button"
+              role="tab"
+              id="tab-plume"
+              aria-selected="true"
+              aria-controls="stage-panel"
+              data-stage="plume"
+              tabindex="0"
+            >
+              <span class="tab-index">01</span>
+              <span class="tab-body">
+                <span class="tab-name">PLUME</span>
+                <span class="tab-meta">HelixDesign &middot; HTML/CSS</span>
+              </span>
+              <span class="tab-key" aria-hidden="true">1</span>
+            </button>
+
+            <button
+              class="stage-tab"
+              type="button"
+              role="tab"
+              id="tab-marea"
+              aria-selected="false"
+              aria-controls="stage-panel"
+              data-stage="marea"
+              tabindex="-1"
+            >
+              <span class="tab-index">02</span>
+              <span class="tab-body">
+                <span class="tab-name">MAREA</span>
+                <span class="tab-meta">HelixLuma &middot; Local CLI</span>
+              </span>
+              <span class="tab-key" aria-hidden="true">2</span>
+            </button>
+
+            <button
+              class="stage-tab"
+              type="button"
+              role="tab"
+              id="tab-interference"
+              aria-selected="false"
+              aria-controls="stage-panel"
+              data-stage="interference"
+              tabindex="-1"
+            >
+              <span class="tab-index">03</span>
+              <span class="tab-body">
+                <span class="tab-name">INTERFERENCE</span>
+                <span class="tab-meta">HelixLuma &middot; WebGL2</span>
+              </span>
+              <span class="tab-key" aria-hidden="true">3</span>
+            </button>
           </div>
-
-          <figure class="opening-plate">
-            <img src="./assets/plume-desktop.webp" width="1440" height="900" alt="Plume: ultramarine interactive print with silver and vermilion betta artwork weaving behind pearl lettering">
-            <figcaption>
-              <strong>Plume · HelixDesign Showcase</strong>
-              <span>1440 × 900 · Static HTML &amp; CSS :has()</span>
-            </figcaption>
-          </figure>
         </div>
 
-        <div class="rail" aria-label="Specimen index">
-          <a href="#plume">
-            <span class="num">01</span>
-            <span class="name">Plume</span>
-            <span class="sub">Interactive print · CSS :has()</span>
-          </a>
-          <a href="#marea">
-            <span class="num">02</span>
-            <span class="name">Marea</span>
-            <span class="sub">Selective masks &amp; editable poster</span>
-          </a>
-          <a href="#interference">
-            <span class="num">03</span>
-            <span class="name">Interference Plate</span>
-            <span class="sub">Live WebGL2 contour warp</span>
-          </a>
-        </div>
-      </section>
+        <div
+          class="stage-viewport-wrap"
+          id="stage-panel"
+          role="tabpanel"
+          aria-labelledby="tab-plume"
+        >
+          <div class="stage-frame">
+            <span class="corner corner-tl" aria-hidden="true"></span>
+            <span class="corner corner-tr" aria-hidden="true"></span>
+            <span class="corner corner-bl" aria-hidden="true"></span>
+            <span class="corner corner-br" aria-hidden="true"></span>
 
-      <section class="spread calm" id="plume">
-        <div class="spread-meta">
-          <span class="folio">Plate 01</span>
-          <span>HelixDesign · Interactive Print</span>
-        </div>
-        <h2>Plume — lettering woven through the artwork</h2>
-        <p class="spread-lead">In the first wide composition the fish covered most of the U and M. Instead of shrinking the betta, two SVG letter paths repeat in front of the fins—preserving the curve from silver head to trailing scarlet tail while keeping 11.6:1 contrast.</p>
-
-        <div class="plume-spread">
-          <figure class="plate-figure">
-            <img src="./assets/plume-detail.webp" width="840" height="560" loading="lazy" alt="Close crop of Plume showing the U and M pearl letterforms crossing in front of the red betta fins">
-            <figcaption>Detail crop rendered via HelixLuma (<code>luma.py</code>): U and M paths layered over the betta while the fins cross over the surrounding stems.</figcaption>
-          </figure>
-
-          <div class="plume-detail">
-            <blockquote>“The fin and scale details enlarge the same transparent artwork; the title clears the print to leave texture visible.”</blockquote>
-            <div class="phone-wrap">
-              <img src="./assets/plume-phone.webp" width="390" height="844" loading="lazy" alt="Plume portrait phone layout at 390 by 844 CSS pixels with rotated betta beneath the title">
-              <ul class="facts">
-                <li><strong>Contrast:</strong> 11.6:1 (#FFF5DB on #102194)</li>
-                <li><strong>Runtime:</strong> 0 JavaScript, CSS <code>:has()</code></li>
-                <li><strong>Views:</strong> Full print, Fins, Scales</li>
-                <li><strong>Motion:</strong> Instant under reduced motion</li>
-              </ul>
+            <div class="frame-topbar">
+              <span class="frame-id" id="stage-frame-id">SPECIMEN 01 // PLUME</span>
+              <span class="frame-spec" id="stage-spec">1440&times;900 &middot; 11.6:1 CONTRAST &middot; 0 JS</span>
             </div>
-            <div><a class="cta" href="./plume/">Open interactive print →</a></div>
-          </div>
-        </div>
-      </section>
 
-      <section class="spread" id="marea">
-        <div class="spread-meta">
-          <span class="folio">Plate 02</span>
-          <span>HelixLuma · Local Recipe Bench</span>
-        </div>
-        <h2>Marea — selective grade &amp; protected pixels</h2>
-        <p class="spread-lead">Drag across the tide scene rendered by <code>luma.py</code>, or switch to <strong>Protected masks</strong> (rendered from <code>marea-masks-viz.json</code>) to inspect how sky and water adjustments leave the moon and sail bit-identical in RGBA.</p>
-
-        <div class="marea-spread">
-          <div>
-            <div class="compare" id="b-compare" style="--split: 52%;">
-              <img src="./assets/marea-source.webp" width="1200" height="800" loading="lazy" alt="Original ungraded cool-gray moonlit tide scene">
-              <img id="b-after" class="after" src="./assets/marea-edited.webp" width="1200" height="800" loading="lazy" alt="Selectively graded tide scene with coral sky and celadon water while moon and sail stay untouched">
-              <div class="line" aria-hidden="true"></div>
-              <div class="handle" aria-hidden="true">↔</div>
-              <span class="pill l">Source</span>
-              <span id="b-tag" class="pill r">Selective grade</span>
+            <div class="frame-screen">
+              <img
+                id="stage-image"
+                src="./assets/plume-desktop.webp"
+                alt="Plume showcase desktop capture showing cobalt poster typography and asymmetric editorial layout"
+                width="1440"
+                height="900"
+                decoding="async"
+                fetchpriority="high"
+              >
             </div>
-            <div class="controls">
-              <label class="range-ctl" for="b-split">
-                Compare <input id="b-split" type="range" min="0" max="100" value="52">
-                <output id="b-split-out" for="b-split">52%</output>
-              </label>
-              <div class="seg" role="group" aria-label="Right side comparison layer">
-                <button id="b-grade" aria-pressed="true" type="button">Grade</button>
-                <button id="b-masks" aria-pressed="false" type="button">Protected masks</button>
+
+            <div class="frame-footer">
+              <p class="frame-caption" id="stage-caption">Poster-scale typography, warm cream ink on cobalt ground, zero runtime JavaScript.</p>
+              <div class="frame-actions">
+                <a class="btn-primary" id="stage-cta" href="./plume/">Launch Plume &rarr;</a>
+                <a class="btn-secondary" id="stage-inspect" href="#plume">Inspect below &darr;</a>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="poster-col">
-            <img src="./assets/marea-poster.webp" width="960" height="1200" loading="lazy" alt="Marea multi-layer editable poster with oversized title, coral disk, tilted water strip, and full graded scene">
-            <div><a class="cta" href="./marea/">Open Marea studio &amp; recipes →</a></div>
+    <section id="plume" class="bench bench-plume" aria-labelledby="plume-heading">
+      <div class="bench-inner">
+        <div class="bench-head">
+          <span class="bench-index">BENCH 01 &middot; HELIXDESIGN</span>
+          <h2 id="plume-heading">Plume: poster geometry without a framework</h2>
+        </div>
+
+        <div class="plume-layout">
+          <div class="plume-detail-col">
+            <figure class="plate-frame">
+              <img
+                src="./assets/plume-detail.webp"
+                alt="HelixLuma-cropped close-up of the UM letterform overlap in the Plume showcase"
+                width="840"
+                height="560"
+                loading="lazy"
+                decoding="async"
+              >
+              <figcaption class="plate-cap">
+                <span>Crop [400, 85, 1240, 645] &middot; Rendered via HelixLuma</span>
+                <span>840&times;560</span>
+              </figcaption>
+            </figure>
+
+            <div class="callout-strip">
+              <p class="callout-label">DESIGN DECISION</p>
+              <p class="callout-copy">The oversized headline deliberately breaks column rhythm, letting warm cream ink interlock against cobalt negative space while body copy stays locked to a high-contrast reading measure.</p>
+            </div>
+
+            <dl class="spec-grid">
+              <div class="spec-item">
+                <dt>Viewport</dt>
+                <dd>1440&times;900 / 390&times;844</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Contrast</dt>
+                <dd>11.6:1 body ink</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Runtime</dt>
+                <dd>0 KB JavaScript</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Output</dt>
+                <dd>Single HTML + CSS</dd>
+              </div>
+            </dl>
+
+            <a class="bench-link" href="./plume/">Open standalone Plume showcase &rarr;</a>
+          </div>
+
+          <div class="plume-phone-col">
+            <figure class="phone-stage">
+              <div class="phone-bezel">
+                <img
+                  src="./assets/plume-phone.webp"
+                  alt="Plume showcase mobile layout captured at 390 by 844 pixels"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="phone-cap">390&times;844 MOBILE CAPTURE &middot; NO HORIZONTAL OVERFLOW</figcaption>
+            </figure>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="spread calm" id="interference">
-        <div class="spread-meta">
-          <span class="folio">Plate 03</span>
-          <span>HelixLuma · Procedural GLSL</span>
+    <section id="marea" class="bench bench-marea" aria-labelledby="marea-heading">
+      <div class="bench-inner">
+        <div class="bench-head">
+          <span class="bench-index">BENCH 02 &middot; HELIXLUMA LOCAL CLI</span>
+          <h2 id="marea-heading">Marea: non-destructive grade &amp; mask inspection</h2>
         </div>
 
-        <div class="shader-spread">
-          <div>
-            <h2>Interference Plate</h2>
-            <p class="spread-lead" style="margin-bottom: 1.5rem;">A live WebGL2 fragment shader computing gold contour lines across a two-focus distance field. Adjust warp directly here or open the full studio for 900×600 PNG export.</p>
-            <label class="range-ctl" for="b-phase" style="margin-bottom: 1.75rem;">
-              Contour warp <input id="b-phase" type="range" min="-4" max="4" step="0.05" value="0.6">
-              <output id="b-phase-out" for="b-phase">0.60</output>
-            </label>
-            <a class="cta" href="./interference/">Open full WebGL2 studio →</a>
+        <div class="marea-layout">
+          <div class="marea-compare-col">
+            <div class="compare-toolbar">
+              <div class="compare-meta">
+                <span class="compare-label">SOURCE &harr; <strong id="marea-layer-name">EDITED</strong></span>
+                <span class="compare-pct" id="marea-split-readout">50%</span>
+              </div>
+              <button
+                class="mask-toggle"
+                type="button"
+                id="marea-mask-toggle"
+                aria-pressed="false"
+              >
+                <span class="mask-dot" aria-hidden="true"></span>
+                Inspect Masks
+              </button>
+            </div>
+
+            <div class="compare-stage" id="marea-compare" style="--split: 50%;">
+              <img
+                class="compare-base"
+                src="./assets/marea-source.webp"
+                alt="Original Marea photograph before color grading"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+              <img
+                class="compare-overlay"
+                id="marea-overlay-img"
+                src="./assets/marea-edited.webp"
+                alt="Marea photograph after HelixLuma local Float32 color grading"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="compare-divider" aria-hidden="true">
+                <span class="compare-handle">&harr;</span>
+              </div>
+              <span class="compare-tag tag-left" aria-hidden="true">SOURCE</span>
+              <span class="compare-tag tag-right" id="marea-right-tag" aria-hidden="true">EDITED</span>
+              <input
+                class="compare-range"
+                id="marea-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Compare Marea source image against edited image or mask overlay"
+              >
+            </div>
+
+            <p class="compare-hint">Drag across the plate or focus the slider and press Left/Right arrow keys. Toggle Inspect Masks to view the sky (vermilion) and water (teal) selection mattes.</p>
+
+            <dl class="spec-grid">
+              <div class="spec-item">
+                <dt>Resolution</dt>
+                <dd>1200&times;800 RGBA</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Precision</dt>
+                <dd>Float32 pipeline</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Identity</dt>
+                <dd>0-mask bit-exact</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Recipe</dt>
+                <dd>JSON declarative</dd>
+              </div>
+            </dl>
+
+            <a class="bench-link" href="./marea/">Open Marea Studio &rarr;</a>
           </div>
-          <div class="shader-frame">
-            <canvas id="b-canvas" width="900" height="600" role="img" aria-label="Live gold mathematical contour lines converging between two foci on a dark teal field"></canvas>
+
+          <div class="marea-poster-col">
+            <figure class="poster-frame">
+              <img
+                src="./assets/marea-poster.webp"
+                alt="Marea composed poster output combining graded photograph with editorial typography"
+                width="960"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              >
+              <figcaption class="plate-cap">
+                <span>Composed poster output</span>
+                <span>960&times;1200</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="colophon" id="install">
-        <div>
-          <h2>Install HelixSkills</h2>
-          <p>Install both skills or pick individually in Codex, Claude Code, and Gemini CLI.</p>
+    <section id="interference" class="bench bench-interference" aria-labelledby="interference-heading">
+      <div class="bench-inner">
+        <div class="bench-head">
+          <span class="bench-index">BENCH 03 &middot; HELIXLUMA WEBGL2</span>
+          <h2 id="interference-heading">Interference Plate: live GLSL contour warp</h2>
         </div>
-        <div class="cmd-box">
-          <code id="b-cmd">gh repo clone Helix128/HelixSkills &amp;&amp; cd HelixSkills &amp;&amp; sh install.sh --all</code>
-          <button id="b-copy" type="button">Copy</button>
+
+        <div class="shader-layout">
+          <div class="shader-canvas-col">
+            <div class="shader-frame">
+              <canvas
+                id="interference-canvas"
+                width="900"
+                height="600"
+                role="img"
+                aria-label="Interactive WebGL2 contour field with luminous gold interference lines converging between two foci"
+              ></canvas>
+              <img
+                id="interference-fallback"
+                class="shader-fallback"
+                src="./assets/interference.webp"
+                alt="Static render of gold contour lines converging between two foci on a dark teal field"
+                width="900"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                hidden
+              >
+            </div>
+            <p class="shader-status" id="shader-status" role="status">WebGL2 ready &middot; 900&times;600 GLSL ES 3.00 fragment shader</p>
+          </div>
+
+          <div class="shader-controls-col">
+            <div class="control-block">
+              <div class="control-header">
+                <label for="contour-warp">Contour warp</label>
+                <output id="contour-warp-value" for="contour-warp">0.60</output>
+              </div>
+              <input
+                class="hud-slider"
+                id="contour-warp"
+                type="range"
+                min="-4"
+                max="4"
+                step="0.05"
+                value="0.6"
+              >
+              <div class="slider-ticks" aria-hidden="true">
+                <span>-4.00</span>
+                <span>0.00</span>
+                <span>+4.00</span>
+              </div>
+              <button class="reset-btn" type="button" id="warp-reset">Reset to 0.60</button>
+            </div>
+
+            <dl class="spec-grid spec-grid-compact">
+              <div class="spec-item">
+                <dt>Shader</dt>
+                <dd>GLSL ES 3.00</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Uniforms</dt>
+                <dd>resolution, phase</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Fallback</dt>
+                <dd>CPU WebP plate</dd>
+              </div>
+            </dl>
+
+            <a class="bench-link" href="./interference/">Open Shader Studio &rarr;</a>
+          </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer>
-      <span>HelixSkills · HelixDesign &amp; HelixLuma</span>
-      <span><a href="https://github.com/Helix128/HelixSkills">github.com/Helix128/HelixSkills</a></span>
-    </footer>
-  </div>
+    <section id="install" class="install-dock" aria-labelledby="install-heading">
+      <div class="install-inner">
+        <div class="install-copy">
+          <span class="bench-index">INSTALL &middot; LOCAL TOOLKIT</span>
+          <h2 id="install-heading">Run both skills from the repository</h2>
+          <p>Clone HelixSkills and install all included skills into your local agent environment.</p>
+        </div>
 
-  <script>
-    // Marea scrubber (slider + pointer drag)
-    const cmp = document.getElementById('b-compare');
-    const split = document.getElementById('b-split');
-    const splitOut = document.getElementById('b-split-out');
-    const after = document.getElementById('b-after');
-    const tag = document.getElementById('b-tag');
-    const gBtn = document.getElementById('b-grade');
-    const mBtn = document.getElementById('b-masks');
+        <div class="install-terminal">
+          <code class="install-cmd" id="install-cmd">gh repo clone Helix128/HelixSkills &amp;&amp; cd HelixSkills &amp;&amp; sh install.sh --all</code>
+          <button class="copy-btn" type="button" id="copy-btn" aria-label="Copy install command">Copy</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
 
-    function setSplit(pct) {
-      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-      cmp.style.setProperty('--split', clamped + '%');
-      split.value = String(clamped);
-      splitOut.textContent = clamped + '%';
-    }
-    split.addEventListener('input', e => setSplit(Number(e.target.value)));
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">HELIXSKILLS &middot; OPEN SOURCE VISUAL TOOLING</p>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="./plume/">Plume</a>
+        <a href="./marea/">Marea</a>
+        <a href="./interference/">Interference</a>
+        <a href="https://github.com/Helix128/HelixSkills" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </nav>
+    </div>
+  </footer>
 
-    let dragging = false;
-    function updateFromPointer(e) {
-      const rect = cmp.getBoundingClientRect();
-      setSplit(((e.clientX - rect.left) / rect.width) * 100);
-    }
-    cmp.addEventListener('pointerdown', e => {
-      dragging = true;
-      cmp.setPointerCapture(e.pointerId);
-      updateFromPointer(e);
-    });
-    cmp.addEventListener('pointermove', e => { if (dragging) updateFromPointer(e); });
-    cmp.addEventListener('pointerup', () => { dragging = false; });
-    cmp.addEventListener('pointercancel', () => { dragging = false; });
+  <script id="interference-vertex" type="x-shader/x-vertex">#version 300 es
+void main() {
+  vec2 corner = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  gl_Position = vec4(corner * 2.0 - 1.0, 0.0, 1.0);
+}
+</script>
 
-    gBtn.addEventListener('click', () => {
-      gBtn.setAttribute('aria-pressed', 'true');
-      mBtn.setAttribute('aria-pressed', 'false');
-      after.src = './assets/marea-edited.webp';
-      after.alt = 'Selectively graded tide scene with coral sky and celadon water while moon and sail stay untouched';
-      tag.textContent = 'Selective grade';
-    });
-    mBtn.addEventListener('click', () => {
-      gBtn.setAttribute('aria-pressed', 'false');
-      mBtn.setAttribute('aria-pressed', 'true');
-      after.src = './assets/marea-masks-viz.webp';
-      after.alt = 'Regional mask overlay showing coral sky mask and teal water mask with moon and sail untinted';
-      tag.textContent = 'Protected masks';
-    });
+  <script id="interference-fragment" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+uniform vec2 resolution;
+uniform float phase;
+out vec4 pixel;
 
-    // Live Interference Plate WebGL2 with static WebP fallback
-    const canvas = document.getElementById('b-canvas');
-    const phase = document.getElementById('b-phase');
-    const phaseOut = document.getElementById('b-phase-out');
-    const gl = canvas.getContext('webgl2', { alpha: false });
-    if (gl) {
-      const vs = `#version 300 es
-void main(){vec2 c=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(c*2.0-1.0,0.0,1.0);}`;
-      const fs = `#version 300 es
-precision highp float;uniform vec2 resolution;uniform float phase;out vec4 pixel;
-void main(){
-  vec2 p=(gl_FragCoord.xy-0.5*resolution)/resolution.y;
-  float l=length(p-vec2(-0.29,0.10)),r=length(p-vec2(0.25,-0.07));
-  float lv=12.0*(l+0.68*r)+phase*sin(7.0*p.y+4.0*p.x);
-  float d=abs(lv-floor(lv+0.5));
-  float ln=1.0-smoothstep(0.035,0.035+20.0/resolution.y,d);
-  float vg=1.0-smoothstep(0.12,0.82,length(p));
-  pixel=vec4(mix(mix(vec3(13.,23.,32.),vec3(36.,84.,89.),vg),vec3(238.,195.,123.),ln*vg)/255.0,1.0);
-}`;
-      const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
-      const pr = gl.createProgram();
-      gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
-      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
-      gl.linkProgram(pr);
-      gl.useProgram(pr);
-      const uR = gl.getUniformLocation(pr, 'resolution');
-      const uP = gl.getUniformLocation(pr, 'phase');
-      const draw = () => {
-        const v = Number(phase.value);
-        phaseOut.textContent = v.toFixed(2);
-        gl.viewport(0, 0, canvas.width, canvas.height);
-        gl.uniform2f(uR, canvas.width, canvas.height);
-        gl.uniform1f(uP, v);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      };
-      phase.addEventListener('input', draw);
-      draw();
-    } else {
-      const img = document.createElement('img');
-      img.src = './assets/interference.webp';
-      img.width = 900;
-      img.height = 600;
-      img.alt = 'Interference Plate fallback render';
-      canvas.replaceWith(img);
-      phase.disabled = true;
-    }
+void main() {
+  vec2 p = (gl_FragCoord.xy - 0.5 * resolution) / resolution.y;
+  float left = length(p - vec2(-0.29, 0.10));
+  float right = length(p - vec2(0.25, -0.07));
+  float level = 12.0 * (left + 0.68 * right) + phase * sin(7.0 * p.y + 4.0 * p.x);
+  float distanceToLine = abs(level - floor(level + 0.5));
+  float line = 1.0 - smoothstep(0.035, 0.035 + 20.0 / resolution.y, distanceToLine);
+  float vignette = 1.0 - smoothstep(0.12, 0.82, length(p));
+  vec3 ink = vec3(13.0, 23.0, 32.0);
+  vec3 paper = vec3(36.0, 84.0, 89.0);
+  vec3 contour = vec3(238.0, 195.0, 123.0);
+  pixel = vec4(mix(mix(ink, paper, vignette), contour, line * vignette) / 255.0, 1.0);
+}
+</script>
 
-    // Copy install command
-    const cp = document.getElementById('b-copy');
-    cp.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(document.getElementById('b-cmd').textContent);
-        cp.textContent = 'Copied';
-        setTimeout(() => { cp.textContent = 'Copy'; }, 1600);
-      } catch {}
-    });
-  </script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
