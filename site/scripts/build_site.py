@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the static Helix showcase site bundle into an output directory."""
 import argparse
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -19,6 +20,8 @@ MAREA_RECIPES = ("marea-edit.json", "marea-poster.json", "marea-gain.json")
 PLUME_DIR = REPO_ROOT / "skills" / "helix-design" / "examples" / "showcase"
 INTERFERENCE_HTML = LUMA_DIR / "examples" / "interference.html"
 INTERFERENCE_PNG = LUMA_DIR / "assets" / "interference.png"
+RENDER_MOTION = SITE_DIR / "motion" / "render.py"
+TIDAL_DIR = SITE_DIR / "tidal"
 
 SITE_FILES = (
     "index.html",
@@ -27,6 +30,12 @@ SITE_FILES = (
     "marea/index.html",
     "marea/marea.css",
     "marea/marea.js",
+    "tidal/index.html",
+    "tidal/tidal.css",
+    "tidal/tidal.js",
+    "tidal/preview.webp",
+    "fonts/space-grotesk-latin.woff2",
+    "fonts/ibm-plex-mono-400-latin.woff2",
 )
 
 
@@ -116,6 +125,13 @@ def build(out_dir: Path, *, assets_only: bool, strict: bool) -> None:
         for src, name in plates:
             save_webp(src, assets_dir / name)
 
+    shutil.copy2(TIDAL_DIR / "preview.webp", assets_dir / "tidal.webp")
+    motion_out = out_dir / "motion"
+    reset_dir(motion_out)
+    run_python(RENDER_MOTION, str(motion_out))
+    motion_steps = json.loads((motion_out / "steps.json").read_text(encoding="utf-8"))["steps"]
+    save_webp(motion_out / f"photo-{len(motion_steps) - 1}.webp", assets_dir / "frame-study.webp")
+
     reset_dir(recipes_out)
     for name in MAREA_RECIPES:
         shutil.copy2(LUMA_DIR / "examples" / "local" / name, recipes_out / name)
@@ -130,6 +146,7 @@ def build(out_dir: Path, *, assets_only: bool, strict: bool) -> None:
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     if not assets_only:
+        copy_tree_verbatim(SITE_DIR / "fonts", out_dir / "fonts")
         for rel in SITE_FILES:
             src = SITE_DIR / rel
             if src.is_file():
@@ -149,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--strict",
         action="store_true",
-        help="fail if any of the 6 site source files are missing",
+        help="fail if any required site source files are missing",
     )
     args = parser.parse_args(argv)
     build(args.out, assets_only=args.assets_only, strict=args.strict)

@@ -57,3 +57,7 @@
 - [ ] T023: Research Game UI aesthetics: Pop-Kinetic / Neo-Tokyo and Glass / Translúcida (12+ games each, transferable mechanisms, sourced URLs) | depends: - | accepts: AC-133 | files: .hypercoop/artifacts/T023.md | class: research
 - [ ] T024: Synthesize deduplicated Top 100 global Game UI ranking and 14-aesthetic cross-reference matrix | depends: T012, T013, T014, T015, T016, T017, T018, T019, T020, T021, T022, T023 | accepts: AC-134 | files: .hypercoop/artifacts/T024.md | class: research
 - [ ] T129: Integrate progressive Game UI reference pack into skills/helix-design/references/game-ui/ and link briefly from native-gui.md | depends: T024 | accepts: AC-135 | files: skills/helix-design/references/game-ui/, skills/helix-design/references/native-gui.md | class: impl
+- [x] T130: Render and ship cumulative CC0 photo layers with source provenance and inspectable masks | depends: T125 | accepts: AC-137 | files: site/motion/ | class: impl
+- [x] T131: Build Tidal Atlas with a movable vector field, depth layers, pause and a static preview | depends: T125 | accepts: AC-138 | files: site/tidal/ | class: impl
+- [x] T132: Implement AMOLED index and Frame Study interactions | depends: T125 | accepts: AC-136, AC-137 | files: site/index.html, site/styles.css, site/app.js, site/marea/, site/fonts/ | class: impl
+- [x] T133: Integrate strict static build and verify the updated routes | depends: T130, T131, T132 | accepts: AC-137, AC-138, AC-139 | files: site/scripts/build_site.py, tests/test_site.py | class: impl

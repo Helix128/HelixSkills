@@ -11,6 +11,7 @@ import sys
 import tempfile
 import threading
 import unittest
+import zipfile
 
 from PIL import Image
 
@@ -30,6 +31,8 @@ CANONICAL_ASSETS = (
     "marea-gain.webp",
     "marea-poster.webp",
     "interference.webp",
+    "tidal.webp",
+    "frame-study.webp",
 )
 
 CANONICAL_RECIPES = (
@@ -45,6 +48,8 @@ SILENT_SOURCES = (
     "marea/index.html",
     "app.js",
     "marea/marea.js",
+    "tidal/index.html",
+    "tidal/tidal.js",
 )
 
 
@@ -188,73 +193,39 @@ class SiteTest(unittest.TestCase):
             self.assertNotIn("<audio", content.lower(), f"<audio found in {rel}")
             self.assertNotIn("AudioContext", content, f"AudioContext found in {rel}")
 
-        marea_html = (SITE_DIR / "marea" / "index.html").read_text(encoding="utf-8")
-        self.assertNotIn("../styles.css", marea_html)
-        self.assertNotIn("../app.js", marea_html)
+    def test_frame_study_frames_and_recipes(self) -> None:
+        motion = self.out_dir / "motion"
+        metadata = json.loads((motion / "steps.json").read_text(encoding="utf-8"))
+        self.assertEqual(metadata["source"]["license"], "CC0 1.0")
+        last = len(metadata["steps"]) - 1
+        self.assertGreaterEqual(last, 4)
+        dimensions = (metadata["width"], metadata["height"])
+        for name in [f"photo-{i}.webp" for i in range(last + 1)] + [f"mask-{i}.webp" for i in range(1, last + 1)]:
+            with Image.open(motion / name) as image:
+                self.assertEqual(image.size, dimensions)
+                self.assertEqual(image.format, "WEBP")
+                image.verify()
+        with zipfile.ZipFile(motion / "motion-study.zip") as recipes:
+            self.assertIsNone(recipes.testzip())
+            self.assertIn("source.jpg", recipes.namelist())
+            for i in range(1, last + 1):
+                steps = json.loads(recipes.read(f"step-{i}.json"))["layers"][0]["operations"]
+                self.assertEqual(len(steps), i)
+                self.assertEqual(steps[-1]["mask"], f"mask-{i}.png")
+                self.assertIn(f"mask-{i}.png", recipes.namelist())
 
-    def test_wcag_contrast_all_three_themes(self) -> None:
-        hub_css = (SITE_DIR / "styles.css").read_text(encoding="utf-8")
-        themes = {
-            "plume": _parse_hex_vars(
-                _extract_css_block(hub_css, r':root,\s*html\[data-theme="plume"\]')
-            ),
-            "marea": _parse_hex_vars(
-                _extract_css_block(hub_css, r'html\[data-theme="marea"\]')
-            ),
-            "interference": _parse_hex_vars(
-                _extract_css_block(hub_css, r'html\[data-theme="interference"\]')
-            ),
-        }
-
-        for name, v in themes.items():
-            pairs = (
-                ("ink on ground", v["ink"], v["ground"], 4.5),
-                ("ink on surface", v["ink"], v["surface"], 4.5),
-                ("ink-muted on ground", v["ink-muted"], v["ground"], 4.5),
-                ("ink-muted on surface", v["ink-muted"], v["surface"], 4.5),
-                ("accent-ink on accent", v["accent-ink"], v["accent"], 4.5),
-                ("on-surface-2 on surface-2", v["on-surface-2"], v["surface-2"], 4.5),
-                (
-                    "on-surface-2-accent on surface-2",
-                    v["on-surface-2-accent"],
-                    v["surface-2"],
-                    4.5,
-                ),
-                ("accent-2 on ground", v["accent-2"], v["ground"], 4.5),
-                ("accent-2 on surface", v["accent-2"], v["surface"], 4.5),
-                ("focus on ground", v["focus"], v["ground"], 3.0),
-                ("focus on surface", v["focus"], v["surface"], 3.0),
-            )
-            for label, fg, bg, minimum in pairs:
-                ratio = _contrast_ratio(fg, bg)
-                self.assertGreaterEqual(
-                    ratio,
-                    minimum,
-                    f"hub[{name}] {label} ({fg} on {bg}) = {ratio:.2f}:1 < {minimum}:1",
-                )
-
-        marea_css = (SITE_DIR / "marea" / "marea.css").read_text(encoding="utf-8")
-        mv = _parse_hex_vars(_extract_css_block(marea_css, r":root"))
-        focus = mv.get("focus", mv["accent"])
-        marea_pairs = (
-            ("ink on ground", mv["ink"], mv["ground"], 4.5),
-            ("ink on surface", mv["ink"], mv["surface"], 4.5),
-            ("ink-muted on ground", mv["ink-muted"], mv["ground"], 4.5),
-            ("ink-muted on surface", mv["ink-muted"], mv["surface"], 4.5),
-            ("accent-ink on accent", mv["accent-ink"], mv["accent"], 4.5),
-            ("ground on surface-2", mv["ground"], mv["surface-2"], 4.5),
-            ("accent-2 on ground", mv["accent-2"], mv["ground"], 4.5),
-            ("accent-2 on surface", mv["accent-2"], mv["surface"], 4.5),
-            ("focus on ground", focus, mv["ground"], 3.0),
-            ("focus on surface", focus, mv["surface"], 3.0),
-        )
-        for label, fg, bg, minimum in marea_pairs:
-            ratio = _contrast_ratio(fg, bg)
-            self.assertGreaterEqual(
-                ratio,
-                minimum,
-                f"marea_studio {label} ({fg} on {bg}) = {ratio:.2f}:1 < {minimum}:1",
-            )
+    def test_amoled_contrast(self) -> None:
+        css = (SITE_DIR / "styles.css").read_text(encoding="utf-8")
+        colors = _parse_hex_vars(_extract_css_block(css, r":root"))
+        self.assertEqual(colors["paper"], "#000000")
+        for fg, bg, minimum in (
+            ("ink", "paper", 4.5),
+            ("muted", "paper", 4.5),
+            ("action-ink", "accent", 4.5),
+            ("accent", "paper", 3),
+            ("rule", "paper", 3),
+        ):
+            self.assertGreaterEqual(_contrast_ratio(colors[fg], colors[bg]), minimum, f"{fg} on {bg}")
 
     def test_browser_e2e_all_routes_and_reduced_motion(self) -> None:
         chromium = _find_chromium()
@@ -285,7 +256,8 @@ class SiteTest(unittest.TestCase):
                     )
                     try:
                         self._check_hub(browser, server.base_url)
-                        self._check_marea(browser, server.base_url)
+                        self._check_frame_study(browser, server.base_url)
+                        self._check_tidal(browser, server.base_url)
                         self._check_plume(browser, server.base_url)
                         self._check_interference(browser, server.base_url)
                         self._check_reduced_motion(browser, server.base_url)
@@ -361,135 +333,71 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(failed, [], f"Failed same-origin requests on {label}: {failed}")
 
     def _check_hub(self, browser, base_url: str) -> None:
-        for vp in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
-            label = f"/ @ {vp['width']}x{vp['height']}"
-            context, page, errors, failed = self._new_tracked_page(browser, base_url, vp)
+        for viewport in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
+            context, page, errors, failed = self._new_tracked_page(browser, base_url, viewport)
             try:
                 page.goto(f"{base_url}/", wait_until="networkidle")
-                for key, theme in (("1", "plume"), ("2", "marea"), ("3", "interference")):
+                page.keyboard.press("2")
+                self.assertEqual(page.locator("#demo-link").get_attribute("href"), "./marea/")
+                page.keyboard.press("ArrowRight")
+                self.assertTrue(page.locator('[data-image="tidal"]').is_visible())
+                self.assertEqual(page.locator("#demo-link").get_attribute("href"), "./tidal/")
+                for key in ("1", "3", "2", "1"):
                     page.keyboard.press(key)
-                    page.wait_for_function(
-                        "(t) => document.documentElement.dataset.theme === t",
-                        arg=theme,
-                    )
-                    self._assert_no_overflow(page, f"{label} [{theme}]")
-
-                if vp["width"] == 1440:
-                    # Rapid key sequence settles cleanly on plume
-                    for key in ("2", "3", "1", "3", "2", "1"):
-                        page.keyboard.press(key)
-                    page.wait_for_function(
-                        "() => document.documentElement.dataset.theme === 'plume'"
-                    )
-                    page.wait_for_timeout(150)
-                    self.assertEqual(
-                        page.evaluate("() => document.documentElement.dataset.theme"),
-                        "plume",
-                    )
-                    self.assertIn("PLUME", page.locator("#hud-stage-label").text_content() or "")
-                    self.assertEqual(
-                        page.locator("#stage-image").get_attribute("src"),
-                        "./assets/plume-desktop.webp",
-                    )
-
-                    # Arrow navigation inside stage tablist
-                    page.locator("#tab-plume").focus()
-                    page.keyboard.press("ArrowDown")
-                    page.wait_for_function(
-                        "() => document.documentElement.dataset.theme === 'marea'"
-                    )
-                    page.keyboard.press("ArrowUp")
-                    page.wait_for_function(
-                        "() => document.documentElement.dataset.theme === 'plume'"
-                    )
-
-                    # Marea masks toggle
-                    mask_toggle = page.locator("#marea-mask-toggle")
-                    mask_toggle.click()
-                    self.assertEqual(mask_toggle.get_attribute("aria-pressed"), "true")
-                    self.assertEqual(
-                        page.locator("#marea-overlay-img").get_attribute("src"),
-                        "./assets/marea-masks.webp",
-                    )
-
-                    # Bench 03 fallback hidden, warp slider & reset
-                    fallback_height = page.locator("#interference-fallback").evaluate(
-                        "(el) => el.offsetHeight"
-                    )
-                    self.assertEqual(fallback_height, 0, "Interference fallback should be hidden")
-                    warp = page.locator("#contour-warp")
-                    warp.fill("2.5")
-                    warp.dispatch_event("input")
-                    self.assertEqual(
-                        page.locator("#contour-warp-value").text_content(),
-                        "2.50",
-                    )
-                    page.locator("#warp-reset").click()
-                    self.assertEqual(
-                        page.locator("#contour-warp-value").text_content(),
-                        "0.60",
-                    )
-
-                self._assert_clean(label, errors, failed)
+                self.assertEqual(page.locator('[data-demo="plume"]').get_attribute("aria-pressed"), "true")
+                self.assertEqual(page.locator("#demo-link").get_attribute("href"), "./plume/")
+                page.locator("#copy-install").click()
+                page.wait_for_function("document.querySelector('#install-status').textContent.length > 0")
+                self.assertRegex(page.locator("#install-status").inner_text(), "copied|selected")
+                self._assert_no_overflow(page, "hub")
+                self._assert_clean("hub", errors, failed)
             finally:
                 context.close()
 
-    def _check_marea(self, browser, base_url: str) -> None:
-        for vp in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
-            label = f"/marea/ @ {vp['width']}x{vp['height']}"
-            context, page, errors, failed = self._new_tracked_page(browser, base_url, vp)
+    def _check_frame_study(self, browser, base_url: str) -> None:
+        for viewport in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
+            context, page, errors, failed = self._new_tracked_page(browser, base_url, viewport)
             try:
                 page.goto(f"{base_url}/marea/", wait_until="networkidle")
-                self._assert_no_overflow(page, label)
+                step_history = json.loads((self.out_dir / "motion" / "steps.json").read_text(encoding="utf-8"))["steps"]
+                last = len(step_history) - 1
+                for i in range(1, last + 1):
+                    page.locator("#step-next").click()
+                    page.wait_for_function(f"document.querySelector('#after').src.endsWith('photo-{i}.webp')")
+                self.assertEqual(page.locator("#step-count").inner_text(), f"{last} / {last}")
+                self.assertEqual(page.locator("#step-next").is_disabled(), True)
+                page.locator("#original-reference").click()
+                page.wait_for_function("document.querySelector('#before').src.endsWith('photo-0.webp')")
+                page.locator("#split").press("End")
+                self.assertEqual(page.locator("#split").get_attribute("aria-valuetext"), "100% original")
+                page.locator("#mask-toggle").click()
+                page.locator("#mask").wait_for(state="visible")
+                self.assertTrue(page.locator("#mask").get_attribute("src").endswith(f"mask-{last}.webp"))
+                page.locator("#mask-toggle").click()
+                page.locator("#after").wait_for(state="visible")
+                page.locator('[data-step="2"]').click()
+                page.wait_for_function("document.querySelector('#after').src.endsWith('photo-2.webp')")
+                self.assertEqual(page.locator("#step-title").inner_text(), step_history[2]["name"])
+                self._assert_no_overflow(page, "Frame Study")
+                self._assert_clean("Frame Study", errors, failed)
+            finally:
+                context.close()
 
-                if vp["width"] == 1440:
-                    for key, expected_tag in (
-                        ("2", "PROTECTED MASKS"),
-                        ("3", "+0.6 EV EXPOSURE"),
-                        ("1", "SELECTIVE GRADE"),
-                    ):
-                        page.keyboard.press(key)
-                        self.assertEqual(
-                            page.locator("#stage-tag-right").text_content(),
-                            expected_tag,
-                        )
-
-                    slider = page.locator("#compare-range")
-                    slider.fill("75")
-                    slider.dispatch_event("input")
-                    self.assertEqual(page.locator("#compare-output").text_content(), "75%")
-                    split_val = page.locator("#compare-stage").evaluate(
-                        "(el) => el.style.getPropertyValue('--split')"
-                    )
-                    self.assertEqual(split_val.strip(), "75%")
-
-                    # Poster layer click pins reticle
-                    page.locator('.layer-item[data-layer="4"]').click()
-                    reticle_hidden = page.locator("#poster-reticle").evaluate(
-                        "(el) => el.hidden"
-                    )
-                    self.assertFalse(reticle_hidden)
-                    self.assertIn(
-                        "04",
-                        page.locator("#poster-reticle-label").text_content() or "",
-                    )
-
-                    # All 4 JSON recipes load live
-                    for tab_id, filename in (
-                        ("#rtab-edit", "marea-edit.json"),
-                        ("#rtab-masks", "marea-masks-viz.json"),
-                        ("#rtab-gain", "marea-gain.json"),
-                        ("#rtab-poster", "marea-poster.json"),
-                    ):
-                        page.locator(tab_id).click()
-                        page.wait_for_function(
-                            "() => document.getElementById('recipe-status').textContent === 'Loaded live'"
-                        )
-                        code_text = page.locator("#recipe-code").text_content() or ""
-                        parsed = json.loads(code_text)
-                        self.assertIsInstance(parsed, dict, f"Invalid JSON for {filename}")
-
-                self._assert_clean(label, errors, failed)
+    def _check_tidal(self, browser, base_url: str) -> None:
+        for viewport in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
+            context, page, errors, failed = self._new_tracked_page(browser, base_url, viewport)
+            try:
+                page.goto(f"{base_url}/tidal/", wait_until="networkidle")
+                page.locator("#atlas-canvas").wait_for(state="visible")
+                page.locator("#toggle-motion").click()
+                self.assertEqual(page.locator("#toggle-motion").get_attribute("aria-pressed"), "true")
+                source = page.locator("#source-x")
+                old = source.input_value()
+                source.press("ArrowRight")
+                self.assertEqual(source.input_value(), str(int(old) + 1))
+                page.locator('input[name="depth"][value="full"]').check()
+                self._assert_no_overflow(page, "Tidal Atlas")
+                self._assert_clean("Tidal Atlas", errors, failed)
             finally:
                 context.close()
 
@@ -530,32 +438,30 @@ class SiteTest(unittest.TestCase):
                 context.close()
 
     def _check_reduced_motion(self, browser, base_url: str) -> None:
-        label = "/ @ 1440x900 (reduced motion)"
+        viewport = {"width": 1440, "height": 900}
         context, page, errors, failed = self._new_tracked_page(
-            browser,
-            base_url,
-            {"width": 1440, "height": 900},
-            reduced_motion="reduce",
+            browser, base_url, viewport, reduced_motion="reduce"
         )
         try:
             page.goto(f"{base_url}/", wait_until="networkidle")
             page.keyboard.press("2")
-            self.assertEqual(
-                page.evaluate("() => document.documentElement.dataset.theme"),
-                "marea",
-            )
-            page.keyboard.press("3")
-            self.assertEqual(
-                page.evaluate("() => document.documentElement.dataset.theme"),
-                "interference",
-            )
-            page.keyboard.press("1")
-            self.assertEqual(
-                page.evaluate("() => document.documentElement.dataset.theme"),
-                "plume",
-            )
-            self._assert_no_overflow(page, label)
-            self._assert_clean(label, errors, failed)
+            self.assertTrue(page.locator('[data-image="motion"]').is_visible())
+            self.assertEqual(page.locator("#preview").evaluate("(el) => el.getAnimations({subtree:true}).length"), 0)
+            page.locator("#demo-link").click()
+            page.locator("#step-next").click()
+            page.wait_for_function("document.querySelector('#after').src.endsWith('photo-1.webp')")
+            self.assertEqual(page.locator(".outgoing").count(), 0)
+            page.goto(f"{base_url}/tidal/", wait_until="networkidle")
+            self.assertEqual(page.locator("#toggle-motion").get_attribute("aria-pressed"), "true")
+            self._assert_clean("reduced motion", errors, failed)
+        finally:
+            context.close()
+        context = browser.new_context(viewport=viewport, java_script_enabled=False)
+        try:
+            page = context.new_page()
+            page.goto(f"{base_url}/tidal/", wait_until="networkidle")
+            self.assertTrue(page.locator("#atlas-fallback").is_visible())
+            self.assertTrue(page.locator("#toggle-motion").is_disabled())
         finally:
             context.close()
 

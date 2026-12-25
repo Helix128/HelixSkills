@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a fictional coast shaped by moving currents in HelixLuma's procedural Tidal Atlas.">
+  <meta name="theme-color" content="#000000">
+  <title>Tidal Atlas · HelixSkills</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./tidal.css">
+  <script src="./tidal.js" defer></script>
+</head>
+<body>
+  <a class="tidal-skip" href="#main">Skip to the atlas</a>
+  <header class="tidal-header">
+    <a href="../" class="tidal-home">HelixSkills <span aria-hidden="true">/</span> demos</a>
+    <nav aria-label="Demo navigation">
+      <a href="../plume/">Plume</a>
+      <a href="../marea/">Frame Study</a>
+      <a href="./" aria-current="page">Tidal Atlas</a>
+    </nav>
+  </header>
+
+  <main id="main" class="tidal-main">
+    <div class="tidal-intro">
+      <div>
+        <h1>Tidal Atlas</h1>
+        <p>A fictional coast shaped by two moving currents. Drag a source on the map and watch the water find a new path.</p>
+      </div>
+      <div class="tidal-meta"><span>PROCEDURAL STUDY</span><span>HELIXLUMA</span></div>
+    </div>
+
+    <div class="atlas-layout">
+      <section class="atlas-map" aria-label="Interactive current map">
+        <div class="map-frame">
+          <img id="atlas-fallback" src="./preview.webp" width="1200" height="750" alt="A fictional coastline with depth contours and current paths.">
+          <canvas id="atlas-canvas" width="1200" height="750" aria-label="Fictional coastline with moving currents. Drag either marked source or use the source position sliders." hidden></canvas>
+        </div>
+        <div class="map-caption">
+          <span>Fictional coastline · surface currents</span>
+          <span id="map-status" role="status" aria-live="polite">Static preview</span>
+        </div>
+      </section>
+
+      <aside class="atlas-controls" aria-label="Atlas controls">
+        <div class="control-title">
+          <h2>Shape the flow</h2>
+          <p>Each source pulls the water into a different orbit.</p>
+        </div>
+
+        <fieldset class="control-group" disabled>
+          <legend>Depth contours</legend>
+          <div class="depth-options">
+            <label><input type="radio" name="depth" value="surface"><span>Surface</span></label>
+            <label><input type="radio" name="depth" value="contours" checked><span>Contours</span></label>
+            <label><input type="radio" name="depth" value="full"><span>Full depth</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group" disabled>
+          <legend>Current source</legend>
+          <div class="source-options">
+            <label><input type="radio" name="source" value="0" checked><span><i aria-hidden="true"></i> Source A</span></label>
+            <label><input type="radio" name="source" value="1"><span><i aria-hidden="true"></i> Source B</span></label>
+          </div>
+          <label class="range-label" for="source-x"><span>East / west</span><output id="source-x-value" for="source-x">62%</output></label>
+          <input id="source-x" type="range" min="5" max="95" value="62">
+          <label class="range-label" for="source-y"><span>North / south</span><output id="source-y-value" for="source-y">38%</output></label>
+          <input id="source-y" type="range" min="5" max="95" value="38">
+        </fieldset>
+
+        <button id="toggle-motion" class="motion-button" type="button" aria-pressed="false" disabled>Pause currents</button>
+        <p class="control-note">The map depicts a fictional coastline with simulated currents.</p>
+      </aside>
+    </div>
+
+    <section class="tidal-about" aria-labelledby="about-heading">
+      <h2 id="about-heading">A coast in motion</h2>
+      <p>Depth bands define the seabed. Two vortices bend the flow, and particles trace its direction over time. Move either source to redraw the currents.</p>
+      <a href="https://github.com/Helix128/HelixSkills/tree/main/skills/helix-luma">Explore HelixLuma <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+</body>
+</html>
