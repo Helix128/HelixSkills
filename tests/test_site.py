@@ -13,7 +13,7 @@ import threading
 import unittest
 import zipfile
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SITE_DIR = REPO_ROOT / "site"
@@ -193,12 +193,16 @@ class SiteTest(unittest.TestCase):
             self.assertNotIn("<audio", content.lower(), f"<audio found in {rel}")
             self.assertNotIn("AudioContext", content, f"AudioContext found in {rel}")
 
-    def test_frame_study_frames_and_recipes(self) -> None:
+    def test_last_train_frames_and_recipes(self) -> None:
         motion = self.out_dir / "motion"
         metadata = json.loads((motion / "steps.json").read_text(encoding="utf-8"))
-        self.assertEqual(metadata["source"]["license"], "CC0 1.0")
+        self.assertIn("ImageGen", metadata["source"]["provenance"])
+        self.assertIn("GrabCut", metadata["steps"][2]["selection"]["label"])
+        self.assertIn("wand", metadata["steps"][4]["selection"]["label"])
+        self.assertEqual(len(metadata["steps"][4]["guides"]["points"]), 7)
+        self.assertEqual(metadata["steps"][2]["guides"]["image"], "depth.webp")
         last = len(metadata["steps"]) - 1
-        self.assertGreaterEqual(last, 4)
+        self.assertEqual(last, 8)
         dimensions = (metadata["width"], metadata["height"])
         for name in [f"photo-{i}.webp" for i in range(last + 1)] + [f"mask-{i}.webp" for i in range(1, last + 1)]:
             with Image.open(motion / name) as image:
@@ -208,11 +212,40 @@ class SiteTest(unittest.TestCase):
         with zipfile.ZipFile(motion / "motion-study.zip") as recipes:
             self.assertIsNone(recipes.testzip())
             self.assertIn("source.jpg", recipes.namelist())
-            for i in range(1, last + 1):
-                steps = json.loads(recipes.read(f"step-{i}.json"))["layers"][0]["operations"]
-                self.assertEqual(len(steps), i)
-                self.assertEqual(steps[-1]["mask"], f"mask-{i}.png")
-                self.assertIn(f"mask-{i}.png", recipes.namelist())
+            for i in range(last + 1):
+                recipe = json.loads(recipes.read(f"step-{i}.json"))
+                self.assertEqual(recipe["size"], list(dimensions))
+                if i:
+                    self.assertIn(f"mask-{i}.png", recipes.namelist())
+            for name in ("selection-stripe.json", "selection-train.json", "selection-train.png", "depth.png"):
+                self.assertIn(name, recipes.namelist())
+            with tempfile.TemporaryDirectory(prefix="last-train-download-") as folder:
+                work = Path(folder)
+                recipes.extractall(work)
+                luma = REPO_ROOT / "skills" / "helix-luma" / "scripts" / "luma.py"
+                for args in (
+                    ["mask", "selection-stripe.json", "stripe.png"],
+                    ["render", f"step-{last}.json", "final.png", "--backend", "cpu"],
+                ):
+                    result = subprocess.run([sys.executable, "-B", str(luma), *args],
+                                            cwd=work, capture_output=True, text=True, timeout=90)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                for paths, mode in (
+                    ((work / "stripe.png", work / "mask-4.png"), "L"),
+                    ((work / "final.png", motion / f"photo-{last}.webp"), "RGB"),
+                ):
+                    with Image.open(paths[0]) as reproduced, Image.open(paths[1]) as reference:
+                        difference = ImageChops.difference(reproduced.convert(mode), reference.convert(mode))
+                        self.assertIsNone(difference.getbbox())
+
+        for i in range(1, last + 1):
+            with Image.open(motion / f"photo-{i - 1}.webp") as previous, \
+                 Image.open(motion / f"photo-{i}.webp") as current, \
+                 Image.open(motion / f"mask-{i}.webp") as mask:
+                changed = ImageChops.difference(previous.convert("RGB"), current.convert("RGB"))
+                outside = mask.convert("L").point(lambda value: 0 if value else 255)
+                self.assertIsNotNone(changed.getbbox())
+                self.assertIsNone(Image.composite(changed, Image.new("RGB", dimensions), outside).getbbox())
 
     def test_amoled_contrast(self) -> None:
         css = (SITE_DIR / "styles.css").read_text(encoding="utf-8")
@@ -256,7 +289,7 @@ class SiteTest(unittest.TestCase):
                     )
                     try:
                         self._check_hub(browser, server.base_url)
-                        self._check_frame_study(browser, server.base_url)
+                        self._check_last_train(browser, server.base_url)
                         self._check_tidal(browser, server.base_url)
                         self._check_plume(browser, server.base_url)
                         self._check_interference(browser, server.base_url)
@@ -354,17 +387,20 @@ class SiteTest(unittest.TestCase):
             finally:
                 context.close()
 
-    def _check_frame_study(self, browser, base_url: str) -> None:
-        for viewport in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
+    def _check_last_train(self, browser, base_url: str) -> None:
+        for viewport in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}, {"width": 320, "height": 760}):
             context, page, errors, failed = self._new_tracked_page(browser, base_url, viewport)
             try:
                 page.goto(f"{base_url}/marea/", wait_until="networkidle")
                 step_history = json.loads((self.out_dir / "motion" / "steps.json").read_text(encoding="utf-8"))["steps"]
                 last = len(step_history) - 1
+                page.wait_for_function(f"document.querySelector('#after').src.endsWith('photo-{last}.webp')")
+                page.locator('[data-step="0"]').press("Enter")
+                page.wait_for_function("document.querySelector('#after').src.endsWith('photo-0.webp')")
                 for i in range(1, last + 1):
                     page.locator("#step-next").click()
                     page.wait_for_function(f"document.querySelector('#after').src.endsWith('photo-{i}.webp')")
-                self.assertEqual(page.locator("#step-count").inner_text(), f"{last} / {last}")
+                self.assertEqual(page.locator("#step-count").inner_text(), f"{last:02d} / {last:02d}")
                 self.assertEqual(page.locator("#step-next").is_disabled(), True)
                 page.locator("#original-reference").click()
                 page.wait_for_function("document.querySelector('#before').src.endsWith('photo-0.webp')")
@@ -378,8 +414,21 @@ class SiteTest(unittest.TestCase):
                 page.locator('[data-step="2"]').click()
                 page.wait_for_function("document.querySelector('#after').src.endsWith('photo-2.webp')")
                 self.assertEqual(page.locator("#step-title").inner_text(), step_history[2]["name"])
-                self._assert_no_overflow(page, "Frame Study")
-                self._assert_clean("Frame Study", errors, failed)
+                self.assertIn("GrabCut", page.locator("#step-selection").inner_text())
+                page.get_by_role("button", name="View depth map").click()
+                page.locator('#guide-source[src$="/depth.webp"]').wait_for(state="visible")
+                page.locator('[data-step="4"]').click()
+                page.wait_for_function("document.querySelector('#after').src.endsWith('photo-4.webp')")
+                self.assertIn("Color wand", page.locator("#step-selection").inner_text())
+                page.locator("#guide-toggle").click()
+                page.locator("#guide-source").wait_for(state="visible")
+                self.assertEqual(page.locator("#guides circle").count(), 7)
+                page.locator("#mask-toggle").click()
+                page.locator("#mask").wait_for(state="visible")
+                self.assertFalse(page.locator("#guides").is_visible())
+                self.assertTrue(page.locator("#mask").get_attribute("src").endswith("mask-4.webp"))
+                self._assert_no_overflow(page, "Last Train")
+                self._assert_clean("Last Train", errors, failed)
             finally:
                 context.close()
 
@@ -448,9 +497,13 @@ class SiteTest(unittest.TestCase):
             self.assertTrue(page.locator('[data-image="motion"]').is_visible())
             self.assertEqual(page.locator("#preview").evaluate("(el) => el.getAnimations({subtree:true}).length"), 0)
             page.locator("#demo-link").click()
+            page.wait_for_function("document.querySelector('#step-count').textContent === '08 / 08'")
+            page.locator('[data-step="0"]').click()
+            page.wait_for_function("document.querySelector('#after').src.endsWith('photo-0.webp')")
             page.locator("#step-next").click()
             page.wait_for_function("document.querySelector('#after').src.endsWith('photo-1.webp')")
             self.assertEqual(page.locator(".outgoing").count(), 0)
+            page.wait_for_load_state("networkidle")
             page.goto(f"{base_url}/tidal/", wait_until="networkidle")
             self.assertEqual(page.locator("#toggle-motion").get_attribute("aria-pressed"), "true")
             self._assert_clean("reduced motion", errors, failed)
