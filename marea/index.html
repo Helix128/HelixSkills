@@ -3,112 +3,220 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marea · HelixLuma</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0c141c;
-      --surface: #131f2b;
-      --ink: #f7efe0;
-      --muted: #b6b1a3;
-      --line: rgba(247, 239, 224, 0.14);
-      --accent: #eec37b;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    .wrap {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
-    }
-    nav a {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
-    nav a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-    h1 {
-      margin: 1rem 0 0.5rem;
-      font: 600 clamp(2rem, 4vw, 2.75rem)/1.08 Georgia, serif;
-      letter-spacing: -0.02em;
-    }
-    .lead {
-      margin: 0 0 2rem;
-      max-width: 65ch;
-      color: var(--muted);
-    }
-    figure {
-      margin: 0 0 2.5rem;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    figcaption {
-      padding: 1rem 1.25rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-    figcaption strong { color: var(--ink); }
-    pre {
-      background: #080e14;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 1rem 1.15rem;
-      overflow-x: auto;
-      font-size: 0.88rem;
-      color: #f4e6cc;
-    }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.5rem;
-      margin-top: 1.25rem;
-    }
-    .links a {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
-    .links a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-  </style>
+  <title>Marea Studio · HelixLuma</title>
+  <meta name="description" content="Interactive comparison bench and reproducible JSON recipes for Marea, built with HelixLuma.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1117'/%3E%3Cpath d='M7 22C12 10 20 22 25 10' fill='none' stroke='%23e8be74' stroke-width='2.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to comparison bench</a>
+
   <div class="wrap">
-    <nav><a href="../">← All demos</a></nav>
-    <h1>Marea</h1>
-    <p class="lead">Reproducible local image-editing and layered composition demo built with HelixLuma’s Python, Pillow, and NumPy recipe engine.</p>
+    <header>
+      <a class="wordmark" href="../">HelixSkills <em>demos</em></a>
+      <nav aria-label="Primary">
+        <a href="../">← All demos</a>
+        <a href="../plume/">Plume</a>
+        <a href="./" aria-current="page">Marea</a>
+        <a href="../interference/">Interference</a>
+        <a href="https://github.com/Helix128/HelixSkills/tree/main/skills/helix-luma">GitHub</a>
+      </nav>
+    </header>
 
-    <figure>
-      <img src="./comparison.png" alt="Two crops of the original cool-gray tide scene and the same composition graded to orange sky and celadon water">
-      <figcaption><strong>Selective grade.</strong> Linked sky and water masks protect the sail and moon while two editable gradient maps assign color by linear luminance. Pixels where both masks are zero stay identical in RGBA before and after grading.</figcaption>
-    </figure>
+    <main id="main">
+      <section class="spread opening-enter" style="padding-top: clamp(2.25rem, 4.5vw, 3.75rem);">
+        <div class="spread-meta">
+          <span class="folio">Plate 02</span>
+          <span>HelixLuma · Reproducible Local Recipe Engine</span>
+        </div>
+        <h1 style="margin-bottom: 1rem;">Marea</h1>
+        <p class="spread-lead">Every output below is rendered locally by <code>luma.py</code> from version-1 JSON recipes using Pillow and NumPy in linear float32 RGBA. Drag the divider or switch the right-hand layer to verify protected pixels across three different operations.</p>
 
-    <figure>
-      <img src="./poster.png" alt="Marea poster with oversized editable type, orange moon, a tilted strip of water and the full graded scene">
-      <figcaption><strong>Editable print.</strong> Keeps live text, disk, two image placements, crest graphic, shadows, and footer as separate layers in <code>marea-poster.json</code>.</figcaption>
-    </figure>
+        <div class="marea-spread">
+          <div>
+            <div class="compare" id="m-compare" style="--split: 50%;">
+              <img src="../assets/marea-source.webp" width="1200" height="800" alt="Ungraded cool-gray moonlit tide scene">
+              <img id="m-after" class="after" src="../assets/marea-edited.webp" width="1200" height="800" alt="Selectively graded tide scene with coral sky and celadon water">
+              <div class="line" aria-hidden="true"></div>
+              <div class="handle" aria-hidden="true">↔</div>
+              <span class="pill l">Source (marea-source.png)</span>
+              <span id="m-tag" class="pill r">Selective grade</span>
+            </div>
 
-    <h2>Run locally</h2>
-    <pre><code>python3 -m venv ./luma-env
-./luma-env/bin/python -m pip install -r scripts/requirements.txt
-./luma-env/bin/python -B examples/local/run_marea.py ./marea-demo</code></pre>
+            <div class="controls">
+              <label class="range-ctl" for="m-split">
+                Split <input id="m-split" type="range" min="0" max="100" value="50">
+                <output id="m-split-out" for="m-split">50%</output>
+              </label>
+              <div class="seg" role="group" aria-label="Comparison output">
+                <button data-mode="grade" aria-pressed="true" type="button">Grade</button>
+                <button data-mode="masks" aria-pressed="false" type="button">Protected masks</button>
+                <button data-mode="gain" aria-pressed="false" type="button">+0.55 EV exposure</button>
+              </div>
+            </div>
 
-    <div class="links">
-      <a href="https://github.com/Helix128/HelixSkills/blob/main/skills/helix-luma/references/local.md#marea">Guide &amp; documentation →</a>
-      <a href="https://github.com/Helix128/HelixSkills/tree/main/skills/helix-luma/examples/local">Recipes &amp; Python source →</a>
-      <a href="https://github.com/Helix128/HelixSkills/tree/main/skills/helix-luma/scripts">CLI engine →</a>
-    </div>
+            <ul class="facts" style="margin-top: 1.25rem;">
+              <li><strong>Dimensions:</strong> 1200 × 800 px · straight sRGB PNG with embedded ICC profile</li>
+              <li><strong>Protected area:</strong> Sail and moon have <code>mask == 0</code> and stay bit-identical in RGBA</li>
+              <li><strong>Color math:</strong> Straight linear float32 RGBA, premultiplied for resampling and compositing</li>
+              <li><strong>Hardware fallback:</strong> Runs on CPU everywhere; optional <code>wgpu</code> WGSL parity check for exposure</li>
+            </ul>
+          </div>
+
+          <div class="poster-col">
+            <figure class="plate-figure">
+              <img src="../assets/marea-poster.webp" width="960" height="1200" loading="lazy" alt="Marea multi-layer editable poster rendered at 960 by 1200 pixels">
+              <figcaption><strong>Editable print (<code>marea-poster.json</code>).</strong> Ten independent back-to-front layers: warm paper ground, coral ellipse, catalog header, oversized live title, rotated water crop with drop shadow, full graded scene, foam overlay, hairline rule, and footer.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="spread calm">
+        <div class="spread-meta">
+          <span class="folio">Recipes</span>
+          <span>Version-1 JSON · Editable Source</span>
+        </div>
+        <h2>Inspect the recipes</h2>
+        <p class="spread-lead">Recipes stay human-readable JSON referencing local source files and masks. Reopen any recipe to change gradient stops, swap layer order, or edit title copy without regenerating the scene.</p>
+
+        <details class="recipe-box" open>
+          <summary>
+            <span>marea-edit.json — Selective sky &amp; water gradient maps</span>
+            <span class="meta">2 masked operations</span>
+          </summary>
+          <pre class="recipe"><code>{
+  "version": 1,
+  "size": [1200, 800],
+  "layers": [
+    {
+      "type": "image",
+      "path": "marea-source.png",
+      "operations": [
+        {
+          "op": "gradient_map",
+          "stops": [[0, "#12182a"], [0.18, "#5d2948"], [0.26, "#b94a45"], [0.38, "#ff7551"], [0.53, "#fecf82"], [1, "#fff2cd"]],
+          "mask": "marea-sky-mask.png"
+        },
+        {
+          "op": "gradient_map",
+          "stops": [[0, "#10203d"], [0.09, "#172b47"], [0.19, "#28596a"], [0.34, "#66c9c2"], [0.50, "#b4f5db"], [1, "#fff4d1"]],
+          "mask": "marea-water-mask.png"
+        }
+      ]
+    }
+  ]
+}</code></pre>
+        </details>
+
+        <details class="recipe-box">
+          <summary>
+            <span>marea-masks-viz.json — Mask overlay rendered for this showcase</span>
+            <span class="meta">3 layers · luma.py</span>
+          </summary>
+          <pre class="recipe"><code>{
+  "version": 1,
+  "size": [1200, 800],
+  "layers": [
+    { "type": "image", "path": "marea-source.png" },
+    { "type": "shape", "size": [1200, 800], "color": "#ff5c39", "opacity": 0.52, "mask": "marea-sky-mask.png" },
+    { "type": "shape", "size": [1200, 800], "color": "#44c2b8", "opacity": 0.48, "mask": "marea-water-mask.png" }
+  ]
+}</code></pre>
+        </details>
+      </section>
+
+      <section class="colophon">
+        <div>
+          <h2>Run Marea locally</h2>
+          <p>Run from the installed <code>helix-luma</code> folder to generate source, masks, recipes, and PNG exports into a new directory.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1rem;">
+            <a class="quiet-link" href="https://github.com/Helix128/HelixSkills/blob/main/skills/helix-luma/references/local.md#marea">Full local guide →</a>
+            <a class="quiet-link" href="https://github.com/Helix128/HelixSkills/tree/main/skills/helix-luma/examples/local">Source &amp; recipes on GitHub →</a>
+          </div>
+        </div>
+        <div class="cmd-box">
+          <code id="m-cmd">python3 -m venv ./luma-env &amp;&amp; ./luma-env/bin/python -m pip install -r scripts/requirements.txt &amp;&amp; ./luma-env/bin/python -B examples/local/run_marea.py ./marea-demo</code>
+          <button id="m-copy" type="button">Copy</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>HelixLuma · Marea Specimen</span>
+      <span><a href="../">← Back to HelixSkills Demos</a></span>
+    </footer>
   </div>
+
+  <script>
+    const cmp = document.getElementById('m-compare');
+    const split = document.getElementById('m-split');
+    const splitOut = document.getElementById('m-split-out');
+    const after = document.getElementById('m-after');
+    const tag = document.getElementById('m-tag');
+    const buttons = document.querySelectorAll('[data-mode]');
+
+    const modes = {
+      grade: {
+        src: '../assets/marea-edited.webp',
+        alt: 'Selectively graded tide scene with coral sky and celadon water while moon and sail stay untouched',
+        label: 'Selective grade'
+      },
+      masks: {
+        src: '../assets/marea-masks-viz.webp',
+        alt: 'Regional mask overlay showing coral sky mask and teal water mask with moon and sail untinted',
+        label: 'Protected masks'
+      },
+      gain: {
+        src: '../assets/marea-gain.webp',
+        alt: 'Masked +0.55 EV exposure adjustment applied via HelixLuma CPU backend',
+        label: 'Masked +0.55 EV'
+      }
+    };
+
+    function setSplit(pct) {
+      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      cmp.style.setProperty('--split', clamped + '%');
+      split.value = String(clamped);
+      splitOut.textContent = clamped + '%';
+    }
+    split.addEventListener('input', e => setSplit(Number(e.target.value)));
+
+    let dragging = false;
+    function updateFromPointer(e) {
+      const rect = cmp.getBoundingClientRect();
+      setSplit(((e.clientX - rect.left) / rect.width) * 100);
+    }
+    cmp.addEventListener('pointerdown', e => {
+      dragging = true;
+      cmp.setPointerCapture(e.pointerId);
+      updateFromPointer(e);
+    });
+    cmp.addEventListener('pointermove', e => { if (dragging) updateFromPointer(e); });
+    cmp.addEventListener('pointerup', () => { dragging = false; });
+    cmp.addEventListener('pointercancel', () => { dragging = false; });
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = modes[btn.dataset.mode];
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        after.src = m.src;
+        after.alt = m.alt;
+        tag.textContent = m.label;
+      });
+    });
+
+    const cp = document.getElementById('m-copy');
+    cp.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('m-cmd').textContent);
+        cp.textContent = 'Copied';
+        setTimeout(() => { cp.textContent = 'Copy'; }, 1600);
+      } catch {}
+    });
+  </script>
 </body>
 </html>
