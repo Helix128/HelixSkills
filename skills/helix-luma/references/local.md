@@ -23,7 +23,49 @@ On Windows use `luma-env\Scripts\python.exe`. The example takes a new directory 
 - `type: "image"` or `"graphic"` uses `path` for a Pillow-readable raster. `"text"` uses a live `text` string, `size`, `font_size`, `color`, optional `font` path, `align` and `spacing`. Keep the font file with a portable recipe if type metrics matter. The default font is provided by Pillow and has limited glyph coverage. Specify a font that supports the text and check the rendered glyphs. `"shape"` uses `size`, `color` and `shape: "rectangle"|"ellipse"`.
 - An image is oriented before pixel coordinates are used. Optional `crop: [left,top,right,bottom]` uses a half-open rectangle. `operations` use cropped layer coordinates. Then the layer is clipped by its optional mask, uniformly scaled with `transform.scale`, rotated counterclockwise in degrees with `transform.rotate`, and placed by integer `position: [x,y]` relative to the canvas. Rotation can expand the layer.
 - `opacity` ranges from 0 to 1. `blend` is `normal`, `multiply`, `screen` or `overlay`. Styles derive from transformed alpha. Start with `{"type":"shadow","offset":[0,8],"blur":6,"color":"#00000060"}`. The CPU effect module lists stroke, glow, overlay, bevel and the other effect controls.
-- A mask is a raster path or an object with `path` or geometric `shape`. Use `bounds: [left,top,right,bottom]` for a rectangle or ellipse, or `points: [[x,y],...]` for a polygon. The mask may use `invert` and `feather` (pixels). A raster mask must match the cropped layer. Its encoded red channel times alpha is coverage. A layer mask clips the layer. An effect's own `mask` limits that adjustment and keeps pixels with zero coverage exact at that step.
+- A mask is a raster path or an object with `path`, geometric `shape`, `select`, or `combine`. Use `bounds: [left,top,right,bottom]` for a rectangle or ellipse, or `points: [[x,y],...]` for a polygon. The mask may use `invert` and `feather` (pixels). A raster mask must match the cropped layer. Its encoded red channel times alpha is coverage. A layer mask clips the layer. An effect's own `mask` limits that adjustment and keeps pixels with zero coverage exact at that step.
+
+## Selection masks
+
+Use `python -B scripts/luma.py mask selection.json mask.png` to render a mask PNG without replacing an existing output. Paths in the selection specification are relative to the JSON file. Save the source, specification and exported mask together. The same mask specification can be used directly wherever a recipe accepts a mask.
+
+For example, this selects the connected region around a point and constrains it to a rectangle. Coordinates refer to the image after EXIF orientation, and the source dimensions must match `size`.
+
+```json
+{
+  "size": [1200, 800],
+  "mask": {
+    "combine": "intersect",
+    "masks": [
+      {"select": "wand", "source": "source.png", "seeds": [[620, 380]], "tolerance": 28},
+      {"shape": "rectangle", "bounds": [300, 100, 1000, 700]}
+    ],
+    "feather": 2
+  }
+}
+```
+
+The wand selects visible pixels connected to each seed by four-way neighbors. It compares each pixel with its seed in oriented sRGB, using the greatest absolute difference among the 8-bit red, green and blue channels. `tolerance` ranges from 0 to 255. Multiple seeds add their connected regions. Fully transparent pixels cannot seed or join a region. Choose seeds and tolerance by inspecting the resulting mask.
+
+For a subject with several colors, the optional GrabCut mode estimates a foreground inside a rectangle. Install `opencv-python-headless` in the same environment before using it. This adds no requirement to ordinary Luma rendering or the wand.
+
+```json
+{
+  "size": [1200, 800],
+  "mask": {
+    "select": "grabcut",
+    "source": "source.png",
+    "bounds": [250, 120, 980, 720],
+    "foreground": {"shape": "ellipse", "bounds": [550, 350, 650, 450]},
+    "background": {"shape": "rectangle", "bounds": [300, 150, 400, 250]},
+    "feather": 1
+  }
+}
+```
+
+`bounds` uses left, top, right and bottom coordinates and must leave background outside the rectangle. Optional foreground and background masks mark known areas and must not overlap. Inspect the result and refine cues or combine with vector regions where needed. GrabCut uses color and edge information, so its boundaries need visual review. [OpenCV GrabCut tutorial](https://docs.opencv.org/4.11.0/d8/d83/tutorial_py_grabcut.html)
+
+Combine at least two masks with `union`, `intersect` or `subtract`. Each input can itself be a raster path, geometric shape, selection or combination. `union` takes the greatest coverage and `intersect` takes the least. `subtract` removes subsequent coverages from the first. Set `invert` and `feather` on an individual mask or on the combined result. Preview at the intended size and inspect protected pixels at full resolution. Feathering intentionally produces partial coverage near edges.
 
 ## Color and backend
 

@@ -18,7 +18,7 @@ const title = document.querySelector("#step-title");
 const description = document.querySelector("#step-description");
 const region = document.querySelector("#step-region");
 const selection = document.querySelector("#step-selection");
-const credit = document.querySelector("#credit");
+const guideSource = document.querySelector("#guide-source");
 const guides = document.querySelector("#guides");
 const guideToggle = document.querySelector("#guide-toggle");
 const tools = document.querySelector("#step-tools");
@@ -57,13 +57,13 @@ function clearTransition() {
 }
 
 function syncComparison() {
-  const amount = viewingMask ? 0 : Number(split.value);
+  const amount = (viewingMask || viewingGuides) ? 0 : Number(split.value);
   output.style.setProperty("--split", `${amount}%`);
   split.setAttribute("aria-valuetext", `${amount}% ${reference === "original" ? "original" : "previous edit"}`);
   output.dataset.divider = String(amount > 0 && amount < 100);
   frameReference.hidden = amount < 15;
   frameReference.textContent = reference === "original" ? "Original" : "Previous edit";
-  split.disabled = selected === 0 || viewingMask;
+  split.disabled = selected === 0 || viewingMask || viewingGuides;
   previousReference.disabled = split.disabled;
   originalReference.disabled = split.disabled;
   maskToggle.disabled = selected === 0;
@@ -72,7 +72,8 @@ function syncComparison() {
   mask.hidden = !viewingMask;
   maskLegend.hidden = !viewingMask;
   after.hidden = viewingMask;
-  guides.hidden = !viewingGuides || viewingMask;
+  guides.hidden = !viewingGuides;
+  guideSource.hidden = !viewingGuides;
   guideToggle.setAttribute("aria-pressed", String(viewingGuides));
   guideToggle.textContent = viewingGuides ? "Hide guides" : "Show guides";
 }
@@ -112,6 +113,7 @@ async function selectStep(index) {
       });
       animation.addEventListener("finish", () => oldFrame.remove(), {once: true});
     }
+    if (selected !== index) split.value = "0";
     selected = index;
     viewingMask = false;
     viewingGuides = false;
@@ -167,10 +169,26 @@ function setReference(value) {
   selectStep(requested);
 }
 
-guideToggle.addEventListener("click", () => {
-  viewingGuides = !viewingGuides;
-  if (viewingGuides) viewingMask = false;
-  syncComparison();
+guideToggle.addEventListener("click", async () => {
+  if (requested !== selected) return;
+  clearTransition();
+  const ticket = ++change;
+  if (viewingGuides) {
+    viewingGuides = false;
+    syncComparison();
+    return;
+  }
+  try {
+    const source = await loadImage(photos, 0, "photo");
+    if (ticket !== change) return;
+    guideSource.src = source;
+    viewingGuides = true;
+    viewingMask = false;
+    status.textContent = "";
+    syncComparison();
+  } catch {
+    if (ticket === change) status.textContent = "The source image could not load. Try Show guides again.";
+  }
 });
 previousReference.addEventListener("click", () => setReference("previous"));
 originalReference.addEventListener("click", () => setReference("original"));
@@ -192,6 +210,7 @@ maskToggle.addEventListener("click", async () => {
     if (ticket !== change) return;
     mask.src = source;
     viewingMask = true;
+    viewingGuides = false;
     status.textContent = "";
     syncComparison();
   } catch {
@@ -207,15 +226,11 @@ async function start() {
     const data = await response.json();
     steps = data.steps;
     guides.setAttribute("viewBox", `0 0 ${data.width} ${data.height}`);
-    for (const image of [before, after, mask]) {
+    for (const image of [before, after, mask, guideSource]) {
       image.width = data.width;
       image.height = data.height;
     }
     after.alt = data.source.alt;
-    const sourceLink = credit.querySelector("a");
-    if (data.source.url) sourceLink.href = data.source.url;
-    else sourceLink.removeAttribute("href");
-    sourceLink.textContent = [data.source.author, data.source.license].filter(Boolean).join(" · ") || "Original image";
     steps.forEach((step, index) => {
       const item = document.createElement("li");
       const button = document.createElement("button");

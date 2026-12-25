@@ -24,10 +24,11 @@
     <div class="edit-workspace">
       <figure class="edit-figure">
         <div class="edit-image" id="edit-image">
-          <img id="before" src="./preview.webp" width="1536" height="1024" alt="" aria-hidden="true">
-          <img id="after" src="./preview.webp" width="1536" height="1024" alt="A commuter train at a quiet platform">
+          <img id="before" src="../assets/frame-study.webp" width="1200" height="800" alt="" aria-hidden="true">
+          <img id="after" src="../assets/frame-study.webp" width="1200" height="800" alt="A commuter train at a quiet platform">
           <span class="frame-reference" id="frame-reference" hidden></span>
-          <img id="mask" src="./preview.webp" width="1536" height="1024" alt="Mask for the selected edit. White applies the full edit, gray applies a portion, and black protects the photo." hidden>
+          <img id="mask" width="1200" height="800" alt="Mask for the selected edit. White applies the full edit, gray applies a portion, and black protects the photo." hidden>
+          <img id="guide-source" width="1200" height="800" alt="" hidden>
           <svg id="guides" aria-hidden="true" hidden></svg>
         </div>
         <div class="edit-compare" id="compare-controls">
@@ -38,7 +39,7 @@
           </div>
         </div>
         <p class="photo-credit" id="mask-legend" hidden>White applies the full edit. Gray applies a portion. Black protects the photo.</p>
-        <figcaption class="photo-credit" id="credit">Source: <a href="#">Original image</a></figcaption>
+        <figcaption class="photo-credit" id="credit">Original still generated with ImageGen. Edits rendered with HelixLuma.</figcaption>
       </figure>
       <section class="edit-panel" aria-labelledby="step-title">
         <div class="panel-label"><span>THE EDIT</span><span id="step-count">0</span></div>
@@ -55,7 +56,7 @@
           <button class="quiet-button" type="button" id="step-back" disabled>Back</button>
           <button class="quiet-button" type="button" id="step-next" disabled>Next</button>
         </div>
-        <p class="stack-label">SELECT A STAGE <span>Start with original ↓</span></p>
+        <p class="stack-label">SELECT A STAGE</p>
         <ol class="step-list" id="steps" aria-label="Edit stages"></ol>
         <p class="status" id="edit-status" role="status"></p>
       </section>

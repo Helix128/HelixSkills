@@ -7,7 +7,7 @@
 .edit-figure { margin: 0; min-width: 0; }
 .edit-image { position: relative; overflow: hidden; isolation: isolate; background: #292e34; --split: 0%; }
 .edit-image img { display: block; width: 100%; height: auto; }
-.edit-image #after, .edit-image #mask, .edit-image .outgoing, #guides { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.edit-image #after, .edit-image #mask, .edit-image .outgoing, #guide-source, #guides { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .edit-image #after, .edit-image .outgoing { clip-path: inset(0 0 0 var(--split)); }
 #guides { pointer-events: none; overflow: visible; }
 #guides polygon { fill: #ffdb8822; stroke: #ffdb88; stroke-width: 3; vector-effect: non-scaling-stroke; }
@@ -30,11 +30,10 @@
 .step-region, .step-selection, .step-tools { font-size: .85rem; }
 .edit-actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: 1.25rem 2rem; }
 .stack-label { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .6rem; color: var(--muted); }
-.stack-label span { letter-spacing: 0; text-transform: none; font-weight: 400; }
 .step-list { display: grid; padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--rule); }
 .step-list button { display: flex; align-items: center; gap: .8rem; min-height: 2.6rem; width: 100%; padding: .5rem .4rem; text-align: left; border: 0; border-bottom: 1px solid var(--rule); background: transparent; }
 .step-list button:hover { background: #201b12; }
 .step-list button[aria-current="step"] { color: var(--action-ink); background: var(--accent); }
 .step-list button span { flex: 0 0 1.5rem; font: .8rem var(--mono); }
 @media (max-width: 780px) { .studio-heading { display: grid; } .edit-workspace { grid-template-columns: minmax(0, 1fr); } .edit-panel { margin-top: .5rem; } .step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .65rem; } }
-@media (max-width: 500px) { .edit-compare { flex-wrap: wrap; } .compare-slider { flex-basis: 100%; } .stack-label span { display: none; } }
+@media (max-width: 500px) { .edit-compare { flex-wrap: wrap; } .compare-slider { flex-basis: 100%; } }
