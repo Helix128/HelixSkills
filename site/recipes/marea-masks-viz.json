@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "size": [1200, 800],
+  "layers": [
+    {
+      "type": "image",
+      "path": "marea-source.png"
+    },
+    {
+      "type": "shape",
+      "size": [1200, 800],
+      "color": "#ff5c39",
+      "opacity": 0.52,
+      "mask": "marea-sky-mask.png"
+    },
+    {
+      "type": "shape",
+      "size": [1200, 800],
+      "color": "#44c2b8",
+      "opacity": 0.48,
+      "mask": "marea-water-mask.png"
+    }
+  ]
+}
