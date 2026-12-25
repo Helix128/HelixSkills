@@ -1,433 +1,201 @@
-/* Marea Studio — Standalone interactive script (zero external deps, zero audio). */
-(() => {
-  "use strict";
+const host = "../motion/";
+const output = document.querySelector("#edit-image");
+const before = document.querySelector("#before");
+const after = document.querySelector("#after");
+const mask = document.querySelector("#mask");
+const frameReference = document.querySelector("#frame-reference");
+const maskLegend = document.querySelector("#mask-legend");
+const maskToggle = document.querySelector("#mask-toggle");
+const split = document.querySelector("#split");
+const previousReference = document.querySelector("#previous-reference");
+const originalReference = document.querySelector("#original-reference");
+const back = document.querySelector("#step-back");
+const next = document.querySelector("#step-next");
+const status = document.querySelector("#edit-status");
+const stepList = document.querySelector("#steps");
+const count = document.querySelector("#step-count");
+const title = document.querySelector("#step-title");
+const description = document.querySelector("#step-description");
+const region = document.querySelector("#step-region");
+const credit = document.querySelector("#credit");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const photos = new Map();
+const masks = new Map();
 
-  const MODES = {
-    grade: {
-      src: "../assets/marea-edited.webp",
-      tag: "SELECTIVE GRADE",
-      alt: "Selective grade Marea comparison output",
-      recipe: "marea-edit.json",
-      tabId: "tab-grade",
-      caption:
-        "Sky and water receive independent 6-stop gradient maps while the moon and sail stay untouched.",
-    },
-    masks: {
-      src: "../assets/marea-masks.webp",
-      tag: "PROTECTED MASKS",
-      alt: "Marea protected masks overlay showing sky in coral and water in teal",
-      recipe: "marea-masks-viz.json",
-      tabId: "tab-masks",
-      caption:
-        "Coral marks the sky mask (opacity 0.52) and teal marks the water mask (opacity 0.48). Unmasked pixels remain bit-exact.",
-    },
-    gain: {
-      src: "../assets/marea-gain.webp",
-      tag: "+0.6 EV EXPOSURE",
-      alt: "Marea linear float32 +0.6 EV water-masked exposure output",
-      recipe: "marea-gain.json",
-      tabId: "tab-gain",
-      caption:
-        "Water receives a linear float32 +0.6 EV exposure boost through marea-water-mask.png with zero bleed into sky or stone.",
-    },
-  };
+let steps;
+let selected = 0;
+let requested = 0;
+let change = 0;
+let reference = "previous";
+let viewingMask = false;
+let animation;
+let outgoing;
 
-  // Inline fallbacks mirroring repo recipes (used only if fetch fails, e.g., file:// viewing).
-  const FALLBACK_RECIPES = {
-    "marea-edit.json": JSON.stringify(
-      {
-        version: 1,
-        size: [1200, 800],
-        layers: [
-          {
-            type: "image",
-            path: "marea-source.png",
-            operations: [
-              {
-                op: "gradient_map",
-                stops: [
-                  [0, "#12182a"],
-                  [0.18, "#5d2948"],
-                  [0.26, "#b94a45"],
-                  [0.38, "#ff7551"],
-                  [0.53, "#fecf82"],
-                  [1, "#fff2cd"],
-                ],
-                mask: "marea-sky-mask.png",
-              },
-              {
-                op: "gradient_map",
-                stops: [
-                  [0, "#10203d"],
-                  [0.09, "#172b47"],
-                  [0.19, "#28596a"],
-                  [0.34, "#66c9c2"],
-                  [0.5, "#b4f5db"],
-                  [1, "#fff4d1"],
-                ],
-                mask: "marea-water-mask.png",
-              },
-            ],
-          },
-        ],
-      },
-      null,
-      2
-    ),
-    "marea-masks-viz.json": JSON.stringify(
-      {
-        version: 1,
-        size: [1200, 800],
-        layers: [
-          { type: "image", path: "marea-source.png" },
-          {
-            type: "shape",
-            size: [1200, 800],
-            color: "#ff5c39",
-            opacity: 0.52,
-            mask: "marea-sky-mask.png",
-          },
-          {
-            type: "shape",
-            size: [1200, 800],
-            color: "#44c2b8",
-            opacity: 0.48,
-            mask: "marea-water-mask.png",
-          },
-        ],
-      },
-      null,
-      2
-    ),
-    "marea-gain.json": JSON.stringify(
-      {
-        version: 1,
-        size: [1200, 800],
-        layers: [
-          {
-            type: "image",
-            path: "marea-source.png",
-            operations: [
-              { op: "exposure", ev: 0.6, mask: "marea-water-mask.png" },
-            ],
-          },
-        ],
-      },
-      null,
-      2
-    ),
-    "marea-poster.json": JSON.stringify(
-      {
-        version: 1,
-        size: [960, 1200],
-        layers: [
-          { type: "shape", size: [960, 1200], color: "#f4edd8" },
-          {
-            type: "shape",
-            shape: "ellipse",
-            size: [516, 516],
-            color: "#ff5c39",
-            position: [280, 204],
-          },
-          {
-            type: "text",
-            size: [800, 54],
-            text: "ESTUDIOS DE MAREA    /    ESTAMPA NO. 01",
-            font_size: 25,
-            color: "#10203d",
-            position: [94, 52],
-          },
-          {
-            type: "text",
-            size: [806, 274],
-            text: "MAREA",
-            font_size: 230,
-            color: "#10203d",
-            position: [87, 29],
-          },
-          {
-            type: "image",
-            path: "marea-edited.png",
-            crop: [143, 574, 1155, 739],
-            transform: { scale: 0.73, rotate: -12 },
-            position: [120, 250],
-            styles: [
-              {
-                type: "shadow",
-                offset: [0, 6],
-                blur: 16,
-                color: "#10203d36",
-              },
-            ],
-          },
-          {
-            type: "image",
-            path: "marea-edited.png",
-            transform: { scale: 0.64 },
-            position: [94, 494],
-            styles: [
-              {
-                type: "shadow",
-                offset: [0, 14],
-                blur: 16,
-                color: "#10203d45",
-              },
-            ],
-          },
-          {
-            type: "graphic",
-            path: "marea-foam.png",
-            crop: [40, 532, 1120, 652],
-            transform: { scale: 0.66, rotate: -13 },
-            position: [130, 202],
-            opacity: 0.82,
-          },
-          {
-            type: "shape",
-            size: [768, 2],
-            color: "#10203d",
-            position: [94, 1070],
-          },
-          {
-            type: "text",
-            size: [768, 68],
-            text: "LA LUZ QUE DEJA EL AGUA",
-            font_size: 36,
-            color: "#10203d",
-            position: [94, 1084],
-          },
-          {
-            type: "text",
-            size: [85, 70],
-            text: "01",
-            font_size: 52,
-            color: "#bd3e2b",
-            position: [799, 1075],
-          },
-        ],
-      },
-      null,
-      2
-    ),
-  };
-
-  /* ── Comparison Bench ─────────────────────────────────────────── */
-  const stage = document.getElementById("compare-stage");
-  const afterImg = document.getElementById("compare-after-img");
-  const stageTagRight = document.getElementById("stage-tag-right");
-  const rangeInput = document.getElementById("compare-range");
-  const rangeOutput = document.getElementById("compare-output");
-  const modeCaption = document.getElementById("mode-caption");
-  const telemetryRecipe = document.getElementById("telemetry-recipe");
-  const modeButtons = Array.from(document.querySelectorAll(".mode-btn"));
-
-  function setSplit(pct) {
-    const clamped = Math.max(0, Math.min(100, pct));
-    const rounded = Math.round(clamped);
-    stage.style.setProperty("--split", `${clamped}%`);
-    rangeInput.value = String(rounded);
-    rangeOutput.textContent = `${rounded}%`;
-  }
-
-  function setMode(key) {
-    const cfg = MODES[key];
-    if (!cfg) return;
-    afterImg.src = cfg.src;
-    afterImg.alt = cfg.alt;
-    stageTagRight.textContent = cfg.tag;
-    modeCaption.textContent = cfg.caption;
-    telemetryRecipe.textContent = cfg.recipe;
-    stage.setAttribute("aria-labelledby", cfg.tabId);
-
-    for (const btn of modeButtons) {
-      btn.setAttribute("aria-selected", btn.dataset.mode === key ? "true" : "false");
-    }
-  }
-
-  for (const btn of modeButtons) {
-    btn.addEventListener("click", () => setMode(btn.dataset.mode));
-  }
-
-  rangeInput.addEventListener("input", () => {
-    setSplit(Number(rangeInput.value));
-  });
-
-  // Pointer drag directly across the comparison stage
-  let dragging = false;
-
-  function updateFromPointer(event) {
-    const rect = stage.getBoundingClientRect();
-    if (!rect.width) return;
-    const pct = ((event.clientX - rect.left) / rect.width) * 100;
-    setSplit(pct);
-  }
-
-  stage.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0 && event.pointerType === "mouse") return;
-    dragging = true;
-    stage.setPointerCapture(event.pointerId);
-    updateFromPointer(event);
-  });
-
-  stage.addEventListener("pointermove", (event) => {
-    if (!dragging) return;
-    updateFromPointer(event);
-  });
-
-  function stopDrag(event) {
-    if (!dragging) return;
-    dragging = false;
-    if (stage.hasPointerCapture(event.pointerId)) {
-      stage.releasePointerCapture(event.pointerId);
-    }
-  }
-
-  stage.addEventListener("pointerup", stopDrag);
-  stage.addEventListener("pointercancel", stopDrag);
-
-  // Keyboard shortcuts: 1 / 2 / 3 switch mode when not typing in an input/textarea
-  document.addEventListener("keydown", (event) => {
-    const tag = (event.target && event.target.tagName) || "";
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
-    if (event.key === "1") setMode("grade");
-    if (event.key === "2") setMode("masks");
-    if (event.key === "3") setMode("gain");
-  });
-
-  /* ── Poster Layer Anatomy Highlight ───────────────────────────── */
-  const layerButtons = Array.from(document.querySelectorAll(".layer-item"));
-  const reticle = document.getElementById("poster-reticle");
-  const reticleLabel = document.getElementById("poster-reticle-label");
-  const activeReadout = document.getElementById("poster-active-readout");
-  let pinnedLayer = null;
-
-  function showReticle(btn) {
-    const rect = (btn.dataset.rect || "").split(",").map(Number);
-    if (rect.length !== 4 || rect.some(Number.isNaN)) return;
-    const [x, y, w, h] = rect;
-    reticle.style.left = `${x}%`;
-    reticle.style.top = `${y}%`;
-    reticle.style.width = `${w}%`;
-    reticle.style.height = `${h}%`;
-    reticleLabel.textContent = btn.dataset.label || "";
-    reticle.hidden = false;
-    activeReadout.textContent = btn.dataset.label || "";
-  }
-
-  function clearReticle() {
-    if (pinnedLayer) {
-      showReticle(pinnedLayer);
-      return;
-    }
-    reticle.hidden = true;
-    activeReadout.textContent = "Click or hover a layer to highlight";
-  }
-
-  for (const btn of layerButtons) {
-    btn.addEventListener("mouseenter", () => showReticle(btn));
-    btn.addEventListener("focus", () => showReticle(btn));
-    btn.addEventListener("mouseleave", clearReticle);
-    btn.addEventListener("blur", clearReticle);
-    btn.addEventListener("click", () => {
-      const wasPinned = pinnedLayer === btn;
-      for (const b of layerButtons) b.classList.remove("is-active");
-      if (wasPinned) {
-        pinnedLayer = null;
-        clearReticle();
-      } else {
-        pinnedLayer = btn;
-        btn.classList.add("is-active");
-        showReticle(btn);
-      }
+function loadImage(cache, index, prefix) {
+  if (!cache.has(index)) {
+    const image = new Image();
+    image.src = `${host}${prefix}-${index}.webp`;
+    const decoded = image.decode().then(() => image.src).catch(error => {
+      cache.delete(index);
+      throw error;
     });
+    cache.set(index, decoded);
   }
+  return cache.get(index);
+}
 
-  /* ── Live JSON Recipe Inspector ───────────────────────────────── */
-  const recipeTabs = Array.from(document.querySelectorAll(".recipe-tab"));
-  const recipePanel = document.getElementById("recipe-panel");
-  const recipeSourcePath = document.getElementById("recipe-source-path");
-  const recipeStatus = document.getElementById("recipe-status");
-  const recipeCode = document.getElementById("recipe-code");
-  const copyJsonBtn = document.getElementById("copy-json-btn");
-  const recipeCache = new Map();
+function clearTransition() {
+  animation?.cancel();
+  outgoing?.remove();
+  animation = undefined;
+  outgoing = undefined;
+}
 
-  async function loadRecipe(filename, tabEl) {
-    const path = `../recipes/${filename}`;
-    recipeSourcePath.textContent = path;
-    if (tabEl) {
-      recipePanel.setAttribute("aria-labelledby", tabEl.id);
-    }
-    for (const t of recipeTabs) {
-      t.setAttribute("aria-selected", t.dataset.recipe === filename ? "true" : "false");
-    }
+function syncComparison() {
+  const amount = viewingMask ? 0 : Number(split.value);
+  output.style.setProperty("--split", `${amount}%`);
+  split.setAttribute("aria-valuetext", `${amount}% ${reference === "original" ? "original" : "previous edit"}`);
+  output.dataset.divider = String(amount > 0 && amount < 100);
+  frameReference.hidden = amount < 15;
+  frameReference.textContent = reference === "original" ? "Original" : "Previous edit";
+  split.disabled = selected === 0 || viewingMask;
+  previousReference.disabled = split.disabled;
+  originalReference.disabled = split.disabled;
+  maskToggle.disabled = selected === 0;
+  maskToggle.setAttribute("aria-pressed", String(viewingMask));
+  maskToggle.textContent = viewingMask ? "Hide mask" : "View mask";
+  mask.hidden = !viewingMask;
+  maskLegend.hidden = !viewingMask;
+  after.hidden = viewingMask;
+}
 
-    if (recipeCache.has(filename)) {
-      const cached = recipeCache.get(filename);
-      recipeCode.textContent = cached.text;
-      recipeStatus.textContent = cached.status;
-      return;
-    }
+function referenceIndex(index) {
+  return reference === "original" ? 0 : Math.max(0, index - 1);
+}
 
-    recipeStatus.textContent = "Loading…";
-    try {
-      const res = await fetch(path, { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const raw = await res.text();
-      const entry = { text: raw.trim(), status: "Loaded live" };
-      recipeCache.set(filename, entry);
-      recipeCode.textContent = entry.text;
-      recipeStatus.textContent = entry.status;
-    } catch {
-      const fallback = FALLBACK_RECIPES[filename] || "{}";
-      const entry = { text: fallback, status: "Inline fallback (offline)" };
-      recipeCache.set(filename, entry);
-      recipeCode.textContent = entry.text;
-      recipeStatus.textContent = entry.status;
+async function selectStep(index) {
+  if (!steps || index < 0 || index >= steps.length) return;
+  const ticket = ++change;
+  requested = index;
+  clearTransition();
+  try {
+    const animateEdit = index !== selected && !viewingMask && !reduced.matches
+      && typeof after.animate === "function";
+    const adjacent = index === selected - 1 ? selected : Math.max(0, index - 1);
+    const [currentImage, referenceImage, previousImage] = await Promise.all([
+      loadImage(photos, index, "photo"),
+      loadImage(photos, referenceIndex(index), "photo"),
+      animateEdit ? loadImage(photos, adjacent, "photo") : null,
+    ]);
+    if (ticket !== change) return;
+
+    if (previousImage && !reduced.matches) {
+      outgoing = after.cloneNode();
+      outgoing.src = previousImage;
+      outgoing.removeAttribute("id");
+      outgoing.className = "outgoing";
+      outgoing.setAttribute("aria-hidden", "true");
+      after.after(outgoing);
+      const oldFrame = outgoing;
+      animation = oldFrame.animate([{opacity: 1}, {opacity: 0}], {
+        duration: 190,
+        easing: "cubic-bezier(.2, .65, .3, 1)",
+        fill: "forwards",
+      });
+      animation.addEventListener("finish", () => oldFrame.remove(), {once: true});
     }
+    selected = index;
+    viewingMask = false;
+    mask.hidden = true;
+    before.src = referenceImage;
+    after.src = currentImage;
+    const step = steps[index];
+    title.textContent = step.name;
+    description.textContent = step.description;
+    region.textContent = step.region;
+    count.textContent = `${index} / ${steps.length - 1}`;
+    back.disabled = index === 0;
+    next.disabled = index === steps.length - 1;
+    for (const button of stepList.querySelectorAll("button")) {
+      if (Number(button.dataset.step) === index) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    }
+    status.textContent = "";
+    syncComparison();
+    if (index + 1 < steps.length) loadImage(photos, index + 1, "photo").catch(() => {});
+  } catch {
+    if (ticket !== change) return;
+    requested = selected;
+    status.textContent = "That frame could not load. Select the edit again to retry.";
   }
+}
 
-  for (const tab of recipeTabs) {
-    tab.addEventListener("click", () => loadRecipe(tab.dataset.recipe, tab));
+function setReference(value) {
+  reference = value;
+  previousReference.setAttribute("aria-pressed", String(value === "previous"));
+  originalReference.setAttribute("aria-pressed", String(value === "original"));
+  if (Number(split.value) === 0) split.value = "50";
+  selectStep(requested);
+}
+
+previousReference.addEventListener("click", () => setReference("previous"));
+originalReference.addEventListener("click", () => setReference("original"));
+split.addEventListener("input", syncComparison);
+back.addEventListener("click", () => selectStep(requested - 1));
+next.addEventListener("click", () => selectStep(requested + 1));
+reduced.addEventListener("change", clearTransition);
+maskToggle.addEventListener("click", async () => {
+  if (requested !== selected) return;
+  clearTransition();
+  const ticket = ++change;
+  if (viewingMask) {
+    viewingMask = false;
+    syncComparison();
+    return;
   }
+  try {
+    const source = await loadImage(masks, selected, "mask");
+    if (ticket !== change) return;
+    mask.src = source;
+    viewingMask = true;
+    status.textContent = "";
+    syncComparison();
+  } catch {
+    if (ticket !== change) return;
+    status.textContent = "The mask could not load. Use View mask to retry.";
+  }
+});
 
-  /* ── Copy Buttons ─────────────────────────────────────────────── */
-  async function copyText(text, button, defaultLabel) {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      button.textContent = "Copied";
-    } catch {
-      button.textContent = "Copy failed";
+async function start() {
+  try {
+    const response = await fetch(`${host}steps.json`);
+    if (!response.ok) throw new Error("Missing edit history");
+    const data = await response.json();
+    steps = data.steps;
+    for (const image of [before, after, mask]) {
+      image.width = data.width;
+      image.height = data.height;
     }
-    window.setTimeout(() => {
-      button.textContent = defaultLabel;
-    }, 1600);
-  }
-
-  copyJsonBtn.addEventListener("click", () => {
-    copyText(recipeCode.textContent || "", copyJsonBtn, "Copy JSON");
-  });
-
-  for (const btn of document.querySelectorAll(".copy-cmd")) {
-    btn.addEventListener("click", () => {
-      const target = document.getElementById(btn.dataset.target);
-      if (target) copyText(target.textContent || "", btn, "Copy");
+    after.alt = data.source.alt;
+    const sourceLink = credit.querySelector("a");
+    sourceLink.href = data.source.url;
+    sourceLink.textContent = `${data.source.author} · ${data.source.license}`;
+    steps.forEach((step, index) => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.step = String(index);
+      const number = document.createElement("span");
+      number.textContent = String(index).padStart(2, "0");
+      button.append(number, document.createTextNode(step.name));
+      button.addEventListener("click", () => selectStep(index));
+      item.append(button);
+      stepList.append(item);
     });
+    await selectStep(0);
+  } catch {
+    status.textContent = "The edit history could not load. Reload to try again.";
   }
+}
 
-  // Initial state
-  setSplit(50);
-  setMode("grade");
-  loadRecipe("marea-edit.json", document.getElementById("rtab-edit"));
-})();
+start();

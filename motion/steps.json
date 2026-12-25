@@ -1,0 +1,52 @@
+{
+  "width": 1350,
+  "height": 900,
+  "source": {
+    "author": "Vladimir Kudinov",
+    "license": "CC0 1.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Vintage_car_parked._(Unsplash).jpg",
+    "alt": "A dark vintage car parked beneath a tree on a residential street."
+  },
+  "steps": [
+    {
+      "name": "Original",
+      "description": "A parked vintage car photographed in daylight.",
+      "region": "Original photograph"
+    },
+    {
+      "name": "Blue hour",
+      "description": "Lower the surroundings into a deeper evening exposure.",
+      "region": "Environment"
+    },
+    {
+      "name": "Set the depth",
+      "description": "Soften the distant street and near corners while the car stays crisp.",
+      "region": "Background and foreground"
+    },
+    {
+      "name": "Cool the shadows",
+      "description": "Push the darker surroundings toward a cool cinema palette.",
+      "region": "Background shadows"
+    },
+    {
+      "name": "Warm the foliage",
+      "description": "Bring a warm directional light into the foliage at left.",
+      "region": "Left foliage"
+    },
+    {
+      "name": "Sculpt the car",
+      "description": "Lift the body and grille against the darkened street.",
+      "region": "Car body and chrome"
+    },
+    {
+      "name": "Light the lamps",
+      "description": "Add a warm practical-light glow over the headlamps.",
+      "region": "Headlamps and immediate surroundings"
+    },
+    {
+      "name": "Finish the frame",
+      "description": "Deepen the frame edges and concentrate attention on the car.",
+      "region": "Outer surroundings"
+    }
+  ]
+}
