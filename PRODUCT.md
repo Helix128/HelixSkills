@@ -20,7 +20,7 @@ A silent, static GitHub Pages showcase. The demos are the first action. Source a
 
 ## Capabilities and Constraints
 
-Plume is the original interactive print. Frame Study shows a cumulative photo edit from a CC0 source, with inspectable effects and regions. Tidal Atlas makes a procedural coastal current field interactive. Existing demo URLs remain usable.
+Plume is the original interactive print. Last Train shows a cumulative photo edit from an original generated image, with inspectable effects and regions. Tidal Atlas makes a procedural coastal current field interactive. Existing demo URLs remain usable.
 
 ## Evidence on Hand
 
