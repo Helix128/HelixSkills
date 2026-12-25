@@ -86,6 +86,12 @@ The criteria in this section record the previous release. The AMOLED showcase up
 - AC-138: Tidal Atlas replaces Interference Plate in the showcase. Its fictional coast has depth contours, particles carried by a vector field, movable flow sources, pause and keyboard controls. It starts still in reduced motion and provides a static preview when rendering is unavailable. Plume and Interference retain their original direct routes.
 - AC-139: The strict static build and site checks cover all routes, the new assets and recipes, input, contrast, mobile layout, and reduced motion. No model benchmarks. Publish the verified static bundle to the existing GitHub Pages channel and check the public routes.
 
+**HelixLuma region selection**
+
+- AC-140: The installed skill exposes a portable connected-color wand with seed points, tolerance and feathering. It also exposes optional OpenCV GrabCut assisted by a user-provided region and foreground/background cues. Both methods compose with existing raster and geometric masks and can export an editable PNG from a JSON selection recipe.
+- AC-141: Frame Study visibly identifies stages that use the wand and assisted selection. The download includes their selection recipes and materialized masks. The static build and downloaded photo recipes work with base dependencies, and protected pixels remain unchanged.
+- AC-142: Verify selection continuity, mask composition, invalid inputs, optional backend behavior, download reproduction, protected pixels, the static site and GitHub Pages.
+
 **Game UI massive reference research for HelixDesign**
 
 - AC-133: Parallel research artifacts (`T012`–`T023` under `.hypercoop/artifacts/`) cover 14 game UI aesthetics with at least 10 verified entries per aesthetic (Minimalista, Maximalista, Diegética/Homodiegética, No-diegética/Heterodiegética, Espacial, Meta, Editorial/Tipográfica, Brutalista/Industrial/CRT, Sci-Fi Táctico/Holo, Fantasía Ornada/Skeumórfica, Pixel Art/Retro, Acuarela/Analógica/Hand-crafted, Pop-Kinetic/Neo-Tokyo, and Glass/Translúcida), separating UI placement (`diegetic`, `non-diegetic`, `spatial`, `meta`) from narrative voice (`homodiegetic`, `heterodiegetic`), with observable UI traits, transferable mechanism, source URL, and evidence labels (`[S]`, `[I]`, `[U]`), without committing copyrighted screenshots or bypassing anti-bot gates.

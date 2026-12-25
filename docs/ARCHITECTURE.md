@@ -79,3 +79,8 @@ Historical layout, superseded by AMOLED showcase update below.
 - `site/tidal/` renders an original fictional coast and vector field in Canvas 2D. A generated static preview ships with the bundle. Plume and Interference remain verbatim copies of the original skill examples.
 
 - The verified static bundle can update the existing `gh-pages` branch without changing the hosting configuration. Relative URLs keep the repository-mounted Pages site working.
+
+### HelixLuma region selection
+
+- `luma.py mask spec.json output.png` accepts `size` and a `mask` from the recipe mask vocabulary. Connected-color selection runs with Pillow and NumPy. GrabCut imports OpenCV only when the selected mask calls for it. Selection and geometric/raster composition share the same coverage function as edit operations.
+- Frame Study uses a connected selection during the build and a reviewed, materialized GrabCut mask with its editable selection spec. OpenCV is optional for regeneration. The distributed archive includes exactly the input files needed to render the photo recipes with the base dependencies.
