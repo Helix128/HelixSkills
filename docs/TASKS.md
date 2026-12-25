@@ -62,6 +62,6 @@
 - [x] T132: Implement AMOLED index and Frame Study interactions | depends: T125 | accepts: AC-136, AC-137 | files: site/index.html, site/styles.css, site/app.js, site/marea/, site/fonts/ | class: impl
 - [x] T133: Integrate strict static build and verify the updated routes | depends: T130, T131, T132 | accepts: AC-137, AC-138, AC-139 | files: site/scripts/build_site.py, tests/test_site.py | class: impl
 
-- [ ] T134: Implement connected-color and optional assisted masks with composable coverage and PNG export | depends: T119 | accepts: AC-140 | files: skills/helix-luma/scripts/luma.py, skills/helix-luma/scripts/selection.py, tests/test_luma_selection.py | class: impl
+- [x] T134: Implement connected-color and optional assisted masks with composable coverage and PNG export | depends: T119 | accepts: AC-140 | files: skills/helix-luma/scripts/luma.py, skills/helix-luma/scripts/selection.py, tests/test_luma_selection.py | class: impl
 - [ ] T135: Explain selection workflows and build the Last Train interface | depends: T133 | accepts: AC-140, AC-141 | files: skills/helix-luma/SKILL.md, skills/helix-luma/references/local.md, skills/helix-luma/references/editing.md, site/marea/, site/index.html, site/app.js, PRODUCT.md, DESIGN.md | class: impl
 - [ ] T136: Render and verify the reproducible Last Train stages and mask recipes | depends: T134, T135 | accepts: AC-141, AC-142 | files: site/motion/, tests/test_site.py | class: impl
