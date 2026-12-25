@@ -17,7 +17,11 @@ const count = document.querySelector("#step-count");
 const title = document.querySelector("#step-title");
 const description = document.querySelector("#step-description");
 const region = document.querySelector("#step-region");
-const credit = document.querySelector("#credit");
+const selection = document.querySelector("#step-selection");
+const guideSource = document.querySelector("#guide-source");
+const guides = document.querySelector("#guides");
+const guideToggle = document.querySelector("#guide-toggle");
+const tools = document.querySelector("#step-tools");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const photos = new Map();
 const masks = new Map();
@@ -28,6 +32,7 @@ let requested = 0;
 let change = 0;
 let reference = "previous";
 let viewingMask = false;
+let viewingGuides = false;
 let animation;
 let outgoing;
 
@@ -52,13 +57,13 @@ function clearTransition() {
 }
 
 function syncComparison() {
-  const amount = viewingMask ? 0 : Number(split.value);
+  const amount = (viewingMask || viewingGuides) ? 0 : Number(split.value);
   output.style.setProperty("--split", `${amount}%`);
   split.setAttribute("aria-valuetext", `${amount}% ${reference === "original" ? "original" : "previous edit"}`);
   output.dataset.divider = String(amount > 0 && amount < 100);
   frameReference.hidden = amount < 15;
   frameReference.textContent = reference === "original" ? "Original" : "Previous edit";
-  split.disabled = selected === 0 || viewingMask;
+  split.disabled = selected === 0 || viewingMask || viewingGuides;
   previousReference.disabled = split.disabled;
   originalReference.disabled = split.disabled;
   maskToggle.disabled = selected === 0;
@@ -67,6 +72,10 @@ function syncComparison() {
   mask.hidden = !viewingMask;
   maskLegend.hidden = !viewingMask;
   after.hidden = viewingMask;
+  guides.toggleAttribute("hidden", !viewingGuides);
+  guideSource.hidden = !viewingGuides;
+  guideToggle.setAttribute("aria-pressed", String(viewingGuides));
+  guideToggle.textContent = viewingGuides ? "Hide guides" : "Show guides";
 }
 
 function referenceIndex(index) {
@@ -104,8 +113,10 @@ async function selectStep(index) {
       });
       animation.addEventListener("finish", () => oldFrame.remove(), {once: true});
     }
+    if (selected !== index) split.value = "0";
     selected = index;
     viewingMask = false;
+    viewingGuides = false;
     mask.hidden = true;
     before.src = referenceImage;
     after.src = currentImage;
@@ -113,7 +124,27 @@ async function selectStep(index) {
     title.textContent = step.name;
     description.textContent = step.description;
     region.textContent = step.region;
-    count.textContent = `${index} / ${steps.length - 1}`;
+    selection.hidden = !step.selection;
+    selection.textContent = step.selection
+      ? `${step.selection.label} · ${step.selection.description}`
+      : "";
+    tools.hidden = !step.tools?.length;
+    tools.textContent = step.tools?.length ? `Tools: ${step.tools.join(" · ")}` : "";
+    guides.replaceChildren();
+    for (const polygon of step.guides?.polygons || []) {
+      const shape = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+      shape.setAttribute("points", polygon.map(point => point.join(",")).join(" "));
+      guides.append(shape);
+    }
+    for (const point of step.guides?.points || []) {
+      const shape = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      shape.setAttribute("cx", point[0]);
+      shape.setAttribute("cy", point[1]);
+      shape.setAttribute("r", Math.max(guides.viewBox.baseVal.width, guides.viewBox.baseVal.height) / 150);
+      guides.append(shape);
+    }
+    guideToggle.disabled = !guides.childElementCount;
+    count.textContent = `${String(index).padStart(2, "0")} / ${String(steps.length - 1).padStart(2, "0")}`;
     back.disabled = index === 0;
     next.disabled = index === steps.length - 1;
     for (const button of stepList.querySelectorAll("button")) {
@@ -138,6 +169,27 @@ function setReference(value) {
   selectStep(requested);
 }
 
+guideToggle.addEventListener("click", async () => {
+  if (requested !== selected) return;
+  clearTransition();
+  const ticket = ++change;
+  if (viewingGuides) {
+    viewingGuides = false;
+    syncComparison();
+    return;
+  }
+  try {
+    const source = await loadImage(photos, 0, "photo");
+    if (ticket !== change) return;
+    guideSource.src = source;
+    viewingGuides = true;
+    viewingMask = false;
+    status.textContent = "";
+    syncComparison();
+  } catch {
+    if (ticket === change) status.textContent = "The source image could not load. Try Show guides again.";
+  }
+});
 previousReference.addEventListener("click", () => setReference("previous"));
 originalReference.addEventListener("click", () => setReference("original"));
 split.addEventListener("input", syncComparison);
@@ -158,6 +210,7 @@ maskToggle.addEventListener("click", async () => {
     if (ticket !== change) return;
     mask.src = source;
     viewingMask = true;
+    viewingGuides = false;
     status.textContent = "";
     syncComparison();
   } catch {
@@ -172,14 +225,12 @@ async function start() {
     if (!response.ok) throw new Error("Missing edit history");
     const data = await response.json();
     steps = data.steps;
-    for (const image of [before, after, mask]) {
+    guides.setAttribute("viewBox", `0 0 ${data.width} ${data.height}`);
+    for (const image of [before, after, mask, guideSource]) {
       image.width = data.width;
       image.height = data.height;
     }
     after.alt = data.source.alt;
-    const sourceLink = credit.querySelector("a");
-    sourceLink.href = data.source.url;
-    sourceLink.textContent = `${data.source.author} · ${data.source.license}`;
     steps.forEach((step, index) => {
       const item = document.createElement("li");
       const button = document.createElement("button");
@@ -192,7 +243,7 @@ async function start() {
       item.append(button);
       stepList.append(item);
     });
-    await selectStep(0);
+    await selectStep(steps.length - 1);
   } catch {
     status.textContent = "The edit history could not load. Reload to try again.";
   }

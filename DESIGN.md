@@ -4,5 +4,5 @@ The approved code-led direction combines Proof Sheet’s Space Grotesk typograph
 
 - Ground `#000000`, ink `#fff6e5`, secondary text `#d0c7b6`, rules `#796e59`, accent `#ffdb88`, accent ink `#171006`.
 - A brief directional reveal stays inside the preview. Selection and links update immediately. Reduced motion uses an immediate swap.
-- Frame Study preserves the photograph’s geometry as edits settle locally, with a static split and an explicit mask view for inspection.
+- Last Train places the train photograph first, with a static split, masks and selection guides for inspecting each edit.
 - Tidal Atlas uses its map as the dominant visual. Depth contours distinguish coherent layers. Panel controls use the shared palette without recoloring the map.

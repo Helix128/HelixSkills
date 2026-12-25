@@ -17,7 +17,7 @@ Deliver the rendered image with the source assets and the recipe that reproduces
 | Deliverable | Start here |
 | --- | --- |
 | Local retouch, color adjustment, layer composition or reusable effect | [Local recipe workflow and catalog](references/local.md) |
-| A vector mask and a minimal ImageMagick shell example | [Masked editing](references/editing.md) |
+| Connected-color selection, assisted masks and vectors | [Selection masks](references/local.md#selection-masks) · [Masked editing](references/editing.md) |
 | Original procedural still, texture or GLSL | [Procedural images](references/procedural.md) |
 | Native layered document requested by the user | [Photoshop UXP](references/photoshop.md) or [GIMP handoff](references/local.md#optional-editor-handoff) |
 | Choose an image library or backend | [Image and shader tools](references/tools.md) |
@@ -25,7 +25,7 @@ Deliver the rendered image with the source assets and the recipe that reproduces
 ## Run the local workflow
 
 1. Inspect the source with `python -B scripts/luma.py inspect INPUT`. Record orientation, size, profile and alpha as applicable, the target appearance and which areas must remain protected. Read the local guide for runtime setup.
-2. Find operations with `python -B scripts/luma.py catalog search NAME`. Read the operation status and gap. Start from a catalog recipe or make a version 1 JSON recipe. Capture source paths, live text and font choices, order of layers, and masks. Clarify consequential boundaries and native-file requirements.
+2. Find operations with `python -B scripts/luma.py catalog search NAME`. Read the operation status and gap. Start from a catalog recipe or make a version 1 JSON recipe. Capture source paths, live text and font choices, order of layers, and masks. Use the connected-color wand, optional GrabCut, vector shapes or a combination to build a mask. Clarify consequential boundaries and native-file requirements.
 3. Render with `python -B scripts/luma.py render recipe.json preview.png --preview 720 --backend cpu`. Inspect the preview. For local edits, check what happens at matching source coordinates, around soft mask edges, and over alpha. Adjust the recipe only where the brief calls for it.
 4. Render the approved recipe at full size with `python -B scripts/luma.py render recipe.json final.png`. Verify the output actually exists and review it at the intended viewing size. Inspect backend events and report the fallback reason where relevant. Use the optional editors only when the user asks for a native file or an editor-specific feature.
 5. Hand off the final PNG, recipe, masks and other inputs needed to edit it. Reopen the recipe and change one editable decision for layered handoffs. Report any unrun format, hardware, editor or client checks.
