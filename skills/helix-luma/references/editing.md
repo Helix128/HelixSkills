@@ -6,6 +6,34 @@ For a raster effect, render the mask at target dimensions. White applies the eff
 
 For opaque images the conceptual blend is `original * (1 - mask) + filtered * mask`. For transparent images, explicitly preserve or change alpha as the brief requires and check premultiplication and hidden RGB at the edges. Work in a documented color space. For profile-sensitive work, convert through a color-managed pipeline and verify the tagged export, rather than stripping or merely relabeling the profile.
 
+## Visual review
+
+Decide what the edit should change in the scene and what detail must survive. For a sequence, compare the source, the previous edit and the new edit at matching coordinates. Look at the whole image at delivery size, then check edges and critical details at 100%. View the mask over the source as well as the rendered result.
+
+- **Edges and texture.** Keep the detail that gives a surface its identity. Look for cutout halos, mask spill, hard fill at a soft edge, distorted texture and sharpening outlines. Review glass, hair and chrome separately when they meet the mask.
+- **Light and materials.** Identify the emitter and the receiving surface before adding a glow or reflection. Check direction, position, falloff and occlusion against the scene. Keep window frames, reflections already in the glass and the underlying surface texture. If the geometry cannot support an added reflection, grade the existing highlights.
+- **Color and depth.** Compare colors across neighboring materials and neutral areas. Keep contrast and detail in the shadows and highlights. For focus effects, inspect near and far transitions and protect the sharp subject from background blur. Treat predicted depth or normals as relative guidance, inspect their boundaries and refine them with real masks before using them.
+- **Decide from the image.** Compare plausible variants at the same zoom and exposure. Keep a stage when its purpose is legible and it survives comparison with the previous stage. Fix or remove a stage with visible artifacts, then check the complete edit again.
+
+Protected-pixel checks and reproducible recipes verify the render. Record the visual changes you checked separately and disclose any visual check you could not perform.
+
+## Depth-assisted editing
+
+Use relative depth when an effect depends on distance. A GrabCut or wand mask answers what belongs to a subject or color region. A depth map helps describe how focus or atmosphere falls off through the rest of the scene. Combine them when a predicted boundary crosses an edge that should stay sharp.
+
+For an oriented local RGB still, the optional helper runs [Depth Anything V2 Small q8](https://huggingface.co/onnx-community/depth-anything-v2-small) on CPU through Transformers.js. From the skill folder, set the input and output to absolute paths and run:
+
+```sh
+depth_tools=$(mktemp -d)
+cp scripts/depth.mjs "$depth_tools/"
+npm install --prefix "$depth_tools" --no-save --no-package-lock @huggingface/transformers@4.3.2
+node "$depth_tools/depth.mjs" "$input_image" "$depth_png"
+```
+
+The first run downloads model weights. Inference reads the image locally. The PNG has the image dimensions, with lighter values generally closer in the scene. It encodes relative ordering. Use calibrated measurements if an edit depends on real distances. Inspect glass, sky, fine edges and reflected surfaces. For a focus mask, choose the sharp depth band, taper coverage beyond it and subtract a reviewed subject mask. Save the depth map, source dimensions, falloff settings and finished mask with the recipe. Regular renders use the saved assets with Pillow and NumPy.
+
+Use estimated normals only when a surface-direction cue changes the edit, for example when developing relief on a known matte surface. Use observed geometry and light direction to check them. Depth and normals alone cannot establish what a mirror or a wet surface should reflect.
+
 ## Worked example · protect a colored product
 
 ![Original colored fixture, black-and-white curved mask and result with the right side desaturated](../assets/masked-comparison.png)

@@ -23,8 +23,7 @@ const guides = document.querySelector("#guides");
 const guideToggle = document.querySelector("#guide-toggle");
 const tools = document.querySelector("#step-tools");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const photos = new Map();
-const masks = new Map();
+const images = new Map();
 
 let steps;
 let selected = 0;
@@ -36,17 +35,17 @@ let viewingGuides = false;
 let animation;
 let outgoing;
 
-function loadImage(cache, index, prefix) {
-  if (!cache.has(index)) {
+function loadImage(file) {
+  if (!images.has(file)) {
     const image = new Image();
-    image.src = `${host}${prefix}-${index}.webp`;
+    image.src = host + file;
     const decoded = image.decode().then(() => image.src).catch(error => {
-      cache.delete(index);
+      images.delete(file);
       throw error;
     });
-    cache.set(index, decoded);
+    images.set(file, decoded);
   }
-  return cache.get(index);
+  return images.get(file);
 }
 
 function clearTransition() {
@@ -72,10 +71,13 @@ function syncComparison() {
   mask.hidden = !viewingMask;
   maskLegend.hidden = !viewingMask;
   after.hidden = viewingMask;
-  guides.toggleAttribute("hidden", !viewingGuides);
+  guides.toggleAttribute("hidden", !viewingGuides || !guides.childElementCount);
   guideSource.hidden = !viewingGuides;
   guideToggle.setAttribute("aria-pressed", String(viewingGuides));
-  guideToggle.textContent = viewingGuides ? "Hide guides" : "Show guides";
+  const depth = steps?.[selected].guides?.image;
+  guideToggle.textContent = depth
+    ? (viewingGuides ? "Hide depth map" : "View depth map")
+    : (viewingGuides ? "Hide guides" : "Show guides");
 }
 
 function referenceIndex(index) {
@@ -92,9 +94,9 @@ async function selectStep(index) {
       && typeof after.animate === "function";
     const adjacent = index === selected - 1 ? selected : Math.max(0, index - 1);
     const [currentImage, referenceImage, previousImage] = await Promise.all([
-      loadImage(photos, index, "photo"),
-      loadImage(photos, referenceIndex(index), "photo"),
-      animateEdit ? loadImage(photos, adjacent, "photo") : null,
+      loadImage(`photo-${index}.webp`),
+      loadImage(`photo-${referenceIndex(index)}.webp`),
+      animateEdit ? loadImage(`photo-${adjacent}.webp`) : null,
     ]);
     if (ticket !== change) return;
 
@@ -143,7 +145,7 @@ async function selectStep(index) {
       shape.setAttribute("r", Math.max(guides.viewBox.baseVal.width, guides.viewBox.baseVal.height) / 150);
       guides.append(shape);
     }
-    guideToggle.disabled = !guides.childElementCount;
+    guideToggle.disabled = !guides.childElementCount && !step.guides?.image;
     count.textContent = `${String(index).padStart(2, "0")} / ${String(steps.length - 1).padStart(2, "0")}`;
     back.disabled = index === 0;
     next.disabled = index === steps.length - 1;
@@ -153,7 +155,7 @@ async function selectStep(index) {
     }
     status.textContent = "";
     syncComparison();
-    if (index + 1 < steps.length) loadImage(photos, index + 1, "photo").catch(() => {});
+    if (index + 1 < steps.length) loadImage(`photo-${index + 1}.webp`).catch(() => {});
   } catch {
     if (ticket !== change) return;
     requested = selected;
@@ -179,15 +181,17 @@ guideToggle.addEventListener("click", async () => {
     return;
   }
   try {
-    const source = await loadImage(photos, 0, "photo");
+    const depth = steps[selected].guides?.image;
+    const source = await loadImage(depth || "photo-0.webp");
     if (ticket !== change) return;
     guideSource.src = source;
+    guideSource.alt = depth ? "Relative depth. Lighter areas are generally closer." : "";
     viewingGuides = true;
     viewingMask = false;
     status.textContent = "";
     syncComparison();
   } catch {
-    if (ticket === change) status.textContent = "The source image could not load. Try Show guides again.";
+    if (ticket === change) status.textContent = "The inspection image could not load. Try again.";
   }
 });
 previousReference.addEventListener("click", () => setReference("previous"));
@@ -206,7 +210,7 @@ maskToggle.addEventListener("click", async () => {
     return;
   }
   try {
-    const source = await loadImage(masks, selected, "mask");
+    const source = await loadImage(`mask-${selected}.webp`);
     if (ticket !== change) return;
     mask.src = source;
     viewingMask = true;
