@@ -157,7 +157,36 @@ def coverage(spec, root, size):
         spec = {'path': spec}
     if not isinstance(spec, dict):
         raise ValueError('mask must be a path or object')
-    if 'path' in spec:
+    if 'combine' in spec:
+        mode = spec['combine']
+        masks = spec.get('masks')
+        if mode not in ('union', 'intersect', 'subtract') or not isinstance(masks, list) or len(masks) < 2:
+            raise ValueError('mask combine needs a valid mode and at least two masks')
+        mask = coverage(masks[0], root, size)
+        if mode == 'subtract':
+            removed = np.zeros_like(mask)
+            for part in masks[1:]:
+                removed = np.maximum(removed, coverage(part, root, size))
+            mask = np.clip(mask - removed, 0, 1)
+        else:
+            operation = np.maximum if mode == 'union' else np.minimum
+            for part in masks[1:]:
+                mask = operation(mask, coverage(part, root, size))
+    elif 'select' in spec:
+        import selection
+        pixels = load(resource(root, spec.get('source')))
+        if pixels.shape[:2] != (size[1], size[0]):
+            raise ValueError('selection dimensions must match layer')
+        rgba = np.rint(np.concatenate((encoded(pixels[..., :3]), pixels[..., 3:4]), axis=2) * 255).astype(np.uint8)
+        if spec['select'] == 'wand':
+            mask = selection.wand(rgba, spec.get('seeds'), spec.get('tolerance'))
+        elif spec['select'] == 'grabcut':
+            foreground = coverage(spec['foreground'], root, size) if 'foreground' in spec else None
+            background = coverage(spec['background'], root, size) if 'background' in spec else None
+            mask = selection.grabcut(rgba, spec.get('bounds'), foreground, background)
+        else:
+            raise ValueError('unknown selection method')
+    elif 'path' in spec:
         pixels = load(resource(root, spec['path']))
         if pixels.shape[:2] != (size[1], size[0]):
             raise ValueError('mask dimensions must match layer')
@@ -349,6 +378,9 @@ def main(argv=None):
     sub = parser.add_subparsers(dest='command', required=True)
     inspect = sub.add_parser('inspect')
     inspect.add_argument('input')
+    mask_output = sub.add_parser('mask')
+    mask_output.add_argument('recipe')
+    mask_output.add_argument('output')
     output = sub.add_parser('render')
     output.add_argument('recipe')
     output.add_argument('output')
@@ -375,22 +407,34 @@ def main(argv=None):
             recipe = json.load(f)
         if Path(args.output).suffix.lower() != '.png':
             raise ValueError('output must be a PNG file')
-        if args.preview is not None and args.preview <= 0:
+        if args.command == 'render' and args.preview is not None and args.preview <= 0:
             raise ValueError('preview must be positive')
-        data, events = render(recipe, path.resolve().parent, args.backend)
-        if args.preview and max(data.shape[:2]) > args.preview:
+        if args.command == 'mask':
+            size = pair(recipe.get('size'), 'mask size', True)
+            mask = coverage(recipe.get('mask'), path.resolve().parent, size)
+            image = Image.fromarray(np.rint(mask * 255).astype(np.uint8))
+            events = []
+        else:
+            data, events = render(recipe, path.resolve().parent, args.backend)
+            image = None
+        if args.command == 'render' and args.preview and max(data.shape[:2]) > args.preview:
             factor = args.preview / max(data.shape[:2])
             data = resize(data, [max(1, round(data.shape[1]*factor)), max(1, round(data.shape[0]*factor))])
+        if image is None:
+            image = png_image(data)
         # Link a complete neighboring temporary file without replacing existing paths.
         destination = Path(args.output)
         fd, temporary = tempfile.mkstemp(prefix='.luma-', suffix='.png', dir=destination.parent)
         try:
             with os.fdopen(fd, 'wb') as f:
-                png_image(data).save(f, format='PNG', icc_profile=SRGB)
+                if args.command == 'mask':
+                    image.save(f, format='PNG')
+                else:
+                    image.save(f, format='PNG', icc_profile=SRGB)
             os.link(temporary, destination)
         finally:
             os.unlink(temporary)
-        print(json.dumps({'output': args.output, 'size': [data.shape[1], data.shape[0]], 'events': events}))
+        print(json.dumps({'output': args.output, 'size': list(image.size), 'events': events}))
         return 0
     except (ValueError, OSError, TypeError, KeyError, json.JSONDecodeError) as exc:
         parser.exit(2, f'luma: {exc}\n')
