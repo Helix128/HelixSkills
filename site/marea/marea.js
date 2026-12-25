@@ -72,7 +72,7 @@ function syncComparison() {
   mask.hidden = !viewingMask;
   maskLegend.hidden = !viewingMask;
   after.hidden = viewingMask;
-  guides.hidden = !viewingGuides;
+  guides.toggleAttribute("hidden", !viewingGuides);
   guideSource.hidden = !viewingGuides;
   guideToggle.setAttribute("aria-pressed", String(viewingGuides));
   guideToggle.textContent = viewingGuides ? "Hide guides" : "Show guides";
