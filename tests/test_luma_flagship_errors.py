@@ -148,6 +148,182 @@ class CommonNumericValidationTest(unittest.TestCase):
         mapped = common.gamut_map_oklab(np.array([[.6, .45, .12]], dtype=np.float32))
         self.assertEqual(mapped.shape, (1, 3))
 
+    def test_bool_string_and_object_arrays_rejected_before_float_cast(self):
+        data = np.zeros((2, 2, 4), dtype=np.float32)
+        data[..., 3] = 1
+
+        # Exact independent-QA regressions: no coercion through bool/object/string.
+        for label, call in (
+            ('smoothstep-mixed-bool-list', lambda: common.smoothstep(0, 1, [True, .5])),
+            ('smoothstep-object-string-array',
+             lambda: common.smoothstep(0, 1, np.array(['0.5'], dtype=object))),
+            ('srgb-object-string-array',
+             lambda: common.srgb_to_linear(np.array(['0.5'], dtype=object))),
+        ):
+            with self.subTest(label=label):
+                with self.assertRaises(ValueError):
+                    call()
+
+        invalid_arrays = [
+            ('bool-list', [True, .5]),
+            ('bool-tuple', (False, .5)),
+            ('numpy-bool-list', [np.bool_(True), .5]),
+            ('bool-array', np.array([True, False], dtype=bool)),
+            ('bool-2d-array', np.array([[True], [False]], dtype=bool)),
+            ('unicode-array', np.array(['0.5', '0.25'])),
+            ('bytes-array', np.array([b'0.5'], dtype='S')),
+            ('unicode-mixed-list', ['0.5', .5]),
+            ('object-float-array', np.array([0.5, 0.25], dtype=object)),
+            ('object-int-array', np.array([1, 2], dtype=object)),
+            ('object-2d-array', np.array([[0.5]], dtype=object)),
+            ('object-string-array', np.array(['0.5'], dtype=object)),
+            ('complex-array', np.array([0.5, 0.25 + 1j])),
+            ('complex-list', [0.5 + 1j, 0.25]),
+            ('none-mixed-list', [None, 0.5]),
+        ]
+        for label, value in invalid_arrays:
+            for helper_label, call in (
+                ('smoothstep', lambda value=value: common.smoothstep(0, 1, value)),
+                ('srgb_to_linear', lambda value=value: common.srgb_to_linear(value)),
+                ('linear_to_srgb', lambda value=value: common.linear_to_srgb(value)),
+                ('sample-x', lambda value=value: common.sample_premultiplied(data, value, 0)),
+                ('sample-y', lambda value=value: common.sample_premultiplied(data, 0, value)),
+                ('value-noise-x', lambda value=value: common.value_noise(value, 0)),
+                ('value-noise-y', lambda value=value: common.value_noise(0, value)),
+                ('fbm-x', lambda value=value: common.fbm(value, 0)),
+                ('fbm-y', lambda value=value: common.fbm(0, value)),
+            ):
+                with self.subTest(label=label, helper=helper_label):
+                    with self.assertRaises(ValueError):
+                        call()
+
+        invalid_rgb_arrays = [
+            ('bool-list', [True, .5, .25]),
+            ('bool-tuple', (False, .5, .25)),
+            ('numpy-bool-list', [np.bool_(True), .5, .25]),
+            ('bool-array', np.array([True, False, True], dtype=bool)),
+            ('unicode-array', np.array(['0.5', '0.25', '0.25'])),
+            ('bytes-array', np.array([b'0.5', b'0.5', b'0.5'], dtype='S')),
+            ('unicode-mixed-list', ['0.5', .5, .25]),
+            ('object-float-array', np.array([0.5, 0.25, 0.25], dtype=object)),
+            ('object-int-array', np.array([1, 2, 3], dtype=object)),
+            ('object-2d-array', np.array([[[0.5, 0.5, 0.5]]], dtype=object)),
+            ('object-string-array', np.array(['0.5', '0.5', '0.5'], dtype=object)),
+            ('complex-array', np.array([0.5 + 0j, 0.25, 0.25])),
+            ('complex-list', [0.5 + 1j, 0.25, 0.25]),
+            ('none-mixed-list', [None, 0.5, 0.25]),
+        ]
+        for label, value in invalid_rgb_arrays:
+            for helper_label, call in (
+                ('luminance', lambda value=value: common.luminance(value)),
+                ('oklab-rgb', lambda value=value: common.linear_srgb_to_oklab(value)),
+                ('oklab-lab', lambda value=value: common.oklab_to_linear_srgb(value)),
+                ('oklab-oklch', lambda value=value: common.oklab_to_oklch(value)),
+                ('oklch-oklab', lambda value=value: common.oklch_to_oklab(value)),
+                ('gamut-map', lambda value=value: common.gamut_map_oklab(value)),
+            ):
+                with self.subTest(label=label, helper=helper_label):
+                    with self.assertRaises(ValueError):
+                        call()
+
+        # Helpers that require a float32 image array reject non-float dtypes too.
+        for label, value in (
+            ('bool', np.array([[1, 0], [0, 1]], dtype=bool)),
+            ('unicode', np.array([['0.5']], dtype='U')),
+            ('object-number', np.array([0.5], dtype=object)),
+            ('complex', np.array([0.5 + 0j])),
+        ):
+            with self.subTest(label=label, helper='separable_gaussian'):
+                with self.assertRaises(ValueError):
+                    common.separable_gaussian(value, 1)
+
+    def test_natural_numeric_arrays_preserve_identical_valid_results(self):
+        data = np.zeros((2, 2, 4), dtype=np.float32)
+        data[..., 3] = 1
+        data[0, 0, :3] = [.2, .4, .6]
+
+        natural_1d = [
+            ('list', [0, .5, 1]),
+            ('tuple', (0, .5, 1)),
+            ('numpy-scalar-list', [np.float64(0), np.float32(.5), np.int64(1)]),
+            ('int-array', np.array([0, 0, 1], dtype=np.int64)),
+            ('unsigned-array', np.array([0, 0, 1], dtype=np.uint8)),
+            ('float16-array', np.array([0, .5, 1], dtype=np.float16)),
+            ('float32-array', np.array([0, .5, 1], dtype=np.float32)),
+            ('float64-array', np.array([0, .5, 1], dtype=np.float64)),
+            ('nested-list', [[0, .5], [1, .5]]),
+            ('nested-float32', np.array([[0, .5], [1, .5]], dtype=np.float32)),
+        ]
+        for label, value in natural_1d:
+            with self.subTest(label=label):
+                control = common.smoothstep(0, 1, np.array(value, dtype=np.float64))
+                np.testing.assert_array_equal(common.smoothstep(0, 1, value), control)
+
+        for label, value in (
+            ('list', [0, .5, 1]),
+            ('tuple', (0, .5, 1)),
+            ('int-array', np.array([0, 0, 1], dtype=np.int64)),
+            ('unsigned-array', np.array([0, 0, 1], dtype=np.uint8)),
+            ('float16-array', np.array([0, .5, 1], dtype=np.float16)),
+            ('float32-array', np.array([0, .5, 1], dtype=np.float32)),
+            ('float64-array', np.array([0, .5, 1], dtype=np.float64)),
+            ('numpy-scalar', np.float32(.5)),
+            ('python-scalar', .5),
+        ):
+            with self.subTest(label=label, helper='srgb-linear'):
+                control = np.asarray(value, dtype=np.float64)
+                np.testing.assert_array_equal(
+                    common.srgb_to_linear(value), common.srgb_to_linear(control))
+                np.testing.assert_array_equal(
+                    common.linear_to_srgb(value), common.linear_to_srgb(control))
+
+        valid_rgb = [
+            ('list', [[1, 0, 0], [0, 1, 0], [0, 0, 1], [.5, .5, .5]]),
+            ('tuple', ((1, 0, 0), (0, 1, 0), (0, 0, 1), (.5, .5, .5))),
+            ('int-array', np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1]], dtype=np.int64)),
+            ('unsigned-array', np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1]], dtype=np.uint8)),
+            ('float16-array',
+             np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1], [.5, .5, .5]], dtype=np.float16)),
+            ('float32-array',
+             np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1], [.5, .5, .5]], dtype=np.float32)),
+            ('float64-array',
+             np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1], [.5, .5, .5]], dtype=np.float64)),
+        ]
+        for label, value in valid_rgb:
+            with self.subTest(label=label, helper='rgb-family'):
+                control = np.asarray(value, dtype=np.float64)
+                np.testing.assert_array_equal(common.luminance(value), common.luminance(control))
+                np.testing.assert_array_equal(
+                    common.linear_srgb_to_oklab(value), common.linear_srgb_to_oklab(control))
+                lab = common.linear_srgb_to_oklab(control)
+                np.testing.assert_array_equal(
+                    common.oklab_to_linear_srgb(value), common.oklab_to_linear_srgb(control))
+                np.testing.assert_array_equal(
+                    common.oklab_to_oklch(value), common.oklab_to_oklch(control))
+                lch = common.oklab_to_oklch(control)
+                np.testing.assert_array_equal(
+                    common.oklch_to_oklab(common.oklab_to_oklch(value)),
+                    common.oklch_to_oklab(lch))
+                np.testing.assert_array_equal(
+                    common.gamut_map_oklab(value), common.gamut_map_oklab(control))
+
+        for label, coords in (
+            ('list', [0, .5, 1]),
+            ('int-array', np.array([0, 0, 1], dtype=np.int64)),
+            ('float16-array', np.array([0, .5, 1], dtype=np.float16)),
+            ('float32-array', np.array([0, .5, 1], dtype=np.float32)),
+            ('float64-array', np.array([0, .5, 1], dtype=np.float64)),
+        ):
+            with self.subTest(label=label, helper='sampling-noise'):
+                control = np.asarray(coords, dtype=np.float64)
+                np.testing.assert_array_equal(
+                    common.sample_premultiplied(data, coords, 0),
+                    common.sample_premultiplied(data, control, 0))
+                np.testing.assert_array_equal(
+                    common.value_noise(coords, 0, 1), common.value_noise(control, 0, 1))
+                np.testing.assert_array_equal(
+                    common.fbm(coords, 0, 1), common.fbm(control, 0, 1))
+
 
 class RegistryNumericValidationTest(unittest.TestCase):
     def setUp(self):
@@ -355,6 +531,7 @@ class OpticsCliExtremeTest(unittest.TestCase):
                 ('amount', float('nan')), ('amount', float('inf')),
                 ('amount', float('-inf')), ('amount', False),
                 ('source_chroma', HUGE), ('source_chroma', '0.75'),
+                ('amount', [True, 0.5]), ('amount', ['0.5']),
             ):
                 invalid_cases.append((f'{name}-{field}-{value!r}', name, field, value))
         for name in OPERATION_IDS:

@@ -29,17 +29,38 @@ __all__ = [
 ]
 
 
+def _check_array_inputs(value, message):
+    """Reject booleans, strings, complex values and non-numeric dtypes early.
+
+    Python lists and tuples are inspected element-wise before NumPy can coerce
+    mixed values such as ``[True, 0.5]`` into a numeric dtype.
+    """
+    if isinstance(value, np.ndarray):
+        if value.dtype.kind not in ('i', 'u', 'f'):
+            raise ValueError(message)
+        return
+    if isinstance(value, (list, tuple)):
+        for item in value:
+            _check_array_inputs(item, message)
+        return
+    if isinstance(value, (bool, np.bool_, str, bytes, bytearray,
+                          complex, np.complexfloating)):
+        raise ValueError(message)
+
+
 def _float64_array(value, message):
     """Coerce a numeric array-like to float64 or raise a clean ValueError.
 
-    Booleans, strings, complex values and integer/object values that cannot be
-    represented as finite float64 are rejected rather than coerced silently.
+    Only natural integer and floating dtypes are accepted. Booleans, strings,
+    complex values, object arrays (including numeric objects), and values that
+    cannot be represented as finite float64 are rejected rather than coerced.
     """
+    _check_array_inputs(value, message)
     try:
         source = np.asarray(value)
     except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(message) from exc
-    if source.dtype.kind not in ('i', 'u', 'f', 'O'):
+    if source.dtype.kind not in ('i', 'u', 'f'):
         raise ValueError(message)
     try:
         return source.astype(np.float64, copy=False)
