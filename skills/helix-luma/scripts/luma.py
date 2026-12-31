@@ -266,6 +266,10 @@ def render(recipe, root, mode='auto'):
         for op in operations:
             if not isinstance(op, dict) or not isinstance(op.get('op'), str):
                 raise ValueError('operation must have an op name')
+            flagship_record = None
+            if op['op'].startswith('flagship.'):
+                from flagship import registry as flagship_registry
+                flagship_record = flagship_registry.validate(op)
             mask = coverage(op['mask'], root, [data.shape[1], data.shape[0]]) if 'mask' in op else None
             original = data.copy()
             if op['op'] == 'exposure':
@@ -299,6 +303,8 @@ def render(recipe, root, mode='auto'):
                 data[mask == 0] = original[mask == 0]
             else:
                 data = changed
+            if flagship_record is not None:
+                event['algorithm_version'] = flagship_record['algorithm_version']
             events.append(event)
         if 'mask' in layer:
             data = data.copy()

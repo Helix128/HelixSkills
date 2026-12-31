@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "OPT-03",
+  "family": "optics",
+  "title": "Oriented cutout at a bright boundary",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Oriented cutout at a bright boundary; all pixels and geometry are generated locally by generate.py",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Dedicated by the generator author header",
+    "evidence": "generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Oriented cutout at a bright boundary (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "OPT-03",
+    "command": "python -B generate.py --fixture OPT-03 --seed 103 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "57724ded574a22ddfeb290c0526c6489d3f251f768674bec6e615cb347ecc240"
+  },
+  "seed": 103,
+  "input": "background.jpg",
+  "input_sha256": "8bbcfea861de1e4301603a0d0e1c1be18702ec2a84e1308ef078f6c67a3d78b9",
+  "auxiliary_inputs": {
+    "cutout": {
+      "path": "cutout.png",
+      "sha256": "4e41cb778c997b441cd1db879b5c81161b26181a83582db707b17e355fe97203"
+    },
+    "glow_source": {
+      "path": "glow-source.png",
+      "sha256": "38f3d49aa5e4194be488f82d20cdb3f3c5ce3635080394a96613ef3ad0f25c2c"
+    },
+    "gray_input": {
+      "path": "background-gray.jpg",
+      "sha256": "bacc535810f347d92601f1cd787e2df4fd59a217cb32afcd712970ac58f39430"
+    }
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [
+    {
+      "id": "OPT-03-mid-gray",
+      "input": "background-gray.jpg",
+      "previous": "gray-previous.png",
+      "recipe": "gray-recipe.json",
+      "output": "gray-output.png",
+      "alternative_branch": true,
+      "expected": {
+        "size": [
+          120,
+          80
+        ],
+        "sha256": "8489c1688388aa7a1679416066f1ec6468afea9492e68bdd629ae4b37b29059c",
+        "numeric": [
+          "exif-oriented-size-exact",
+          "srgb-icc-present",
+          "alpha-and-hidden-color-exact",
+          "independent-premultiplied-reference-2e-5",
+          "source-sha-and-no-overwrite"
+        ],
+        "visual_evidence": [
+          "light-strip direction agrees with EXIF orientation",
+          "semitransparent ends have no magenta or dark fringe",
+          "transparent-boundary rolloff is intentional",
+          "glow fits both black and mid-gray receiving backgrounds"
+        ]
+      },
+      "review": {
+        "required": [
+          "light-strip direction agrees with EXIF orientation",
+          "semitransparent ends have no magenta or dark fringe",
+          "transparent-boundary rolloff is intentional",
+          "glow fits both black and mid-gray receiving backgrounds"
+        ]
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      120,
+      80
+    ],
+    "sha256": "d99b786b3fd83ea262e23fb18ef0594b6f8489e230479fb0e256462ee7d89c53",
+    "numeric": [
+      "exif-oriented-size-exact",
+      "srgb-icc-present",
+      "alpha-and-hidden-color-exact",
+      "independent-premultiplied-reference-2e-5",
+      "source-sha-and-no-overwrite"
+    ],
+    "visual_evidence": [
+      "light-strip direction agrees with EXIF orientation",
+      "semitransparent ends have no magenta or dark fringe",
+      "transparent-boundary rolloff is intentional",
+      "glow fits both black and mid-gray receiving backgrounds"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-left-end.png",
+      "review/critical-right-gray.png"
+    ],
+    "mask_overlay": null,
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Kimi implementation worker (not independent QA)",
+    "date": "2026-12-31T22:17:49Z",
+    "notes": "Inspected the EXIF-oriented receiver, cutout on checkerboard, independent black/mid-gray previous/result pairs, edit, and native end crops. Strip orientation is correct; semitransparent ends show no magenta or dark fringe; broad warm glow rolls off cleanly on both receivers. An opaque screen-blended emission layer provides receiver spill; direct optical operations remain alpha-confined.",
+    "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/optics/OPT-03/recipe.json skills/helix-luma/examples/flagship/optics/OPT-03/output.png --backend cpu",
+    "limitations": "Implementation-worker visual review only; no independent QA, physical-lighting claim, or editor comparison. The warm separate-glow treatment is an authored choice, not a required cross-runtime appearance target."
+  }
+}

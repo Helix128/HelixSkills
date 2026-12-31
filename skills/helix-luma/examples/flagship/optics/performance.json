@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "implementation-performance-smoke",
+  "date": "2026-12-31",
+  "command": "HELIX_OPTICS_STRESS=1 python -B -m unittest tests.test_luma_flagship_optics.InstalledFixtureTest.test_two_megapixel_default_and_max_radius_smoke -v",
+  "result": {
+    "tests": 1,
+    "failures": 0,
+    "elapsed_seconds": 53.053
+  },
+  "runtime": {
+    "python": "3.14.10",
+    "numpy": "2.6.0",
+    "pillow": "13.0.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44",
+    "backend": "CPU"
+  },
+  "workload": {
+    "size": [1920, 1080],
+    "pixels": 2073600,
+    "input": "finite float32 RGBA, opaque black field with a white centered rectangle",
+    "assertions": ["same shape", "finite result"],
+    "pass_fail_timing_target": null
+  },
+  "measurements": [
+    {
+      "op": "flagship.optics.halation",
+      "sigma": 8,
+      "radius_case": "default",
+      "elapsed_seconds": 5.589,
+      "process_peak_rss_mib": 551.1
+    },
+    {
+      "op": "flagship.optics.halation",
+      "sigma": 32,
+      "radius_case": "maximum",
+      "elapsed_seconds": 25.409,
+      "process_peak_rss_mib": 583.0
+    },
+    {
+      "op": "flagship.optics.bloom",
+      "sigma": 6,
+      "radius_case": "default",
+      "elapsed_seconds": 3.909,
+      "process_peak_rss_mib": 583.0
+    },
+    {
+      "op": "flagship.optics.bloom",
+      "sigma": 32,
+      "radius_case": "maximum",
+      "elapsed_seconds": 18.124,
+      "process_peak_rss_mib": 583.0
+    }
+  ],
+  "allocation_strategy": "Straight linear float32 RGBA input; float32 premultiplied emission/coverage; separable shifted-slice Gaussian passes accumulated in float64; two retained scale results; float64 two-scale blend; float32 same-shape output.",
+  "limitations": [
+    "Smoke measurements tune implementation and expose resource risk; they are not a universal latency target or independent QA.",
+    "ru_maxrss is the whole stress-test process cumulative high-water mark and cannot isolate per-operation peak allocation.",
+    "Stress artifacts were not retained as additional visual fixtures.",
+    "The ordinary unit-test run skips this opt-in stress case unless HELIX_OPTICS_STRESS=1."
+  ]
+}

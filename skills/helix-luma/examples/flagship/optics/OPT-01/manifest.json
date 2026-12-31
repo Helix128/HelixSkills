@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "OPT-01",
+  "family": "optics",
+  "title": "Impulse chroma and falloff",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Impulse chroma and falloff; all pixels and geometry are generated locally by generate.py",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Dedicated by the generator author header",
+    "evidence": "generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Impulse chroma and falloff (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "OPT-01",
+    "command": "python -B generate.py --fixture OPT-01 --seed 101 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "57724ded574a22ddfeb290c0526c6489d3f251f768674bec6e615cb347ecc240"
+  },
+  "seed": 101,
+  "input": "input.png",
+  "input_sha256": "1628623646a06687a08553cc52e2afbac8b11d00a899fb33e8adb822424fdabb",
+  "auxiliary_inputs": {},
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      65,
+      65
+    ],
+    "sha256": "36e37df644902bdb68030a7d563fa0d4dd11e628e51e6dffcf49f417694b1e90",
+    "numeric": [
+      "size-alpha-exact",
+      "center-rotation-reflection-within-one-code",
+      "red-halo-above-blue",
+      "corner-calibration-exact",
+      "float-identity-exact"
+    ],
+    "visual_evidence": [
+      "white core remains identifiable",
+      "warm inner halo and softer bloom are distinguishable",
+      "no square kernel outline or dark frame appears",
+      "gray calibration pixels remain neutral"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-center.png",
+      "review/critical-corner.png"
+    ],
+    "mask_overlay": null,
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Kimi implementation worker (not independent QA)",
+    "date": "2026-12-31T22:17:49Z",
+    "notes": "Inspected original, halation previous, final, edited variant, center and corner native-coordinate crops. The 3x3 white core remains distinct; tighter warm halation and broader bloom are distinguishable; falloff has no square kernel or dark frame; gray calibration corners remain neutral.",
+    "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/optics/OPT-01/recipe.json skills/helix-luma/examples/flagship/optics/OPT-01/output.png --backend cpu",
+    "limitations": "Implementation-worker visual review only; no independent QA, editor comparison, cross-runtime perceptual equivalence or universal performance claim."
+  }
+}

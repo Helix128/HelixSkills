@@ -1,0 +1,51 @@
+[
+  {
+    "schema_version": 1,
+    "id": "flagship.optics.halation",
+    "algorithm_version": 1,
+    "family": "optics",
+    "module": "optics.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "threshold": {"type": "number", "default": 0.65, "min": 0, "max": 1},
+      "knee": {"type": "number", "default": 0.2, "min_exclusive": 0, "max": 1},
+      "sigma": {"type": "number", "default": 8, "min": 0, "max": 32, "units": "native-layer pixels"},
+      "amount": {"type": "number", "default": 0.45, "min": 0, "max": 4},
+      "tint": {"type": "sRGB-color", "default": "#ff6030", "nonzero_luminance": true},
+      "source_chroma": {"type": "number", "default": 0.25, "min": 0, "max": 1},
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB; straight input; premultiplied emission RGB/coverage filtering",
+    "alpha_behavior": "preserve",
+    "edge_behavior": "transparent-black outside samples; Gaussian support ceil(3*sigma); no boundary renormalization",
+    "determinism": "none",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.00002, "png_code_max": 1},
+    "limits": "same-shape finite float32 RGBA; sigma <= 32; amount <= 4; O(HW*sigma), two Gaussian scale accumulators",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  },
+  {
+    "schema_version": 1,
+    "id": "flagship.optics.bloom",
+    "algorithm_version": 1,
+    "family": "optics",
+    "module": "optics.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "threshold": {"type": "number", "default": 0.55, "min": 0, "max": 1},
+      "knee": {"type": "number", "default": 0.25, "min_exclusive": 0, "max": 1},
+      "sigma": {"type": "number", "default": 6, "min": 0, "max": 32, "units": "native-layer pixels"},
+      "amount": {"type": "number", "default": 0.35, "min": 0, "max": 4},
+      "source_chroma": {"type": "number", "default": 0.75, "min": 0, "max": 1},
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB; straight input; premultiplied emission RGB/coverage filtering",
+    "alpha_behavior": "preserve",
+    "edge_behavior": "transparent-black outside samples; Gaussian support ceil(3*sigma); no boundary renormalization",
+    "determinism": "none",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.00002, "png_code_max": 1},
+    "limits": "same-shape finite float32 RGBA; sigma <= 32; amount <= 4; O(HW*sigma), two Gaussian scale accumulators",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  }
+]
