@@ -436,8 +436,23 @@ class RegistryNumericValidationTest(unittest.TestCase):
                     valid.validate(op)
             with self.assertRaises(ValueError):
                 valid.record(['flagship.optics.halation'])
+        # The isolated valid fixture above remains optics-only and retains all
+        # targeted negative checks. Global discovery instead follows whichever
+        # complete flagship family modules are currently installed.
         current = registry.records()
-        self.assertEqual(set(current), set(OPERATION_IDS))
+        required_current = set(OPERATION_IDS) | {
+            'flagship.color.grade', 'flagship.color.selective',
+        }
+        self.assertLessEqual(required_current, set(current))
+        installed_modules = {
+            module for module in set(registry.OPERATION_MODULES.values())
+            if (SCRIPTS / 'flagship' / module).is_file()
+        }
+        expected_current = {
+            name for name, module in registry.OPERATION_MODULES.items()
+            if module in installed_modules
+        }
+        self.assertEqual(set(current), expected_current)
         self.assertEqual(current, registry.Registry().records())
 
 
