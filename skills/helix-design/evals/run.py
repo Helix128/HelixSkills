@@ -47,6 +47,7 @@ ID_FIELDS = {
     "trace_audit": "audit_id",
 }
 AXES = ("base", "type", "color_logic", "layout", "material", "first_viewport")
+EXPECTED_RIVAL_IDS = ("frontend-design", "impeccable", "taste-skill")
 TRIGGER_ORDER = (
     "craft_mean_diff",
     "tells_diff",
@@ -157,6 +158,10 @@ def helper_producer() -> dict[str, Any]:
 
 
 def _json_equal(left: Any, right: Any) -> bool:
+    # JSON Schema numeric equality is mathematical, while booleans remain distinct.
+    numeric = (int, float)
+    if isinstance(left, numeric) and not isinstance(left, bool) and isinstance(right, numeric) and not isinstance(right, bool):
+        return math.isfinite(left) and math.isfinite(right) and left == right
     return canonical_json_bytes(left) == canonical_json_bytes(right)
 
 
@@ -331,9 +336,10 @@ def calculate_expected_counts(briefs: Sequence[str], runs_per_brief: int,
 
 
 def compute_expected_counts(manifest: Mapping[str, Any]) -> dict[str, Any]:
-    counts = manifest.get("expected_counts", manifest)
+    """Derive R only from the included rival IDs, never from a mutable count cache."""
+    counts = manifest["expected_counts"]
     return calculate_expected_counts(counts["briefs"], counts["runs_per_brief"],
-                                     counts["included_rivals"])
+                                     len(manifest["included_rivals"]))
 
 
 def validate_manifest(manifest: Mapping[str, Any],
@@ -364,7 +370,15 @@ def validate_manifest(manifest: Mapping[str, Any],
             errors.append(f"{item['participant_id']}: included package_sha256 is required")
         if item["role"] == "rival" and not (item.get("version") or item.get("source_revision")):
             errors.append(f"{item['participant_id']}: rival version or source_revision is required")
-    excluded_ids = {item["participant_id"] for item in manifest["excluded_participants"]}
+    exclusion_reports = manifest["excluded_participants"]
+    excluded_ids = {item["participant_id"] for item in exclusion_reports}
+    if len(excluded_ids) != len(exclusion_reports):
+        errors.append("excluded_participants contains duplicate participant reports")
+    for rival_id in EXPECTED_RIVAL_IDS:
+        if rival_id not in manifest["included_rivals"] and rival_id not in excluded_ids:
+            errors.append(f"{rival_id}: expected rival requires explicit inclusion or an exclusion report")
+        if rival_id in manifest["included_rivals"] and rival_id in excluded_ids:
+            errors.append(f"{rival_id}: cannot be both included and excluded")
     for item in participants:
         if item["availability"] != "included" and item["participant_id"] not in excluded_ids:
             errors.append(f"{item['participant_id']}: excluded participant requires an absence report")
@@ -387,6 +401,36 @@ def validate_manifest(manifest: Mapping[str, Any],
     if manifest["frozen"] is not True or not manifest.get("frozen_at"):
         errors.append("phase manifest must be frozen with frozen_at before generation")
     return errors
+
+
+def extract_brief_sections(text: str) -> dict[str, str]:
+    """Extract each complete brief section verbatim from the frozen briefs document."""
+    matches = list(re.finditer(r"^## (B(?:10|[1-9]))\.\s.*$", text, re.MULTILINE))
+    briefs: dict[str, str] = {}
+    for index, match in enumerate(matches):
+        brief_id = match.group(1)
+        if brief_id in briefs:
+            raise EvaluationError("generation_input_leakage", f"Duplicate frozen brief section: {brief_id}")
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        section = text[match.start():end].strip()
+        if not section:
+            raise EvaluationError("generation_input_leakage", f"Empty frozen brief section: {brief_id}")
+        briefs[brief_id] = section
+    return briefs
+
+
+def frozen_brief_texts(manifest: Mapping[str, Any], repo_root: Path = REPO_ROOT) -> dict[str, str]:
+    artifact = manifest["briefs"]
+    path = Path(artifact["path"])
+    if not path.is_absolute():
+        path = repo_root / path
+    if not path.is_file() or sha256_file(path) != artifact["sha256"]:
+        raise EvaluationError("generation_input_leakage", f"Frozen briefs file is missing or hash-mismatched: {path}")
+    briefs = extract_brief_sections(path.read_text(encoding="utf-8"))
+    missing = set(manifest["expected_counts"]["briefs"]) - set(briefs)
+    if missing:
+        raise EvaluationError("generation_input_leakage", f"Frozen briefs file lacks required sections: {sorted(missing)}")
+    return briefs
 
 
 def verify_frozen_input_hashes(manifest: Mapping[str, Any], repo_root: Path = REPO_ROOT) -> list[str]:
@@ -786,8 +830,8 @@ def capture_phase(phase_dir: str | os.PathLike[str], *, timeout_ms: int = 10_000
     root = Path(phase_dir).resolve()
     manifest = _phase_manifest(root)
     state = _state(root)
-    if state["evidence_freeze"]["frozen"] or state["key_seal"]["unblinded_at"]:
-        raise EvaluationError("freeze_hash_mismatch", "Cannot capture or alter evidence after freeze/unblinding")
+    if state["key_seal"]["sealed"] or state["evidence_freeze"]["frozen"] or state["key_seal"]["unblinded_at"]:
+        raise EvaluationError("invalid_scoring_state", "Cannot capture or rewrite evidence after sealing/freeze/unblinding")
     generations = _load_record_sets(root)["generation"]
     runtime = probe_browser_runtime()
     records = []
@@ -929,9 +973,63 @@ def _require_valid_base(j1: Mapping[str, Any], j2: Mapping[str, Any]) -> None:
         raise EvaluationError("missing_metric_judgment", "J1 and J2 labels differ")
 
 
+def fidelity_errors(record: Mapping[str, Any], brief_id: str | None = None) -> list[str]:
+    """Cross-check item evidence, counts and percent; a pin drift normalizes to 0."""
+    try:
+        if "fidelity" in record:
+            fidelity = record["fidelity"]
+        elif "scores" in record:
+            fidelity = record["scores"]["fidelity"]
+        else:
+            fidelity = record["metric"]["scores"]["fidelity"]
+        brief_id = brief_id or record.get("brief_id")
+        errors: list[str] = []
+        for plural, met_name, total_name in (("constraints", "constraints_met", "constraints_total"),
+                                             ("must_show", "must_show_met", "must_show_total")):
+            items = fidelity[plural]
+            ids = [item["id"] for item in items]
+            if len(ids) != len(set(ids)):
+                errors.append(f"{plural}: duplicate requirement IDs")
+            met = sum(item["met"] is True for item in items)
+            if fidelity[met_name] != met:
+                errors.append(f"{met_name}={fidelity[met_name]}, but item evidence has {met}")
+            if fidelity[total_name] != len(items):
+                errors.append(f"{total_name}={fidelity[total_name]}, but item evidence has {len(items)}")
+        total = fidelity["constraints_total"] + fidelity["must_show_total"]
+        met = fidelity["constraints_met"] + fidelity["must_show_met"]
+        if total <= 0:
+            errors.append("fidelity requires at least one constraint/must-show item")
+            return errors
+        expected = 100.0 * met / total
+        drift = fidelity["pin_drift"]
+        pinned = brief_id in {"B9", "B10"}
+        if pinned and drift:
+            expected = 0.0
+        elif not pinned and drift:
+            errors.append("pin_drift is applicable only to B9/B10")
+        if not math.isclose(float(fidelity["percent"]), expected, rel_tol=0.0, abs_tol=1e-9):
+            errors.append(f"fidelity.percent={fidelity['percent']} is inconsistent with item/count/pin evidence; expected {expected:g}")
+        if fidelity["percent"] == 100 and (met != total or drift):
+            errors.append("100% requires every item met and no pin drift")
+        return errors
+    except (KeyError, TypeError, ValueError) as exc:
+        return [f"Malformed fidelity evidence: {exc}"]
+
+
+def _semantic_judgment_errors(record: Mapping[str, Any]) -> list[str]:
+    if record.get("judgment_type") != "metric":
+        return []
+    return fidelity_errors(record)
+
+
 def aggregate_metric_judgments(j1: Mapping[str, Any], j2: Mapping[str, Any],
                                adj: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """Apply scalar means or the fully authoritative ADJ, never a majority vote."""
+    for record in (j1, j2) + ((adj,) if adj is not None else ()):
+        errors = _semantic_judgment_errors(record)
+        if errors:
+            raise EvaluationError("invalid_judgment",
+                                  f"Fidelity evidence is inconsistent for {record.get('judgment_id', 'metric')}: {errors}")
     _require_valid_base(j1, j2)
     triggers = disagreement_triggers(j1, j2)
     if triggers:
@@ -1053,6 +1151,42 @@ def compare_pair_orders(helix_label: str, rival_label: str,
     return resolve_pair_verdict(pair_records, helix_label, rival_label)["verdict"]
 
 
+def parse_hue_degrees(value: Any) -> float | None:
+    """Parse an explicit hue without guessing hue meaning from arbitrary color labels."""
+    if isinstance(value, bool) or value is None:
+        return None
+    text = str(value).strip().lower()
+    direct = re.fullmatch(r"(?:hue\s*[:=]?\s*)?(-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+))\s*(?:deg|°)?", text)
+    if direct:
+        return float(direct.group(1)) % 360
+    hsl = re.match(r"hsla?\(\s*(-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+))(?:deg)?(?:\s|,)", text)
+    if hsl:
+        return float(hsl.group(1)) % 360
+    oklch = re.match(r"oklch\(\s*([^)]+)\)", text)
+    if oklch:
+        components = re.split(r"[\s,/]+", oklch.group(1).strip())
+        if len(components) >= 3:
+            try:
+                return float(components[2].removesuffix("deg")) % 360
+            except ValueError:
+                return None
+    return None
+
+
+def circular_hue_distance(left: float, right: float) -> float:
+    return abs((left - right + 180.0) % 360.0 - 180.0)
+
+
+def diversity_axis_matches(axis: str, left: Any, right: Any) -> bool:
+    if axis == "color_logic":
+        left_hue, right_hue = parse_hue_degrees(left), parse_hue_degrees(right)
+        if left_hue is not None and right_hue is not None:
+            return circular_hue_distance(left_hue, right_hue) <= 30.0
+        if (left_hue is None) != (right_hue is None):
+            return False
+    return left == right
+
+
 def diversity_metrics(observations: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     """Compute cross-brief HITs and mean matches, excluding brief-forced axes."""
     pair_matches: dict[tuple[int, int], int] = {}
@@ -1064,7 +1198,7 @@ def diversity_metrics(observations: Sequence[Mapping[str, Any]]) -> dict[str, An
             continue
         a, b = _scores(left)["diversity_axes"], _scores(right)["diversity_axes"]
         forced = set(a["brief_forced_axes"]) | set(b["brief_forced_axes"])
-        matches = sum(axis not in forced and a[axis] == b[axis] for axis in AXES)
+        matches = sum(axis not in forced and diversity_axis_matches(axis, a[axis], b[axis]) for axis in AXES)
         pair_matches[i, j] = matches
         if matches >= 3:
             graph[i].add(j)
@@ -1126,7 +1260,8 @@ def score_rival(candidate: Mapping[str, Any], rival: Mapping[str, Any],
     for brief_id in ("B9", "B10"):
         runs = list(pinned_runs.get(brief_id, []))
         observed = [_pinned_percent_and_drift(run) for run in runs]
-        pinned_failure = pinned_failure or any(drift for _, drift in observed)
+        fidelity_invalid = any(fidelity_errors(run, brief_id) for run in runs)
+        pinned_failure = pinned_failure or fidelity_invalid or any(drift for _, drift in observed)
         pinned_ok = pinned_ok and len([percent for percent, drift in observed if percent == 100 and not drift]) >= 2
     conditions = {
         "tells": (candidate["mean_tells"] <= rival["mean_tells"] - 1.5
@@ -1297,8 +1432,7 @@ def verify_dependency_check(tasks_path: str | os.PathLike[str],
 
 def _expected_generation_keys(manifest: Mapping[str, Any]) -> set[tuple[str, str, int]]:
     counts = manifest["expected_counts"]
-    participants = [item["participant_id"] for item in manifest["participants"]
-                    if item["availability"] == "included"]
+    participants = ["helix-design", *manifest["included_rivals"]]
     return {(participant, brief, run) for participant in participants for brief in counts["briefs"]
             for run in range(1, counts["runs_per_brief"] + 1)}
 
@@ -1337,6 +1471,8 @@ def seal_labels_and_pairs(phase_dir: str | os.PathLike[str], label_seed: str,
     records = _load_record_sets(root)
     if records["judgment"]:
         raise EvaluationError("invalid_scoring_state", "Cannot seal after judgment records exist")
+    if records["trace_audit"]:
+        raise EvaluationError("invalid_scoring_state", "Audits are forbidden before sealed evidence is unblinded")
     generation_records = [record for _, record in records["generation"]]
     for path, record in records["generation"] + records["capture"]:
         kind = record["kind"]
@@ -1397,7 +1533,8 @@ def seal_labels_and_pairs(phase_dir: str | os.PathLike[str], label_seed: str,
     if len(pairs) != expected_pairs:
         raise EvaluationError("missing_generation", f"Expected {expected_pairs} sealed pairs, got {len(pairs)}")
     blind_manifest = {"schema_version": "1.0", "phase": manifest["phase"], "phase_id": manifest["phase_id"],
-                      "labels": public_labels, "pairs": public_pairs, "orders": ["AB", "BA"]}
+                      "labels": public_labels, "pairs": public_pairs, "orders": ["AB", "BA"],
+                      "packets": {}, "pair_packets": {}}
     write_json(root / "blind_manifest.json", blind_manifest)
     blind_root = root / "blind_packets"
     for generation in generation_records:
@@ -1422,6 +1559,28 @@ def seal_labels_and_pairs(phase_dir: str | os.PathLike[str], label_seed: str,
         write_json(packet_dir / "packet.json", {"brief_id": generation["brief_id"], "label": label,
                                                 "brief_text": generation["brief_text"], "images": image_entries,
                                                 "neutral_report": "neutral-report.json"})
+        blind_manifest["packets"][label] = {"packet_sha256": directory_sha256(packet_dir),
+                                            "brief_id": generation["brief_id"],
+                                            "brief_text_sha256": generation["brief_text_sha256"]}
+    generation_by_id = {generation["generation_id"]: generation for generation in generation_records}
+    for pair in pairs:
+        brief_text = generation_by_id[pair["helix_generation_id"]]["brief_text"]
+        for order in ("AB", "BA"):
+            first_is_helix = order == "AB"
+            first_label = pair["helix_label"] if first_is_helix else pair["rival_label"]
+            second_label = pair["rival_label"] if first_is_helix else pair["helix_label"]
+            def side(label: str) -> dict[str, str]:
+                return {"label": label,
+                        "packet_path": (blind_root / pair["brief_id"] / label).relative_to(root).as_posix(),
+                        "packet_sha256": blind_manifest["packets"][label]["packet_sha256"]}
+            pair_packet_dir = blind_root / "pairs" / pair["pair_id"]
+            pair_packet_path = pair_packet_dir / f"{order}.json"
+            write_json(pair_packet_path, {"brief_id": pair["brief_id"], "brief_text": brief_text,
+                                          "brief_text_sha256": sha256_bytes(brief_text.encode("utf-8")),
+                                          "pair_id": pair["pair_id"], "order": order,
+                                          "first": side(first_label), "second": side(second_label)})
+            blind_manifest["pair_packets"][f"{pair['pair_id']}/{order}"] = sha256_file(pair_packet_path)
+    write_json(root / "blind_manifest.json", blind_manifest)
     key = {"schema_version": "1.0", "kind": "sealed_evaluation_key", "phase_id": manifest["phase_id"],
            "label_seed": str(label_seed), "labels": labels, "pairs": pairs, "orders": ["AB", "BA"],
            "blind_manifest_sha256": sha256_file(root / "blind_manifest.json")}
@@ -1440,6 +1599,8 @@ def _strict_schema_records(records: Mapping[str, Sequence[tuple[Path, dict[str, 
     for kind, items in records.items():
         for path, record in items:
             errors = validate_record(record, kind=kind)
+            if kind == "judgment":
+                errors.extend(_semantic_judgment_errors(record))
             if errors:
                 code = {"generation": "generation_failed", "capture": "capture_failed",
                         "judgment": "invalid_judgment", "transfer_trace": "invalid_reference_trace"}.get(kind,
@@ -1464,7 +1625,9 @@ def _group_metrics(judgments: Sequence[Mapping[str, Any]]) -> dict[str, dict[str
 
 
 def _validate_metric_multiplicity(judgments: Sequence[Mapping[str, Any]], labels: Iterable[str],
-                                  manifest: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+                                  manifest: Mapping[str, Any], *,
+                                  expected_packets: Mapping[str, str] | None = None,
+                                  generation_threads: Iterable[str] = ()) -> dict[str, dict[str, Any]]:
     grouped = _group_metrics(judgments)
     expected_labels = set(labels)
     if set(grouped) != expected_labels:
@@ -1472,6 +1635,7 @@ def _validate_metric_multiplicity(judgments: Sequence[Mapping[str, Any]], labels
     aggregates: dict[str, dict[str, Any]] = {}
     judge_model = manifest["models"]["judge"]
     seen_threads: set[str] = set()
+    generator_threads = set(generation_threads)
     for record in judgments:
         if (record["judge_model"], record["judge_effort"], record["judge_context_window"]) != (
                 judge_model["model"], judge_model["effort"], judge_model["context_window"]):
@@ -1480,6 +1644,13 @@ def _validate_metric_multiplicity(judgments: Sequence[Mapping[str, Any]], labels
             raise EvaluationError("invalid_judgment", f"Judgment uses a non-frozen rubric: {record['judgment_id']}")
         if record["producer"]["thread_id"] != record["judge_thread_id"]:
             raise EvaluationError("generation_context_not_fresh", f"Judge producer/thread mismatch: {record['judgment_id']}")
+        if record["judge_thread_id"] in generator_threads:
+            raise EvaluationError("generation_context_not_fresh", f"Generator thread reused as judge: {record['judge_thread_id']}")
+        if record["judgment_type"] == "metric" and expected_packets is not None:
+            expected_hash = expected_packets.get(record["metric"]["label"])
+            if expected_hash is None or record["packet_sha256"] != expected_hash:
+                raise EvaluationError("invalid_judgment",
+                                      f"Metric packet hash is not the canonical blind packet: {record['judgment_id']}")
         if record["judge_thread_id"] in seen_threads:
             raise EvaluationError("generation_context_not_fresh", f"Judge thread reused: {record['judge_thread_id']}")
         seen_threads.add(record["judge_thread_id"])
@@ -1500,11 +1671,18 @@ def _validate_metric_multiplicity(judgments: Sequence[Mapping[str, Any]], labels
 
 
 def _validate_pairwise_multiplicity(judgments: Sequence[Mapping[str, Any]],
-                                    pairs: Sequence[Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
+                                    pairs: Sequence[Mapping[str, Any]], *,
+                                    pair_packet_hashes: Mapping[str, str] | None = None) -> dict[str, dict[str, Any]]:
     grouped: dict[str, list[Mapping[str, Any]]] = {}
     for record in judgments:
         if record.get("judgment_type") == "pairwise":
-            grouped.setdefault(record["pairwise"]["pair_id"], []).append(record)
+            pair = record["pairwise"]
+            if pair_packet_hashes is not None:
+                expected_hash = pair_packet_hashes.get(f"{pair['pair_id']}/{pair['order']}")
+                if expected_hash is None or record["packet_sha256"] != expected_hash:
+                    raise EvaluationError("invalid_judgment",
+                                          f"Pair packet hash is not canonical for this order: {record['judgment_id']}")
+            grouped.setdefault(pair["pair_id"], []).append(record)
     expected = {pair["pair_id"]: pair for pair in pairs}
     if set(grouped) != set(expected):
         raise EvaluationError("missing_pairwise_judgment", "Pairwise judgment IDs do not exactly match sealed pairs")
@@ -1530,6 +1708,8 @@ def freeze_evidence(phase_dir: str | os.PathLike[str]) -> dict[str, Any]:
     if state["evidence_freeze"]["frozen"] or state["key_seal"]["unblinded_at"]:
         raise EvaluationError("freeze_hash_mismatch", "Evidence is already frozen or unblinded")
     records = _load_record_sets(root)
+    if records["trace_audit"]:
+        raise EvaluationError("invalid_scoring_state", "No audit may exist before evidence freeze and unblinding")
     _strict_schema_records(records, manifest)
     generations = [record for _, record in records["generation"]]
     actual_keys = {(g["participant_id"], g["brief_id"], g["run_index"]) for g in generations}
@@ -1565,8 +1745,11 @@ def freeze_evidence(phase_dir: str | os.PathLike[str]) -> dict[str, Any]:
     if len(labels) != len(generations) or len(set(labels)) != len(labels):
         raise EvaluationError("invalid_scoring_state", "Blind labels do not match generation counts")
     judgments = [record for _, record in records["judgment"]]
-    _validate_metric_multiplicity(judgments, labels, manifest)
-    _validate_pairwise_multiplicity(judgments, blind["pairs"])
+    _validate_metric_multiplicity(
+        judgments, labels, manifest,
+        expected_packets={label: packet["packet_sha256"] for label, packet in blind["packets"].items()},
+        generation_threads=[generation["context"]["thread_id"] for generation in generations])
+    _validate_pairwise_multiplicity(judgments, blind["pairs"], pair_packet_hashes=blind["pair_packets"])
     index_entries = []
     kind_order = {kind: index for index, kind in enumerate(("generation", "capture", "transfer_trace", "judgment"))}
     ordered = sorted(((kind, path, record) for kind, items in records.items() if kind != "trace_audit"
@@ -1657,6 +1840,8 @@ def unblind(phase_dir: str | os.PathLike[str], key_path: str | os.PathLike[str])
     if key.get("blind_manifest_sha256") != sha256_file(root / "blind_manifest.json"):
         raise EvaluationError("key_hash_mismatch", "Blind manifest changed after key sealing")
     records = _load_record_sets(root)
+    if records["trace_audit"]:
+        raise EvaluationError("invalid_scoring_state", "Pre-existing audit records invalidate the unblinding sequence")
     expected_ids = {record["generation_id"] for _, record in records["generation"]}
     if set(key.get("labels", {})) != expected_ids:
         raise EvaluationError("key_hash_mismatch", "Key labels do not match frozen generation IDs")
@@ -1665,10 +1850,18 @@ def unblind(phase_dir: str | os.PathLike[str], key_path: str | os.PathLike[str])
                       * _phase_manifest(root)["expected_counts"]["runs_per_brief"])
     if len(key.get("pairs", [])) != expected_pairs:
         raise EvaluationError("key_hash_mismatch", "Key pair count does not match the frozen manifest")
+    blind_manifest = read_json(root / "blind_manifest.json")
     published = {"schema_version": "1.0", "kind": "unblinded_mapping", "phase_id": state["phase_id"],
                  "published_at": utc_now(), "key_sha256": state["key_seal"]["key_sha256"],
-                 "labels": key["labels"], "pairs": key["pairs"]}
+                 "blind_manifest_sha256": key["blind_manifest_sha256"],
+                 "labels": key["labels"], "pairs": key["pairs"],
+                 "packets": blind_manifest["packets"], "pair_packets": blind_manifest["pair_packets"]}
     write_json(root / "unblinded.json", published)
+    receipt = {"schema_version": "1.0", "kind": "unblinding_receipt", "phase_id": state["phase_id"],
+               "key_path": str(key_file.resolve()), "key_sha256": state["key_seal"]["key_sha256"],
+               "blind_manifest_sha256": key["blind_manifest_sha256"],
+               "unblinded_sha256": sha256_file(root / "unblinded.json")}
+    write_json(root / "unblinding-receipt.json", receipt)
     state["key_seal"]["unblinded_at"] = published["published_at"]
     write_json(root / "phase_state.json", state)
     _update_operational_status(root, status="unblinded", steps={"unblinding": "complete"})
@@ -1688,7 +1881,69 @@ def record_trace_audit(audit: Mapping[str, Any], freeze_index: Mapping[str, Any]
         raise EvaluationError("missing_reference_trace", f"Trace is absent from freeze index: {audit['trace_id']}")
     if audit["trace_sha256"] != matching[0]["sha256"]:
         raise EvaluationError("freeze_hash_mismatch", f"Audit trace hash differs from frozen trace: {audit['trace_id']}")
+    if phase_dir is not None:
+        root = Path(phase_dir).resolve()
+        trace = read_json(root / matching[0]["path"])
+        if (audit["generation_id"] != trace["generation_id"] or audit["brief_id"] != trace["brief_id"]
+                or audit["trace_id"] != trace["trace_id"]):
+            raise EvaluationError("reference_trace_audit_failed", "Audit trace/generation/brief identity is inconsistent")
+        marker = root / "unblinded.json"
+        audit_path = root / "audits" / f"{audit['audit_id']}.json"
+        if marker.is_file() and audit_path.is_file() and audit_path.stat().st_mtime_ns < marker.stat().st_mtime_ns:
+            raise EvaluationError("invalid_scoring_state", "Audit file predates the real unblinding marker")
     return True
+
+
+def verify_unblinding_mapping(phase_dir: str | os.PathLike[str], state: Mapping[str, Any],
+                              mapping: Mapping[str, Any]) -> list[str]:
+    """Verify current mapping/blind packets against the external sealed key and receipt."""
+    root = Path(phase_dir).resolve()
+    receipt_path = root / "unblinding-receipt.json"
+    if not receipt_path.is_file():
+        return ["unblinding receipt is missing"]
+    try:
+        receipt = read_json(receipt_path)
+        if (receipt.get("kind") != "unblinding_receipt" or receipt.get("phase_id") != state["phase_id"]
+                or receipt.get("key_sha256") != state["key_seal"]["key_sha256"]
+                or receipt.get("unblinded_sha256") != sha256_file(root / "unblinded.json")
+                or receipt.get("blind_manifest_sha256") != sha256_file(root / "blind_manifest.json")):
+            return ["unblinding receipt, mapping or blind-manifest hash differs"]
+        key_path = Path(receipt["key_path"])
+        if key_path.resolve().is_relative_to(root) or not key_path.is_file() or sha256_file(key_path) != state["key_seal"]["key_sha256"]:
+            return ["external sealed key path/hash does not verify"]
+        key = read_json(key_path)
+        if key.get("blind_manifest_sha256") != receipt["blind_manifest_sha256"]:
+            return ["sealed key does not match current blind-manifest receipt"]
+        if mapping.get("labels") != key.get("labels") or mapping.get("pairs") != key.get("pairs"):
+            return ["published participant mapping differs from the sealed key"]
+        blind = read_json(root / "blind_manifest.json")
+        if mapping.get("packets") != blind.get("packets") or mapping.get("pair_packets") != blind.get("pair_packets"):
+            return ["published canonical packet hashes differ from blind manifest"]
+        generations = [record for _, record in _load_record_sets(root)["generation"]]
+        expected_labels: dict[str, list[str]] = {}
+        for generation in generations:
+            expected_labels.setdefault(generation["brief_id"], []).append(key["labels"][generation["generation_id"]])
+        for labels in expected_labels.values():
+            labels.sort()
+        actual_labels = {brief: sorted(labels) for brief, labels in blind["labels"].items()}
+        if actual_labels != expected_labels:
+            return ["blind labels differ from sealed generation/brief mapping"]
+        expected_public_pairs = [{field: pair[field] for field in ("pair_id", "brief_id", "helix_label", "rival_label")}
+                                 for pair in key["pairs"]]
+        if blind["pairs"] != expected_public_pairs:
+            return ["blind pairs differ from the sealed pair mapping"]
+        for label, packet in blind["packets"].items():
+            packet_dir = root / "blind_packets" / packet["brief_id"] / label
+            if not packet_dir.is_dir() or directory_sha256(packet_dir) != packet["packet_sha256"]:
+                return [f"canonical metric packet hash drifted for {label}"]
+        for key_name, expected_hash in blind["pair_packets"].items():
+            pair_id, order = key_name.rsplit("/", 1)
+            path = root / "blind_packets" / "pairs" / pair_id / f"{order}.json"
+            if not path.is_file() or sha256_file(path) != expected_hash:
+                return [f"canonical pair packet hash drifted for {key_name}"]
+    except (OSError, KeyError, ValueError, json.JSONDecodeError) as exc:
+        return [f"Cannot verify unblinding receipt/packets: {exc}"]
+    return []
 
 
 def _add_blocker(blockers: list[dict[str, Any]], code: str, message: str, scope: str,
@@ -1710,6 +1965,8 @@ def _valid_phase_records(records: Mapping[str, Sequence[tuple[Path, dict[str, An
         seen: set[str] = set()
         for path, record in items:
             errors = validate_record(record, kind=kind)
+            if kind == "judgment":
+                errors.extend(_semantic_judgment_errors(record))
             if record.get("phase") != manifest["phase"] or record.get("phase_id") != manifest["phase_id"]:
                 errors.append("record phase/phase_id differs from frozen manifest")
             identity = record.get(ID_FIELDS[kind], str(path))
@@ -1734,6 +1991,11 @@ def _verify_generation_semantics(generations: Sequence[Mapping[str, Any]], manif
                      f"Generation outside frozen count or designation: {key}", str(key))
     for key in sorted(expected - set(actual)):
         _add_blocker(blockers, "missing_generation", f"Required generation tuple is missing: {key}", str(key))
+    try:
+        frozen_briefs = frozen_brief_texts(manifest)
+    except EvaluationError as exc:
+        _add_blocker(blockers, exc.code, exc.message, "briefs")
+        frozen_briefs = {}
     participants = {item["participant_id"]: item for item in manifest["participants"]}
     model = manifest["models"]["generation"]
     threads: set[str] = set()
@@ -1749,8 +2011,12 @@ def _verify_generation_semantics(generations: Sequence[Mapping[str, Any]], manif
         if ((execution["model"], execution["effort"], execution["context_window"])
                 != (model["model"], model["effort"], model["context_window"])):
             _add_blocker(blockers, "generation_model_mismatch", "Observed model/effort/context differs from frozen manifest", generation_id)
-        if sha256_bytes(generation["brief_text"].encode("utf-8")) != generation["brief_text_sha256"]:
-            _add_blocker(blockers, "generation_input_leakage", "Brief text hash does not match content", generation_id)
+        frozen_text = frozen_briefs.get(generation["brief_id"])
+        if (sha256_bytes(generation["brief_text"].encode("utf-8")) != generation["brief_text_sha256"]
+                or frozen_text is None or generation["brief_text"] != frozen_text
+                or generation["brief_text_sha256"] != sha256_bytes(frozen_text.encode("utf-8"))):
+            _add_blocker(blockers, "generation_input_leakage",
+                         "Brief text/hash is not the verbatim section in the hash-verified frozen briefs file", generation_id)
         answers = manifest.get("clarification_answers", {}).get(generation["brief_id"], [])
         if (execution["clarification_answers"] != answers
                 or execution["clarification_answers_sha256"] != sha256_json(answers)):
@@ -1758,7 +2024,8 @@ def _verify_generation_semantics(generations: Sequence[Mapping[str, Any]], manif
         participant = participants.get(generation["participant_id"], {})
         skill = generation["skill"]
         if (not participant or skill["name"] != participant.get("skill_name")
-                or skill["package_sha256"] != participant.get("package_sha256")):
+                or any(skill[field] != participant.get(field) for field in
+                       ("source", "version", "source_revision", "package_sha256", "evals_excluded"))):
             _add_blocker(blockers, "skill_package_leakage", "Skill package is not the frozen participant package", generation_id)
         required_trace = generation["participant_id"] == "helix-design"
         if generation["reference_trace"]["required"] != required_trace:
@@ -1839,16 +2106,69 @@ def _verify_trace_semantics(traces: Sequence[Mapping[str, Any]], generations: Se
         _add_blocker(blockers, "missing_reference_trace", "HelixDesign generation lacks a valid frozen trace", generation_id)
 
 
-def _probe_file_valid(artifact: Mapping[str, Any] | None, phase_dir: Path) -> bool:
+def probe_run_binding(manifest: Mapping[str, Any], generation: Mapping[str, Any]) -> dict[str, Any]:
+    return {"phase_id": manifest["phase_id"], "generation_id": generation["generation_id"],
+            "participant_id": generation["participant_id"], "brief_id": generation["brief_id"],
+            "run_index": generation["run_index"], "generation_thread_id": generation["context"]["thread_id"],
+            "prompt_sha256": generation["context"]["prompt_sha256"],
+            "package_sha256": generation["skill"]["package_sha256"],
+            "output_sha256": generation["output"]["sha256"] if generation.get("output") else None,
+            "network_mode": "disabled"}
+
+
+def structured_probe(artifact: Mapping[str, Any] | None, expected_kind: str,
+                     manifest: Mapping[str, Any], generation: Mapping[str, Any],
+                     phase_dir: Path) -> tuple[dict[str, Any] | None, Path | None, list[str]]:
+    """Load and bind real probe claims; a generic name/hash is never sufficient."""
     if not artifact:
-        return False
-    candidates = []
-    path = Path(artifact["path"])
-    if path.is_absolute():
-        candidates.append(path)
+        return None, None, ["missing probe artifact"]
+    raw_path = Path(artifact["path"])
+    candidates = [raw_path] if raw_path.is_absolute() else [phase_dir / raw_path, Path.cwd() / raw_path, REPO_ROOT / raw_path]
+    path = next((candidate.resolve() for candidate in candidates if candidate.is_file()), None)
+    if path is None or sha256_file(path) != artifact["sha256"]:
+        return None, path, ["probe path/hash does not verify"]
+    if artifact.get("bytes") is not None and artifact["bytes"] != path.stat().st_size:
+        return None, path, ["probe byte count does not match artifact descriptor"]
+    if path.stat().st_size > 1024 * 1024:
+        return None, path, ["probe exceeds the 1 MiB structured-evidence limit"]
+    try:
+        record = read_json(path)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        return None, path, [f"probe is not valid JSON: {exc}"]
+    errors: list[str] = []
+    if not isinstance(record, dict):
+        return None, path, ["probe root must be an object"]
+    if record.get("schema_version") != "1.0" or record.get("kind") != expected_kind:
+        errors.append(f"probe kind/version must be 1.0/{expected_kind}")
+    binding = record.get("run")
+    expected_binding = probe_run_binding(manifest, generation)
+    if binding != expected_binding:
+        errors.append("probe run binding differs from phase/generation/thread/prompt/package/output/network")
+    if record.get("run_sha256") != sha256_json(expected_binding):
+        errors.append("probe run_sha256 does not bind the canonical run identity")
+    environment = record.get("environment")
+    mechanism = generation["execution"]["network"]["mechanism"] or ""
+    if (not isinstance(environment, dict) or not environment.get("environment_id")
+            or environment.get("mechanism") != mechanism or not environment.get("mechanism_version") ):
+        errors.append("probe environment ID/mechanism/version is missing or inconsistent")
+    if record.get("environment_sha256") != sha256_json(environment):
+        errors.append("probe environment_sha256 is invalid")
+    results = record.get("results")
+    if not isinstance(results, dict):
+        errors.append("probe results must be a structured object")
+        results = {}
+    if expected_kind == "offline_egress_probe":
+        required = {"outbound_model_tool_egress": "denied", "web_search": "denied", "web_fetch": "denied"}
     else:
-        candidates.extend((phase_dir / path, Path.cwd() / path, REPO_ROOT / path))
-    return any(candidate.is_file() and sha256_file(candidate) == artifact["sha256"] for candidate in candidates)
+        required = {"thread_spawn_result": "available", "tool_transport": "available"}
+    for name, outcome in required.items():
+        result = results.get(name)
+        if (not isinstance(result, dict) or result.get("attempted") is not True
+                or result.get("outcome") != outcome or not result.get("evidence")):
+            errors.append(f"{name} requires attempted=true, outcome={outcome}, and nonempty evidence")
+    if not record.get("observed_at") or not record.get("probe_id"):
+        errors.append("probe_id/observed_at are required")
+    return record, path, errors
 
 
 def _verify_offline(generations: Sequence[Mapping[str, Any]], traces: Sequence[Mapping[str, Any]],
@@ -1880,9 +2200,18 @@ def _verify_offline(generations: Sequence[Mapping[str, Any]], traces: Sequence[M
                 _add_blocker(blockers, "offline_run_failed", "Designated generation is not marked bundled-only", generation_id)
             mechanism = network["mechanism"] or ""
             enforcement_ok = bool(mechanism.strip()) and not re.search(r"prompt|instruction|simulat", mechanism, re.I)
-            if not enforcement_ok or not _probe_file_valid(network["probe"], phase_dir) or not _probe_file_valid(network["control_plane_probe"], phase_dir):
+            egress_probe, egress_path, egress_errors = structured_probe(
+                network["probe"], "offline_egress_probe", manifest, generation, phase_dir)
+            control_probe, control_path, control_errors = structured_probe(
+                network["control_plane_probe"], "river_control_plane_probe", manifest, generation, phase_dir)
+            if egress_probe and control_probe and egress_probe.get("environment") != control_probe.get("environment"):
+                control_errors.append("egress and control-plane probes disagree about the sandbox environment")
+            if egress_path is not None and control_path is not None and egress_path == control_path:
+                control_errors.append("egress and control-plane evidence must be separate probe artifacts")
+            if not enforcement_ok or egress_errors or control_errors or generation.get("output") is None:
                 _add_blocker(blockers, "blocked_environment",
-                             "Designated run lacks hash-valid real egress and River control-plane probe evidence; prompts are not enforcement",
+                             "Designated run lacks structured, run/environment-bound real enforcement and River control-plane evidence: "
+                             + "; ".join(egress_errors + control_errors + (["missing output hash"] if generation.get("output") is None else [])),
                              generation_id)
             if generation["execution"]["runtime_status"] != "completed":
                 _add_blocker(blockers, "offline_run_failed", "Designated offline generation failed", generation_id)
@@ -1891,7 +2220,8 @@ def _verify_offline(generations: Sequence[Mapping[str, Any]], traces: Sequence[M
             if not matching_traces or not matching_audits:
                 _add_blocker(blockers, "offline_run_failed", "Designated offline trace/audit is incomplete", generation_id)
             elif all(trace["network"]["mode"] == "disabled" and trace["network"]["bundled_references_used"]
-                     and not trace["network"]["live_web_used"] for trace in matching_traces) and all(
+                     and not trace["network"]["live_web_used"] and trace["network"]["probe"] == network["probe"]
+                     for trace in matching_traces) and all(
                          audit["status"] == "pass" and audit["checks"]["offline_bundled_only"] == "pass"
                          for audit in matching_audits):
                 passed = 1
@@ -1912,7 +2242,7 @@ def _verify_offline(generations: Sequence[Mapping[str, Any]], traces: Sequence[M
 
 def _verify_audits(audits: Sequence[Mapping[str, Any]], traces: Sequence[Mapping[str, Any]],
                    generations: Sequence[Mapping[str, Any]], judgments: Sequence[Mapping[str, Any]],
-                   manifest: Mapping[str, Any],
+                   manifest: Mapping[str, Any], phase_dir: Path,
                    freeze_index: Mapping[str, Any], blockers: list[dict[str, Any]]) -> int:
     expected = {g["generation_id"]: g for g in generations if g["participant_id"] == "helix-design"}
     seen: set[str] = set()
@@ -1928,7 +2258,7 @@ def _verify_audits(audits: Sequence[Mapping[str, Any]], traces: Sequence[Mapping
             continue
         seen.add(generation_id)
         try:
-            record_trace_audit(audit, freeze_index)
+            record_trace_audit(audit, freeze_index, phase_dir)
         except EvaluationError as exc:
             _add_blocker(blockers, exc.code, exc.message, audit["audit_id"])
             continue
@@ -1992,6 +2322,8 @@ def validate_phase_report(phase_dir: str | os.PathLike[str], mode: str,
         unblinded = {"labels": {}, "pairs": []}
     else:
         unblinded = read_json(unblinded_path)
+        for error in verify_unblinding_mapping(root, state, unblinded):
+            _add_blocker(blockers, "freeze_hash_mismatch", error, "unblinded")
     blockers.extend(verify_frozen_hashes(root))
     index_path = _resolve_phase_path(root, state["evidence_freeze"]["freeze_index_path"])
     freeze_index = read_json(index_path) if index_path and index_path.is_file() else {"entries": []}
@@ -2011,11 +2343,16 @@ def validate_phase_report(phase_dir: str | os.PathLike[str], mode: str,
     aggregates: dict[str, dict[str, Any]] = {}
     pair_verdicts: dict[str, dict[str, Any]] = {}
     try:
-        aggregates = _validate_metric_multiplicity(records["judgment"], label_map.values(), manifest)
+        aggregates = _validate_metric_multiplicity(
+            records["judgment"], label_map.values(), manifest,
+            expected_packets={label: packet["packet_sha256"] for label, packet in unblinded.get("packets", {}).items()},
+            generation_threads=[generation["context"]["thread_id"] for generation in records["generation"]])
     except EvaluationError as exc:
         _add_blocker(blockers, exc.code, exc.message, "metric_judgments")
     try:
-        pair_verdicts = _validate_pairwise_multiplicity(records["judgment"], unblinded.get("pairs", []))
+        pair_verdicts = _validate_pairwise_multiplicity(
+            records["judgment"], unblinded.get("pairs", []),
+            pair_packet_hashes=unblinded.get("pair_packets", {}))
     except EvaluationError as exc:
         _add_blocker(blockers, exc.code, exc.message, "pairwise_judgments")
     by_label_generation = {label: generation_id for generation_id, label in label_map.items()}
@@ -2042,7 +2379,7 @@ def validate_phase_report(phase_dir: str | os.PathLike[str], mode: str,
         if generation["brief_id"] in {"B9", "B10"} and scores["fidelity"]["pin_drift"]:
             _add_blocker(blockers, "pinned_failure", "Pinned output has pin_drift; this is an outright loss/blocker", generation_id)
     audits_passed = _verify_audits(records["trace_audit"], records["transfer_trace"], records["generation"],
-                                   records["judgment"], manifest, freeze_index, blockers)
+                                   records["judgment"], manifest, root, freeze_index, blockers)
     offline_passed = _verify_offline(records["generation"], records["transfer_trace"], records["trace_audit"],
                                      manifest, root, blockers)
     actual = _actual_counts(records, offline_passed)
@@ -2113,7 +2450,10 @@ def validate_phase(phase_dir: str | os.PathLike[str], mode: str,
 def _participant_summaries(manifest: Mapping[str, Any], unblinded: Mapping[str, Any],
                            records: Mapping[str, Sequence[Mapping[str, Any]]]) -> tuple[
                                dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
-    aggregates = _validate_metric_multiplicity(records["judgment"], unblinded["labels"].values(), manifest)
+    aggregates = _validate_metric_multiplicity(
+        records["judgment"], unblinded["labels"].values(), manifest,
+        expected_packets={label: packet["packet_sha256"] for label, packet in unblinded.get("packets", {}).items()},
+        generation_threads=[generation["context"]["thread_id"] for generation in records["generation"]])
     generations = {record["generation_id"]: record for record in records["generation"]}
     observations_by_participant: dict[str, list[dict[str, Any]]] = {}
     aggregate_by_generation: dict[str, dict[str, Any]] = {}
@@ -2149,7 +2489,8 @@ def _participant_summaries(manifest: Mapping[str, Any], unblinded: Mapping[str, 
 
 def _pair_statistics(manifest: Mapping[str, Any], unblinded: Mapping[str, Any],
                      records: Mapping[str, Sequence[Mapping[str, Any]]], *, pilot: bool) -> dict[str, dict[str, Any]]:
-    verdicts = _validate_pairwise_multiplicity(records["judgment"], unblinded["pairs"])
+    verdicts = _validate_pairwise_multiplicity(
+        records["judgment"], unblinded["pairs"], pair_packet_hashes=unblinded.get("pair_packets", {}))
     by_pair = {pair["pair_id"]: pair for pair in unblinded["pairs"]}
     grouped: dict[str, dict[str, list[tuple[Mapping[str, Any], Mapping[str, Any]]]]] = {}
     for pair_id, verdict in verdicts.items():
@@ -2205,15 +2546,29 @@ def _pilot_diagnostic(report: Mapping[str, Any], phase_dir: Path) -> tuple[str, 
 
 
 def evaluate_gate(phase_result: Mapping[str, Any],
-                  validation_blockers: Sequence[Mapping[str, Any]] = ()) -> dict[str, Any]:
+                  validation_blockers: Sequence[Mapping[str, Any]] = (), *,
+                  expected_rival_ids: Sequence[str] | None = None,
+                  expected_phase_id: str | None = None) -> dict[str, Any]:
     phase = phase_result["phase"]
     if phase == "pilot":
         return {"status": "not_applicable_pilot", "blockers": [item["code"] for item in validation_blockers],
                 "losses": [], "corrections_required": bool(validation_blockers)
                 or phase_result.get("diagnostic_verdict") == "diagnostic_corrections_required"}
-    blockers = sorted({item["code"] for item in validation_blockers})
-    losses = sorted(item["rival_id"] for item in phase_result.get("rival_verdicts", []) if item["verdict"] == "loss")
-    incomplete = sorted(item["rival_id"] for item in phase_result.get("rival_verdicts", []) if item["verdict"] == "incomplete")
+    verdicts = list(phase_result.get("rival_verdicts", []))
+    actual_ids = [item.get("rival_id") for item in verdicts]
+    structural_error = (
+        expected_rival_ids is None or expected_phase_id is None
+        or phase_result.get("phase_id") != expected_phase_id
+        or len(actual_ids) != len(set(actual_ids))
+        or len(verdicts) != len(expected_rival_ids or [])
+        or set(actual_ids) != set(expected_rival_ids or [])
+        or any(item.get("verdict") not in {"win", "draw", "loss", "incomplete"} for item in verdicts)
+        or not expected_rival_ids
+    )
+    blockers = sorted({item["code"] for item in validation_blockers}
+                      | ({"invalid_scoring_state"} if structural_error else set()))
+    losses = sorted(item["rival_id"] for item in verdicts if item.get("verdict") == "loss")
+    incomplete = sorted(item["rival_id"] for item in verdicts if item.get("verdict") == "incomplete")
     if "blocked_environment" in blockers:
         status = "blocked_environment"
     elif incomplete or any(code in MISSING_OR_INVALID | {"invalid_scoring_state", "unverified_floor_check"} for code in blockers):
@@ -2224,6 +2579,32 @@ def evaluate_gate(phase_result: Mapping[str, Any],
         status = "pass"
     return {"status": status, "blockers": blockers, "losses": losses,
             "corrections_required": bool(blockers or losses)}
+
+
+def _final_scoring_components(manifest: Mapping[str, Any], summaries: Mapping[str, Any],
+                              pair_stats: Mapping[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    participants = []
+    for participant in manifest["participants"]:
+        if participant["availability"] != "included":
+            continue
+        participant_id = participant["participant_id"]
+        if participant_id not in summaries:
+            raise EvaluationError("invalid_scoring_state", f"Missing current participant scores: {participant_id}")
+        summary = summaries[participant_id]
+        participants.append({key: summary[key] for key in (
+            "participant_id", "role", "version", "outputs_scored", "mean_tells",
+            "mean_floor", "mean_fidelity", "mean_craft", "hit_count", "mean_matching_axes")})
+    candidate = summaries["helix-design"]
+    pinned = {brief_id: [item["scores"] for item in candidate["observations"] if item["brief_id"] == brief_id]
+              for brief_id in ("B9", "B10")}
+    verdicts = []
+    for rival in manifest["included_rivals"]:
+        if rival not in summaries or rival not in pair_stats:
+            raise EvaluationError("invalid_scoring_state", f"Missing current rival scores/pairs: {rival}")
+        verdict = score_rival(candidate, summaries[rival], pair_stats[rival], pinned)
+        verdict["rival_id"] = rival
+        verdicts.append(verdict)
+    return participants, verdicts
 
 
 def score_phase(phase_dir: str | os.PathLike[str]) -> dict[str, Any]:
@@ -2260,19 +2641,14 @@ def score_phase(phase_dir: str | os.PathLike[str]) -> dict[str, Any]:
     verdicts = []
     pilot_stats = []
     if manifest["phase"] == "final":
-        candidate = summaries["helix-design"]
-        pinned = {brief_id: [item["scores"] for item in candidate["observations"] if item["brief_id"] == brief_id]
-                  for brief_id in ("B9", "B10")}
-        for rival in manifest["included_rivals"]:
-            verdict = score_rival(candidate, summaries[rival], pair_stats[rival], pinned)
-            verdict["rival_id"] = rival
-            verdicts.append(verdict)
+        participants, verdicts = _final_scoring_components(manifest, summaries, pair_stats)
     else:
         pilot_stats = [_public_pair_stats(pair_stats[rival], pilot=True) for rival in manifest["included_rivals"] if rival in pair_stats]
     diagnostic, findings = _pilot_diagnostic(report, root) if manifest["phase"] == "pilot" else (None, [])
-    provisional = {"phase": manifest["phase"], "rival_verdicts": verdicts,
-                   "diagnostic_verdict": diagnostic}
-    gate = evaluate_gate(provisional, report["blockers"])
+    provisional = {"phase": manifest["phase"], "phase_id": manifest["phase_id"],
+                   "rival_verdicts": verdicts, "diagnostic_verdict": diagnostic}
+    gate = evaluate_gate(provisional, report["blockers"],
+                         expected_rival_ids=manifest["included_rivals"], expected_phase_id=manifest["phase_id"])
     unavailable = sorted(set(manifest.get("limitations", []) + [item["message"] for item in report["blockers"]]
                              + [limit for capture in records["capture"] for limit in capture["limitations"]]))
     if not scoreable:
@@ -2285,7 +2661,9 @@ def score_phase(phase_dir: str | os.PathLike[str]) -> dict[str, Any]:
                          "runs_per_brief": counts["runs_per_brief"]},
               "participants": participants, "rival_verdicts": verdicts, "gate": gate,
               "available_evidence": sorted(path.relative_to(root).as_posix() for kind, items in raw.items()
-                                            for path, _ in items) + ["phase_manifest.json", "phase_state.json", "freeze_index.json", "unblinded.json"],
+                                            for path, _ in items) + ["phase_manifest.json", "phase_state.json", "freeze_index.json",
+                                                                     "blind_manifest.json", "unblinded.json", "unblinding-receipt.json",
+                                                                     "validation-report.json"],
               "unavailable_checks": sorted(set(unavailable)), "limitations": manifest.get("limitations", []),
               "producer": helper_producer(), "diagnostic_verdict": diagnostic,
               "diagnostic_findings": findings, "pilot_pair_stats": pilot_stats,
@@ -2323,11 +2701,43 @@ def gate_phase(phase_dir: str | os.PathLike[str], mode: str,
     if not result_path.is_file():
         raise EvaluationError("invalid_scoring_state", "score must produce phase_result.json before gate")
     result = read_json(result_path)
+    manifest = _phase_manifest(root)
     errors = validate_record(result, kind="phase_result")
     if errors or result["phase"] != mode:
         raise EvaluationError("invalid_scoring_state", f"Invalid phase result for gate: {errors[:8]}")
     report = validate_phase_report(root, mode, tasks_path, pilot_corrections_path, final_matrix_path)
-    gate = evaluate_gate(result, report["blockers"])
+    gate_blockers = list(report["blockers"])
+    if mode == "final":
+        # Never trust a merely schema-valid, stale or fabricated result. Recompute the
+        # scored components from current frozen evidence before comparing them.
+        try:
+            manifest = _phase_manifest(root)
+            unblinded = read_json(root / "unblinded.json")
+            raw = _load_record_sets(root)
+            records = {kind: [record for _, record in items] for kind, items in raw.items()}
+            summaries, _, _ = _participant_summaries(manifest, unblinded, records)
+            pairs = _pair_statistics(manifest, unblinded, records, pilot=False)
+            expected_participants, expected_verdicts = _final_scoring_components(manifest, summaries, pairs)
+            expected_counts = {"outputs": manifest["expected_counts"]["expected_outputs"],
+                               "participants": manifest["expected_counts"]["included_participants"],
+                               "included_rivals": len(manifest["included_rivals"]),
+                               "briefs": len(manifest["expected_counts"]["briefs"]),
+                               "runs_per_brief": manifest["expected_counts"]["runs_per_brief"]}
+            stale = (
+                not _json_equal(result.get("participants"), expected_participants)
+                or not _json_equal(result.get("rival_verdicts"), expected_verdicts)
+                or result.get("counts") != expected_counts
+                or result.get("rubric_version") != manifest["rubric"]["version"]
+                or result.get("rubric_sha256") != manifest["rubric"]["sha256"]
+            )
+            if stale:
+                _add_blocker(gate_blockers, "invalid_scoring_state",
+                             "phase_result does not match a fresh recomputation of the current frozen evidence", "phase_result")
+        except (EvaluationError, KeyError, OSError, ValueError) as exc:
+            _add_blocker(gate_blockers, "invalid_scoring_state",
+                         f"Cannot recompute current final score evidence: {exc}", "phase_result")
+    gate = evaluate_gate(result, gate_blockers, expected_rival_ids=manifest["included_rivals"],
+                         expected_phase_id=manifest["phase_id"])
     result["gate"] = gate
     result["dependency_check"] = report["dependency_check"]
     write_json(result_path, result)

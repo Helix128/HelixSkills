@@ -124,11 +124,15 @@ python3 skills/helix-design/evals/run.py gate \
   --final-matrix <FINAL_PHASE_DIR>/correction_matrix.json
 ```
 
-Only a passing full gate exits 0. Pilot gate always reports `not_applicable_pilot` and exits 1. Full pass requires complete valid/frozen evidence, zero blockers, no `blocked_environment`, valid empty-or-resolved correction dependencies/matrix, and `win`/`draw` against every included rival. A `loss`, `pin_drift`, unresolved correction, missing independent QA evidence, or unresolved environment/capture problem cannot become parity.
+Only a passing full gate exits 0. Pilot gate always reports `not_applicable_pilot` and exits 1. Full pass requires complete valid/frozen evidence, zero blockers, no `blocked_environment`, valid empty-or-resolved correction dependencies/matrix, and exactly one `win`/`draw` verdict for every and only included rival, with no duplicates and the matching phase ID. Unknown/missing/empty verdict lists and mismatched phases cannot pass. The gate recomputes scores and verdicts from currently valid frozen evidence rather than trusting a stale result. A `loss`, `pin_drift`, unresolved correction, missing independent QA evidence, or unresolved environment/capture problem cannot become parity.
 
 ## Counts, disagreement, and corrections
 
-The implementation derives, rather than hard-codes, output and evidence counts. Full B1–B10/N=3 gives 90 outputs with two rivals or 120 with three; minimum pilot gives 6 or 8. The one offline designation is one of those regular candidate outputs, never an extra. `actual_adjudications` is separate and limited to one per output.
+The implementation derives `R` only from `manifest.included_rivals`, never from its numeric count cache. Every expected rival must be included or have an explicit exclusion report. Full B1–B10/N=3 gives 90 outputs with two rivals or 120 with three; minimum pilot gives 6 or 8. The one offline designation is one of those regular candidate outputs, never an extra. `actual_adjudications` is separate and limited to one per output.
+
+Generation briefs must be identical complete sections extracted from the hash-verified frozen `briefs.md`, and skill identity/version/revision/package hashes must match the manifest. Generator, judge and auditor threads are disjoint. Canonical metric and pair-order blind-packet hashes bind all judge slots to the same packet; the unblinding receipt revalidates the mapping and current packet files.
+
+Fidelity evidence must have unique requirement IDs, matching item counts/list lengths, nonzero totals, a percent consistent with the combined met/total ratio, and pin-compatible 100% values. Pin drift normalizes pinned fidelity to 0 and is an outright loss. Explicit numeric or CSS hues use circular hue distance, with differences `<= 30°` counting as same.
 
 Two base judgments remain on record. Without a trigger, tells/floor/fidelity percentages and craft dimensions use arithmetic J1/J2 means. Craft mean difference `> 1.0`, tells difference `>= 3`, changed floor lists, changed fidelity item/met-total/pin state, fidelity percent difference `> 10` (exactly 10 does not trigger), or changed diversity axes requires exactly one valid ADJ. ADJ then supplies **all** metric fields. Pair orders and judge disagreements tie as defined in `rubric.md`; invalid evidence is not a tie.
 
@@ -136,7 +140,9 @@ For a no-findings pilot, `corrections.json` still exists with `corrections: []`,
 
 ## Offline and runtime limits
 
-Ordinary generations always use `execution.network.mode = "enabled"`. Only the exact manifest-designated regular HelixDesign run may use `"disabled"`, and then only with bundled references, no live web, a named real enforcement mechanism, and hash-valid egress plus River-control-plane probe artifacts. Every non-designated disabled record is `network_disabled_violation`, even if it has probe artifacts. Words such as a prompt instruction are rejected as an enforcement mechanism.
+Ordinary generations always use `execution.network.mode = "enabled"`. Only the exact manifest-designated regular HelixDesign run may use `"disabled"`, and then only with bundled references and no live web. It needs **two separate, structured JSON probes** with verified descriptor hash/byte count and the same real sandbox environment. Every non-designated disabled record is `network_disabled_violation`, even if it has probe artifacts. Prompt instructions, generic sandbox names and hash-valid-but-semantic-free files are rejected.
+
+The `offline_egress_probe` and `river_control_plane_probe` each contain `schema_version: "1.0"`, `kind`, `probe_id`, `observed_at`, `run`, `run_sha256`, `environment`, `environment_sha256`, and `results`. `run` must exactly bind `phase_id`, `generation_id`, `participant_id`, `brief_id`, `run_index`, thread ID, prompt/package/output hashes and `network_mode: "disabled"`. Environment records require a nonempty `environment_id`, the exact enforcement mechanism and version. Egress results require attempted/denied `outbound_model_tool_egress`, `web_search`, and `web_fetch`; control-plane results require attempted/available `thread_spawn_result` and `tool_transport`, all with nonempty evidence. Probe files must have different paths and matching environment bindings. These records substantiate real external enforcement; a runner-written assertion cannot create it.
 
 `run.py` does not provide a sandbox and has no model control plane to preserve. If the external executor cannot supply a real mechanism that preserves River thread/tool transport while denying model/tool egress, web search, and web fetch, it must record `blocked_environment` with the reason instead of generating an offline claim. The full gate then cannot pass.
 

@@ -2,8 +2,10 @@
 
 import base64
 import copy
+import os
 import importlib.util
 import json
+from fractions import Fraction
 from pathlib import Path
 import tempfile
 import unittest
@@ -81,15 +83,19 @@ def manifest(phase="pilot", rivals=2):
 
 
 def scores(percent=100, pin_drift=False, tells=1, floor=0, craft=4, unique="same"):
-    met = percent == 100
+    fraction = Fraction(str(percent)) / 100
+    total = fraction.denominator
+    met = fraction.numerator
+    constraint_items = [{"id": f"c{i}", "met": i < met} for i in range(total)]
+    must_show_items = [{"id": f"m{i}", "met": i < met} for i in range(total)]
     return {
         "tells": {"count": tells, "tell_ids": list(range(1, tells + 1)), "justified_ids": [], "notes": "fixture"},
         "floor": {"violations": floor, "failed_items": [f"floor-{i}" for i in range(floor)],
                   "unverified_items": [], "helper_report_sha256": A, "notes": "fixture"},
-        "fidelity": {"percent": percent, "constraints_met": int(met), "constraints_total": 1,
-                     "must_show_met": int(met), "must_show_total": 1, "pin_drift": pin_drift,
-                     "notes": "fixture", "constraints": [{"id": "c1", "met": met}],
-                     "must_show": [{"id": "m1", "met": met}]},
+        "fidelity": {"percent": percent, "constraints_met": met, "constraints_total": total,
+                     "must_show_met": met, "must_show_total": total, "pin_drift": pin_drift,
+                     "notes": "fixture", "constraints": constraint_items,
+                     "must_show": must_show_items},
         "craft": {"type_pairing": craft, "spacing_system": craft, "state_design": craft,
                   "microcopy": craft, "memorable_detail": craft, "notes": "fixture"},
         "diversity_axes": {"base": unique, "type": unique, "color_logic": unique,
@@ -98,8 +104,35 @@ def scores(percent=100, pin_drift=False, tells=1, floor=0, craft=4, unique="same
     }
 
 
+def write_structured_probes(root, m, gen, *, environment_id="fixture-sandbox-env"):
+    environment = {"environment_id": environment_id,
+                   "mechanism": gen["execution"]["network"]["mechanism"],
+                   "mechanism_version": "fixture-v1"}
+    binding = ev.probe_run_binding(m, gen)
+    artifacts = {}
+    for field, kind in (("probe", "offline_egress_probe"),
+                        ("control_plane_probe", "river_control_plane_probe")):
+        if kind == "offline_egress_probe":
+            results = {name: {"attempted": True, "outcome": "denied", "evidence": "structured unit fixture"}
+                       for name in ("outbound_model_tool_egress", "web_search", "web_fetch")}
+        else:
+            results = {name: {"attempted": True, "outcome": "available", "evidence": "structured unit fixture"}
+                       for name in ("thread_spawn_result", "tool_transport")}
+        record = {"schema_version": "1.0", "kind": kind,
+                  "probe_id": f"{kind}-{gen['generation_id']}", "observed_at": NOW,
+                  "run": binding, "run_sha256": ev.sha256_json(binding),
+                  "environment": environment, "environment_sha256": ev.sha256_json(environment),
+                  "results": results}
+        path = root / "probes" / f"{gen['generation_id']}-{kind}.json"
+        ev.write_json(path, record)
+        artifacts[field] = ev._artifact(path, root)
+    return artifacts
+
+
 def generation(m, participant, brief, run=1, mode=None):
     generation_id = f"g-{participant}-{brief}-{run}"
+    participant_record = next(item for item in m["participants"] if item["participant_id"] == participant)
+    brief_text = ev.frozen_brief_texts(m)[brief]
     designated = m["generation_policy"]["offline_designation"] == {
         "participant_id": participant, "brief_id": brief, "run_index": run}
     mode = mode or ("disabled" if designated else "enabled")
@@ -107,15 +140,15 @@ def generation(m, participant, brief, run=1, mode=None):
     return {
         "schema_version": "1.0", "kind": "generation", "generation_id": generation_id,
         "phase": m["phase"], "phase_id": m["phase_id"], "brief_id": brief,
-        "brief_text": f"Verbatim fixture brief {brief}", "brief_text_sha256": H(f"Verbatim fixture brief {brief}"),
+        "brief_text": brief_text, "brief_text_sha256": ev.sha256_bytes(brief_text.encode("utf-8")),
         "participant_id": participant, "run_index": run,
         "context": {"fresh_river_thread": True, "thread_id": f"thread-{generation_id}", "cwd": "fixture-cwd",
                     "prompt_sha256": H(f"prompt-{generation_id}"), "prompt_leakage_check": "pass",
                     "prior_outputs_visible": False, "other_briefs_visible": False,
                     "inherited_instructions_sha256": None},
-        "skill": {"name": participant, "source": "git_checkout" if participant == "helix-design" else "installed",
-                  "version": "2.0" if participant == "helix-design" else "1.0", "source_revision": "fixture-revision",
-                  "package_sha256": H(participant), "evals_excluded": True},
+        "skill": {"name": participant_record["skill_name"], "source": participant_record["source"],
+                  "version": participant_record["version"], "source_revision": participant_record["source_revision"],
+                  "package_sha256": participant_record["package_sha256"], "evals_excluded": participant_record["evals_excluded"]},
         "execution": {"mechanism": "river_native_delegation", "adapter": "warp_spawn",
                       "model": "fixture-model", "effort": "high", "context_window": 4096, "seed": None,
                       "network": {"mode": mode, "bundled_references_only": mode == "disabled",
@@ -245,6 +278,30 @@ class SchemaAndCountTests(unittest.TestCase):
         record["generation_policy"]["network_mode_default"] = "disabled"
         self.assertTrue(ev.validate_record(record))
 
+    def test_manipulated_rival_counter_cannot_derive_four_or_sixty(self):
+        for phase in ("pilot", "final"):
+            with self.subTest(phase=phase):
+                record = manifest(phase)
+                record["expected_counts"]["included_rivals"] = 1
+                record["expected_counts"]["included_participants"] = 2
+                record["expected_counts"]["expected_outputs"] = 4 if phase == "pilot" else 60
+                derived = ev.compute_expected_counts(record)
+                self.assertEqual(derived["included_rivals"], 2)
+                self.assertEqual(derived["expected_outputs"], 6 if phase == "pilot" else 90)
+                errors = ev.validate_manifest(record)
+                self.assertTrue(any("included_rivals" in error for error in errors))
+                self.assertTrue(any("expected_outputs" in error for error in errors))
+
+    def test_every_expected_rival_needs_inclusion_or_exclusion_report(self):
+        for rival in ev.EXPECTED_RIVAL_IDS:
+            with self.subTest(rival=rival):
+                record = manifest(rivals=3)
+                record["included_rivals"].remove(rival)
+                record["participants"] = [item for item in record["participants"] if item["participant_id"] != rival]
+                record["excluded_participants"] = [item for item in record["excluded_participants"] if item["participant_id"] != rival]
+                record["expected_counts"] = ev.calculate_expected_counts(record["expected_counts"]["briefs"], record["expected_counts"]["runs_per_brief"], 2)
+                self.assertTrue(any(rival in error for error in ev.validate_manifest(record)))
+
     def test_count_drift_and_no_rival_fail(self):
         record = manifest()
         record["expected_counts"]["expected_outputs"] = 90
@@ -297,23 +354,62 @@ class SchemaAndCountTests(unittest.TestCase):
             self.assertEqual(ev.main(["validate-record", "--schema", str(ev.SCHEMA_PATH), "--input", str(path)]), 1)
 
 
+class GateStructuralTests(unittest.TestCase):
+    def setUp(self):
+        self.ids = ["frontend-design", "impeccable"]
+        self.verdicts = [{"rival_id": rival, "verdict": "win"} for rival in self.ids]
+
+    def check_status(self, verdicts, phase_id="final-1"):
+        result = {"phase": "final", "phase_id": phase_id, "rival_verdicts": verdicts}
+        return ev.evaluate_gate(result, expected_rival_ids=self.ids, expected_phase_id="final-1")
+
+    def test_empty_unknown_missing_duplicate_and_phase_are_not_pass(self):
+        cases = {
+            "empty": [],
+            "unknown": [{"rival_id": "not-included", "verdict": "win"}],
+            "missing": [self.verdicts[0]],
+            "duplicate": [self.verdicts[0], dict(self.verdicts[0])],
+        }
+        for name, verdicts in cases.items():
+            with self.subTest(case=name):
+                gate = self.check_status(copy.deepcopy(verdicts))
+                self.assertNotEqual(gate["status"], "pass")
+                self.assertIn("invalid_scoring_state", gate["blockers"])
+        gate = self.check_status(self.verdicts, phase_id="other-final")
+        self.assertNotEqual(gate["status"], "pass")
+        self.assertIn("invalid_scoring_state", gate["blockers"])
+
+    def test_all_and_only_included_wins_or_draws_pass(self):
+        self.assertEqual(self.check_status(self.verdicts)["status"], "pass")
+        verdicts = [{"rival_id": rival, "verdict": "draw"} for rival in self.ids]
+        self.assertEqual(self.check_status(verdicts)["status"], "pass")
+
+    def test_missing_expected_gate_context_fails_closed(self):
+        result = {"phase": "final", "phase_id": "final-1", "rival_verdicts": []}
+        self.assertNotEqual(ev.evaluate_gate(result)["status"], "pass")
+
+
 class JudgmentTests(unittest.TestCase):
     def setUp(self):
         self.m = manifest()
-        j1_scores = scores(percent=100, tells=2, craft=4)
-        j1_scores["fidelity"]["percent"] = 90
+        j1_scores = scores(percent=90, tells=2, craft=4)
         self.j1 = judgment(self.m, "metric-j1", values=j1_scores)
         self.j2 = judgment(self.m, "metric-j2", slot="J2", values=scores(percent=100, tells=2, craft=4))
 
     def test_fidelity_exactly_ten_does_not_trigger(self):
-        self.assertNotIn("fidelity_percent_diff_gt_10", ev.disagreement_triggers(self.j1, self.j2))
-        combined = ev.aggregate_metrics(self.j1, self.j2)
+        triggers = ev.disagreement_triggers(self.j1, self.j2)
+        self.assertNotIn("fidelity_percent_diff_gt_10", triggers)
+        with self.assertRaises(ev.EvaluationError):
+            ev.aggregate_metrics(self.j1, self.j2)
+        adj = judgment(self.m, "metric-adj-exact-ten", slot="ADJ", values=scores(percent=95))
+        adj["adjudication_triggers"] = triggers
+        combined = ev.aggregate_metrics(self.j1, self.j2, adj)
         self.assertEqual(combined["scores"]["fidelity"]["percent"], 95)
 
     def test_fidelity_over_ten_requires_one_exact_adj(self):
-        self.j1["metric"]["scores"]["fidelity"]["percent"] = 89.9
+        self.j1["metric"]["scores"] = scores(percent=80, tells=2, craft=4)
         triggers = ev.disagreement_triggers(self.j1, self.j2)
-        self.assertEqual(triggers, ["fidelity_percent_diff_gt_10"])
+        self.assertEqual(triggers, ["fidelity_items_or_pin_drift_diff", "fidelity_percent_diff_gt_10"])
         with self.assertRaises(ev.EvaluationError) as caught:
             ev.aggregate_metrics(self.j1, self.j2)
         self.assertEqual(caught.exception.code, "adjudication_multiplicity_invalid")
@@ -329,6 +425,7 @@ class JudgmentTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, "adjudication_trigger_invalid")
 
     def test_no_trigger_forbids_adj_and_base_scalars_average(self):
+        self.j1["metric"]["scores"] = copy.deepcopy(self.j2["metric"]["scores"])
         adj = judgment(self.m, "unexpected-adj", slot="ADJ")
         adj["adjudication_triggers"] = ["craft_mean_diff"]
         with self.assertRaises(ev.EvaluationError):
@@ -434,6 +531,62 @@ class JudgmentTests(unittest.TestCase):
             ev.compare_pair_orders("H", "R", records)
 
 
+class FidelityCoherenceTests(unittest.TestCase):
+    def test_equivalent_integer_and_float_100_are_valid(self):
+        record = judgment(manifest(), "valid-float-100", values=scores(percent=100))
+        record["metric"]["scores"]["fidelity"]["percent"] = 100.0
+        self.assertEqual(ev.validate_record(record), [])
+        self.assertEqual(ev.fidelity_errors(record), [])
+
+    def test_impossible_100_with_unmet_requirements_is_schema_and_aggregate_invalid(self):
+        m = manifest()
+        bad = judgment(m, "impossible-100", values=scores(percent=100))
+        for field in ("constraints", "must_show"):
+            for item in bad["metric"]["scores"]["fidelity"][field]:
+                item["met"] = False
+        good = judgment(m, "good-j2", slot="J2", values=scores(percent=100))
+        self.assertTrue(ev.validate_record(bad))
+        self.assertTrue(ev.fidelity_errors(bad))
+        with self.assertRaises(ev.EvaluationError) as caught:
+            ev.aggregate_metrics(bad, good)
+        self.assertEqual(caught.exception.code, "invalid_judgment")
+        records = {kind: [] for kind in ev.RECORD_DIRS}
+        records["judgment"] = [(Path("impossible.json"), bad)]
+        with self.assertRaises(ev.EvaluationError):
+            ev._strict_schema_records(records, m)
+
+    def test_percent_count_and_pin_inconsistencies_are_rejected(self):
+        m = manifest()
+        for mutator in (
+            lambda value: value["fidelity"].update(percent=50),
+            lambda value: value["fidelity"].update(constraints_met=value["fidelity"]["constraints_met"] + 1),
+            lambda value: value["fidelity"].update(pin_drift=True),
+        ):
+            with self.subTest(mutator=mutator):
+                bad = judgment(m, "bad-fidelity", values=scores(percent=100))
+                mutator(bad["metric"]["scores"])
+                self.assertTrue(ev.fidelity_errors(bad))
+                good = judgment(m, "good-fidelity", slot="J2")
+                with self.assertRaises(ev.EvaluationError):
+                    ev.aggregate_metrics(bad, good)
+
+    def test_impossible_pinned_100_cannot_win(self):
+        candidate = {"mean_tells": 0.0, "mean_floor": 0.0, "mean_fidelity": 100.0,
+                     "mean_craft": 5.0, "hit_count": 0, "mean_matching_axes": -1.0}
+        rival = {"mean_tells": 2.0, "mean_floor": 0.0, "mean_fidelity": 100.0,
+                 "mean_craft": 4.0, "hit_count": 0, "mean_matching_axes": 1.0}
+        impossible = scores(percent=100)
+        for field in ("constraints", "must_show"):
+            for item in impossible["fidelity"][field]:
+                item["met"] = False
+        stats = {"helix_brief_wins": 10, "helix_pair_wins": 20, "rival_brief_wins": 0,
+                 "rival_pair_wins": 0, "ties": 10, "invalid": 0, "briefs_with_valid_pairs": 10}
+        pinned = {"B9": [copy.deepcopy(impossible)] * 3, "B10": [scores(percent=100)] * 3}
+        result = ev.score_rival(candidate, rival, stats, pinned)
+        self.assertEqual(result["verdict"], "loss")
+        self.assertIn("pinned_failure", result["blockers"])
+
+
 class VerdictAndDiversityTests(unittest.TestCase):
     def summary(self, **updates):
         result = {"mean_tells": 0.0, "mean_floor": 0.0, "mean_fidelity": 100.0,
@@ -506,6 +659,32 @@ class VerdictAndDiversityTests(unittest.TestCase):
             group.append({"generation_id": f"group-{index}", "brief_id": brief, "scores": value})
         self.assertEqual(ev.diversity_metrics(group)["hit_count"], 1)
 
+    def test_circular_hue_threshold_wraparound_and_expected_hit_count(self):
+        left = {"generation_id": "hue-left", "brief_id": "B1", "scores": scores(unique="same")}
+        right = {"generation_id": "hue-right", "brief_id": "B2", "scores": scores(unique="same")}
+        # Four matching axes, two non-matching axes: expected mean=4 and HIT=1.
+        right["scores"]["diversity_axes"]["material"] = "different-material"
+        right["scores"]["diversity_axes"]["first_viewport"] = "different-viewport"
+        for low, high in ((0, 29), (350, 10), (0, 30)):
+            with self.subTest(low=low, high=high):
+                left["scores"]["diversity_axes"]["color_logic"] = str(low)
+                right["scores"]["diversity_axes"]["color_logic"] = str(high)
+                result = ev.diversity_metrics([left, right])
+                self.assertEqual(result["mean_matching_axes"], 4)
+                self.assertEqual(result["hit_count"], 1)
+        left["scores"]["diversity_axes"]["color_logic"] = "0"
+        right["scores"]["diversity_axes"]["color_logic"] = "31"
+        result = ev.diversity_metrics([left, right])
+        self.assertEqual(result["mean_matching_axes"], 3)
+        self.assertEqual(result["hit_count"], 0)
+        # With four other axes non-matching, base+color gives only 2, never an invented HIT.
+        for axis in ("type", "layout", "material", "first_viewport"):
+            right["scores"]["diversity_axes"][axis] = f"different-{axis}"
+        right["scores"]["diversity_axes"]["color_logic"] = "29"
+        result = ev.diversity_metrics([left, right])
+        self.assertEqual(result["mean_matching_axes"], 2)
+        self.assertEqual(result["hit_count"], 0)
+
 
 class LifecycleTests(unittest.TestCase):
     def setUp(self):
@@ -556,7 +735,7 @@ class LifecycleTests(unittest.TestCase):
         ev.write_json(self.root / "captures" / f"{capture_id}.json", record)
         return record
 
-    def build(self, stop="audited", include_traces=True):
+    def build(self, stop="audited", include_traces=True, generation_mutator=None, judgment_mutator=None):
         self.root.mkdir(parents=True, exist_ok=True)
         for directory in ev.RECORD_DIRS.values():
             (self.root / directory).mkdir(exist_ok=True)
@@ -574,13 +753,11 @@ class LifecycleTests(unittest.TestCase):
             for brief in self.m["expected_counts"]["briefs"]:
                 gen = generation(self.m, participant["participant_id"], brief)
                 if gen["execution"]["network"]["mode"] == "disabled":
-                    probes = []
-                    for name in ("egress", "control-plane"):
-                        path = self.root / "probes" / f"{gen['generation_id']}-{name}.json"
-                        ev.write_json(path, {"probe": name, "unit_fixture": True})
-                        probes.append(ev._artifact(path, self.root))
-                    gen["execution"]["network"]["probe"] = probes[0]
-                    gen["execution"]["network"]["control_plane_probe"] = probes[1]
+                    probes = write_structured_probes(self.root, self.m, gen)
+                    gen["execution"]["network"]["probe"] = probes["probe"]
+                    gen["execution"]["network"]["control_plane_probe"] = probes["control_plane_probe"]
+                if generation_mutator:
+                    generation_mutator(gen)
                 self.generations[gen["generation_id"]] = gen
                 self._write_capture(gen)
                 if participant["participant_id"] == "helix-design" and include_traces:
@@ -602,7 +779,10 @@ class LifecycleTests(unittest.TestCase):
                 for slot in ("J1", "J2"):
                     serial += 1
                     record = judgment(self.m, f"metric-{serial}", label=label, slot=slot, values=scores(unique=label))
+                    record["packet_sha256"] = blind["packets"][label]["packet_sha256"]
                     record["brief_id"] = brief_id
+                    if judgment_mutator:
+                        judgment_mutator(record)
                     ev.write_json(self.root / "judgments" / f"{record['judgment_id']}.json", record)
         for pair in blind["pairs"]:
             for slot in ("J1", "J2"):
@@ -612,7 +792,10 @@ class LifecycleTests(unittest.TestCase):
                                      else (pair["rival_label"], pair["helix_label"]))
                     decision = "first" if order == "AB" else "second"
                     record = pair_judgment(self.m, f"pair-{serial}", pair["pair_id"], slot, order, first, second, decision)
+                    record["packet_sha256"] = blind["pair_packets"][f"{pair['pair_id']}/{order}"]
                     record["brief_id"] = pair["brief_id"]
+                    if judgment_mutator:
+                        judgment_mutator(record)
                     ev.write_json(self.root / "judgments" / f"{record['judgment_id']}.json", record)
         ev.freeze_evidence(self.root)
         if stop == "frozen":
@@ -648,6 +831,91 @@ class LifecycleTests(unittest.TestCase):
             ev.unblind(self.root, self.key)
         self.assertIn(caught.exception.code, {"evidence_not_frozen_before_unblinding", "freeze_hash_mismatch"})
         self.assertIsNone(ev.read_json(self.root / "phase_state.json")["key_seal"]["unblinded_at"])
+
+    def test_participants_cannot_receive_different_briefs(self):
+        other_brief = ev.frozen_brief_texts(self.m)["B9"]
+        def mutate(gen):
+            if gen["participant_id"] == "frontend-design" and gen["brief_id"] == "B1":
+                gen["brief_text"] = other_brief
+                gen["brief_text_sha256"] = ev.sha256_bytes(other_brief.encode("utf-8"))
+        self.build(generation_mutator=mutate)
+        report = ev.validate_phase_report(self.root, "pilot")
+        self.assertIn("generation_input_leakage", {item["code"] for item in report["blockers"]})
+
+    def test_j1_j2_packet_hashes_must_match_canonical_blind_packet(self):
+        def mutate(record):
+            if record["judgment_id"] == "metric-2":
+                record["packet_sha256"] = "0" * 64
+        with self.assertRaises(ev.EvaluationError) as caught:
+            self.build(stop="frozen", judgment_mutator=mutate)
+        self.assertEqual(caught.exception.code, "invalid_judgment")
+        self.assertIn("canonical blind packet", caught.exception.message)
+
+    def test_generator_thread_cannot_be_reused_as_judge(self):
+        def mutate(record):
+            if record["judgment_id"] == "metric-1":
+                reused = "thread-g-frontend-design-B1-1"
+                record["judge_thread_id"] = reused
+                record["producer"]["thread_id"] = reused
+        with self.assertRaises(ev.EvaluationError) as caught:
+            self.build(stop="frozen", judgment_mutator=mutate)
+        self.assertEqual(caught.exception.code, "generation_context_not_fresh")
+
+    def test_generator_thread_cannot_be_reused_as_auditor(self):
+        self.build()
+        path = sorted((self.root / "audits").glob("*.json"))[0]
+        record = ev.read_json(path)
+        reused = "thread-g-helix-design-B1-1"
+        record["auditor_thread_id"] = reused
+        record["producer"]["thread_id"] = reused
+        ev.write_json(path, record)
+        report = ev.validate_phase_report(self.root, "pilot")
+        self.assertIn("reference_trace_audit_failed", {item["code"] for item in report["blockers"]})
+
+    def test_capture_after_seal_is_rejected(self):
+        self.build(stop="sealed")
+        with self.assertRaises(ev.EvaluationError) as caught:
+            ev.capture_phase(self.root)
+        self.assertEqual(caught.exception.code, "invalid_scoring_state")
+
+    def test_preexisting_audit_blocks_unblinding(self):
+        self.build(stop="frozen")
+        frozen = ev.read_json(self.root / "freeze_index.json")
+        entry = next(item for item in frozen["entries"] if item["record_kind"] == "transfer_trace")
+        gen = self.generations[entry["record_id"].removeprefix("trace-")]
+        record = audit(self.m, gen, entry["sha256"])
+        ev.write_json(self.root / "audits" / f"{record['audit_id']}.json", record)
+        with self.assertRaises(ev.EvaluationError) as caught:
+            ev.unblind(self.root, self.key)
+        self.assertEqual(caught.exception.code, "invalid_scoring_state")
+
+    def test_audit_file_must_follow_real_unblinding_marker(self):
+        self.build()
+        path = sorted((self.root / "audits").glob("*.json"))[0]
+        old = (self.root / "unblinded.json").stat().st_mtime_ns - 1_000_000
+        os.utime(path, ns=(old, old))
+        report = ev.validate_phase_report(self.root, "pilot")
+        self.assertIn("invalid_scoring_state", {item["code"] for item in report["blockers"]})
+
+    def test_audit_trace_generation_and_brief_must_agree(self):
+        self.build()
+        path = self.root / "audits" / "audit-g-helix-design-B1-1.json"
+        record = ev.read_json(path)
+        record["generation_id"] = "g-helix-design-B9-1"
+        record["brief_id"] = "B9"
+        ev.write_json(path, record)
+        report = ev.validate_phase_report(self.root, "pilot")
+        self.assertIn("reference_trace_audit_failed", {item["code"] for item in report["blockers"]})
+
+    def test_unblinding_mapping_cannot_be_rewritten_after_publication(self):
+        self.build()
+        path = self.root / "unblinded.json"
+        mapping = ev.read_json(path)
+        first = next(iter(mapping["labels"]))
+        mapping["labels"][first] = "O" + "f" * 20
+        ev.write_json(path, mapping)
+        report = ev.validate_phase_report(self.root, "pilot")
+        self.assertIn("freeze_hash_mismatch", {item["code"] for item in report["blockers"]})
 
     def test_frozen_record_change_blocks_unblinding(self):
         self.build(stop="frozen")
@@ -798,6 +1066,75 @@ class DependencyTests(unittest.TestCase):
 
 
 class OfflineAndCaptureFailureTests(unittest.TestCase):
+    def _bound_offline_record(self, root):
+        m = manifest()
+        gen = generation(m, "helix-design", "B1", mode="disabled")
+        probes = write_structured_probes(root, m, gen)
+        gen["execution"]["network"].update(probes)
+        tr = trace(m, gen)
+        au = audit(m, gen, A)
+        return m, gen, tr, au
+
+    def test_structured_probes_accept_only_bound_complete_fixture(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            m, gen, tr, au = self._bound_offline_record(root)
+            blockers = []
+            passed = ev._verify_offline([gen], [tr], [au], m, root, blockers)
+            self.assertEqual(passed, 1, blockers)
+            self.assertEqual(blockers, [])
+
+    def test_hash_valid_generic_probe_is_not_enforcement_evidence(self):
+        m = manifest()
+        gen = generation(m, "helix-design", "B1", mode="disabled")
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for field in ("probe", "control_plane_probe"):
+                path = root / f"{field}.json"
+                ev.write_json(path, {"name": "plausible sandbox", "hash": A})
+                gen["execution"]["network"][field] = ev._artifact(path, root)
+            blockers = []
+            passed = ev._verify_offline([gen], [trace(m, gen)], [audit(m, gen, A)], m, root, blockers)
+        self.assertEqual(passed, 0)
+        self.assertIn("blocked_environment", {item["code"] for item in blockers})
+
+    def test_probe_run_binding_is_checked_beyond_file_hash(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            m, gen, tr, au = self._bound_offline_record(root)
+            artifact = gen["execution"]["network"]["probe"]
+            path = root / artifact["path"]
+            record = ev.read_json(path)
+            record["run"]["prompt_sha256"] = "0" * 64
+            record["run_sha256"] = ev.sha256_json(record["run"])
+            ev.write_json(path, record)
+            gen["execution"]["network"]["probe"] = ev._artifact(path, root)
+            tr["network"]["probe"] = gen["execution"]["network"]["probe"]
+            blockers = []
+            ev._verify_offline([gen], [tr], [au], m, root, blockers)
+        self.assertIn("blocked_environment", {item["code"] for item in blockers})
+        self.assertTrue(any("binding" in item["message"] for item in blockers))
+
+    def test_probe_environment_and_web_search_results_are_fail_closed(self):
+        for field in ("control_plane_probe", "probe"):
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                m, gen, tr, au = self._bound_offline_record(root)
+                artifact = gen["execution"]["network"][field]
+                path = root / artifact["path"]
+                record = ev.read_json(path)
+                if field == "control_plane_probe":
+                    record["environment"]["environment_id"] = "different-sandbox"
+                    record["environment_sha256"] = ev.sha256_json(record["environment"])
+                else:
+                    record["results"]["web_search"] = "denied"
+                ev.write_json(path, record)
+                gen["execution"]["network"][field] = ev._artifact(path, root)
+                tr["network"]["probe"] = gen["execution"]["network"]["probe"]
+                blockers = []
+                ev._verify_offline([gen], [tr], [au], m, root, blockers)
+                self.assertIn("blocked_environment", {item["code"] for item in blockers})
+
     def test_non_designated_disabled_is_violation_even_with_probes(self):
         m = manifest()
         gen = generation(m, "frontend-design", "B1", mode="disabled")
@@ -879,11 +1216,12 @@ class OfflineAndCaptureFailureTests(unittest.TestCase):
 
     def test_full_gate_has_no_loss_or_environment_shortcut(self):
         verdict = {"rival_id": "frontend-design", "verdict": "draw"}
-        result = {"phase": "final", "rival_verdicts": [verdict]}
-        self.assertEqual(ev.evaluate_gate(result)["status"], "pass")
+        result = {"phase": "final", "phase_id": "final-1", "rival_verdicts": [verdict]}
+        gate_args = {"expected_rival_ids": ["frontend-design"], "expected_phase_id": "final-1"}
+        self.assertEqual(ev.evaluate_gate(result, **gate_args)["status"], "pass")
         verdict["verdict"] = "loss"
-        self.assertEqual(ev.evaluate_gate(result)["status"], "fail")
-        blocked = ev.evaluate_gate(result, [{"code": "blocked_environment"}])
+        self.assertEqual(ev.evaluate_gate(result, **gate_args)["status"], "fail")
+        blocked = ev.evaluate_gate(result, [{"code": "blocked_environment"}], **gate_args)
         self.assertEqual(blocked["status"], "blocked_environment")
 
     def test_missing_capture_runtime_is_unavailable_not_pass(self):

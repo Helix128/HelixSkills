@@ -1774,6 +1774,46 @@
                   "additionalProperties": false
                 }
               },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "fidelity": {
+                        "properties": {
+                          "percent": {
+                            "const": 100
+                          }
+                        },
+                        "required": ["percent"]
+                      }
+                    },
+                    "required": ["fidelity"]
+                  },
+                  "then": {
+                    "properties": {
+                      "fidelity": {
+                        "properties": {
+                          "constraints_met": {"minimum": 1},
+                          "constraints_total": {"minimum": 1},
+                          "must_show_met": {"minimum": 1},
+                          "must_show_total": {"minimum": 1},
+                          "pin_drift": {"const": false},
+                          "constraints": {
+                            "items": {
+                              "properties": {"met": {"const": true}}
+                            }
+                          },
+                          "must_show": {
+                            "items": {
+                              "properties": {"met": {"const": true}}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
               "additionalProperties": false
             }
           },
