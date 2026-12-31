@@ -84,3 +84,50 @@ Historical layout, superseded by AMOLED showcase update below.
 
 - `luma.py mask spec.json output.png` accepts `size` and a `mask` from the recipe mask vocabulary. Connected-color selection runs with Pillow and NumPy. GrabCut imports OpenCV only when the selected mask calls for it. Selection and geometric/raster composition share the same coverage function as edit operations.
 - Last Train uses a connected selection during the build and a reviewed, materialized GrabCut mask with its editable selection spec. OpenCV is optional for regeneration. The focus mask combines reviewed relative depth from Depth Anything V2 Small with GrabCut and a protected silhouette. The map is baked into the build and exposed by the focus inspection control. The distributed archive includes exactly the input files needed to render the photo recipes with the base dependencies.
+
+## Production real-use upgrade
+
+### Area tree
+
+- `design/reference-core`: schema, validator, discovery and the first usable executable reference.
+- `design/reference-packs`: eleven further executable references across the six atlas bases and three media.
+- `design/evaluation`: reproducible pilot and full blind-comparison evidence.
+- `design/game-ui`: the existing T012–T024/T129 lane, after the reference core and outside the release-critical path.
+- `luma/flagship-core`: local dispatch, shared numerical/fixture helpers and optical effects.
+- `luma/flagship-effects`: seven independent effect-family modules with their own fixtures and tests.
+- `luma/verification`: contact sheets, visual evidence and installed workflow verification.
+- `release/integration`: terminology, compatibility, clean installation, corrections and the final quality gate.
+
+### Executable reference package
+
+`skills/helix-design/references/executable/` contains one directory per reference. A package uses this boundary:
+
+- `reference.json`: stable ID, atlas base, medium, design problems, title, source/provenance, license/reuse status, evidence labels, terminology, observed choices, transfer, exclusions, demo entry point, expected artifact and verification command.
+- `DEMO.md`: concise human guidance and the same-content alternatives or states needed to understand the technique.
+- `demo/`: original or license-compatible runnable source with no service required for the bundled path.
+- `expected/`: original rendered capture or deterministic machine-checkable artifact. Copyrighted third-party screenshots are not committed.
+- `verify`: a portable smoke script or documented command that emits the expected artifact. Optional browser/native runtimes have an explicit unavailable status.
+
+`skills/helix-design/scripts/validate_references.py` validates metadata, package-local relative links, unique IDs, demo entry points and reproducible checks. Its `--complete` mode additionally requires at least 12 references, all six atlas bases and all three media, and opens every bundled demo entry point without network. `tests/test_design_references.py` exercises schema failures, all packaged smoke checks and the aggregate completeness gate; T340 extends that test and produces `references/executable/INDEX.md` only during integration so reference-pack tasks never share an index write.
+
+HelixDesign continues to load only applicable guidance. `SKILL.md` and `references/workflow.md` route by design problem and medium to one or two packages, then record what was observed, what transferred and what the render proved. Live research uses the same evidence and transfer schema when available.
+
+### Evaluation records
+
+`skills/helix-design/evals/` retains the briefs and updates the rubric to use fresh River contexts and independent judges instead of the unavailable `hypercoop ab-eval` command. T350 implements capture/manifests and validates run evidence separately from model execution; native delegation performs generation and judging with fixed model/effort and equivalent inputs. New runner metadata records skill name and source/version, model, effort, context setting, seed where available, verbatim brief, clarification answers, output path, capture command and runtime status. Each HelixDesign run also carries a reference-transfer trace (ID, evidence, observation, transferred decision, same-content alternative and render critique), validated by T350 and audited after unblinding together with a network-disabled run. Pilot and final results live in separate dated result directories with compact manifests and scores. The frozen exit rule is all mandatory evidence, zero blockers and no `loss` per included rival; a loss creates corrections and rerun. Transient bulky outputs may stay under `.hypercoop/local/evaluations/`, but their available evidence and any unavailable checks are named in the tracked result summary.
+
+### Local flagship plug-ins
+
+`skills/helix-luma/scripts/flagship/` is the only registration root for new production-upgrade effects. `registry.py` discovers sibling modules and exposes their declared operations to the existing compositor without edits per added family. `common.py` owns shared numerical conversions, fixture helpers and review metadata. Each remaining module owns a disjoint operation family and declares stable operation IDs, parameter schema, working color space, edge behavior, determinism/tolerance and a versioned local catalog record.
+
+The existing `effects.py` delegates only recognized `flagship.*` operations to the registry; all existing operations and `catalog.json` retain their behavior. Recipes continue using version 1 JSON and relative source paths. New flagship records and examples live beneath the flagship root or `examples/flagship/<family>/`, never as a migration of old external inventory entries.
+
+Each family has its own module and `tests/test_luma_flagship_<family>.py`. Tests use straight sRGB at the PNG boundary and linear premultiplied data for compositing/filtering where applicable. Inputs, masks and expected outputs are explicit. Every fixture has a manifest with origin, license/permission, attribution and generator/seed when procedural; T408's visual review validator rejects missing or incompatible provenance. The three-fixture minimum is meaningful for the effect, not three byte-identical resizes. Visual checks inspect original, previous stage, result and affected region at delivery size and native-resolution critical edges.
+
+`visual_review.py` assembles reproducible contact sheets and a review manifest without replacing human/agent image inspection. The final installed workflow proves that new operations run from a copied skill with Pillow/NumPy and declared optional dependencies only.
+
+### Verification and release
+
+The pilot runs after reference/effect integration and produces findings before the full gate. T501's single integrator writes a correction manifest, adds disjoint fix tasks to `docs/TASKS.md` and atomically adds their IDs to T502's dependencies before completing or releasing T501; T502 never edits the task DAG. Each correction must be completed with independent QA and linked in the final matrix. CI remains read-only and exercises the base environment; broader optional checks run in an isolated local environment and report exact skips. No deployment, merge or default-branch push belongs to the architecture.
+
+Task ownership follows the area tree: reference/effect packages may run concurrently because each writes a unique directory/module, but shared entry points, generated indexes, compatibility documentation and release evidence are integrated only by their named downstream tasks.
