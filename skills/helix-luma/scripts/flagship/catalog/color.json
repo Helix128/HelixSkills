@@ -1,0 +1,66 @@
+[
+  {
+    "schema_version": 1,
+    "id": "flagship.color.grade",
+    "algorithm_version": 1,
+    "family": "color",
+    "module": "color.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "ev": {"type": "number", "default": 0, "min": -8, "max": 8, "units": "stops"},
+      "lift": {"type": "number-vector", "default": [0, 0, 0], "length": 3, "item_min": -0.25, "item_max": 0.25},
+      "gamma": {"type": "number-vector", "default": [1, 1, 1], "length": 3, "item_min": 0.2, "item_max": 5},
+      "gain": {"type": "number-vector", "default": [1, 1, 1], "length": 3, "item_min": 0, "item_max": 4},
+      "contrast": {"type": "number", "default": 1, "min": 0, "max": 4, "pivot": 0.18},
+      "saturation": {"type": "number", "default": 1, "min": 0, "max": 4},
+      "shadow_color": {"type": "sRGB-color", "default": "#30405f", "nonzero_luminance": true},
+      "highlight_color": {"type": "sRGB-color", "default": "#f2d2a0", "nonzero_luminance": true},
+      "split_amount": {"type": "number", "default": 0, "min": 0, "max": 1},
+      "split_balance": {"type": "number", "default": 0, "min": -1, "max": 1},
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB; straight RGBA; Rec.709/D65 luminance; split-tone inks normalized by their own linear luminance",
+    "alpha_behavior": "preserve",
+    "edge_behavior": "pointwise; output clipped to SDR after luminance saturation; black contrast anchor; exact fully transparent hidden RGB restoration",
+    "determinism": "none",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.000002, "png_code_max": 1},
+    "limits": "same-shape finite float32 RGBA; eight-stop exposure and validated three-channel vectors; exact copy for the complete default parameter set before image arithmetic",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  },
+  {
+    "schema_version": 1,
+    "id": "flagship.color.selective",
+    "algorithm_version": 1,
+    "family": "color",
+    "module": "color.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "selectors": {
+        "type": "ordered-selector-list",
+        "required": true,
+        "min_items": 1,
+        "max_items": 8,
+        "item_type": "object",
+        "fields": {
+          "center": {"type": "number", "required": true, "min": 0, "max_exclusive": 360, "units": "OKLCh degrees"},
+          "width": {"type": "number", "default": 30, "min_exclusive": 0, "max": 360, "units": "degrees"},
+          "feather": {"type": "number", "default": 15, "min": 0, "max": 180, "units": "degrees"},
+          "hue_shift": {"type": "number", "default": 0, "min": -180, "max": 180, "units": "degrees"},
+          "saturation": {"type": "number", "default": 1, "min": 0, "max": 4, "units": "chroma multiplier"},
+          "lightness": {"type": "number", "default": 0, "min": -0.5, "max": 0.5, "units": "OKLab L offset"}
+        },
+        "constraint": "for every selector, width + 2*feather <= 360; list order is meaningful"
+      },
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB to published OKLab/OKLCh; sequential selector recomputation; fixed-L/hue chroma reduction back to linear-sRGB",
+    "alpha_behavior": "preserve",
+    "edge_behavior": "pointwise; wrapped angular distance; cosine or explicit hard selector boundaries; ten deterministic gamut bisections; final numerical clip only",
+    "determinism": "none",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.000002, "png_code_max": 1},
+    "limits": "same-shape finite float32 RGBA; 1-8 ordered selectors; fixed 256-row tiles; O(HW*selectors*10) conversion/bisection work; exact alpha and hidden RGB",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  }
+]

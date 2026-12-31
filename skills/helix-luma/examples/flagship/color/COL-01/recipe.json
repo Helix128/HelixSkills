@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "size": [
+    192,
+    96
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "input.png",
+      "operations": [
+        {
+          "op": "flagship.color.grade",
+          "version": 1,
+          "ev": 0.06,
+          "contrast": 1.01,
+          "mask": "mask.png"
+        },
+        {
+          "op": "flagship.color.grade",
+          "version": 1,
+          "lift": [
+            0.008,
+            0.006,
+            0.012
+          ],
+          "gamma": [
+            1,
+            1,
+            1
+          ],
+          "gain": [
+            1,
+            1,
+            1
+          ],
+          "contrast": 1.15,
+          "saturation": 1.05,
+          "shadow_color": "#30405f",
+          "highlight_color": "#f2d2a0",
+          "split_amount": 0.35,
+          "split_balance": 0.05,
+          "mask": "mask.png"
+        }
+      ]
+    }
+  ]
+}

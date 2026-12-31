@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "size": [
+    144,
+    96
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "product.jpg"
+    },
+    {
+      "type": "image",
+      "path": "cutout.png",
+      "operations": [
+        {
+          "op": "flagship.color.grade",
+          "version": 1,
+          "ev": 0.08,
+          "contrast": 1.03,
+          "saturation": 1.02,
+          "mask": {
+            "shape": "ellipse",
+            "bounds": [
+              26,
+              4,
+              118,
+              90
+            ],
+            "feather": 2
+          }
+        },
+        {
+          "op": "flagship.color.selective",
+          "version": 1,
+          "selectors": [
+            {
+              "center": 140,
+              "width": 45,
+              "feather": 25,
+              "hue_shift": 42,
+              "saturation": 1.2,
+              "lightness": 0.015
+            }
+          ],
+          "mask": {
+            "shape": "ellipse",
+            "bounds": [
+              26,
+              4,
+              118,
+              90
+            ],
+            "feather": 2
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "COL-01",
+  "family": "color",
+  "title": "Neutral/material wedge and cinematic split tone",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Neutral/material wedge and cinematic split tone; authored geometry, materials, masks and set",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Author's CC0 dedication in generate.py; no third-party artwork or network source",
+    "evidence": "../generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Neutral/material wedge and cinematic split tone (CC0-1.0)",
+  "generator": {
+    "entry": "generate.py",
+    "variant": "COL-01",
+    "command": "python -B generate.py --fixture COL-01 --seed 201 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "a6eb2b19181c9819af500bc274d55ae7549a109c61b26dbbfd1f5ecd2facc1c5"
+  },
+  "seed": 201,
+  "input": "input.png",
+  "input_sha256": "b5cd4604a2d1dacec2f2d1e2031fe3f7d83512bcb3cd87235ef6bfe44936150c",
+  "source_sha256": {
+    "input.png": "b5cd4604a2d1dacec2f2d1e2031fe3f7d83512bcb3cd87235ef6bfe44936150c",
+    "mask.png": "20adf7706e850afea92ac9c117050604af0516599c0f690135d85700dc206a6d"
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      192,
+      96
+    ],
+    "sha256": "7b0e328375f96dc942eef22a05fe06cca437f13c6064ec12e7a8c4709263da62",
+    "numeric": [
+      "default-grade-bit-exact",
+      "neutral-contrast-monotonic",
+      "independent-grade-formula-2e-6",
+      "alpha-hidden-rgb-exact",
+      "mask-zero-checker-exact",
+      "source-sha-no-overwrite"
+    ],
+    "visual_evidence": [
+      "cool shadows and warm highlights separate while neutral ramp order remains readable",
+      "saturated material patches retain identifiable boundaries without obvious contour clipping",
+      "protected checker detail and both semi-transparent gray patches remain inspectable"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-ramp-materials.png",
+      "review/critical-checker-alpha.png"
+    ],
+    "crop_boxes_native": {
+      "review/critical-ramp-materials.png": [
+        0,
+        0,
+        192,
+        56
+      ],
+      "review/critical-checker-alpha.png": [
+        4,
+        58,
+        134,
+        96
+      ]
+    },
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Kimi implementation worker",
+    "date": "2026-12-31T22:47:00Z",
+    "notes": "Inspected the regenerated original input, material-preparation previous stage, cinematic result, edited render, mask overlay, contact sheet, and native ramp/material and checker/alpha crops. Cool shadows and warm highlights separate visibly; all 16 neutral steps remain ordered and bounded; saturated patch edges stay clean; checker detail is unchanged and both alpha patches remain distinct without hidden-magenta fringe. The transparent hidden-color control is in the exact-zero compositor-mask region.",
+    "limitations": "Implementation-worker visual review only; no independent QA or editor/film-stock parity claim. Split tone is an SDR multiplicative look and near-black/bright saturated channels can clip by design. Nonzero compositor masks use premultiplied interpolation and do not preserve hidden RGB at alpha zero; direct operations do."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "size": [
+    256,
+    128
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "input.png",
+      "operations": [
+        {
+          "op": "flagship.color.selective",
+          "version": 1,
+          "selectors": [
+            {
+              "center": 5,
+              "width": 35,
+              "feather": 0,
+              "hue_shift": 55,
+              "saturation": 2.6,
+              "lightness": 0.06
+            },
+            {
+              "center": 190,
+              "width": 40,
+              "feather": 20,
+              "hue_shift": 0,
+              "saturation": 0.45,
+              "lightness": 0
+            }
+          ],
+          "mask": "mask.png"
+        }
+      ]
+    }
+  ]
+}

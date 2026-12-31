@@ -1,0 +1,87 @@
+[
+  {
+    "recipe": "previous-recipe.json",
+    "output": "previous.png",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T401/skills/helix-luma/examples/flagship/color/COL-01/previous.png",
+      "size": [
+        192,
+        96
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.color.grade",
+          "cpu_ms": 10.669290000805631,
+          "total_ms": 10.669290000805631,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "recipe": "recipe.json",
+    "output": "output.png",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T401/skills/helix-luma/examples/flagship/color/COL-01/output.png",
+      "size": [
+        192,
+        96
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.color.grade",
+          "cpu_ms": 10.583383998891804,
+          "total_ms": 10.583383998891804,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.color.grade",
+          "cpu_ms": 7.074167999235215,
+          "total_ms": 7.074167999235215,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "recipe": "edit-recipe.json",
+    "output": "edited.png",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T401/skills/helix-luma/examples/flagship/color/COL-01/edited.png",
+      "size": [
+        192,
+        96
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.color.grade",
+          "cpu_ms": 6.641774998570327,
+          "total_ms": 6.641774998570327,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.color.grade",
+          "cpu_ms": 4.429246997460723,
+          "total_ms": 4.429246997460723,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  }
+]
