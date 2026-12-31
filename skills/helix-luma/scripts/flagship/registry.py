@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import importlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -82,7 +83,72 @@ class Registry:
                     record.get('determinism') not in ('none', 'PCG64', 'hash2') or
                     record.get('visual_review_required') is not True):
                 raise ValueError(f'incomplete flagship record: {name}')
+            self._validate_record_contract(record)
             self._records[name] = copy.deepcopy(record)
+
+    @staticmethod
+    def _finite_number(value):
+        return (not isinstance(value, bool) and isinstance(value, (int, float)) and
+                math.isfinite(value))
+
+    def _validate_record_contract(self, record):
+        """Reject incomplete v1 records during discovery, before module import."""
+        name = record['id']
+        for field in ('working_color_space', 'edge_behavior', 'limits'):
+            if not isinstance(record.get(field), str) or not record[field].strip():
+                raise ValueError(f'invalid or missing {field}: {name}')
+        self._validate_parameters(name, record.get('parameters'))
+        tolerance = record.get('cpu_tolerance')
+        required = {'rtol', 'atol', 'png_code_max'}
+        if not isinstance(tolerance, dict) or set(tolerance) != required:
+            raise ValueError(f'invalid or missing cpu_tolerance: {name}')
+        for key, value in tolerance.items():
+            if (not self._finite_number(value) or value < 0 or
+                    (key == 'png_code_max' and not isinstance(value, int))):
+                raise ValueError(f'invalid cpu_tolerance.{key}: {name}')
+
+    def _validate_parameters(self, name, parameters):
+        if not isinstance(parameters, dict) or not parameters:
+            raise ValueError(f'invalid or missing parameters: {name}')
+        for parameter, schema in parameters.items():
+            if (not isinstance(parameter, str) or not parameter.strip() or
+                    not isinstance(schema, dict) or not schema or
+                    not isinstance(schema.get('type'), str) or not schema['type'].strip()):
+                raise ValueError(f'invalid parameter schema: {name}.{parameter}')
+            for bound in ('min', 'max', 'min_exclusive', 'max_exclusive'):
+                if bound in schema and not self._finite_number(schema[bound]):
+                    raise ValueError(f'invalid parameter bound: {name}.{parameter}.{bound}')
+            if 'min' in schema and 'max' in schema and schema['min'] > schema['max']:
+                raise ValueError(f'inverted parameter bounds: {name}.{parameter}')
+            if 'enum' in schema and (not isinstance(schema['enum'], list) or not schema['enum']):
+                raise ValueError(f'invalid parameter enum: {name}.{parameter}')
+            for flag in ('required', 'nonzero_luminance'):
+                if flag in schema and not isinstance(schema[flag], bool):
+                    raise ValueError(f'invalid parameter flag: {name}.{parameter}.{flag}')
+            if 'default' in schema:
+                self._validate_parameter_default(name, parameter, schema)
+            try:
+                json.dumps(schema, allow_nan=False)
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f'invalid parameter schema values: {name}.{parameter}') from exc
+
+    def _validate_parameter_default(self, name, parameter, schema):
+        default = schema['default']
+        kind = schema['type']
+        if kind in ('number', 'integer'):
+            if (not self._finite_number(default) or
+                    (kind == 'integer' and not isinstance(default, int))):
+                raise ValueError(f'invalid parameter default: {name}.{parameter}')
+            bounds = (('min', lambda value, bound: value >= bound),
+                      ('max', lambda value, bound: value <= bound),
+                      ('min_exclusive', lambda value, bound: value > bound),
+                      ('max_exclusive', lambda value, bound: value < bound))
+            for bound, valid in bounds:
+                if bound in schema and not valid(default, schema[bound]):
+                    raise ValueError(f'parameter default outside bounds: {name}.{parameter}')
+        if 'enum' in schema and not any(default == candidate and type(default) is type(candidate)
+                                      for candidate in schema['enum']):
+            raise ValueError(f'parameter default outside enum: {name}.{parameter}')
 
     def _validate_dependencies(self):
         for record in self._records.values():

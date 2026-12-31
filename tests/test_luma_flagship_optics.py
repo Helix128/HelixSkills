@@ -277,6 +277,72 @@ class RegistryTest(unittest.TestCase):
                     valid.validate({'op':OPERATION_IDS[0], 'version':version})
             self.assertEqual(valid.validate({'op':OPERATION_IDS[0]})['algorithm_version'], 1)
 
+    def test_complete_record_contract_rejected_before_module_load(self):
+        source = json.loads((SCRIPTS/'flagship/catalog/optics.json').read_text())
+        cases = []
+
+        def changed(label, field, value):
+            payload = copy.deepcopy(source)
+            payload[0][field] = value
+            cases.append((label, payload))
+
+        required_fields = ('parameters', 'working_color_space', 'cpu_tolerance', 'edge_behavior', 'limits')
+        for field in required_fields:
+            missing = copy.deepcopy(source)
+            del missing[0][field]
+            cases.append((f'{field}-missing', missing))
+        for value in (None, [], {}, '', '   ', 42):
+            for field in ('working_color_space', 'edge_behavior', 'limits'):
+                changed(f'{field}-{value!r}', field, value)
+        for value in (None, [], {}, {'sigma':'number'}, {'sigma':{}},
+                      {'sigma':{'type':''}}, {'sigma':{'type':'number','min':True}},
+                      {'sigma':{'type':'number','min':1,'max':0}},
+                      {'sigma':{'type':'number','default':float('nan')}},
+                      {'sigma':{'type':'number','enum':[]}},
+                      {'sigma':{'type':'number','required':'yes'}}):
+            changed(f'parameters-invalid-{len(cases)}', 'parameters', value)
+        for value in (None, [], {}, '', 1):
+            changed(f'cpu_tolerance-shape-{value!r}', 'cpu_tolerance', value)
+        for key in ('rtol', 'atol', 'png_code_max'):
+            missing_key = copy.deepcopy(source)
+            del missing_key[0]['cpu_tolerance'][key]
+            cases.append((f'cpu_tolerance-missing-{key}', missing_key))
+            for value in (None, True, False, float('nan'), float('inf'), float('-inf'), -1, '0', [], {}):
+                payload = copy.deepcopy(source)
+                payload[0]['cpu_tolerance'][key] = value
+                cases.append((f'cpu_tolerance-{key}-{value!r}', payload))
+        fractional_codes = copy.deepcopy(source)
+        fractional_codes[0]['cpu_tolerance']['png_code_max'] = .5
+        cases.append(('cpu_tolerance-fractional-png-code', fractional_codes))
+        extra_key = copy.deepcopy(source)
+        extra_key[0]['cpu_tolerance']['unexpected'] = 0
+        cases.append(('cpu_tolerance-unexpected-key', extra_key))
+
+        functions = {name: (lambda data, op, root: data.copy()) for name in OPERATION_IDS}
+        for label, payload in cases:
+            loaded = []
+            def loader(module):
+                loaded.append(module)
+                return SimpleNamespace(OPERATIONS=functions)
+            with self.subTest(case=label), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory); (root/'catalog').mkdir(); (root/'optics.py').write_text('# test sibling')
+                # Python's JSON spelling lets the registry, not the test writer,
+                # handle and reject NaN/Infinity in malformed source records.
+                (root/'catalog/optics.json').write_text(json.dumps(payload))
+                with self.assertRaises(ValueError):
+                    registry.Registry(root, loader)
+                self.assertEqual(loaded, [], 'invalid metadata must fail before module loading')
+        loaded = []
+        def valid_loader(module):
+            loaded.append(module)
+            return SimpleNamespace(OPERATIONS=functions)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); (root/'catalog').mkdir(); (root/'optics.py').write_text('# test sibling')
+            (root/'catalog/optics.json').write_text(json.dumps(source))
+            valid = registry.Registry(root, valid_loader)
+            self.assertEqual(set(valid.records()), set(OPERATION_IDS))
+            self.assertEqual(loaded, ['optics.py'])
+
 
 class OpticsTest(unittest.TestCase):
     def setUp(self):
