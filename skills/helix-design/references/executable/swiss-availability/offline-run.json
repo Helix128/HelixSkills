@@ -1,0 +1,96 @@
+{
+  "run_id": "run-t300-swiss-offline-core-20261231t224724z",
+  "utc_time": "2026-12-31T22:47:24Z",
+  "repository_commit": "f32a555e1f64ebc072e213e0610c9b68e6ccd1d8",
+  "repository_state": "Uncommitted QA-correction working tree based on the recorded commit; the package fingerprint identifies the exact executed input package. No later commit SHA is asserted retroactively.",
+  "package": "swiss-availability",
+  "package_fingerprint": "3fb0d29044986c95f49fe9faa803407c99fd5e29cfeb7d74918a99245eedfc02",
+  "isolation_mechanism": "Linux user/network namespaces with an inherited pre-isolation OS namespace descriptor",
+  "isolation_command": "sh -c 'exec 3</proc/self/ns/net; exec unshare -Urn -- python -B skills/helix-design/scripts/validate_references.py --root skills/helix-design/references/executable --network-sentinel --network-reference-fd 3 --report /tmp/t300-offline-isolation-review.json'",
+  "namespace_monitor": {
+    "external_reference": "net:[4026531833]",
+    "current": "net:[4026532669]",
+    "reference_device_inode": [7, 4026531833],
+    "current_device_inode": [7, 4026532669],
+    "distinct_from_reference": true,
+    "status": "verified",
+    "verified": true,
+    "monitor": "os.stat/fstat and os.readlink on the current namespace and inherited external namespace descriptor; no caller declaration was accepted as identity evidence"
+  },
+  "os_runtime": {
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "unshare": "/usr/bin/unshare"
+  },
+  "required_core_runs": [
+    {
+      "run": 1,
+      "argv": ["/usr/bin/python", "verify", "--output-root", "/tmp/river-pilot-7f4ea463/1ac9c36e-9cf5/reference-validator-2k8q67p7/output-1"],
+      "working_package": "fresh disposable copied package",
+      "exit_code": 0,
+      "state": "pass"
+    },
+    {
+      "run": 2,
+      "argv": ["/usr/bin/python", "verify", "--output-root", "/tmp/river-pilot-7f4ea463/1ac9c36e-9cf5/reference-validator-2k8q67p7/output-2"],
+      "working_package": "fresh disposable copied package",
+      "exit_code": 0,
+      "state": "pass"
+    }
+  ],
+  "per_package_check_states": [
+    "swiss-availability/core.row.run-1: pass",
+    "swiss-availability/core.day.run-1: pass",
+    "swiss-availability/core.row.run-2: pass",
+    "swiss-availability/core.day.run-2: pass",
+    "network-sentinel-expected-failure: pass"
+  ],
+  "network_attempt_probe": "Default helix-network-sentinel/v1 probe using direct numeric-IP HTTP without DNS, proxies or output-text classification.",
+  "sentinel_results": [
+    {
+      "check_id": "network-sentinel-expected-failure",
+      "protocol": "helix-network-sentinel/v1",
+      "target": "http://192.0.2.1/",
+      "expect_network_failure": true,
+      "network": {"kind": "ipv4", "transport": "http-over-tcp", "host": "192.0.2.1", "port": 80, "dns_used": false},
+      "exit_status": 41,
+      "outcome": {"type": "network_denied", "exception_type": "OSError", "errno": 101},
+      "denial_verified": true,
+      "isolation_monitor_evidence": "The structured namespace_monitor above was independently checked by os.stat/fstat/readlink; neither this field nor the command string established proof.",
+      "result": "pass"
+    }
+  ],
+  "temporary_output_root": "/tmp/river-pilot-7f4ea463/1ac9c36e-9cf5/reference-validator-2k8q67p7",
+  "temporary_output_hashes": {
+    "run-1/primary.json": "d3f471ee1e6616e1bca9a5592d82972c55cf9c6eef8967d4713fbf48b8852ded",
+    "run-1/alternative.json": "5a794565cd2c0b7b73093aaa33feeee7d092dcaf691c6abb6b011d7547e1495a",
+    "run-2/primary.json": "d3f471ee1e6616e1bca9a5592d82972c55cf9c6eef8967d4713fbf48b8852ded",
+    "run-2/alternative.json": "5a794565cd2c0b7b73093aaa33feeee7d092dcaf691c6abb6b011d7547e1495a"
+  },
+  "expected_hashes": {
+    "expected/primary.json": "d3f471ee1e6616e1bca9a5592d82972c55cf9c6eef8967d4713fbf48b8852ded",
+    "expected/alternative.json": "5a794565cd2c0b7b73093aaa33feeee7d092dcaf691c6abb6b011d7547e1495a"
+  },
+  "optional_checks": [
+    {
+      "check_id": "browser-capture-smoke",
+      "runtime": "Chromium 159.0.8154.112 Arch Linux",
+      "state": "pass",
+      "output_sha256": "982b7fcf075574087227ded44022882cb05e88cbad81f2d90c883b2bb2954549",
+      "scope": "Optional capture only, separate from deterministic expected JSON and not a general render-quality pass."
+    }
+  ],
+  "unavailable_checks": [
+    "No screen-reader execution or general visual-quality review was performed.",
+    "Real ChromeDriver tests separately covered four directions, Enter, collision focus and 390 px second-day scrolling; broader device and interaction coverage remains open.",
+    "No native GUI execution applies; four native fixtures remain structural only."
+  ],
+  "visual_inspection": {
+    "viewport": "390x1200 capture at device scale 1",
+    "capture_sha256": "a51de921720df654fae776cf0f723f28147d3b7fd16ffd5a96a4730944b8b4bb",
+    "inspected_scope": "The visible horizontal-scroll instruction, partial second-day cue and readable status were inspected. ChromeDriver separately confirmed full second-day visibility after scrolling. No general aesthetic, accessibility or all-viewport claim follows."
+  },
+  "browser_render_status": "limited_390px_capture_inspected_and_real_navigation_tested; general quality unresolved",
+  "offline_proof": "proven",
+  "scope_note": "Proof covers required core verification and the structured direct-IP negative sentinel in an independently monitored namespace. It is not a T350 generation-run proof, universal network-policy proof, visual-quality result, independent QA or corpus acceptance claim."
+}

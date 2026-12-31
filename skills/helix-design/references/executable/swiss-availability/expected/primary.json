@@ -1,0 +1,135 @@
+{
+  "artifact_type": "availability-state",
+  "generator": "helix-swiss-availability-core",
+  "generator_version": "1.0.0",
+  "seed": null,
+  "fixture_id": "repair-bench-slots-v1",
+  "content_fixture_sha256": "820c35bab0e4a45577f0196d82b03aa8ed49991f2a802adfe2e2141e2588c4ce",
+  "layout": "row",
+  "groups": [
+    {
+      "group_id": "time-0900",
+      "label": "09:00",
+      "slot_ids": [
+        "mon-0900-brake",
+        "tue-0900-gear"
+      ]
+    },
+    {
+      "group_id": "time-1000",
+      "label": "10:00",
+      "slot_ids": [
+        "mon-1000-gear",
+        "tue-1000-brake"
+      ]
+    },
+    {
+      "group_id": "time-1100",
+      "label": "11:00",
+      "slot_ids": [
+        "mon-1100-wheel",
+        "tue-1100-wheel"
+      ]
+    }
+  ],
+  "focus_order": [
+    "mon-0900-brake",
+    "tue-0900-gear",
+    "mon-1000-gear",
+    "tue-1000-brake",
+    "mon-1100-wheel",
+    "tue-1100-wheel"
+  ],
+  "selected_slot_id": "mon-0900-brake",
+  "focus_slot_id": "mon-0900-brake",
+  "states": [
+    {
+      "slot_id": "mon-0900-brake",
+      "date": "2027-01-11",
+      "time": "09:00",
+      "service": "Brake inspection",
+      "bench": "Bench A",
+      "availability": "available",
+      "availability_text": "Available",
+      "aria_selected": true,
+      "selected": true,
+      "disabled": false
+    },
+    {
+      "slot_id": "tue-0900-gear",
+      "date": "2027-01-12",
+      "time": "09:00",
+      "service": "Gear adjustment",
+      "bench": "Bench B",
+      "availability": "available",
+      "availability_text": "Available",
+      "aria_selected": false,
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "slot_id": "mon-1000-gear",
+      "date": "2027-01-11",
+      "time": "10:00",
+      "service": "Gear adjustment",
+      "bench": "Bench B",
+      "availability": "unavailable",
+      "availability_text": "Booked",
+      "aria_selected": false,
+      "selected": false,
+      "disabled": true
+    },
+    {
+      "slot_id": "tue-1000-brake",
+      "date": "2027-01-12",
+      "time": "10:00",
+      "service": "Brake inspection",
+      "bench": "Bench A",
+      "availability": "available",
+      "availability_text": "Available",
+      "aria_selected": false,
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "slot_id": "mon-1100-wheel",
+      "date": "2027-01-11",
+      "time": "11:00",
+      "service": "Wheel trueing",
+      "bench": "Bench A",
+      "availability": "available",
+      "availability_text": "Available",
+      "aria_selected": false,
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "slot_id": "tue-1100-wheel",
+      "date": "2027-01-12",
+      "time": "11:00",
+      "service": "Wheel trueing",
+      "bench": "Bench A",
+      "availability": "unavailable",
+      "availability_text": "Volunteer unavailable",
+      "aria_selected": false,
+      "selected": false,
+      "disabled": true
+    }
+  ],
+  "events": [
+    {
+      "action": "select",
+      "slot_id": "mon-0900-brake",
+      "result": "selected",
+      "announcement": "Selected Mon 11 Jan at 09:00: Brake inspection, Bench A."
+    },
+    {
+      "action": "select",
+      "slot_id": "mon-1000-gear",
+      "result": "collision",
+      "announcement": "Mon 11 Jan at 10:00 is unavailable: Booked. Mon 11 Jan at 09:00 remains selected."
+    }
+  ],
+  "status_text": "Mon 11 Jan at 10:00 is unavailable: Booked. Mon 11 Jan at 09:00 remains selected.",
+  "structural_comparison": "Time-led rows compare equal times across dates."
+}

@@ -1,0 +1,123 @@
+{
+  "trace_id": "trace-t300-swiss-availability-inspection",
+  "run_id": "run-t300-local-reference-inspection",
+  "brief_sha256": "785e5f522a1d8b2a5cfc8f9d33bf533f2e1b0af01552ba020f641de49ba9d163",
+  "created_at": "2026-12-31T22:23:38Z",
+  "reference_id": "swiss-availability",
+  "reference_schema_version": 1,
+  "reference_package_sha256": "3fb0d29044986c95f49fe9faa803407c99fd5e29cfeb7d74918a99245eedfc02",
+  "route": {
+    "design_problem": "availability-comparison",
+    "medium": "web",
+    "when_match": "The original brief requires repeated booking-slot comparison across two days, selected/unavailable states and collision continuity.",
+    "not_when_check": "This is an operational repeated-choice task rather than a promotional hero; the alternative checks whether simple day-led lists are more appropriate than grid complexity.",
+    "selected_reference_ids": ["swiss-availability"],
+    "rejected_reference_ids": [],
+    "reason": "The availability-comparison route matches before the web medium is considered; only the cross-day task justifies the primary grid."
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-apg-grid-published",
+      "label": "published",
+      "source_id": "w3c-aria-grid-pattern",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2026-12-31T22:17:05Z",
+      "inspection_tool": "Read the package's published APG citation and limitations; no upstream reobservation or browser claim."
+    },
+    {
+      "evidence_id": "ev-local-core-observed",
+      "label": "observed",
+      "source_id": "original-repair-availability",
+      "package_locator": "expected/primary.json",
+      "artifact_sha256": "d3f471ee1e6616e1bca9a5592d82972c55cf9c6eef8967d4713fbf48b8852ded",
+      "inspection_scope": "runtime",
+      "opened_at": "2026-12-31T22:17:05Z",
+      "inspection_tool": "python -B verify; normalized JSON state inspection"
+    },
+    {
+      "evidence_id": "ev-local-alternative-observed",
+      "label": "observed",
+      "source_id": "original-repair-availability",
+      "package_locator": "expected/alternative.json",
+      "artifact_sha256": "5a794565cd2c0b7b73093aaa33feeee7d092dcaf691c6abb6b011d7547e1495a",
+      "inspection_scope": "export",
+      "opened_at": "2026-12-31T22:17:05Z",
+      "inspection_tool": "python -B verify; same-content normalized export comparison"
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "observed-swiss-slot-structure",
+      "evidence_ids": ["ev-local-core-observed", "ev-local-alternative-observed"],
+      "statement": "Three time-led groups and two date-led groups contain the same six semantic slot states; their focus orders differ by grouping rather than color or content.",
+      "locator": "expected/alternative.json",
+      "measured_value": 6,
+      "measured_unit": "identical semantic slot states"
+    },
+    {
+      "observation_id": "observed-swiss-collision",
+      "evidence_ids": ["ev-local-core-observed"],
+      "statement": "The booked 10:00 collision leaves mon-0900-brake selected and the status names both the conflict and continuing selection.",
+      "locator": "expected/primary.json",
+      "measured_value": null,
+      "measured_unit": null
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-row-major-comparison",
+      "observation_ids": ["observed-swiss-slot-structure"],
+      "terminology_terms": ["time-led-alignment"],
+      "output_locator": "demo/index.html",
+      "implementation_change": "Implemented time-led rows across dates with directional movement; retained a separate day-led semantic-section entrypoint rather than adding a decorative variation.",
+      "rationale": "The cross-day comparison task motivates time-led grouping only when that scan order is primary.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-collision-continuity",
+      "observation_ids": ["observed-swiss-collision"],
+      "terminology_terms": ["redundant-availability-cue", "selection-collision-continuity"],
+      "output_locator": "demo/core.py",
+      "implementation_change": "Preserved the valid selected_slot_id after the unavailable attempt and exported explanatory status plus per-slot availability_text and ARIA state.",
+      "rationale": "Explicit continuity is the proposed transfer, while browser and assistive-technology quality remain separately unverified.",
+      "hypothesis_label": "inferred"
+    }
+  ],
+  "same_content_alternatives": [
+    {
+      "alternative_id": "day-led-sections",
+      "decision_ids": ["decision-row-major-comparison"],
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "820c35bab0e4a45577f0196d82b03aa8ed49991f2a802adfe2e2141e2588c4ce",
+      "output_locator": "expected/alternative.json",
+      "structural_delta": "Replace the time-led ARIA grid and row-major directional order with two date-led semantic sections and chronological button lists.",
+      "comparison_result": "The time-led structure is retained only for cross-day equal-time comparison. The day-led alternative survives for chronological day review; neither variant is declared a visual or usability winner."
+    }
+  ],
+  "render_critiques": [
+    {
+      "critique_id": "critique-swiss-render-not-established",
+      "decision_ids": ["decision-row-major-comparison", "decision-collision-continuity"],
+      "alternative_ids": ["day-led-sections"],
+      "capture_manifest_id": null,
+      "observed_result": "No capture-backed visual critique was used for this trace; deterministic JSON supplies runtime/export evidence only.",
+      "source_observation_comparison": "The original runtime observations do not retroactively establish the appearance or behavior of W3C examples. APG statements remain published guidance.",
+      "defect_ids": ["render-not-inspected"],
+      "revision_decision_ids": [],
+      "status": "unavailable"
+    }
+  ],
+  "verification": {
+    "core_check_id": "verify-swiss-availability",
+    "core_state": "pass",
+    "offline_check_id": null,
+    "offline_state": "not_run",
+    "network_mode": "unavailable",
+    "render_status": "unavailable",
+    "unavailable": ["Capture-backed visual, narrow-screen, keyboard-browser and assistive-technology critique"],
+    "residual_unknowns": ["Browser visual quality and accessibility behavior remain unresolved even if an optional capture command succeeds."],
+    "trace_validator_version": "1.0.0"
+  }
+}
