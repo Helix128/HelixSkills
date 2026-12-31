@@ -242,11 +242,37 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(registry.FAMILY_MODULES, expected_families)
         self.assertEqual(common.COMMON_API_VERSION, 1)
         current = registry.records()
-        self.assertEqual(set(current), set(OPERATION_IDS))
+        required = set(OPERATION_IDS) | set(expected_families['color'])
+        self.assertLessEqual(required, set(current))
+
+        # Discovery is modular, but its records must exactly cover every
+        # installed family module and no records may be duplicated in source.
+        installed_modules = {module for module in set(registry.OPERATION_MODULES.values())
+                             if (SCRIPTS/'flagship'/module).is_file()}
+        expected_current = {name for name, module in registry.OPERATION_MODULES.items()
+                            if module in installed_modules}
+        self.assertEqual(set(current), expected_current)
+        source_ids = []
+        for path in sorted((SCRIPTS/'flagship/catalog').glob('*.json')):
+            payload = json.loads(path.read_text())
+            records = payload if isinstance(payload, list) else [payload]
+            source_ids.extend(record['id'] for record in records)
+        self.assertEqual(len(source_ids), len(set(source_ids)))
+        self.assertEqual(set(current), set(source_ids))
+
+        current_families = {record['family'] for record in current.values()}
+        for family, operation_ids in expected_families.items():
+            module = f'{family}.py'
+            if module not in installed_modules:
+                self.assertNotIn(family, current_families)
+                self.assertFalse((SCRIPTS/'flagship'/module).exists())
+                self.assertTrue(set(operation_ids).isdisjoint(current))
         for name, record in current.items():
+            family = name.split('.')[1]
             self.assertEqual(record['algorithm_version'], 1)
-            self.assertEqual(record['family'], 'optics')
-            self.assertEqual(record['module'], 'optics.py')
+            self.assertEqual(record['family'], family)
+            self.assertEqual(record['module'], registry.OPERATION_MODULES[name])
+            self.assertEqual(record['module'], f'{family}.py')
             self.assertEqual(record['dependencies'], list(registry.DEPENDENCIES))
             self.assertTrue(record['visual_review_required'])
         with self.assertRaises(ValueError): registry.validate({'op':'exposure'})
