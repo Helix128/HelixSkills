@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "id": "swiss-availability",
+  "title": "Time-led repair availability with explicit state continuity",
+  "atlas_base": "swiss",
+  "medium": "web",
+  "status": "ready",
+  "design_problems": ["availability-comparison"],
+  "route": {
+    "when": "A repeated booking task must compare time, eligibility, selected state and unavailable collisions across days.",
+    "prefer_with": ["dense-state-tables", "booking-slots", "keyboard-comparison"],
+    "not_when": [
+      "Do not use an interactive grid for a promotional hero or when a simple noninteractive list communicates the same choice more clearly.",
+      "Do not use this reference for product storytelling, decorative Swiss style, or a booking flow that has no repeated slot comparison."
+    ],
+    "complements": [],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "w3c-aria-grid-pattern",
+      "title": "WAI-ARIA Authoring Practices Guide: Grid Pattern",
+      "creators": ["WAI-ARIA Authoring Practices Task Force"],
+      "publisher": "W3C Web Accessibility Initiative",
+      "kind": "standard",
+      "locators": ["https://www.w3.org/WAI/ARIA/apg/patterns/grid/#keyboardinteraction", "https://www.w3.org/WAI/ARIA/apg/patterns/grid/#wai-ariaroles,states,andproperties"],
+      "publication_date": null,
+      "version": null,
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "Live unversioned APG page inspected by T200; this package carries its statements as published guidance, not a new render observation."
+    },
+    {
+      "source_id": "w3c-data-grids-code",
+      "title": "WAI-ARIA APG Data Grid Examples and Software and Document License",
+      "creators": ["WAI-ARIA Authoring Practices Task Force"],
+      "publisher": "W3C",
+      "kind": "code",
+      "locators": [
+        "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/grid/examples/data-grids.html",
+        "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/LICENSE.md"
+      ],
+      "publication_date": null,
+      "version": null,
+      "revision_or_commit": "cd214bd34a458293874367971d546c7c08c0e5d7",
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "Immutable code-study revision supplied by T200. No upstream HTML, CSS, transaction fixture, font or screenshot is bundled or claimed reobserved here."
+    },
+    {
+      "source_id": "original-repair-availability",
+      "title": "Original repair-slot fixture, model and two structural browser views",
+      "creators": ["HelixSkills project contributors"],
+      "publisher": "HelixSkills",
+      "kind": "repository-artifact",
+      "locators": ["https://github.com/Helix128/HelixSkills"],
+      "publication_date": "2026-12-31",
+      "version": "1.0.0",
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T22:17:05Z",
+      "version_note": "Original working-tree contribution pinned independently by package and artifact hashes; the repository revision is assigned only after commit."
+    }
+  ],
+  "provenance": {
+    "research_chain": [
+      ".hypercoop/artifacts/T200.md at d5b9036 §§1–5 and Swiss availability candidate",
+      "T200 published W3C APG route and pinned code/license review",
+      "T300 original repair-slot fixture, independent Python state model and no-build browser implementation"
+    ],
+    "inspected_at": "2026-12-31T22:17:05Z",
+    "inspector": "T300 implementation worker",
+    "local_evidence": [
+      {
+        "path": "demo/core.py",
+        "sha256": "5839ba63e0ddcb0e2f59d3d256416f70a2343a45e1065f631d0ae9272da1a913",
+        "inspection_tool": "python -B and direct source inspection",
+        "scope": "Original deterministic selection, collision, grouping and focus-order model"
+      },
+      {
+        "path": "expected/primary.json",
+        "sha256": "d3f471ee1e6616e1bca9a5592d82972c55cf9c6eef8967d4713fbf48b8852ded",
+        "inspection_tool": "python -B swiss-availability/verify",
+        "scope": "Two deterministic runtime exports and semantic assertions; not a visual render"
+      },
+      {
+        "path": "expected/alternative.json",
+        "sha256": "5a794565cd2c0b7b73093aaa33feeee7d092dcaf691c6abb6b011d7547e1495a",
+        "inspection_tool": "python -B swiss-availability/verify",
+        "scope": "Day-grouped structural export using the identical canonical fixture"
+      }
+    ],
+    "transformations": [
+      "No quotation or upstream code was imported; W3C guidance was re-expressed as a testable transfer principle.",
+      "New repair services, dates, availability states and collision copy replace W3C transaction content.",
+      "The W3C remote shell, stylesheet and transaction examples were omitted; no raster or font assets were copied."
+    ],
+    "fixture_origin": {
+      "generator": "T300 authored JSON and helix-swiss-availability-core",
+      "version": "1.0.0",
+      "seed": null,
+      "source_inputs": ["Original inspection brief in demo/brief.txt"],
+      "modifications": "Original dates, service names, bench assignments and availability states; browser fixture-data.js is generated from fixture.json and checked for semantic equality.",
+      "omitted_assets": ["W3C transaction content", "remote W3C stylesheet", "third-party screenshots", "custom fonts"]
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-apg-grid-published",
+      "label": "published",
+      "claim": "The APG Grid Pattern publishes directional keyboard navigation and selected-state roles and properties for interactive grids.",
+      "source_ids": ["w3c-aria-grid-pattern"],
+      "locator": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/#keyboardinteraction",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": ["Published guidance is not evidence that this implementation passes browser or assistive-technology interaction checks."]
+    },
+    {
+      "evidence_id": "ev-local-core-observed",
+      "label": "observed",
+      "claim": "The original core selected mon-0900-brake, rejected a booked collision without changing selection, retained its focus ordering and exported redundant textual states.",
+      "source_ids": ["original-repair-availability"],
+      "locator": "expected/primary.json",
+      "observation_scope": "runtime",
+      "artifact_sha256": "d3f471ee1e6616e1bca9a5592d82972c55cf9c6eef8967d4713fbf48b8852ded",
+      "observed_at": "2026-12-31T22:17:05Z",
+      "tool": "python -B verify; normalized-json and assertion-set verification",
+      "limitations": ["A serialized state export does not establish browser DOM, visual, focus, accessibility or responsive quality."]
+    },
+    {
+      "evidence_id": "ev-local-alternative-observed",
+      "label": "observed",
+      "claim": "The primary export has three time-led groups and row-major focus order; the alternative has two day-led groups and day-major focus order over the same six slot IDs and fixture hash.",
+      "source_ids": ["original-repair-availability"],
+      "locator": "expected/alternative.json",
+      "observation_scope": "export",
+      "artifact_sha256": "5a794565cd2c0b7b73093aaa33feeee7d092dcaf691c6abb6b011d7547e1495a",
+      "observed_at": "2026-12-31T22:17:05Z",
+      "tool": "python -B verify; normalized JSON comparison",
+      "limitations": ["The structural export does not establish which variant is easier or more attractive in rendered use."]
+    },
+    {
+      "evidence_id": "ev-transfer-inferred",
+      "label": "inferred",
+      "claim": "For repeated repair-slot comparison, time-led alignment, tabular figures, redundant availability cues and explicit collision continuity are a HelixSkills transfer hypothesis informed by APG interaction guidance.",
+      "source_ids": ["w3c-aria-grid-pattern", "original-repair-availability"],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": ["The transfer remains inferred; local runtime evidence does not retroactively verify upstream examples or prove user performance."]
+    },
+    {
+      "evidence_id": "ev-render-unresolved",
+      "label": "unresolved",
+      "claim": "Screen-reader announcements, complete visual quality, and broader responsive/browser interaction beyond the automated four-direction, Enter and 390 px scroll checks remain unestablished.",
+      "source_ids": ["original-repair-availability"],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": ["This unresolved item does not justify a visual-quality or assistive-technology claim."]
+    }
+  ],
+  "terminology": [
+    {
+      "term": "time-led-alignment",
+      "definition": "Equal times occupy one repeated comparison group across dates, with a stable row-major focus sequence.",
+      "observable_implementation": "demo/index.html sets data-layout=row; demo/core.py creates three time groups across two dates.",
+      "verification": "verify-swiss-availability asserts exactly three primary groups and a different day-major alternative order.",
+      "evidence_ids": ["ev-local-core-observed", "ev-local-alternative-observed"]
+    },
+    {
+      "term": "redundant-availability-cue",
+      "definition": "Available, selected and unavailable states are distinguishable through explicit text and state semantics, not hue alone.",
+      "observable_implementation": "Every JSON state has availability_text; browser controls expose Selected, Available, Booked or Volunteer unavailable and aria-pressed/aria-disabled.",
+      "verification": "verify-swiss-availability asserts availability text and exactly one selected state with aria_selected=true.",
+      "evidence_ids": ["ev-apg-grid-published", "ev-local-core-observed"]
+    },
+    {
+      "term": "selection-collision-continuity",
+      "definition": "An attempted unavailable slot explains the conflict while preserving the last valid selection and its announcement.",
+      "observable_implementation": "The second model event selects mon-1000-gear, returns collision, leaves mon-0900-brake selected and says it remains selected.",
+      "verification": "verify-swiss-availability asserts the collision result, unchanged selected_slot_id and unavailable/remains-selected status text.",
+      "evidence_ids": ["ev-local-core-observed"]
+    }
+  ],
+  "observed_choices": [
+    {
+      "choice_id": "choice-time-led-groups",
+      "statement": "The original model groups equal times across days and emits focus order mon09,tue09,mon10,tue10,mon11,tue11.",
+      "source_locator": "expected/primary.json",
+      "evidence_ids": ["ev-local-core-observed", "ev-local-alternative-observed"],
+      "measurement": {"value": 3, "unit": "time-led groups", "method": "Count groups in expected/primary.json after two matching runs."}
+    },
+    {
+      "choice_id": "choice-collision-status",
+      "statement": "The booked 10:00 attempt keeps the selected 09:00 slot and identifies both the conflict and continuing selection in text.",
+      "source_locator": "expected/primary.json",
+      "evidence_ids": ["ev-local-core-observed"],
+      "measurement": null
+    }
+  ],
+  "transfer": {
+    "principle_id": "aligned-states-with-explicit-continuity",
+    "statement": "Align comparable slots and make every state transition explicit so visitors can compare options and recover from collisions without losing prior intent.",
+    "design_problem_slugs": ["availability-comparison"],
+    "evidence_ids": ["ev-apg-grid-published", "ev-transfer-inferred", "ev-local-core-observed"],
+    "decisions": [
+      {
+        "decision_id": "decision-row-major-comparison",
+        "terminology_terms": ["time-led-alignment"],
+        "implementation_instruction": "When cross-day comparison is the primary task, group equal times in rows and expose directional movement; otherwise choose the simpler day-led list rather than forcing grid behavior.",
+        "verification_ids": ["verify-swiss-availability"]
+      },
+      {
+        "decision_id": "decision-collision-continuity",
+        "terminology_terms": ["redundant-availability-cue", "selection-collision-continuity"],
+        "implementation_instruction": "Keep the valid selection unchanged on an unavailable attempt; announce the reason and continuing selection, and expose availability in text as well as ARIA state.",
+        "verification_ids": ["verify-swiss-availability"]
+      }
+    ],
+    "limits": [
+      "Published APG grid guidance does not make a complex grid preferable to an ordinary list for every booking interface.",
+      "The original model cannot establish rendered readability, screen-reader behavior, mobile usability or a Swiss visual-quality result."
+    ]
+  },
+  "exclusions": [
+    {
+      "do_not_copy": "Do not copy W3C transaction rows, example DOM, remote stylesheet, branding or license text into the demo.",
+      "reason": "The source is a reference and code study, not a bundled template or a supply of transaction content/assets.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "Do not use Swiss red, Helvetica, a poster grid or other surface trade dress as a substitute for a measurable availability mechanism.",
+      "reason": "The transferable decision is alignment and explicit state continuity, not an aesthetic skin.",
+      "category": "aesthetic"
+    },
+    {
+      "do_not_copy": "Do not preserve ARIA grid complexity when a simple list is sufficient, and do not clear a valid selection after a collision.",
+      "reason": "Unnecessary interaction complexity and destructive state changes undermine the actual availability-comparison task.",
+      "category": "functional"
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "day-led-sections",
+      "entrypoint": "demo/day-grouped.html",
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "820c35bab0e4a45577f0196d82b03aa8ed49991f2a802adfe2e2141e2588c4ce",
+      "structural_delta": "Replace the time-led ARIA grid and row-major directional order with two date-led semantic sections and chronological button lists.",
+      "comparison_question": "Is the visitor comparing equal times across dates, or reviewing one day's chronological options before the next day?",
+      "expected_artifact_ids": ["expected-day-led-state"]
+    }
+  ],
+  "demo": {
+    "entrypoint": "demo/index.html",
+    "fixture_path": "demo/fixture.json",
+    "content_fixture_sha256": "820c35bab0e4a45577f0196d82b03aa8ed49991f2a802adfe2e2141e2588c4ce",
+    "core_runtime": "Python standard library; browser fallback uses built-in DOM APIs",
+    "runtime_version_floor": "3.9",
+    "dependencies": [],
+    "core_open_command": "python3 demo/core.py --fixture demo/fixture.json --layout row",
+    "network_required": false,
+    "writes": ["primary.json", "alternative.json"]
+  },
+  "expected": [
+    {
+      "expected_id": "expected-time-led-state",
+      "path": "expected/primary.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original output of demo/core.py 1.0.0 from demo/fixture.json; no third-party capture.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "d3f471ee1e6616e1bca9a5592d82972c55cf9c6eef8967d4713fbf48b8852ded",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-day-led-state",
+      "path": "expected/alternative.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original output of demo/core.py 1.0.0 from the identical demo/fixture.json; no third-party capture.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "5a794565cd2c0b7b73093aaa33feeee7d092dcaf691c6abb6b011d7547e1495a",
+      "tolerance": null
+    }
+  ],
+  "verification": {
+    "check_id": "verify-swiss-availability",
+    "entrypoint": "verify",
+    "command_argv": ["python3", "verify", "--output-root", "{scratch}"],
+    "working_directory": ".",
+    "expected_artifact_ids": ["expected-time-led-state", "expected-day-led-state"],
+    "assertions": [
+      "selection collision preserves the valid selection and explains the continuing state",
+      "time-led and day-led structures use the same fixture hash and semantic slot states",
+      "primary and alternative regenerated byte hashes match expected JSON in both runs",
+      "browser fixture-data.js decodes to exactly the canonical fixture object"
+    ],
+    "timeout_seconds": 30,
+    "required": true,
+    "offline_safe": true,
+    "repeatability": {"runs": 2, "comparison": "sha256", "deterministic": true},
+    "temporary_output_root": "{scratch}"
+  },
+  "optional_checks": [
+    {
+      "check_id": "browser-capture-smoke",
+      "runtime": "System Chromium only; exact observed version and output are reported by the validator",
+      "probe_argv": ["/usr/bin/chromium", "--version"],
+      "command_argv": ["/usr/bin/chromium", "--headless", "--no-sandbox", "--disable-gpu", "--disable-background-networking", "--screenshot={scratch}/swiss-availability.png", "--window-size=1440,900", "file://{package}/demo/index.html"],
+      "expected_artifact_ids": [],
+      "fallback_check_id": "verify-swiss-availability",
+      "unavailable_is_not_pass": true
+    }
+  ],
+  "license_reuse": {
+    "source_reuse_status": "reference-only",
+    "demo_reuse_status": "original",
+    "components": [
+      {
+        "path_glob": "demo/**",
+        "origin": "Original T300 implementation and fixture",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution. No separate open-source license is invented or asserted by this package; upstream source reuse remains reference-only.",
+        "modifications": "Not applicable; no third-party demo assets are bundled.",
+        "asset_scope": "All original HTML, CSS, JavaScript, Python and repair-slot content under demo/."
+      },
+      {
+        "path_glob": "expected/**",
+        "origin": "Original deterministic T300 runtime exports",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "Generated solely from the bundled original model and fixture; no third-party screenshots or source images are included.",
+        "modifications": "No source assets transformed; artifacts were regenerated directly from original inputs.",
+        "asset_scope": "Deterministic JSON expected artifacts only."
+      },
+      {
+        "path_glob": "verify",
+        "origin": "Original T300 verification runner",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution with no third-party runner code.",
+        "modifications": "Not applicable.",
+        "asset_scope": "The packaged executable verification script."
+      }
+    ],
+    "notices": ["W3C source naming is attribution for studied guidance, not a claim that W3C reviewed or licensed this original demo."]
+  },
+  "unknowns": [
+    {
+      "question": "Do screen readers and the full range of responsive layouts and visual interactions preserve the intended hierarchy and usability?",
+      "attempted_route": "Matching ChromeDriver/Chromium 159 exercised four directions, Enter and collision focus in both views; 390 px tests checked the explicit scroll affordance and second-day visibility, and one 390 px capture was visually inspected for that limited issue. No screen-reader or general visual-quality review is claimed.",
+      "observed_at": "2026-12-31T22:45:58Z",
+      "resolution_required": "Exercise screen readers and broader real-device viewport/interaction coverage before making general visual or accessibility-quality claims.",
+      "blocks_ready": false
+    }
+  ]
+}

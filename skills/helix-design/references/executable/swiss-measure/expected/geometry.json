@@ -1,0 +1,417 @@
+{
+  "content_fixture_sha256": "7c33dc9afed42c995a41899a4cea04b986d5929f4cbe4d03d81ae7c45ea374fd",
+  "document": {
+    "baseline": 4,
+    "module": 8,
+    "safe_area": [
+      16,
+      16,
+      194,
+      264
+    ],
+    "trim": [
+      210,
+      280
+    ],
+    "unit": "mm"
+  },
+  "evidence_limit": "Deterministic character-width estimates and XML geometry only; not actual-font raster, PDF or physical-print proof.",
+  "generator": "helix-swiss-measure-core",
+  "generator_version": "1.0.0",
+  "resizing": {
+    "geometry_and_wrapping": "unchanged",
+    "physical_trim": [
+      "262.5mm",
+      "350mm"
+    ],
+    "scale": "1.25",
+    "viewBox": "0 0 210 280"
+  },
+  "same_content": true,
+  "schema_version": 1,
+  "semantic_content_sha256": "75664909b69ce47aeac0326a4da7dd297d137d882b31ef4cadf9c2e4734e3e2e",
+  "variants": {
+    "reading-led": {
+      "bounds": {
+        "date": [
+          "103",
+          "35.4",
+          "189.02",
+          "41.38"
+        ],
+        "introduction": [
+          "16",
+          "114.52",
+          "88.468",
+          "148.24"
+        ],
+        "kicker": [
+          "16",
+          "20",
+          "87.12",
+          "31.2"
+        ],
+        "session-1-detail": [
+          "123",
+          "74.7",
+          "191.324",
+          "90.44"
+        ],
+        "session-1-time": [
+          "100.852",
+          "66.6",
+          "115",
+          "73.62"
+        ],
+        "session-1-title": [
+          "123",
+          "67",
+          "174.55",
+          "73.5"
+        ],
+        "session-2-detail": [
+          "123",
+          "111.64",
+          "192.692",
+          "127.38"
+        ],
+        "session-2-time": [
+          "100.852",
+          "97.04",
+          "115",
+          "104.06"
+        ],
+        "session-2-title": [
+          "123",
+          "97.44",
+          "185.75",
+          "110.44"
+        ],
+        "session-3-detail": [
+          "123",
+          "142.08",
+          "187.752",
+          "157.82"
+        ],
+        "session-3-time": [
+          "100.852",
+          "133.98",
+          "115",
+          "141"
+        ],
+        "session-3-title": [
+          "123",
+          "134.38",
+          "170.65",
+          "140.88"
+        ],
+        "title": [
+          "16",
+          "31.6",
+          "87.988",
+          "104.92"
+        ],
+        "venue": [
+          "16",
+          "158.04",
+          "81.226",
+          "170.1"
+        ]
+      },
+      "line_width_estimates": {
+        "date": [
+          "86.02"
+        ],
+        "introduction": [
+          "69.74",
+          "69.696",
+          "65.032",
+          "72.468",
+          "61.336"
+        ],
+        "kicker": [
+          "71.12",
+          "4.64"
+        ],
+        "session-1-detail": [
+          "68.324",
+          "61.408",
+          "43.168"
+        ],
+        "session-1-time": [
+          "14.148"
+        ],
+        "session-1-title": [
+          "51.55"
+        ],
+        "session-2-detail": [
+          "69.692",
+          "52.098",
+          "58.216"
+        ],
+        "session-2-time": [
+          "14.148"
+        ],
+        "session-2-title": [
+          "62.75",
+          "16.8"
+        ],
+        "session-3-detail": [
+          "56.354",
+          "64.752",
+          "57.304"
+        ],
+        "session-3-time": [
+          "14.148"
+        ],
+        "session-3-title": [
+          "47.65"
+        ],
+        "title": [
+          "71.988",
+          "67.116",
+          "37.968",
+          "52.332",
+          "45.192",
+          "54.684",
+          "59.388"
+        ],
+        "venue": [
+          "65.226",
+          "64.512"
+        ]
+      },
+      "longest_copy": {
+        "body_line_count": 5,
+        "body_lines": [
+          "Bring one small object that still",
+          "matters to you. We will map its",
+          "condition, name the next safe",
+          "action and record what should be",
+          "left to a trained technician."
+        ],
+        "body_words": 29,
+        "title_characters": 97,
+        "title_line_count": 7,
+        "title_lines": [
+          "Keeping everyday",
+          "objects in use: a",
+          "practical",
+          "workshop on",
+          "inspection,",
+          "diagnosis and",
+          "careful repair"
+        ]
+      },
+      "measure_region": "reading",
+      "numeral_axis_x": "115",
+      "primary_measure": 75,
+      "roles": {
+        "date": "date",
+        "introduction": "body",
+        "kicker": "kicker",
+        "session-1-detail": "detail",
+        "session-1-time": "time",
+        "session-1-title": "session",
+        "session-2-detail": "detail",
+        "session-2-time": "time",
+        "session-2-title": "session",
+        "session-3-detail": "detail",
+        "session-3-time": "time",
+        "session-3-title": "session",
+        "title": "title",
+        "venue": "location"
+      }
+    },
+    "schedule-led": {
+      "bounds": {
+        "date": [
+          "132",
+          "35.4",
+          "189.914",
+          "48.38"
+        ],
+        "introduction": [
+          "16",
+          "93.72",
+          "122.128",
+          "120.44"
+        ],
+        "kicker": [
+          "16",
+          "20",
+          "93",
+          "25.2"
+        ],
+        "session-1-detail": [
+          "62",
+          "137.14",
+          "114.592",
+          "158.28"
+        ],
+        "session-1-time": [
+          "39.852",
+          "129.04",
+          "54",
+          "136.06"
+        ],
+        "session-1-title": [
+          "62",
+          "129.44",
+          "113.55",
+          "135.94"
+        ],
+        "session-2-detail": [
+          "62",
+          "179.48",
+          "115.086",
+          "200.62"
+        ],
+        "session-2-time": [
+          "39.852",
+          "164.88",
+          "54",
+          "171.9"
+        ],
+        "session-2-title": [
+          "62",
+          "165.28",
+          "107.7",
+          "178.28"
+        ],
+        "session-3-detail": [
+          "62",
+          "215.32",
+          "113.946",
+          "236.46"
+        ],
+        "session-3-time": [
+          "39.852",
+          "207.22",
+          "54",
+          "214.24"
+        ],
+        "session-3-title": [
+          "62",
+          "207.62",
+          "109.65",
+          "214.12"
+        ],
+        "title": [
+          "16",
+          "31.6",
+          "121.336",
+          "84.12"
+        ],
+        "venue": [
+          "132",
+          "58.18",
+          "193.488",
+          "76.84"
+        ]
+      },
+      "line_width_estimates": {
+        "date": [
+          "57.914",
+          "26.68"
+        ],
+        "introduction": [
+          "106.128",
+          "99.704",
+          "92.664",
+          "41.14"
+        ],
+        "kicker": [
+          "77"
+        ],
+        "session-1-detail": [
+          "48.982",
+          "52.592",
+          "50.844",
+          "19.304"
+        ],
+        "session-1-time": [
+          "14.148"
+        ],
+        "session-1-title": [
+          "51.55"
+        ],
+        "session-2-detail": [
+          "44.688",
+          "44.308",
+          "53.086",
+          "36.746"
+        ],
+        "session-2-time": [
+          "14.148"
+        ],
+        "session-2-title": [
+          "45.7",
+          "33.85"
+        ],
+        "session-3-detail": [
+          "48.792",
+          "40.85",
+          "51.946",
+          "35.644"
+        ],
+        "session-3-time": [
+          "14.148"
+        ],
+        "session-3-title": [
+          "47.65"
+        ],
+        "title": [
+          "105.336",
+          "74.34",
+          "100.128",
+          "88.032",
+          "26.04"
+        ],
+        "venue": [
+          "61.488",
+          "49.224",
+          "17.724"
+        ]
+      },
+      "longest_copy": {
+        "body_line_count": 4,
+        "body_lines": [
+          "Bring one small object that still matters to you.",
+          "We will map its condition, name the next safe",
+          "action and record what should be left to a",
+          "trained technician."
+        ],
+        "body_words": 29,
+        "title_characters": 97,
+        "title_line_count": 5,
+        "title_lines": [
+          "Keeping everyday objects",
+          "in use: a practical",
+          "workshop on inspection,",
+          "diagnosis and careful",
+          "repair"
+        ]
+      },
+      "measure_region": "schedule",
+      "numeral_axis_x": "54",
+      "primary_measure": 55,
+      "roles": {
+        "date": "date",
+        "introduction": "body",
+        "kicker": "kicker",
+        "session-1-detail": "detail",
+        "session-1-time": "time",
+        "session-1-title": "session",
+        "session-2-detail": "detail",
+        "session-2-time": "time",
+        "session-2-title": "session",
+        "session-3-detail": "detail",
+        "session-3-time": "time",
+        "session-3-title": "session",
+        "title": "title",
+        "venue": "location"
+      }
+    }
+  }
+}

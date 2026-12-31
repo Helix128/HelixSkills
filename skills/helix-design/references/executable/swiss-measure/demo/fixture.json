@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "fixture_version": "1.0.0",
+  "document": {
+    "trim_width": 210,
+    "trim_height": 280,
+    "unit": "mm",
+    "safe_left": 16,
+    "safe_top": 16,
+    "safe_right": 194,
+    "safe_bottom": 264,
+    "module": 8,
+    "baseline": 4
+  },
+  "stress_case": {
+    "title_id": "title",
+    "body_id": "introduction",
+    "minimum_title_characters": 90,
+    "minimum_body_words": 24
+  },
+  "content": [
+    {
+      "id": "kicker",
+      "role": "kicker",
+      "text": "OPEN BENCH / PRACTICAL SESSION 01"
+    },
+    {
+      "id": "title",
+      "role": "title",
+      "text": "Keeping everyday objects in use: a practical workshop on inspection, diagnosis and careful repair"
+    },
+    {
+      "id": "introduction",
+      "role": "body",
+      "text": "Bring one small object that still matters to you. We will map its condition, name the next safe action and record what should be left to a trained technician."
+    },
+    {
+      "id": "date",
+      "role": "date",
+      "text": "SATURDAY 17 OCTOBER / 10:00—16:00"
+    },
+    {
+      "id": "venue",
+      "role": "location",
+      "text": "North Room, Civic Workshop / 8 Field Lane / Materials provided"
+    },
+    {
+      "id": "session-1-time",
+      "role": "time",
+      "text": "10:00"
+    },
+    {
+      "id": "session-1-title",
+      "role": "session",
+      "text": "See before you solve"
+    },
+    {
+      "id": "session-1-detail",
+      "role": "detail",
+      "text": "A guided condition survey: surfaces, fasteners, cords, seams and the clues worth recording."
+    },
+    {
+      "id": "session-2-time",
+      "role": "time",
+      "text": "11:30"
+    },
+    {
+      "id": "session-2-title",
+      "role": "session",
+      "text": "Make the smallest useful change"
+    },
+    {
+      "id": "session-2-detail",
+      "role": "detail",
+      "text": "Cleaning, tightening and testing with reversible steps. Parts and protective equipment supplied."
+    },
+    {
+      "id": "session-3-time",
+      "role": "time",
+      "text": "14:20"
+    },
+    {
+      "id": "session-3-title",
+      "role": "session",
+      "text": "Know when to stop"
+    },
+    {
+      "id": "session-3-detail",
+      "role": "detail",
+      "text": "A plain-language handover for repairs that need specialist tools, training or a sealed workshop."
+    }
+  ]
+}

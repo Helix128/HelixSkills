@@ -1,0 +1,843 @@
+import copy
+import http.client
+import importlib.util
+import json
+import os
+import socket
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+EXECUTABLE = ROOT / "skills/helix-design/references/executable"
+PACKAGE = EXECUTABLE / "swiss-availability"
+VALIDATOR_PATH = ROOT / "skills/helix-design/scripts/validate_references.py"
+SPEC = importlib.util.spec_from_file_location("validate_references", VALIDATOR_PATH)
+validator = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(validator)
+SCHEMA = json.loads((EXECUTABLE / "schema.json").read_text(encoding="utf-8"))
+
+
+class ReferenceFixture(unittest.TestCase):
+    def setUp(self):
+        self._temp = tempfile.TemporaryDirectory(prefix="design-reference-test-")
+        self.temp = Path(self._temp.name)
+        self.copy_counter = 0
+
+    def tearDown(self):
+        self._temp.cleanup()
+
+    def copy_package(self, reference_id="swiss-availability", native=False):
+        self.copy_counter += 1
+        destination = self.temp / f"copy-{self.copy_counter}" / reference_id
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(
+            PACKAGE,
+            destination,
+            ignore=shutil.ignore_patterns("reference-transfer.trace.json", "offline-run.json", "__pycache__"),
+        )
+        data = json.loads((destination / "reference.json").read_text(encoding="utf-8"))
+        data["id"] = reference_id
+        data["optional_checks"] = []
+        (destination / "DEMO.md").write_text(
+            "# Synthetic validation fixture\n\n[Demo](demo/index.html) and [verification](verify).\n",
+            encoding="utf-8",
+        )
+        if native:
+            self.make_native(destination, data)
+        self.save(destination, data)
+        return destination, data
+
+    def make_native(self, package, data):
+        data["medium"] = "native-gui"
+        data["demo"]["entrypoint"] = "demo/native.py"
+        data["native_shell"] = {
+            "implementation": "original",
+            "shell_kind": "desktop",
+            "adapter": "tkinter",
+            "adapter_version": "8.6",
+            "entrypoint": "demo/native.py",
+            "runtime": "Python/Tk synthetic structural fixture",
+            "runtime_version_floor": "3.9",
+            "dependencies": [],
+            "dependency_lock": "demo/dependencies.lock.json",
+            "core_model_entrypoint": "demo/core.py",
+            "main_flow": ["availability", "select", "announce"],
+            "shell_check_id": "verify-swiss-availability",
+        }
+        data["headless_core"] = {
+            "entrypoint": "demo/core.py",
+            "expected_artifact_ids": ["expected-time-led-state", "expected-day-led-state"],
+            "verification_check_id": "verify-swiss-availability",
+        }
+        (package / "demo/native.py").write_text(
+            "import tkinter as tk\n"
+            "import core\n"
+            "def availability():\n"
+            "    return core.build_result\n"
+            "def select():\n"
+            "    return availability\n"
+            "def announce():\n"
+            "    return select\n"
+            "class SyntheticNativeAvailability(tk.Frame):\n"
+            "    def __init__(self, master=None):\n"
+            "        super().__init__(master)\n"
+            "        self.availability = availability\n"
+            "        self.select = select\n"
+            "        self.announce = announce\n",
+            encoding="utf-8",
+        )
+        (package / "demo/dependencies.lock.json").write_text(
+            json.dumps({"schema_version": 1, "dependencies": []}, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    def save(self, package, data):
+        (package / "reference.json").write_text(
+            json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+
+    def validate(self, package, run_checks=False):
+        return validator.validate_package(package, SCHEMA, run_checks=run_checks)
+
+    def assertCode(self, result, code):
+        self.assertIn(code, {error["code"] for error in result["errors"]}, result["errors"])
+
+
+class RealPackageTests(ReferenceFixture):
+    def test_real_package_metadata_trace_and_two_core_runs(self):
+        result = self.validate(PACKAGE, run_checks=True)
+        self.assertEqual([], result["errors"], result["errors"])
+        self.assertIn(result["state"], ("pass", "pass_with_unavailable_optional_checks"))
+        self.assertEqual([1, 2], [check["run"] for check in result["checks"]])
+        self.assertTrue(all(check["state"] == "pass" for check in result["checks"]))
+        self.assertEqual("820c35bab0e4a45577f0196d82b03aa8ed49991f2a802adfe2e2141e2588c4ce", sha(PACKAGE / "demo/fixture.json"))
+        self.assertTrue(result["optional_checks"])
+        for check in result["optional_checks"]:
+            self.assertIn(check["state"], ("pass", "unavailable"))
+            self.assertNotIn("ERR_INVALID_URL", check["output"])
+
+    def test_installed_copied_skill_verify_uses_only_package_files(self):
+        installed = self.temp / "installed/skill/references/executable/swiss-availability"
+        installed.parent.mkdir(parents=True)
+        shutil.copytree(PACKAGE, installed)
+        output = self.temp / "installed-output"
+        before = {path.relative_to(installed): sha(path) for path in installed.rglob("*") if path.is_file()}
+        completed = subprocess.run(
+            [sys.executable, "-B", str(installed / "verify"), "--output-root", str(output)],
+            cwd=self.temp, capture_output=True, text=True, timeout=30, check=False,
+        )
+        self.assertEqual(0, completed.returncode, completed.stderr)
+        self.assertFalse((installed / "__pycache__").exists())
+        after = {path.relative_to(installed): sha(path) for path in installed.rglob("*") if path.is_file()}
+        self.assertEqual(before, after)
+        report = json.loads(completed.stdout)
+        self.assertEqual("pass", report["state"])
+        self.assertEqual(2, report["runs"])
+        self.assertEqual(4, len(report["checks"]))
+
+    def test_complete_reports_discovered_ready_corpus_without_index(self):
+        reference_paths = sorted(EXECUTABLE.rglob("reference.json"))
+        discovered_ids = set()
+        declared_ready_ids = set()
+        for reference_path in reference_paths:
+            data = json.loads(reference_path.read_text(encoding="utf-8"))
+            discovered_ids.add(data["id"])
+            if data["status"] == "ready":
+                declared_ready_ids.add(data["id"])
+        index = EXECUTABLE / "INDEX.md"
+        self.assertFalse(index.exists())
+        report = validator.validate_root(EXECUTABLE, complete=True, run_checks=True)
+        self.assertEqual("fail", report["state"])
+        self.assertEqual("fail", report["coverage"]["state"])
+        self.assertEqual([], report["errors"])
+        self.assertTrue(all(not item["errors"] for item in report["references"]))
+        self.assertEqual(discovered_ids, {item["reference_id"] for item in report["references"]})
+        self.assertEqual(declared_ready_ids, set(report["coverage"]["ready_ids"]))
+        self.assertEqual(len(declared_ready_ids), report["coverage"]["ready"])
+        self.assertIn("swiss-measure", report["coverage"]["ready_ids"])
+        self.assertLess(report["coverage"]["ready"], 12)
+        self.assertIn("invalid_ready_total", {error["code"] for error in report["coverage"]["errors"]})
+        self.assertFalse(index.exists())
+
+    def test_complete_isolated_single_package_stays_incomplete_without_index(self):
+        root = self.temp / "single-package-executable"
+        root.mkdir()
+        shutil.copytree(PACKAGE, root / "swiss-availability", ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copy2(EXECUTABLE / "schema.json", root / "schema.json")
+        self.assertFalse((root / "INDEX.md").exists())
+        report = validator.validate_root(root, complete=True, run_checks=True)
+        self.assertEqual("fail", report["state"])
+        self.assertEqual("fail", report["coverage"]["state"])
+        self.assertEqual(["swiss-availability"], report["coverage"]["ready_ids"])
+        self.assertEqual(1, report["coverage"]["ready"])
+        self.assertLess(report["coverage"]["ready"], 12)
+        self.assertIn("invalid_ready_total", {error["code"] for error in report["coverage"]["errors"]})
+        self.assertFalse((root / "INDEX.md").exists())
+        self.assertFalse((EXECUTABLE / "INDEX.md").exists())
+
+    def test_index_writer_is_opt_in_and_outputs_only_temp_fixture(self):
+        root = self.temp / "executable"
+        root.mkdir()
+        shutil.copytree(PACKAGE, root / "swiss-availability", ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copy2(EXECUTABLE / "schema.json", root / "schema.json")
+        report = validator.validate_root(root, run_checks=True)
+        content = validator.generate_index(root, report["_internal_references"], write=False)
+        self.assertIn("swiss-availability", content)
+        self.assertFalse((root / "INDEX.md").exists())
+        validator.generate_index(root, report["_internal_references"], write=True)
+        self.assertTrue((root / "INDEX.md").is_file())
+        self.assertFalse((EXECUTABLE / "INDEX.md").exists())
+
+    def test_cli_reports_json_and_nonzero_complete_failure(self):
+        report_path = self.temp / "report.json"
+        completed = subprocess.run(
+            [sys.executable, "-B", str(VALIDATOR_PATH), "--root", str(EXECUTABLE), "--complete", "--report", str(report_path)],
+            capture_output=True, text=True, timeout=90, check=False,
+        )
+        self.assertNotEqual(0, completed.returncode)
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertIn("invalid_ready_total", {e["code"] for e in report["coverage"]["errors"]})
+        self.assertFalse((EXECUTABLE / "INDEX.md").exists())
+
+
+class NegativePackageTests(ReferenceFixture):
+    def test_schema_required_metadata_dates_and_unknown_properties(self):
+        package, data = self.copy_package()
+        del data["provenance"]["research_chain"]
+        data["sources"][0]["accessed_at"] = "yesterday"
+        data["unexpected"] = True
+        self.save(package, data)
+        result = self.validate(package)
+        self.assertCode(result, "schema_required")
+        self.assertCode(result, "schema_datetime")
+        self.assertCode(result, "schema_additional_property")
+
+    def test_evidence_upgrade_requires_observation_fields(self):
+        package, data = self.copy_package()
+        record = next(item for item in data["evidence"] if item["evidence_id"] == "ev-local-core-observed")
+        record["artifact_sha256"] = None
+        self.save(package, data)
+        self.assertCode(self.validate(package), "evidence_upgrade_missing_fields")
+
+    def test_source_only_observation_cannot_upgrade_to_render(self):
+        package, data = self.copy_package()
+        record = next(item for item in data["evidence"] if item["evidence_id"] == "ev-local-core-observed")
+        record["observation_scope"] = "source"
+        record["claim"] = "Rendered pixels are verified from source alone."
+        self.save(package, data)
+        self.assertCode(self.validate(package), "evidence_scope_upgrade")
+
+    def test_missing_observed_support_fails_choices(self):
+        package, data = self.copy_package()
+        for choice in data["observed_choices"]:
+            choice["evidence_ids"] = ["ev-apg-grid-published"]
+        self.save(package, data)
+        self.assertCode(self.validate(package), "observed_choice_missing_observation")
+
+    def test_unresolved_cannot_be_promoted_to_ready(self):
+        package, data = self.copy_package()
+        data["unknowns"][0]["blocks_ready"] = True
+        self.save(package, data)
+        self.assertCode(self.validate(package), "unresolved_promoted_to_ready")
+
+    def test_provenance_and_license_gaps(self):
+        package, data = self.copy_package()
+        data["provenance"]["local_evidence"][0]["sha256"] = "0" * 64
+        data["license_reuse"]["demo_reuse_status"] = "license-compatible"
+        data["license_reuse"]["components"][0]["origin"] = "Reused third-party source"
+        data["license_reuse"]["components"][0]["license_expression"] = None
+        self.save(package, data)
+        result = self.validate(package)
+        self.assertCode(result, "provenance_hash_mismatch")
+        self.assertCode(result, "license_expression_missing")
+
+    def test_blocked_ready_license_fails(self):
+        package, data = self.copy_package()
+        data["license_reuse"]["source_reuse_status"] = "blocked"
+        self.save(package, data)
+        self.assertCode(self.validate(package), "license_blocked")
+
+    def test_wrong_base_and_medium(self):
+        package, data = self.copy_package()
+        data["atlas_base"] = "minimalist"
+        data["medium"] = "poster"
+        self.save(package, data)
+        self.assertCode(self.validate(package), "schema_enum")
+
+    def test_duplicate_evidence_and_source_ids_are_case_insensitive(self):
+        package, data = self.copy_package()
+        data["evidence"][1]["evidence_id"] = data["evidence"][0]["evidence_id"].upper()
+        self.save(package, data)
+        result = self.validate(package)
+        self.assertCode(result, "schema_pattern")
+        self.assertCode(result, "duplicate_id")
+
+    def test_remote_entrypoint_and_remote_runtime_asset(self):
+        package, data = self.copy_package()
+        data["demo"]["entrypoint"] = "https://example.invalid/demo.html"
+        self.save(package, data)
+        self.assertCode(self.validate(package), "remote_path")
+        package, data = self.copy_package()
+        (package / "demo/browser.js").write_text("fetch('https://example.invalid/asset.js')\n", encoding="utf-8")
+        self.save(package, data)
+        self.assertCode(self.validate(package), "remote_asset_or_network_call")
+
+    def test_path_traversal_and_symlink_escape(self):
+        package, data = self.copy_package()
+        outside = self.temp / "outside.html"
+        outside.write_text("outside", encoding="utf-8")
+        data["demo"]["entrypoint"] = "../outside.html"
+        self.save(package, data)
+        self.assertCode(self.validate(package), "path_traversal")
+        package, data = self.copy_package()
+        (package / "demo/escape.html").symlink_to(outside)
+        data["demo"]["entrypoint"] = "demo/escape.html"
+        self.save(package, data)
+        self.assertCode(self.validate(package), "path_symlink_escape")
+
+    def test_broken_markdown_link(self):
+        package, data = self.copy_package()
+        (package / "DEMO.md").write_text("[missing](does-not-exist.html)\n", encoding="utf-8")
+        self.save(package, data)
+        self.assertCode(self.validate(package), "path_missing")
+
+    def test_missing_alternative_and_same_content_hash_mismatch(self):
+        package, data = self.copy_package()
+        data["alternatives"] = []
+        self.save(package, data)
+        result = self.validate(package)
+        self.assertCode(result, "schema_min_items")
+        self.assertCode(result, "alternative_missing")
+        package, data = self.copy_package()
+        data["alternatives"][0]["content_fixture_sha256"] = "0" * 64
+        self.save(package, data)
+        self.assertCode(self.validate(package), "content_fixture_hash_mismatch")
+
+    def test_color_swap_is_not_structural_alternative(self):
+        package, data = self.copy_package()
+        data["alternatives"][0]["structural_delta"] = "Color swap."
+        self.save(package, data)
+        self.assertCode(self.validate(package), "color_only_alternative")
+
+    def test_absent_expected_artifact(self):
+        package, data = self.copy_package()
+        (package / "expected/primary.json").unlink()
+        self.save(package, data)
+        self.assertCode(self.validate(package), "path_missing")
+
+    def test_nondeterministic_required_output_fails(self):
+        package, data = self.copy_package()
+        (package / "verify").write_text(
+            "#!/usr/bin/env python3\n"
+            "import sys,time\n"
+            "from pathlib import Path\n"
+            "p=Path(sys.argv[-1])\n"
+            "p.mkdir(parents=True,exist_ok=True)\n"
+            "(p/'changing.txt').write_text(str(time.time_ns()))\n",
+            encoding="utf-8",
+        )
+        result = self.validate(package, run_checks=True)
+        self.assertCode(result, "nondeterministic_output")
+        self.assertEqual("fail", result["state"])
+
+    def test_required_verification_cannot_write_its_working_package(self):
+        package, data = self.copy_package()
+        (package / "verify").write_text(
+            "#!/usr/bin/env python3\n"
+            "from pathlib import Path\n"
+            "import sys\n"
+            "with Path('reference.json').open('a') as stream:\n"
+            "    stream.write('\\n')\n"
+            "p=Path(sys.argv[-1]); p.mkdir(parents=True,exist_ok=True)\n"
+            "(p/'unchanged.txt').write_text('same')\n",
+            encoding="utf-8",
+        )
+        original = (package / "reference.json").read_bytes()
+        result = self.validate(package, run_checks=True)
+        self.assertCode(result, "undeclared_package_write")
+        self.assertEqual("fail", result["state"])
+        self.assertEqual(original, (package / "reference.json").read_bytes())
+
+    def test_optional_false_pass_flag_and_exit_zero_runtime_error(self):
+        package, data = self.copy_package()
+        data["optional_checks"] = [{
+            "check_id": "optional-false-pass", "runtime": "synthetic",
+            "probe_argv": ["python3", "-c", "pass"],
+            "command_argv": ["python3", "-c", "print('pass')"],
+            "expected_artifact_ids": [], "fallback_check_id": "verify-swiss-availability",
+            "unavailable_is_not_pass": False,
+        }]
+        self.save(package, data)
+        self.assertCode(self.validate(package), "schema_const")
+        package, data = self.copy_package()
+        data["optional_checks"] = [{
+            "check_id": "optional-load-failure", "runtime": "synthetic",
+            "probe_argv": ["python3", "-c", "pass"],
+            "command_argv": ["python3", "-c", "print('Page load failed: net::ERR_INVALID_URL')"],
+            "expected_artifact_ids": [], "fallback_check_id": "verify-swiss-availability",
+            "unavailable_is_not_pass": True,
+        }]
+        self.save(package, data)
+        result = self.validate(package, run_checks=True)
+        self.assertEqual("fail", result["state"])
+        self.assertCode(result, "optional_check_failed")
+
+    def test_undeclared_outbound_network_attempt_fails_before_execution(self):
+        package, data = self.copy_package()
+        (package / "demo/network_probe.py").write_text(
+            "import socket\nsocket.create_connection(('192.0.2.1', 80))\n", encoding="utf-8"
+        )
+        completed = self.validate(package, run_checks=True)
+        self.assertCode(completed, "remote_asset_or_network_call")
+        self.assertEqual([], completed["checks"])
+
+    def test_route_links_are_resolved_and_not_contradictory(self):
+        root = self.temp / "executable"
+        root.mkdir()
+        package, data = self.copy_package()
+        shutil.move(str(package), root / "swiss-availability")
+        package = root / "swiss-availability"
+        data["route"]["complements"] = ["not-a-package"]
+        data["route"]["conflicts"] = ["not-a-package"]
+        self.save(package, data)
+        SchemaFile = root / "schema.json"
+        shutil.copy2(EXECUTABLE / "schema.json", SchemaFile)
+        report = validator.validate_root(root, run_checks=False)
+        codes = {error["code"] for error in report["errors"]}
+        self.assertIn("route_reference_missing", codes)
+        self.assertIn("route_contradiction", codes)
+
+
+class NativeShellTests(ReferenceFixture):
+    def test_structurally_valid_synthetic_native_shell(self):
+        package, data = self.copy_package("synthetic-native", native=True)
+        result = self.validate(package, run_checks=True)
+        self.assertEqual([], result["errors"], result["errors"])
+        self.assertEqual("native-gui", result["medium"])
+
+    def test_native_shell_missing_for_all_four_required_ids(self):
+        mapping = {
+            "brutalist-diagnostic": "brutalist",
+            "product-geometry-instrument": "product-geometry",
+            "immersive-controller": "immersive-webgl",
+            "craft-annotation": "craft-restraint",
+        }
+        for reference_id, base in mapping.items():
+            with self.subTest(reference_id=reference_id):
+                package, data = self.copy_package(reference_id, native=True)
+                data["atlas_base"] = base
+                del data["native_shell"]
+                self.save(package, data)
+                result = self.validate(package, run_checks=True)
+                self.assertCode(result, "native_shell_missing")
+                self.assertEqual([], result["checks"], "valid JSON headless evidence must not execute as native coverage")
+
+    def test_native_json_entrypoint_cannot_replace_shell(self):
+        package, data = self.copy_package("synthetic-native", native=True)
+        data["native_shell"]["entrypoint"] = "expected/primary.json"
+        data["demo"]["entrypoint"] = "expected/primary.json"
+        self.save(package, data)
+        self.assertCode(self.validate(package), "native_shell_missing")
+
+    def test_missing_native_lock_and_lock_mismatch(self):
+        package, data = self.copy_package("synthetic-native", native=True)
+        (package / "demo/dependencies.lock.json").unlink()
+        self.save(package, data)
+        self.assertCode(self.validate(package), "path_missing")
+        package, data = self.copy_package("synthetic-native", native=True)
+        (package / "demo/dependencies.lock.json").write_text('{"dependencies": [{"name": "unexpected"}]}', encoding="utf-8")
+        self.save(package, data)
+        self.assertCode(self.validate(package), "dependency_lock_mismatch")
+
+    def test_missing_native_to_core_linkage_and_adapter(self):
+        package, data = self.copy_package("synthetic-native", native=True)
+        source = (package / "demo/native.py").read_text(encoding="utf-8")
+        source = source.replace("import core", "# no shared model").replace("core.build_result", "None")
+        (package / "demo/native.py").write_text(source, encoding="utf-8")
+        self.save(package, data)
+        self.assertCode(self.validate(package), "native_core_linkage_missing")
+        package, data = self.copy_package("synthetic-native", native=True)
+        source = (package / "demo/native.py").read_text(encoding="utf-8").replace("tkinter", "json")
+        (package / "demo/native.py").write_text(source, encoding="utf-8")
+        self.save(package, data)
+        self.assertCode(self.validate(package), "native_adapter_missing")
+
+    def test_native_main_flow_and_headless_link_must_resolve(self):
+        package, data = self.copy_package("synthetic-native", native=True)
+        data["native_shell"]["main_flow"] = ["missing-widget"]
+        data["headless_core"]["verification_check_id"] = "optional-only"
+        self.save(package, data)
+        result = self.validate(package)
+        self.assertCode(result, "native_main_flow_missing")
+        self.assertCode(result, "headless_check_link_missing")
+
+    def test_native_dependency_range_is_rejected(self):
+        package, data = self.copy_package("synthetic-native", native=True)
+        dependency = {"name": "example", "version": ">=1.0", "source": "local fixture", "integrity_or_local_evidence": "demo/dependencies.lock.json"}
+        data["native_shell"]["dependencies"] = [dependency]
+        (package / "demo/dependencies.lock.json").write_text(json.dumps({"schema_version": 1, "dependencies": [dependency]}) + "\n", encoding="utf-8")
+        self.save(package, data)
+        self.assertCode(self.validate(package), "dependency_not_exact")
+
+
+class TraceTests(ReferenceFixture):
+    def setUp(self):
+        super().setUp()
+        self.data = json.loads((PACKAGE / "reference.json").read_text(encoding="utf-8"))
+        self.trace = json.loads((PACKAGE / "reference-transfer.trace.json").read_text(encoding="utf-8"))
+
+    def assertTraceCode(self, trace, code):
+        errors = validator.validate_trace(trace, self.data, PACKAGE, SCHEMA)
+        self.assertIn(code, {error["code"] for error in errors}, errors)
+
+    def test_real_trace_has_resolvable_causal_chain(self):
+        self.assertEqual([], validator.validate_trace(self.trace, self.data, PACKAGE, SCHEMA))
+
+    def test_trace_missing_link_and_package_hash(self):
+        trace = copy.deepcopy(self.trace)
+        trace["decisions"][0]["observation_ids"] = ["not-observed"]
+        self.assertTraceCode(trace, "id_reference_missing")
+        trace = copy.deepcopy(self.trace)
+        trace["reference_package_sha256"] = "0" * 64
+        self.assertTraceCode(trace, "trace_package_hash_mismatch")
+
+    def test_trace_same_content_and_hypothesis_are_mandatory(self):
+        trace = copy.deepcopy(self.trace)
+        trace["same_content_alternatives"][0]["content_fixture_sha256"] = "0" * 64
+        self.assertTraceCode(trace, "trace_same_content_mismatch")
+        trace = copy.deepcopy(self.trace)
+        trace["decisions"][0]["hypothesis_label"] = "observed"
+        self.assertTraceCode(trace, "schema_const")
+
+    def test_render_cannot_pass_without_capture(self):
+        trace = copy.deepcopy(self.trace)
+        trace["render_critiques"][0]["status"] = "inspected"
+        trace["verification"]["render_status"] = "inspected"
+        self.assertTraceCode(trace, "render_false_pass")
+
+    def test_unresolved_evidence_and_retrospective_chain_fail(self):
+        trace = copy.deepcopy(self.trace)
+        trace["evidence"][0]["label"] = "unresolved"
+        self.assertTraceCode(trace, "trace_evidence_mismatch")
+        trace["evidence"][0]["label"] = "published"
+        trace["created_at"] = "2020-01-01T00:00:00Z"
+        errors = validator.validate_trace(trace, self.data, PACKAGE, SCHEMA)
+        self.assertIn("retrospective_evidence", {error["code"] for error in errors})
+        trace = copy.deepcopy(self.trace)
+        trace["evidence"][0] = dict(trace["evidence"][0], evidence_id="ev-render-unresolved", label="unresolved", source_id="original-repair-availability")
+        self.assertTraceCode(trace, "trace_unresolved_transfer")
+
+
+class CoverageTests(ReferenceFixture):
+    def summary(self, reference_id, base, medium, errors=None, native=True):
+        return {
+            "reference_id": reference_id, "atlas_base": base, "medium": medium,
+            "status": "ready", "errors": errors or [], "checks": [{"state": "pass"}],
+            "data": {"native_shell": {"entrypoint": "demo/native.py"} if native and medium == "native-gui" else None,
+                     "headless_core": {"entrypoint": "demo/core.py"} if native and medium == "native-gui" else None},
+        }
+
+    def balanced(self):
+        layout = {
+            "swiss-availability": ("swiss", "web"), "swiss-measure": ("swiss", "static"),
+            "editorial-reading": ("editorial", "web"), "editorial-sequence": ("editorial", "static"),
+            "brutalist-diagnostic": ("brutalist", "native-gui"), "brutalist-notice": ("brutalist", "static"),
+            "product-geometry-spec": ("product-geometry", "web"), "product-geometry-instrument": ("product-geometry", "native-gui"),
+            "immersive-progressive": ("immersive-webgl", "web"), "immersive-controller": ("immersive-webgl", "native-gui"),
+            "craft-annotation": ("craft-restraint", "native-gui"), "craft-restraint-proof": ("craft-restraint", "static"),
+        }
+        return [self.summary(key, *value) for key, value in layout.items()]
+
+    def test_exact_twelve_and_forward_compatible_minimum(self):
+        balanced = self.balanced()
+        self.assertEqual("pass", validator.validate_coverage(balanced)["state"])
+        self.assertEqual("pass", validator.validate_coverage(balanced, exact_initial=True)["state"])
+        expanded = balanced + [self.summary("extra-reference", "swiss", "web")]
+        architecture = validator.validate_coverage(expanded)
+        self.assertEqual("pass", architecture["state"], architecture["errors"])
+        self.assertEqual(13, architecture["ready"])
+        self.assertEqual("fail", validator.validate_coverage(expanded, exact_initial=True)["state"])
+
+    def test_invalid_totals_base_medium_duplicates_and_native_pairs(self):
+        missing = self.balanced()[:-1]
+        coverage = validator.validate_coverage(missing)
+        self.assertIn("invalid_ready_total", {error["code"] for error in coverage["errors"]})
+        self.assertIn("incomplete_base_coverage", {error["code"] for error in coverage["errors"]})
+        self.assertIn("incomplete_medium_coverage", {error["code"] for error in coverage["errors"]})
+        duplicate = self.balanced()
+        duplicate[-1]["reference_id"] = duplicate[0]["reference_id"]
+        self.assertIn("duplicate_id", {error["code"] for error in validator.validate_coverage(duplicate)["errors"]})
+        headless_only = self.balanced()
+        for item in headless_only:
+            if item["medium"] == "native-gui":
+                item["data"]["native_shell"] = None
+        coverage = validator.validate_coverage(headless_only)
+        self.assertIn("native_shell_missing", {error["code"] for error in coverage["errors"]})
+
+    def test_candidate_and_failed_required_checks_do_not_count(self):
+        references = self.balanced()
+        references[0]["status"] = "candidate"
+        references[1]["checks"] = [{"state": "fail"}]
+        coverage = validator.validate_coverage(references)
+        self.assertEqual(10, coverage["ready"])
+        self.assertEqual("fail", coverage["state"])
+
+    def test_complete_synthetic_corpus_executes_all_twelve_including_four_native_structures(self):
+        root = self.temp / "complete-executable"
+        root.mkdir()
+        shutil.copy2(EXECUTABLE / "schema.json", root / "schema.json")
+        for summary in self.balanced():
+            reference_id = summary["reference_id"]
+            package, data = self.copy_package(reference_id, native=summary["medium"] == "native-gui")
+            data["atlas_base"] = summary["atlas_base"]
+            data["medium"] = summary["medium"]
+            self.save(package, data)
+            shutil.move(str(package), root / reference_id)
+        report = validator.validate_root(root, complete=True, exact_initial=True, run_checks=True)
+        self.assertEqual([], report["errors"])
+        self.assertEqual("pass", report["coverage"]["state"], report["coverage"]["errors"])
+        self.assertEqual("pass", report["initial_corpus"]["state"], report["initial_corpus"]["errors"])
+        self.assertTrue(all(item["state"] != "fail" for item in report["references"]))
+        self.assertEqual(12, report["coverage"]["ready"])
+        self.assertEqual(set(validator.NATIVE_IDS), set(report["coverage"]["native_shell_headless_pairs"]))
+        self.assertFalse((root / "INDEX.md").exists())
+
+
+@unittest.skipUnless(
+    shutil.which("chromedriver") and shutil.which("chromium"),
+    "REAL BROWSER SKIP: chromedriver and chromium are both required",
+)
+class RealChromiumNavigationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory(prefix="swiss-chromedriver-")
+        cls.chromium = shutil.which("chromium")
+        cls.driver_log = (Path(cls.temp.name) / "chromedriver.log").open("wb")
+        with socket.socket() as listener:
+            listener.bind(("127.0.0.1", 0))
+            cls.port = listener.getsockname()[1]
+        cls.process = subprocess.Popen(
+            [shutil.which("chromedriver"), f"--port={cls.port}", "--allowed-ips=127.0.0.1", "--log-level=WARNING"],
+            stdout=cls.driver_log, stderr=subprocess.STDOUT,
+        )
+        for _ in range(60):
+            if cls.process.poll() is not None:
+                raise RuntimeError("ChromeDriver exited before accepting sessions")
+            try:
+                cls.raw("GET", "/status")
+                break
+            except OSError:
+                import time
+                time.sleep(0.1)
+        else:
+            raise RuntimeError("ChromeDriver did not become ready")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.process.terminate()
+        try:
+            cls.process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            cls.process.kill()
+            cls.process.wait(timeout=5)
+        cls.driver_log.close()
+        cls.temp.cleanup()
+
+    @classmethod
+    def raw(cls, method, path, payload=None):
+        body = None if payload is None else json.dumps(payload).encode("utf-8")
+        connection = http.client.HTTPConnection("127.0.0.1", cls.port, timeout=35)
+        connection.request(method, path, body=body, headers={"Content-Type": "application/json"})
+        response = connection.getresponse()
+        raw = response.read()
+        connection.close()
+        decoded = json.loads(raw.decode("utf-8")) if raw else {}
+        if response.status >= 400:
+            raise AssertionError(f"WebDriver {method} {path}: {response.status}: {decoded}")
+        return decoded.get("value")
+
+    def setUp(self):
+        value = self.raw("POST", "/session", {"capabilities": {"alwaysMatch": {
+            "browserName": "chrome",
+            "goog:chromeOptions": {"binary": self.chromium, "args": [
+                "--headless=new", "--no-sandbox", "--disable-gpu",
+                "--disable-background-networking", "--no-proxy-server", "--window-size=1440,900",
+            ]},
+        }}})
+        self.session = value["sessionId"]
+
+    def tearDown(self):
+        if hasattr(self, "session"):
+            self.raw("DELETE", f"/session/{self.session}")
+
+    def request(self, method, suffix, payload=None):
+        return self.raw(method, f"/session/{self.session}{suffix}", payload)
+
+    def open_demo(self, name="index.html"):
+        self.request("POST", "/url", {"url": (PACKAGE / "demo" / name).as_uri()})
+        self.assertEqual("mon-0900-brake", self.execute("return document.activeElement.dataset.slotId || 'mon-0900-brake'"))
+
+    def execute(self, script):
+        return self.request("POST", "/execute/sync", {"script": script, "args": []})
+
+    def key(self, key):
+        active = self.request("GET", "/element/active")
+        element_id = active["element-6066-11e4-a52e-4f735466cecf"]
+        self.request("POST", f"/element/{element_id}/value", {"text": key})
+        return self.execute("return document.activeElement.dataset.slotId")
+
+    def focus(self, slot_id):
+        self.execute(f"document.querySelector('[data-slot-id=\"{slot_id}\"]').focus(); return true;")
+
+    def test_real_four_direction_grid_navigation_and_collision(self):
+        self.open_demo()
+        self.focus("mon-0900-brake")
+        self.assertEqual("tue-0900-gear", self.key("\ue014"), "ArrowRight")
+        self.assertEqual("tue-1000-brake", self.key("\ue015"), "ArrowDown")
+        self.assertEqual("mon-1000-gear", self.key("\ue012"), "ArrowLeft")
+        self.assertEqual("mon-0900-brake", self.key("\ue013"), "ArrowUp")
+        self.assertEqual("mon-1000-gear", self.key("\ue015"), "ArrowDown into occupied slot")
+        self.key("\ue007")
+        self.assertEqual("mon-1000-gear", self.execute("return document.activeElement.dataset.slotId"))
+        self.assertEqual("true", self.execute("return document.querySelector('[data-slot-id=\"mon-1000-gear\"]').getAttribute('aria-disabled')"))
+        self.assertEqual("true", self.execute("return document.querySelector('[data-slot-id=\"mon-0900-brake\"]').getAttribute('aria-pressed')"))
+        self.assertIn("remains selected", self.execute("return document.getElementById('status').textContent"))
+
+    def test_real_enter_selects_available_and_day_collision_keeps_current_focus(self):
+        self.open_demo()
+        self.focus("mon-0900-brake")
+        self.key("\ue014")
+        self.key("\ue007")
+        self.assertEqual("true", self.execute("return document.querySelector('[data-slot-id=\"tue-0900-gear\"]').getAttribute('aria-pressed')"))
+        self.open_demo("day-grouped.html")
+        self.focus("mon-1000-gear")
+        self.key("\ue007")
+        self.assertEqual("mon-1000-gear", self.execute("return document.activeElement.dataset.slotId"))
+        self.assertEqual("true", self.execute("return document.querySelector('[data-slot-id=\"mon-0900-brake\"]').getAttribute('aria-pressed')"))
+        self.assertIn("remains selected", self.execute("return document.getElementById('status').textContent"))
+
+    def test_real_390px_scroll_affordance_and_second_day_access(self):
+        self.open_demo()
+        self.request("POST", "/window/rect", {"width": 390, "height": 844, "x": 0, "y": 0})
+        metrics = self.execute("""
+          const root = document.getElementById('availability');
+          const note = document.getElementById('grid-scroll-note');
+          root.scrollLeft = root.scrollWidth;
+          const second = document.querySelector('[data-slot-id=\"tue-0900-gear\"]').getBoundingClientRect();
+          const bounds = root.getBoundingClientRect();
+          return {pageWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth, noteDisplay: getComputedStyle(note).display,
+            noteText: note.textContent, describedBy: root.getAttribute('aria-describedby'),
+            overflowX: getComputedStyle(root).overflowX, scrollWidth: root.scrollWidth,
+            clientWidth: root.clientWidth, tabIndex: root.tabIndex,
+            secondVisible: second.left >= bounds.left - 1 && second.right <= bounds.right + 1};
+        """)
+        self.assertLessEqual(metrics["pageWidth"], metrics["innerWidth"])
+        self.assertNotEqual("none", metrics["noteDisplay"])
+        self.assertIn("Tue 12 Jan", metrics["noteText"])
+        self.assertEqual("grid-scroll-note", metrics["describedBy"])
+        self.assertEqual("auto", metrics["overflowX"])
+        self.assertGreater(metrics["scrollWidth"], metrics["clientWidth"])
+        self.assertEqual(0, metrics["tabIndex"])
+        self.assertTrue(metrics["secondVisible"], metrics)
+
+
+def _sentinel_payload(target, outcome):
+    return {"protocol": "helix-network-sentinel/v1", "network": {
+        "kind": "ipv4", "transport": "http-over-tcp", "host": "192.0.2.1",
+        "port": 80, "dns_used": False, "url": target,
+    }, "outcome": outcome}
+
+
+def _sentinel_child(target, outcome, exit_status):
+    return [sys.executable, "-c", (
+        "import json,sys; "
+        f"print(json.dumps({_sentinel_payload(target, outcome)!r})); sys.exit({exit_status})"
+    )]
+
+
+class SentinelTests(unittest.TestCase):
+    def test_no_namespace_fails_even_if_numeric_probe_reports_denial(self):
+        result = validator.run_network_sentinel()
+        self.assertEqual("fail", result["result"])
+        self.assertFalse(result["isolation_monitor_evidence"]["verified"])
+        self.assertIsInstance(result["outcome"], dict)
+        self.assertEqual("http://192.0.2.1/", result["target"])
+
+    def test_structured_denial_without_namespace_still_fails(self):
+        target = "http://192.0.2.1/"
+        result = validator.run_network_sentinel(argv=_sentinel_child(
+            target, {"type": "network_denied", "exception_type": "OSError", "errno": 101}, 41,
+        ))
+        self.assertTrue(result["denial_verified"])
+        self.assertEqual("fail", result["result"])
+
+    def test_invalid_dns_target_cannot_be_network_evidence(self):
+        result = validator.run_network_sentinel(target="https://example.invalid/")
+        self.assertEqual("fail", result["result"])
+        self.assertEqual("invalid_target", result["outcome"]["type"])
+        self.assertFalse(result["denial_verified"])
+
+    def test_network_sentinel_unexpected_success(self):
+        target = "http://192.0.2.1/"
+        result = validator.run_network_sentinel(argv=_sentinel_child(
+            target, {"type": "http_response", "http_status": 302, "bytes_read": 60}, 0,
+        ))
+        self.assertEqual("fail", result["result"])
+        self.assertEqual("http_response", result["outcome"]["type"])
+        self.assertFalse(result["denial_verified"])
+
+    def test_ordinary_nonzero_command_does_not_inherit_sentinel_exception(self):
+        result = validator.run_network_sentinel(argv=[sys.executable, "-c", "raise ValueError('not network denial')"])
+        self.assertEqual("fail", result["result"])
+        self.assertEqual("protocol_error", result["outcome"]["type"])
+        self.assertFalse(result["denial_verified"])
+
+    def test_process_declaration_cannot_fake_validate_root_offline_proof(self):
+        report = validator.validate_root(
+            EXECUTABLE, run_checks=False, network_sentinel=True,
+            isolation_mechanism="linux-user-network-namespace",
+            isolation_command="unshare -Urn -- deliberately-not-executed",
+        )
+        self.assertEqual("failed", report["offline_proof"])
+        self.assertEqual("fail", report["state"])
+        self.assertFalse(report["network_isolation"]["verified"])
+        self.assertIn("isolation_annotations_not_evidence", report)
+
+    @unittest.skipUnless(shutil.which("unshare"), "OS ISOLATION SKIP: Linux unshare is unavailable")
+    def test_real_unshare_namespace_and_structured_direct_http_denial(self):
+        with tempfile.TemporaryDirectory(prefix="real-offline-proof-") as temp:
+            report_path = Path(temp) / "offline.json"
+            command = (
+                "exec 3</proc/self/ns/net; exec unshare -Urn -- "
+                f"{sys.executable} -B {VALIDATOR_PATH} --root {EXECUTABLE} "
+                f"--network-sentinel --network-reference-fd 3 --report {report_path}"
+            )
+            completed = subprocess.run([
+                "sh", "-c", command,
+            ], capture_output=True, text=True, timeout=90, check=False)
+            self.assertEqual(0, completed.returncode, completed.stdout + completed.stderr)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual("proven", report["offline_proof"])
+            self.assertTrue(report["network_isolation"]["verified"])
+            self.assertTrue(report["network_isolation"]["distinct_from_reference"])
+            sentinel = report["sentinel_results"][0]
+            self.assertEqual("pass", sentinel["result"])
+            self.assertTrue(sentinel["denial_verified"])
+            self.assertEqual("network_denied", sentinel["outcome"]["type"])
+            self.assertEqual("ipv4", sentinel["network"]["kind"])
+            self.assertFalse(sentinel["network"]["dns_used"])
+
+
+def sha(path):
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+if __name__ == "__main__":
+    unittest.main()

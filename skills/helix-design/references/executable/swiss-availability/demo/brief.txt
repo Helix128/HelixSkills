@@ -1,0 +1,1 @@
+Original inspection brief: Compare community repair-bench booking slots across two days. A visitor must distinguish available, selected, and unavailable states; attempt an unavailable slot without losing the valid selection; and compare time-led rows with day-led sections using exactly the same content. Do not infer visual quality from deterministic JSON.

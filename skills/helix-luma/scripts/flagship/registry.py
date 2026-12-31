@@ -58,7 +58,7 @@ class Registry:
     def _read_records(self, path):
         try:
             payload = json.loads(path.read_text(encoding='utf-8'))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, ValueError, OverflowError) as exc:
             raise ValueError(f'invalid flagship catalog: {path.name}') from exc
         entries = payload if isinstance(payload, list) else [payload]
         if not entries or any(not isinstance(record, dict) for record in entries):
@@ -88,8 +88,17 @@ class Registry:
 
     @staticmethod
     def _finite_number(value):
-        return (not isinstance(value, bool) and isinstance(value, (int, float)) and
-                math.isfinite(value))
+        """Accept only finite int/float metadata representable as float64.
+
+        Booleans and integers outside the float64 range are rejected instead
+        of leaking ``OverflowError`` or being rounded to an inaccurate float.
+        """
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return False
+        try:
+            return math.isfinite(float(value))
+        except (TypeError, ValueError, OverflowError):
+            return False
 
     def _validate_record_contract(self, record):
         """Reject incomplete v1 records during discovery, before module import."""
@@ -129,7 +138,7 @@ class Registry:
                 self._validate_parameter_default(name, parameter, schema)
             try:
                 json.dumps(schema, allow_nan=False)
-            except (TypeError, ValueError) as exc:
+            except (TypeError, ValueError, OverflowError) as exc:
                 raise ValueError(f'invalid parameter schema values: {name}.{parameter}') from exc
 
     def _validate_parameter_default(self, name, parameter, schema):
@@ -183,7 +192,7 @@ class Registry:
         """Return a defensive copy of a discovered operation record."""
         try:
             return copy.deepcopy(self._records[name])
-        except KeyError as exc:
+        except (KeyError, TypeError) as exc:
             raise ValueError(f'unsupported flagship operation: {name}') from exc
 
     def validate(self, op):

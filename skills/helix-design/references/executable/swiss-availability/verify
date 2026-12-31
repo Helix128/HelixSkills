@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Regenerate and compare both availability layouts twice in scratch space."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+DEMO = HERE / "demo"
+EXPECTED = HERE / "expected"
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run_core(output, layout):
+    command = [
+        sys.executable,
+        str(DEMO / "core.py"),
+        "--fixture",
+        str(DEMO / "fixture.json"),
+        "--layout",
+        layout,
+        "--output",
+        str(output),
+    ]
+    completed = subprocess.run(command, check=False, capture_output=True, text=True, timeout=15)
+    if completed.returncode:
+        raise AssertionError(
+            f"core {layout} exited {completed.returncode}: {completed.stderr.strip()}"
+        )
+
+
+def check_browser_fixture():
+    prefix = "window.AVAILABILITY_FIXTURE = "
+    text = (DEMO / "fixture-data.js").read_text(encoding="utf-8")
+    payload = text.split(prefix, 1)[1].rsplit(";", 1)[0]
+    embedded = json.loads(payload)
+    original = json.loads((DEMO / "fixture.json").read_text(encoding="utf-8"))
+    assert embedded == original, "browser fixture differs from canonical content fixture"
+
+
+def check_semantics(primary, alternative):
+    assert primary["selected_slot_id"] == "mon-0900-brake"
+    assert primary["events"][1]["result"] == "collision"
+    assert primary["selected_slot_id"] == "mon-0900-brake"
+    assert "remains selected" in primary["status_text"]
+    assert "unavailable: Booked" in primary["status_text"]
+    selected = [s for s in primary["states"] if s["selected"]]
+    assert len(selected) == 1 and selected[0]["aria_selected"] is True
+    assert all("availability_text" in state for state in primary["states"])
+    assert len(primary["groups"]) == 3, "primary must be time-led rows"
+    assert len(alternative["groups"]) == 2, "alternative must be day-led sections"
+    assert primary["focus_order"] != alternative["focus_order"]
+    assert primary["content_fixture_sha256"] == alternative["content_fixture_sha256"]
+    assert {s["slot_id"] for s in primary["states"]} == {
+        s["slot_id"] for s in alternative["states"]
+    }
+    assert all(
+        primary_state["availability_text"] == alternative_state["availability_text"]
+        for primary_state in primary["states"]
+        for alternative_state in alternative["states"]
+        if primary_state["slot_id"] == alternative_state["slot_id"]
+    )
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path)
+    args = parser.parse_args(argv)
+    with tempfile.TemporaryDirectory(prefix="swiss-availability-") as automatic:
+        output_root = args.output_root or Path(automatic)
+        output_root.mkdir(parents=True, exist_ok=True)
+        checks = []
+        for run in (1, 2):
+            for layout, stem in (("row", "primary"), ("day", "alternative")):
+                output = output_root / f"run-{run}" / f"{stem}.json"
+                run_core(output, layout)
+                actual = sha256(output)
+                expected = sha256(EXPECTED / f"{stem}.json")
+                assert actual == expected, (
+                    f"{stem} run {run} hash mismatch: actual {actual}, expected {expected}"
+                )
+                checks.append(
+                    {
+                        "run": run,
+                        "layout": layout,
+                        "expected_sha256": expected,
+                        "actual_sha256": actual,
+                        "state": "pass",
+                    }
+                )
+                if run == 2:
+                    previous = output_root / "run-1" / f"{stem}.json"
+                    assert output.read_bytes() == previous.read_bytes(), (
+                        f"{stem} is nondeterministic across two runs"
+                    )
+        primary = json.loads((output_root / "run-2" / "primary.json").read_text())
+        alternative = json.loads((output_root / "run-2" / "alternative.json").read_text())
+        check_semantics(primary, alternative)
+        check_browser_fixture()
+        report = {
+            "check_id": "verify-swiss-availability",
+            "state": "pass",
+            "runs": 2,
+            "comparison": "sha256-and-assertion-set",
+            "checks": checks,
+            "render_status": "not_run; deterministic JSON is not visual evidence",
+        }
+        print(json.dumps(report, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
