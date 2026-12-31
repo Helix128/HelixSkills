@@ -48,6 +48,11 @@ ID_FIELDS = {
 }
 AXES = ("base", "type", "color_logic", "layout", "material", "first_viewport")
 EXPECTED_RIVAL_IDS = ("frontend-design", "impeccable", "taste-skill")
+# Concrete external isolation implementations whose configuration can be checked by
+# the two mandatory probes. This helper does not provide any of them.
+OFFLINE_ENFORCEMENT_MECHANISMS = frozenset({
+    "linux_network_namespace", "macos_sandbox_exec", "freebsd_jail",
+})
 TRIGGER_ORDER = (
     "craft_mean_diff",
     "tells_diff",
@@ -508,7 +513,8 @@ def init_phase(phase: str, phase_id: str, date: str, draft: Mapping[str, Any],
     state = {"schema_version": "1.0", "kind": "phase_state", "phase": phase,
              "phase_id": phase_id,
              "key_seal": {"sealed": False, "key_sha256": None, "sealed_at": None,
-                          "unblinded_at": None, "key_location": "external_to_blind_packet"},
+                          "unblinded_at": None, "unblinding_receipt_sha256": None,
+                          "key_location": "external_to_blind_packet"},
              "evidence_freeze": {"frozen": False, "freeze_index_path": None,
                                  "freeze_index_sha256": None, "frozen_at": None}}
     write_json(destination / "phase_state.json", state)
@@ -1588,7 +1594,7 @@ def seal_labels_and_pairs(phase_dir: str | os.PathLike[str], label_seed: str,
     os.chmod(key_file, 0o600)
     key_hash = sha256_file(key_file)
     state["key_seal"].update({"sealed": True, "key_sha256": key_hash, "sealed_at": utc_now(),
-                              "unblinded_at": None})
+                              "unblinded_at": None, "unblinding_receipt_sha256": None})
     write_json(root / "phase_state.json", state)
     _update_operational_status(root, status="sealed", steps={"sealing": "complete", "generation": "complete", "capture": "complete"})
     return key_hash
@@ -1858,18 +1864,21 @@ def unblind(phase_dir: str | os.PathLike[str], key_path: str | os.PathLike[str])
                  "packets": blind_manifest["packets"], "pair_packets": blind_manifest["pair_packets"]}
     write_json(root / "unblinded.json", published)
     receipt = {"schema_version": "1.0", "kind": "unblinding_receipt", "phase_id": state["phase_id"],
+               "published_at": published["published_at"],
                "key_path": str(key_file.resolve()), "key_sha256": state["key_seal"]["key_sha256"],
                "blind_manifest_sha256": key["blind_manifest_sha256"],
                "unblinded_sha256": sha256_file(root / "unblinded.json")}
     write_json(root / "unblinding-receipt.json", receipt)
-    state["key_seal"]["unblinded_at"] = published["published_at"]
+    state["key_seal"].update({"unblinded_at": published["published_at"],
+                              "unblinding_receipt_sha256": sha256_file(root / "unblinding-receipt.json")})
     write_json(root / "phase_state.json", state)
     _update_operational_status(root, status="unblinded", steps={"unblinding": "complete"})
     return published
 
 
 def record_trace_audit(audit: Mapping[str, Any], freeze_index: Mapping[str, Any],
-                       phase_dir: str | os.PathLike[str] | None = None) -> bool:
+                       phase_dir: str | os.PathLike[str] | None = None, *,
+                       audit_path: str | os.PathLike[str] | None = None) -> bool:
     errors = validate_record(audit, kind="trace_audit")
     if errors:
         raise EvaluationError("reference_trace_audit_failed", f"Invalid audit schema: {errors[:8]}")
@@ -1888,9 +1897,25 @@ def record_trace_audit(audit: Mapping[str, Any], freeze_index: Mapping[str, Any]
                 or audit["trace_id"] != trace["trace_id"]):
             raise EvaluationError("reference_trace_audit_failed", "Audit trace/generation/brief identity is inconsistent")
         marker = root / "unblinded.json"
-        audit_path = root / "audits" / f"{audit['audit_id']}.json"
-        if marker.is_file() and audit_path.is_file() and audit_path.stat().st_mtime_ns < marker.stat().st_mtime_ns:
-            raise EvaluationError("invalid_scoring_state", "Audit file predates the real unblinding marker")
+        if audit_path is None:
+            candidates = [path for path, candidate in _load_record_sets(root)["trace_audit"]
+                          if candidate.get("audit_id") == audit["audit_id"]]
+            if len(candidates) != 1:
+                raise EvaluationError("invalid_scoring_state", "Audit ID must resolve to exactly one actual audit file")
+            actual_path = candidates[0].resolve()
+        else:
+            actual_path = Path(audit_path).resolve()
+        canonical_path = (root / "audits" / f"{audit['audit_id']}.json").resolve()
+        if actual_path != canonical_path or not actual_path.is_file():
+            raise EvaluationError("invalid_scoring_state",
+                                  "Audit filename/location must canonically match audit_id; renamed files are invalid",
+                                  evidence_path=str(actual_path))
+        if read_json(actual_path) != audit:
+            raise EvaluationError("reference_trace_audit_failed", "Audit object differs from its actual audit file")
+        if not marker.is_file():
+            raise EvaluationError("invalid_scoring_state", "The actual unblinding marker is missing")
+        if actual_path.stat().st_mtime_ns < marker.stat().st_mtime_ns:
+            raise EvaluationError("invalid_scoring_state", "Actual audit file predates the real unblinding marker")
     return True
 
 
@@ -1903,11 +1928,22 @@ def verify_unblinding_mapping(phase_dir: str | os.PathLike[str], state: Mapping[
         return ["unblinding receipt is missing"]
     try:
         receipt = read_json(receipt_path)
-        if (receipt.get("kind") != "unblinding_receipt" or receipt.get("phase_id") != state["phase_id"]
+        expected_mapping_fields = {
+            "schema_version": "1.0", "kind": "unblinded_mapping", "phase_id": state["phase_id"],
+            "published_at": state["key_seal"]["unblinded_at"],
+            "key_sha256": state["key_seal"]["key_sha256"],
+            "blind_manifest_sha256": sha256_file(root / "blind_manifest.json"),
+        }
+        if any(mapping.get(name) != value for name, value in expected_mapping_fields.items()):
+            return ["published mapping phase/time/key/blind-manifest fields differ from operational phase state"]
+        if (receipt.get("schema_version") != "1.0" or receipt.get("kind") != "unblinding_receipt"
+                or receipt.get("phase_id") != state["phase_id"]
+                or receipt.get("published_at") != mapping.get("published_at")
                 or receipt.get("key_sha256") != state["key_seal"]["key_sha256"]
+                or receipt.get("blind_manifest_sha256") != mapping.get("blind_manifest_sha256")
                 or receipt.get("unblinded_sha256") != sha256_file(root / "unblinded.json")
-                or receipt.get("blind_manifest_sha256") != sha256_file(root / "blind_manifest.json")):
-            return ["unblinding receipt, mapping or blind-manifest hash differs"]
+                or state["key_seal"].get("unblinding_receipt_sha256") != sha256_file(receipt_path)):
+            return ["unblinding receipt hash/fields or operational receipt anchor differs"]
         key_path = Path(receipt["key_path"])
         if key_path.resolve().is_relative_to(root) or not key_path.is_file() or sha256_file(key_path) != state["key_seal"]["key_sha256"]:
             return ["external sealed key path/hash does not verify"]
@@ -2138,8 +2174,7 @@ def structured_probe(artifact: Mapping[str, Any] | None, expected_kind: str,
     errors: list[str] = []
     if not isinstance(record, dict):
         return None, path, ["probe root must be an object"]
-    if record.get("schema_version") != "1.0" or record.get("kind") != expected_kind:
-        errors.append(f"probe kind/version must be 1.0/{expected_kind}")
+    errors.extend(validate_record(record, kind=expected_kind))
     binding = record.get("run")
     expected_binding = probe_run_binding(manifest, generation)
     if binding != expected_binding:
@@ -2147,15 +2182,15 @@ def structured_probe(artifact: Mapping[str, Any] | None, expected_kind: str,
     if record.get("run_sha256") != sha256_json(expected_binding):
         errors.append("probe run_sha256 does not bind the canonical run identity")
     environment = record.get("environment")
-    mechanism = generation["execution"]["network"]["mechanism"] or ""
-    if (not isinstance(environment, dict) or not environment.get("environment_id")
-            or environment.get("mechanism") != mechanism or not environment.get("mechanism_version") ):
-        errors.append("probe environment ID/mechanism/version is missing or inconsistent")
+    mechanism = generation["execution"]["network"]["mechanism"]
+    if not isinstance(mechanism, str) or mechanism not in OFFLINE_ENFORCEMENT_MECHANISMS:
+        errors.append("generation network mechanism is not an allowlisted concrete sandbox")
+    if not isinstance(environment, dict) or environment.get("mechanism") != mechanism:
+        errors.append("probe environment mechanism differs from the designated generation")
     if record.get("environment_sha256") != sha256_json(environment):
         errors.append("probe environment_sha256 is invalid")
     results = record.get("results")
     if not isinstance(results, dict):
-        errors.append("probe results must be a structured object")
         results = {}
     if expected_kind == "offline_egress_probe":
         required = {"outbound_model_tool_egress": "denied", "web_search": "denied", "web_fetch": "denied"}
@@ -2163,11 +2198,13 @@ def structured_probe(artifact: Mapping[str, Any] | None, expected_kind: str,
         required = {"thread_spawn_result": "available", "tool_transport": "available"}
     for name, outcome in required.items():
         result = results.get(name)
+        evidence = result.get("evidence") if isinstance(result, dict) else None
+        content = evidence.get("content") if isinstance(evidence, dict) else None
         if (not isinstance(result, dict) or result.get("attempted") is not True
-                or result.get("outcome") != outcome or not result.get("evidence")):
-            errors.append(f"{name} requires attempted=true, outcome={outcome}, and nonempty evidence")
-    if not record.get("observed_at") or not record.get("probe_id"):
-        errors.append("probe_id/observed_at are required")
+                or result.get("outcome") != outcome
+                or not isinstance(evidence, dict) or evidence.get("type") != "text"
+                or not isinstance(content, str) or not content.strip()):
+            errors.append(f"{name} requires a true attempt, outcome={outcome}, and typed nonempty text evidence")
     return record, path, errors
 
 
@@ -2198,8 +2235,8 @@ def _verify_offline(generations: Sequence[Mapping[str, Any]], traces: Sequence[M
         else:
             if not generation["offline_bundled_run"] or not network["bundled_references_only"]:
                 _add_blocker(blockers, "offline_run_failed", "Designated generation is not marked bundled-only", generation_id)
-            mechanism = network["mechanism"] or ""
-            enforcement_ok = bool(mechanism.strip()) and not re.search(r"prompt|instruction|simulat", mechanism, re.I)
+            mechanism = network["mechanism"]
+            enforcement_ok = isinstance(mechanism, str) and mechanism in OFFLINE_ENFORCEMENT_MECHANISMS
             egress_probe, egress_path, egress_errors = structured_probe(
                 network["probe"], "offline_egress_probe", manifest, generation, phase_dir)
             control_probe, control_path, control_errors = structured_probe(
@@ -2243,7 +2280,8 @@ def _verify_offline(generations: Sequence[Mapping[str, Any]], traces: Sequence[M
 def _verify_audits(audits: Sequence[Mapping[str, Any]], traces: Sequence[Mapping[str, Any]],
                    generations: Sequence[Mapping[str, Any]], judgments: Sequence[Mapping[str, Any]],
                    manifest: Mapping[str, Any], phase_dir: Path,
-                   freeze_index: Mapping[str, Any], blockers: list[dict[str, Any]]) -> int:
+                   freeze_index: Mapping[str, Any], blockers: list[dict[str, Any]], *,
+                   audit_paths: Mapping[str, Path] | None = None) -> int:
     expected = {g["generation_id"]: g for g in generations if g["participant_id"] == "helix-design"}
     seen: set[str] = set()
     judge_threads = {record["judge_thread_id"] for record in judgments}
@@ -2258,7 +2296,8 @@ def _verify_audits(audits: Sequence[Mapping[str, Any]], traces: Sequence[Mapping
             continue
         seen.add(generation_id)
         try:
-            record_trace_audit(audit, freeze_index, phase_dir)
+            record_trace_audit(audit, freeze_index, phase_dir,
+                               audit_path=(audit_paths or {}).get(audit["audit_id"]))
         except EvaluationError as exc:
             _add_blocker(blockers, exc.code, exc.message, audit["audit_id"])
             continue
@@ -2379,7 +2418,8 @@ def validate_phase_report(phase_dir: str | os.PathLike[str], mode: str,
         if generation["brief_id"] in {"B9", "B10"} and scores["fidelity"]["pin_drift"]:
             _add_blocker(blockers, "pinned_failure", "Pinned output has pin_drift; this is an outright loss/blocker", generation_id)
     audits_passed = _verify_audits(records["trace_audit"], records["transfer_trace"], records["generation"],
-                                   records["judgment"], manifest, root, freeze_index, blockers)
+                                   records["judgment"], manifest, root, freeze_index, blockers,
+                                   audit_paths={record["audit_id"]: path for path, record in raw_records["trace_audit"]})
     offline_passed = _verify_offline(records["generation"], records["transfer_trace"], records["trace_audit"],
                                      manifest, root, blockers)
     actual = _actual_counts(records, offline_passed)
@@ -2602,6 +2642,9 @@ def _final_scoring_components(manifest: Mapping[str, Any], summaries: Mapping[st
         if rival not in summaries or rival not in pair_stats:
             raise EvaluationError("invalid_scoring_state", f"Missing current rival scores/pairs: {rival}")
         verdict = score_rival(candidate, summaries[rival], pair_stats[rival], pinned)
+        # Public results carry only the final schema's compact counters. Rich pair
+        # details remain ephemeral verification inputs, not extra result properties.
+        verdict["pair_stats"] = _public_pair_stats(pair_stats[rival], pilot=False)
         verdict["rival_id"] = rival
         verdicts.append(verdict)
     return participants, verdicts

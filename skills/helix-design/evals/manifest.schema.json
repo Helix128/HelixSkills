@@ -41,6 +41,12 @@
     },
     {
       "$ref": "#/$defs/correction_matrix"
+    },
+    {
+      "$ref": "#/$defs/offline_egress_probe"
+    },
+    {
+      "$ref": "#/$defs/river_control_plane_probe"
     }
   ],
   "$defs": {
@@ -51,6 +57,23 @@
     "nonempty_string": {
       "type": "string",
       "minLength": 1
+    },
+    "nonblank_string": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "iso_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "offline_enforcement_mechanism": {
+      "enum": [
+        "linux_network_namespace",
+        "macos_sandbox_exec",
+        "freebsd_jail"
+      ]
     },
     "string_array": {
       "type": "array",
@@ -3250,6 +3273,129 @@
       },
       "additionalProperties": false
     },
+    "probe_evidence": {
+      "type": "object",
+      "required": ["type", "content"],
+      "properties": {
+        "type": {"const": "text"},
+        "content": {"$ref": "#/$defs/nonblank_string"}
+      },
+      "additionalProperties": false
+    },
+    "denied_probe_result": {
+      "type": "object",
+      "required": ["attempted", "outcome", "evidence"],
+      "properties": {
+        "attempted": {"const": true},
+        "outcome": {"const": "denied"},
+        "evidence": {"$ref": "#/$defs/probe_evidence"}
+      },
+      "additionalProperties": false
+    },
+    "available_probe_result": {
+      "type": "object",
+      "required": ["attempted", "outcome", "evidence"],
+      "properties": {
+        "attempted": {"const": true},
+        "outcome": {"const": "available"},
+        "evidence": {"$ref": "#/$defs/probe_evidence"}
+      },
+      "additionalProperties": false
+    },
+    "probe_run_binding": {
+      "type": "object",
+      "required": [
+        "phase_id", "generation_id", "participant_id", "brief_id", "run_index",
+        "generation_thread_id", "prompt_sha256", "package_sha256", "output_sha256", "network_mode"
+      ],
+      "properties": {
+        "phase_id": {"$ref": "#/$defs/nonblank_string"},
+        "generation_id": {"$ref": "#/$defs/nonblank_string"},
+        "participant_id": {"$ref": "#/$defs/nonblank_string"},
+        "brief_id": {"$ref": "#/$defs/nonblank_string"},
+        "run_index": {"type": "integer", "minimum": 1},
+        "generation_thread_id": {"$ref": "#/$defs/nonblank_string"},
+        "prompt_sha256": {"$ref": "#/$defs/sha256"},
+        "package_sha256": {"$ref": "#/$defs/sha256"},
+        "output_sha256": {"$ref": "#/$defs/sha256"},
+        "network_mode": {"const": "disabled"}
+      },
+      "additionalProperties": false
+    },
+    "probe_environment": {
+      "type": "object",
+      "required": ["environment_id", "mechanism", "mechanism_version"],
+      "properties": {
+        "environment_id": {"$ref": "#/$defs/nonblank_string"},
+        "mechanism": {"$ref": "#/$defs/offline_enforcement_mechanism"},
+        "mechanism_version": {"$ref": "#/$defs/nonblank_string"}
+      },
+      "additionalProperties": false
+    },
+    "offline_egress_results": {
+      "type": "object",
+      "required": ["outbound_model_tool_egress", "web_search", "web_fetch"],
+      "properties": {
+        "outbound_model_tool_egress": {"$ref": "#/$defs/denied_probe_result"},
+        "web_search": {"$ref": "#/$defs/denied_probe_result"},
+        "web_fetch": {"$ref": "#/$defs/denied_probe_result"}
+      },
+      "additionalProperties": false
+    },
+    "river_control_plane_results": {
+      "type": "object",
+      "required": ["thread_spawn_result", "tool_transport"],
+      "properties": {
+        "thread_spawn_result": {"$ref": "#/$defs/available_probe_result"},
+        "tool_transport": {"$ref": "#/$defs/available_probe_result"}
+      },
+      "additionalProperties": false
+    },
+    "probe_record": {
+      "type": "object",
+      "required": [
+        "schema_version", "kind", "probe_id", "observed_at", "run", "run_sha256",
+        "environment", "environment_sha256", "results"
+      ],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "kind": {"enum": ["offline_egress_probe", "river_control_plane_probe"]},
+        "probe_id": {"$ref": "#/$defs/nonblank_string"},
+        "observed_at": {"$ref": "#/$defs/iso_timestamp"},
+        "run": {"$ref": "#/$defs/probe_run_binding"},
+        "run_sha256": {"$ref": "#/$defs/sha256"},
+        "environment": {"$ref": "#/$defs/probe_environment"},
+        "environment_sha256": {"$ref": "#/$defs/sha256"},
+        "results": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "offline_egress_probe": {
+      "allOf": [
+        {"$ref": "#/$defs/probe_record"},
+        {
+          "type": "object",
+          "required": ["kind", "results"],
+          "properties": {
+            "kind": {"const": "offline_egress_probe"},
+            "results": {"$ref": "#/$defs/offline_egress_results"}
+          }
+        }
+      ]
+    },
+    "river_control_plane_probe": {
+      "allOf": [
+        {"$ref": "#/$defs/probe_record"},
+        {
+          "type": "object",
+          "required": ["kind", "results"],
+          "properties": {
+            "kind": {"const": "river_control_plane_probe"},
+            "results": {"$ref": "#/$defs/river_control_plane_results"}
+          }
+        }
+      ]
+    },
     "phase_state": {
       "type": "object",
       "required": [
@@ -3283,6 +3429,7 @@
             "key_sha256",
             "sealed_at",
             "unblinded_at",
+            "unblinding_receipt_sha256",
             "key_location"
           ],
           "properties": {
@@ -3312,6 +3459,16 @@
                 "null"
               ],
               "format": "date-time"
+            },
+            "unblinding_receipt_sha256": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha256"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "key_location": {
               "const": "external_to_blind_packet"

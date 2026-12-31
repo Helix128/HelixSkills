@@ -1,4 +1,7 @@
-"""Unit tests for T350 helpers. Fixtures here are not evaluation evidence or runs."""
+"""Synthetic-only T350 tests; no model, probe, or evaluation run is executed.
+
+All model/sandbox fields are type-level fixtures, never evaluation evidence.
+"""
 
 import base64
 import copy
@@ -104,19 +107,21 @@ def scores(percent=100, pin_drift=False, tells=1, floor=0, craft=4, unique="same
     }
 
 
-def write_structured_probes(root, m, gen, *, environment_id="fixture-sandbox-env"):
+def write_structured_probes(root, m, gen, *, environment_id="synthetic-fixture-sandbox-env"):
     environment = {"environment_id": environment_id,
                    "mechanism": gen["execution"]["network"]["mechanism"],
-                   "mechanism_version": "fixture-v1"}
+                   "mechanism_version": "synthetic-fixture-v1"}
     binding = ev.probe_run_binding(m, gen)
     artifacts = {}
     for field, kind in (("probe", "offline_egress_probe"),
                         ("control_plane_probe", "river_control_plane_probe")):
         if kind == "offline_egress_probe":
-            results = {name: {"attempted": True, "outcome": "denied", "evidence": "structured unit fixture"}
+            results = {name: {"attempted": True, "outcome": "denied",
+                              "evidence": {"type": "text", "content": "synthetic structured unit fixture"}}
                        for name in ("outbound_model_tool_egress", "web_search", "web_fetch")}
         else:
-            results = {name: {"attempted": True, "outcome": "available", "evidence": "structured unit fixture"}
+            results = {name: {"attempted": True, "outcome": "available",
+                              "evidence": {"type": "text", "content": "synthetic structured unit fixture"}}
                        for name in ("thread_spawn_result", "tool_transport")}
         record = {"schema_version": "1.0", "kind": kind,
                   "probe_id": f"{kind}-{gen['generation_id']}", "observed_at": NOW,
@@ -152,7 +157,7 @@ def generation(m, participant, brief, run=1, mode=None):
         "execution": {"mechanism": "river_native_delegation", "adapter": "warp_spawn",
                       "model": "fixture-model", "effort": "high", "context_window": 4096, "seed": None,
                       "network": {"mode": mode, "bundled_references_only": mode == "disabled",
-                                  "probe": artifact, "mechanism": "fixture-kernel-enforcer" if mode == "disabled" else None,
+                                  "probe": artifact, "mechanism": "linux_network_namespace" if mode == "disabled" else None,
                                   "control_plane_probe": artifact, "blocked_reason": "no sandbox" if mode == "blocked_environment" else None},
                       "clarification_answers": [], "clarification_answers_sha256": ev.sha256_json([]),
                       "started_at": NOW, "ended_at": NOW, "runtime_status": "completed"},
@@ -244,7 +249,7 @@ def audit(m, gen, trace_hash):
 class SchemaAndCountTests(unittest.TestCase):
     def test_authoritative_rubric_and_schema_are_valid(self):
         root = json.loads((ROOT / "skills/helix-design/evals/manifest.schema.json").read_text())
-        self.assertEqual(len(root["oneOf"]), 13)
+        self.assertEqual(len(root["oneOf"]), 15)
         rubric = (ROOT / "skills/helix-design/evals/rubric.md").read_text()
         self.assertIn("90", rubric)
         self.assertIn("120", rubric)
@@ -335,7 +340,7 @@ class SchemaAndCountTests(unittest.TestCase):
         empty_matrix = {"schema_version": "1.0", "kind": "correction_matrix", "phase_id": "fixture-final",
                         "pilot_phase_id": m["phase_id"], "entries": []}
         state = {"schema_version": "1.0", "kind": "phase_state", "phase": "pilot", "phase_id": m["phase_id"],
-                 "key_seal": {"sealed": False, "key_sha256": None, "sealed_at": None, "unblinded_at": None,
+                 "key_seal": {"sealed": False, "key_sha256": None, "sealed_at": None, "unblinded_at": None, "unblinding_receipt_sha256": None,
                               "key_location": "external_to_blind_packet"},
                  "evidence_freeze": {"frozen": False, "freeze_index_path": None, "freeze_index_sha256": None, "frozen_at": None}}
         dependency = ev._not_applicable_dependency()
@@ -740,8 +745,8 @@ class LifecycleTests(unittest.TestCase):
         for directory in ev.RECORD_DIRS.values():
             (self.root / directory).mkdir(exist_ok=True)
         ev.write_json(self.root / "phase_manifest.json", self.m)
-        state = {"schema_version": "1.0", "kind": "phase_state", "phase": "pilot", "phase_id": self.m["phase_id"],
-                 "key_seal": {"sealed": False, "key_sha256": None, "sealed_at": None, "unblinded_at": None,
+        state = {"schema_version": "1.0", "kind": "phase_state", "phase": self.m["phase"], "phase_id": self.m["phase_id"],
+                 "key_seal": {"sealed": False, "key_sha256": None, "sealed_at": None, "unblinded_at": None, "unblinding_receipt_sha256": None,
                               "key_location": "external_to_blind_packet"},
                  "evidence_freeze": {"frozen": False, "freeze_index_path": None, "freeze_index_sha256": None, "frozen_at": None}}
         ev.write_json(self.root / "phase_state.json", state)
@@ -751,34 +756,47 @@ class LifecycleTests(unittest.TestCase):
             if participant["availability"] != "included":
                 continue
             for brief in self.m["expected_counts"]["briefs"]:
-                gen = generation(self.m, participant["participant_id"], brief)
-                if gen["execution"]["network"]["mode"] == "disabled":
-                    probes = write_structured_probes(self.root, self.m, gen)
-                    gen["execution"]["network"]["probe"] = probes["probe"]
-                    gen["execution"]["network"]["control_plane_probe"] = probes["control_plane_probe"]
-                if generation_mutator:
-                    generation_mutator(gen)
-                self.generations[gen["generation_id"]] = gen
-                self._write_capture(gen)
-                if participant["participant_id"] == "helix-design" and include_traces:
-                    tr = trace(self.m, gen)
-                    trace_path = self.root / "traces" / f"trace-{gen['generation_id']}.json"
-                    ev.write_json(trace_path, tr)
-                    gen["reference_trace"].update({"path": trace_path.relative_to(self.root).as_posix(),
-                                                   "sha256": ev.sha256_file(trace_path), "status": "valid"})
-                elif participant["participant_id"] == "helix-design":
-                    gen["reference_trace"]["status"] = "missing"
-                ev.write_json(self.root / "generations" / f"{gen['generation_id']}.json", gen)
+                for run in range(1, self.m["expected_counts"]["runs_per_brief"] + 1):
+                    gen = generation(self.m, participant["participant_id"], brief, run=run)
+                    if gen["execution"]["network"]["mode"] == "disabled":
+                        probes = write_structured_probes(self.root, self.m, gen)
+                        gen["execution"]["network"]["probe"] = probes["probe"]
+                        gen["execution"]["network"]["control_plane_probe"] = probes["control_plane_probe"]
+                    if generation_mutator:
+                        generation_mutator(gen)
+                    self.generations[gen["generation_id"]] = gen
+                    self._write_capture(gen)
+                    if participant["participant_id"] == "helix-design" and include_traces:
+                        tr = trace(self.m, gen)
+                        trace_path = self.root / "traces" / f"trace-{gen['generation_id']}.json"
+                        ev.write_json(trace_path, tr)
+                        gen["reference_trace"].update({"path": trace_path.relative_to(self.root).as_posix(),
+                                                       "sha256": ev.sha256_file(trace_path), "status": "valid"})
+                    elif participant["participant_id"] == "helix-design":
+                        gen["reference_trace"]["status"] = "missing"
+                    ev.write_json(self.root / "generations" / f"{gen['generation_id']}.json", gen)
         ev.seal_labels_and_pairs(self.root, "unit-test-seed", self.key)
         if stop == "sealed":
             return
         blind = ev.read_json(self.root / "blind_manifest.json")
+        participant_by_label = {}
+        if self.m["phase"] == "final":
+            # Synthetic fixture assembly only: no judge executes or reads this key.
+            # Role-conditioned values exercise a structurally passable full gate.
+            key_labels = ev.read_json(self.key)["labels"]
+            participant_by_label = {key_labels[generation_id]: gen["participant_id"]
+                                    for generation_id, gen in self.generations.items()}
         serial = 0
         for brief_id, labels in blind["labels"].items():
             for label in labels:
+                values = scores(unique=label)
+                if self.m["phase"] == "final" and participant_by_label[label] != "helix-design":
+                    values = scores(tells=2, floor=1, craft=4, unique="synthetic-rival-convergence")
+                elif self.m["phase"] == "final":
+                    values = scores(tells=0, floor=0, craft=5, unique=label)
                 for slot in ("J1", "J2"):
                     serial += 1
-                    record = judgment(self.m, f"metric-{serial}", label=label, slot=slot, values=scores(unique=label))
+                    record = judgment(self.m, f"metric-{serial}", label=label, slot=slot, values=values)
                     record["packet_sha256"] = blind["packets"][label]["packet_sha256"]
                     record["brief_id"] = brief_id
                     if judgment_mutator:
@@ -824,6 +842,46 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(result["gate"]["status"], "not_applicable_pilot")
         self.assertEqual(ev.gate_phase(self.root, "pilot")["status"], "not_applicable_pilot")
         self.assertGreater(len(result["pilot_pair_stats"]), 0)
+
+    def test_synthetic_full_validate_score_gate_is_structurally_passable(self):
+        """Exercise helpers only; these 90 outputs are not real model/probe evidence."""
+        self.m = manifest("final")
+        self.build()
+        temporary = Path(self.temporary.name)
+        tasks = temporary / "TASKS.md"
+        corrections = temporary / "corrections.json"
+        matrix = temporary / "correction_matrix.json"
+        tasks.write_text("- [ ] T501: Synthetic pilot | depends: T350\n- [ ] T502: Synthetic final | depends: T501\n")
+        ev.write_json(corrections, {"schema_version": "1.0", "kind": "correction_manifest",
+                                    "phase_id": "fixture-pilot", "corrections": []})
+        ev.write_json(matrix, {"schema_version": "1.0", "kind": "correction_matrix",
+                               "phase_id": self.m["phase_id"], "pilot_phase_id": "fixture-pilot", "entries": []})
+        report = ev.validate_phase_report(self.root, "final", tasks, corrections, matrix)
+        self.assertEqual(report["status"], "pass", report["blockers"])
+        self.assertEqual(report["actual"]["outputs_completed"], 90)
+        self.assertEqual(report["actual"]["base_metric_judgments_valid"], 180)
+        self.assertEqual(report["actual"]["pairwise_judgments_valid"], 240)
+        self.assertEqual(report["actual"]["traces_valid"], 30)
+        self.assertEqual(report["actual"]["audits_passed"], 30)
+        self.assertEqual(report["actual"]["offline_runs_passed"], 1)
+        result = ev.score_phase(self.root)
+        self.assertEqual(ev.validate_record(result, kind="phase_result"), [])
+        self.assertEqual(result["counts"], {"outputs": 90, "participants": 3, "included_rivals": 2,
+                                             "briefs": 10, "runs_per_brief": 3})
+        self.assertEqual({item["verdict"] for item in result["rival_verdicts"]}, {"win"})
+        public_fields = {"helix_pair_wins", "rival_pair_wins", "ties", "invalid", "helix_brief_wins",
+                         "rival_brief_wins", "briefs_with_valid_pairs"}
+        for verdict in result["rival_verdicts"]:
+            self.assertIn("rival_id", verdict)
+            self.assertEqual(set(verdict["pair_stats"]), public_fields)
+            self.assertNotIn("pairs", verdict["pair_stats"])
+            self.assertNotIn("pairs_total", verdict["pair_stats"])
+            self.assertNotIn("briefs_evaluated", verdict["pair_stats"])
+            self.assertNotIn("rival_id", verdict["pair_stats"])
+        self.assertEqual(result["gate"]["status"], "pass", result["gate"])
+        gate = ev.gate_phase(self.root, "final", tasks, corrections, matrix)
+        self.assertEqual(gate["status"], "pass", gate)
+        self.assertEqual(ev.read_json(self.root / "phase_result.json")["gate"], gate)
 
     def test_unblind_before_freeze_fails_closed(self):
         self.build(stop="sealed")
@@ -897,6 +955,20 @@ class LifecycleTests(unittest.TestCase):
         report = ev.validate_phase_report(self.root, "pilot")
         self.assertIn("invalid_scoring_state", {item["code"] for item in report["blockers"]})
 
+    def test_renamed_retrodated_audit_uses_actual_path_and_is_rejected(self):
+        self.build()
+        canonical = self.root / "audits" / "audit-g-helix-design-B1-1.json"
+        renamed = self.root / "audits" / "renamed-old-audit.json"
+        canonical.rename(renamed)
+        old = (self.root / "unblinded.json").stat().st_mtime_ns - 1_000_000
+        os.utime(renamed, ns=(old, old))
+        report = ev.validate_phase_report(self.root, "pilot")
+        self.assertIn("invalid_scoring_state", {item["code"] for item in report["blockers"]})
+        with self.assertRaises(ev.EvaluationError) as caught:
+            ev.record_trace_audit(ev.read_json(renamed), ev.read_json(self.root / "freeze_index.json"), self.root)
+        self.assertEqual(caught.exception.code, "invalid_scoring_state")
+        self.assertIn("canonically", caught.exception.message)
+
     def test_audit_trace_generation_and_brief_must_agree(self):
         self.build()
         path = self.root / "audits" / "audit-g-helix-design-B1-1.json"
@@ -914,6 +986,44 @@ class LifecycleTests(unittest.TestCase):
         first = next(iter(mapping["labels"]))
         mapping["labels"][first] = "O" + "f" * 20
         ev.write_json(path, mapping)
+        report = ev.validate_phase_report(self.root, "pilot")
+        self.assertIn("freeze_hash_mismatch", {item["code"] for item in report["blockers"]})
+
+    def test_mapping_fields_and_joint_retrodatation_require_anchored_receipt(self):
+        self.build()
+        mapping_path = self.root / "unblinded.json"
+        receipt_path = self.root / "unblinding-receipt.json"
+        state_path = self.root / "phase_state.json"
+        original = tuple(ev.read_json(path) for path in (mapping_path, receipt_path, state_path))
+        cases = (
+            ("phase_id", "different-phase"),
+            ("published_at", "2020-01-01T00:00:00Z"),
+            ("key_sha256", "0" * 64),
+            ("blind_manifest_sha256", "0" * 64),
+        )
+        for field, value in cases:
+            with self.subTest(field=field):
+                mapping, receipt, state = copy.deepcopy(original)
+                mapping[field] = value
+                if field == "published_at":
+                    # This joint mutation previously bypassed the unbound mapping checks.
+                    state["key_seal"]["unblinded_at"] = value
+                    receipt["published_at"] = value
+                ev.write_json(mapping_path, mapping)
+                receipt["unblinded_sha256"] = ev.sha256_file(mapping_path)
+                ev.write_json(receipt_path, receipt)
+                if field != "published_at":
+                    # Keep the new receipt anchored so the exact mapping checks,
+                    # rather than an incidental receipt mismatch, reject these cases.
+                    state["key_seal"]["unblinding_receipt_sha256"] = ev.sha256_file(receipt_path)
+                ev.write_json(state_path, state)
+                report = ev.validate_phase_report(self.root, "pilot")
+                self.assertIn("freeze_hash_mismatch", {item["code"] for item in report["blockers"]})
+                for path, record in zip((mapping_path, receipt_path, state_path), original):
+                    ev.write_json(path, record)
+        state = copy.deepcopy(original[2])
+        state["key_seal"]["unblinding_receipt_sha256"] = "0" * 64
+        ev.write_json(state_path, state)
         report = ev.validate_phase_report(self.root, "pilot")
         self.assertIn("freeze_hash_mismatch", {item["code"] for item in report["blockers"]})
 
@@ -1084,6 +1194,63 @@ class OfflineAndCaptureFailureTests(unittest.TestCase):
             self.assertEqual(passed, 1, blockers)
             self.assertEqual(blockers, [])
 
+    def test_strict_probe_schema_rejects_truthy_substitutions_and_unknown_fields(self):
+        mutations = [
+            ("empty environment", "probe", lambda r: r["environment"].update(environment_id="")),
+            ("blank mechanism version", "probe", lambda r: r["environment"].update(mechanism_version="   ")),
+            ("generic mechanism", "probe", lambda r: r["environment"].update(mechanism="sandbox")),
+            ("boolean mechanism", "control_plane_probe", lambda r: r["environment"].update(mechanism=True)),
+            ("empty probe id", "control_plane_probe", lambda r: r.update(probe_id="")),
+            ("non-ISO timestamp", "probe", lambda r: r.update(observed_at="2026-12-31")),
+            ("boolean timestamp", "control_plane_probe", lambda r: r.update(observed_at=True)),
+            ("boolean egress evidence", "probe",
+             lambda r: r["results"]["outbound_model_tool_egress"].update(evidence=True)),
+            ("boolean web-search content", "probe",
+             lambda r: r["results"]["web_search"].update(evidence={"type": "text", "content": True})),
+            ("boolean control-plane evidence", "control_plane_probe",
+             lambda r: r["results"]["tool_transport"].update(evidence=1)),
+            ("integer attempted", "probe",
+             lambda r: r["results"]["web_fetch"].update(attempted=1)),
+            ("contradictory outcome", "probe",
+             lambda r: r["results"]["web_fetch"].update(outcome="available")),
+            ("unknown record field", "probe", lambda r: r.update(sandbox_verified=True)),
+            ("unknown result field", "control_plane_probe",
+             lambda r: r["results"]["thread_spawn_result"].update(available=True)),
+            ("unknown result name", "probe", lambda r: r["results"].update(web="denied")),
+        ]
+        for name, field, mutate in mutations:
+            with self.subTest(mutation=name), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                m, gen, tr, au = self._bound_offline_record(root)
+                artifact = gen["execution"]["network"][field]
+                path = root / artifact["path"]
+                record = ev.read_json(path)
+                self.assertEqual(ev.validate_record(record, kind=record["kind"]), [])
+                mutate(record)
+                if isinstance(record.get("environment"), dict):
+                    record["environment_sha256"] = ev.sha256_json(record["environment"])
+                if isinstance(record.get("run"), dict):
+                    record["run_sha256"] = ev.sha256_json(record["run"])
+                ev.write_json(path, record)
+                self.assertTrue(ev.validate_record(record, kind=record["kind"]), name)
+                gen["execution"]["network"][field] = ev._artifact(path, root)
+                tr["network"]["probe"] = gen["execution"]["network"]["probe"]
+                blockers = []
+                passed = ev._verify_offline([gen], [tr], [au], m, root, blockers)
+                self.assertEqual(passed, 0, name)
+                self.assertIn("blocked_environment", {item["code"] for item in blockers}, name)
+
+    def test_absent_egress_probe_remains_blocked_even_with_control_plane_proof(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            m, gen, tr, au = self._bound_offline_record(root)
+            gen["execution"]["network"]["probe"] = None
+            tr["network"]["probe"] = None
+            blockers = []
+            passed = ev._verify_offline([gen], [tr], [au], m, root, blockers)
+            self.assertEqual(passed, 0)
+            self.assertIn("blocked_environment", {item["code"] for item in blockers})
+
     def test_hash_valid_generic_probe_is_not_enforcement_evidence(self):
         m = manifest()
         gen = generation(m, "helix-design", "B1", mode="disabled")
@@ -1203,7 +1370,7 @@ class OfflineAndCaptureFailureTests(unittest.TestCase):
             ev.write_json(root / "generations" / f"{gen['generation_id']}.json", gen)
             ev.write_json(root / "run_status.json", ev.initial_run_status(m))
             state = {"schema_version": "1.0", "kind": "phase_state", "phase": "pilot", "phase_id": m["phase_id"],
-                     "key_seal": {"sealed": False, "key_sha256": None, "sealed_at": None, "unblinded_at": None,
+                     "key_seal": {"sealed": False, "key_sha256": None, "sealed_at": None, "unblinded_at": None, "unblinding_receipt_sha256": None,
                                   "key_location": "external_to_blind_packet"},
                      "evidence_freeze": {"frozen": False, "freeze_index_path": None, "freeze_index_sha256": None, "frozen_at": None}}
             ev.write_json(root / "phase_state.json", state)
