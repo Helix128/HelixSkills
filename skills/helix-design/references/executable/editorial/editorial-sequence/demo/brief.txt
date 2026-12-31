@@ -1,0 +1,15 @@
+T302 original editorial-sequence implementation brief
+
+Problem: compose an original three-piece fictional programme in which a stable venue/series system remains recognizable while piece order changes the audience's dense/calm pacing. Prove long-title, long-summary, metadata-column, page-number, trim/bleed/crop and safe-area constraints using deterministic normalized SVG geometry.
+
+Audience and medium: static A3-portrait programme sheets with 297x420mm trim and 3mm bleed on every side. SVG outer documents are 303x426mm, viewed directly for digital inspection. No PDF or physical output is implied.
+
+Original material: Low Water Assembly, Bellwater Old Pump House, all people, events, access descriptions and level-bar arrays are invented for T302. The only graphic is original procedural geometry derived from each piece's level array. No Public Theater typography, logo, crop, artwork, photography, seasonal signature, type treatment, copy or identity element is imported or reconstructed.
+
+Primary sequence: field-order presents source (calm), crossing (dense), after (transition). Stable roles fix series/season at the top, content at the left, a level-bar instrument at the right, three metadata columns near the foot and generated page numbering at the lower-right trim-safe corner.
+
+Structural alternative: attention-order presents crossing (dense), source (calm), after (transition), using the identical canonical fixture and unchanged per-piece roles and strings. This changes sequence and pagination, not palette. Compare whether the opening should establish a quiet observation method or begin with the more densely orchestrated walking score. Neither order is declared a usability or visual winner.
+
+Required checks: generate all six pages and the combined geometry report twice in scratch space; compare normalized XML/JSON hashes; canonicalize every committed raw SVG to the expected normalized XML; verify semantic inventory, actual per-piece sequence, page counters, title/summary wrapping, deterministic width estimates, safe-area bounds, non-overlap, trim/bleed and crop-mark exclusion from the trimmed sheet. Negative fixtures must fail closed.
+
+Raster evidence is separate from geometry: if produced, pin rsvg-convert and inspect actual PNG files at full and thumbnail scales. PDF export and physical print/trim/proof claims remain unavailable unless those specific artifacts are generated and inspected. Generic-font estimates are not actual-font metrics or independent QA.

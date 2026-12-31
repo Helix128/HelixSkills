@@ -1,0 +1,264 @@
+{
+  "chapter_targets": [
+    "chapter-first-light",
+    "chapter-useful-interval",
+    "chapter-instrument-limits",
+    "chapter-second-reading"
+  ],
+  "chart_observations": [
+    {
+      "disturbance": 0,
+      "height_mm": 418,
+      "time": "06:07"
+    },
+    {
+      "disturbance": 0,
+      "height_mm": 423,
+      "time": "06:08"
+    },
+    {
+      "disturbance": 1,
+      "height_mm": 431,
+      "time": "06:09"
+    },
+    {
+      "disturbance": 3,
+      "height_mm": 501,
+      "time": "06:10"
+    },
+    {
+      "disturbance": null,
+      "height_mm": null,
+      "time": "06:11"
+    },
+    {
+      "disturbance": 2,
+      "height_mm": 468,
+      "time": "06:12"
+    },
+    {
+      "disturbance": 1,
+      "height_mm": 437,
+      "time": "06:13"
+    },
+    {
+      "disturbance": 0,
+      "height_mm": 426,
+      "time": "06:14"
+    },
+    {
+      "disturbance": 0,
+      "height_mm": 424,
+      "time": "06:15"
+    }
+  ],
+  "composition_class": "composition-spreads",
+  "content_fixture_sha256": "222f92787dea14174f1dd0f4f512cd7fb569e8303d3997d20e9a97179c740c14",
+  "evidence_boundary": "Normalized source semantics only; browser DOM, pixels, keyboard focus and assistive technology require separate observation.",
+  "footnote_targets": [
+    "note-station-note",
+    "note-sampling-note",
+    "note-instrument-note"
+  ],
+  "generator": "helix-editorial-reading-core",
+  "generator_version": "1.0.0",
+  "interaction_contract": {
+    "chapter": {
+      "control": "index-first-light",
+      "focus": "chapter-first-light",
+      "target": "chapter-first-light"
+    },
+    "footnote": {
+      "control": "note-ref-station-note-opening-paragraph",
+      "focus": "note-station-note",
+      "return_focus": "note-ref-station-note-opening-paragraph",
+      "target": "note-station-note"
+    },
+    "key_activation": [
+      "Tab",
+      "Enter"
+    ],
+    "skip": {
+      "control": "skip-link",
+      "focus": "main-content",
+      "target": "main-content"
+    },
+    "space_activates_native_links_without_custom_prevention": true
+  },
+  "network_required": false,
+  "reading_order": [
+    "article-publication",
+    "article-title",
+    "article-dek",
+    "article-author",
+    "article-disclosure",
+    "heading-first-light",
+    "opening-paragraph",
+    "arrival-paragraph",
+    "heading-useful-interval",
+    "interval-paragraph",
+    "interval-quotation",
+    "wake-paragraph",
+    "chart-summary",
+    "chart-title",
+    "chart-caption",
+    "heading-instrument-limits",
+    "instrument-paragraph",
+    "absence-paragraph",
+    "repair-paragraph",
+    "heading-second-reading",
+    "return-paragraph",
+    "handover-paragraph",
+    "closing-quotation",
+    "closing-paragraph",
+    "endnote-station-note",
+    "endnote-sampling-note",
+    "endnote-instrument-note"
+  ],
+  "schema_version": 1,
+  "source_content": [
+    {
+      "content_id": "article-publication",
+      "role": "publication",
+      "text": "Bellwater Letters · Field edition 04 · 18 November 2026"
+    },
+    {
+      "content_id": "article-title",
+      "role": "article-title",
+      "text": "Reading a river between the ticks of a clock"
+    },
+    {
+      "content_id": "article-dek",
+      "role": "article-deck",
+      "text": "A field notebook about patient observation, uncertain instruments and the useful interval between one measurement and the next."
+    },
+    {
+      "content_id": "article-author",
+      "role": "byline",
+      "text": "Mara Venn, field editor"
+    },
+    {
+      "content_id": "article-disclosure",
+      "role": "disclosure",
+      "text": "An original teaching essay set at the fictional Bellwater station. Every measurement and person named here is invented; this is not a research report."
+    },
+    {
+      "content_id": "heading-first-light",
+      "role": "chapter-heading",
+      "text": "First light is not a starting gun"
+    },
+    {
+      "content_id": "opening-paragraph",
+      "role": "paragraph",
+      "text": "At six the river looks dependable. The surface carries a smooth band of sky, the landing steps vanish one by one, and the brass scale on the gauge seems to offer a simple answer. I used to begin there: write down the height, note the hour, close the book. Bellwater taught me to leave the book open. A reading becomes useful only when I can also say what surrounded it, what I could not see, and when I returned to look again."
+    },
+    {
+      "content_id": "arrival-paragraph",
+      "role": "paragraph",
+      "text": "Our small crew arrives without a countdown. Sen checks the staff gauge while I clear leaves from the platform. Jo unfolds a paper strip printed with empty boxes rather than a grid already filled with answers. We record the weather in plain words, then stand quietly for a minute. This pause is not ceremonial. It gives the water time to lose the small disturbances we made while stepping onto the dock, and it gives us time to notice what our preparation overlooked."
+    },
+    {
+      "content_id": "heading-useful-interval",
+      "role": "chapter-heading",
+      "text": "The useful interval"
+    },
+    {
+      "content_id": "interval-paragraph",
+      "role": "paragraph",
+      "text": "The station clock ticks every second, but the notebook does not. Its intervals follow questions. When the surface is calm, we wait long enough to compare one quiet state with another. When a passing launch folds a wake toward the gauge, we shorten the interval and describe the disturbance. The aim is not to make the river behave like our timetable. It is to choose a rhythm that keeps the reason for each observation visible."
+    },
+    {
+      "content_id": "interval-quotation",
+      "role": "quotation",
+      "text": "Write the reason beside the number; a precise mark without its circumstance is only half an observation."
+    },
+    {
+      "content_id": "wake-paragraph",
+      "role": "paragraph",
+      "text": "A wake changes more than height. It alters the confidence we place in the mark. The first crest may strike the piling while the gauge is still reflecting the far bank; the second may arrive underneath a scatter of foam. Instead of averaging those signs into false calm, we keep their sequence. The notebook has room for a small diagram, a word such as ‘crossing’, or an arrow showing where the disturbance travelled. These are not decorations around the measurement. They explain how the measurement came to be."
+    },
+    {
+      "content_id": "chart-summary",
+      "role": "figure-summary",
+      "text": "Height stays near 420 millimetres before rising to 501 at 06:10. The 06:11 observation is explicitly missing. Height then falls through 468 and 437 before settling at 424. Disturbance rises with the wake and subsides afterward."
+    },
+    {
+      "content_id": "chart-title",
+      "role": "figure-title",
+      "text": "One wake, nine synthetic observations"
+    },
+    {
+      "content_id": "chart-caption",
+      "role": "figure-caption",
+      "text": "Invented teaching data. The dark line shows gauge height in millimetres above the page's arbitrary local zero; the lower ticks mark independently noted signal disturbance. The gap at 06:11 is intentional, not interpolated."
+    },
+    {
+      "content_id": "heading-instrument-limits",
+      "role": "chapter-heading",
+      "text": "What the instrument declines to say"
+    },
+    {
+      "content_id": "instrument-paragraph",
+      "role": "paragraph",
+      "text": "By midmorning the gauge is warm to the touch. Its markings remain legible, but the sun has moved the sharpest reflections directly into our line of sight. We could lean farther over the rail and pretend the view is unchanged. Instead we change position, add a shade made from the notebook cover, and record the adjustment. The instrument has not become inaccurate in any simple sense; our access to it has changed. That distinction matters because a later reader needs to know which part of the observation was revised."
+    },
+    {
+      "content_id": "absence-paragraph",
+      "role": "paragraph",
+      "text": "There are absences in every page. We cannot see the bottom contour through the water. We do not know exactly when a leaf detached upstream. A gull crosses the chart and obliges us to wait, but no field records why the gull chose that moment. Leaving these gaps unnamed would make the page look more complete than the visit really was. We mark them with a short dash and a reason, never with an invented number copied from the previous row."
+    },
+    {
+      "content_id": "repair-paragraph",
+      "role": "paragraph",
+      "text": "One fastening on the gauge has worked loose. Sen could tighten it immediately, yet doing so would move the reference point in the middle of our series. We place a bright thread at the present position, take the final comparison readings, and only then make the repair. The next row begins with a new baseline and an explicit link to the old one. Continuity does not require pretending that nothing moved; it requires preserving the path from before to after."
+    },
+    {
+      "content_id": "heading-second-reading",
+      "role": "chapter-heading",
+      "text": "A second reading, differently composed"
+    },
+    {
+      "content_id": "return-paragraph",
+      "role": "paragraph",
+      "text": "Near noon we read the notebook from the bottom upward. This reversal is a small act of skepticism. The latest mark is asked to explain itself against earlier conditions rather than inherit their authority. Did the wind change before the surface broke? Did the repair happen after the comparison we intended? Are any neat conclusions supported only by a blank where a condition should be? Reading backward exposes convenient stories that reading forward can conceal."
+    },
+    {
+      "content_id": "handover-paragraph",
+      "role": "paragraph",
+      "text": "The afternoon crew receives two things: a sequence of marks and a way to question them. We walk through one ordinary row and one difficult row, then leave the blank columns untouched. They will choose their own intervals. If the river is quiet, their page may contain fewer marks than ours and more description. If rain arrives, the reverse may be true. A shared method is not a demand for identical pages; it is a way for different pages to remain accountable to one another."
+    },
+    {
+      "content_id": "closing-quotation",
+      "role": "quotation",
+      "text": "The handover is complete when the next observer can disagree with our reading without having to reconstruct the whole morning."
+    },
+    {
+      "content_id": "closing-paragraph",
+      "role": "paragraph",
+      "text": "When I leave Bellwater, the brass scale is still giving its apparently simple answer. The difference is that I no longer mistake it for the whole account. The clock ticks, the wake crosses, a fastening changes, someone returns. Meaning gathers in those relations. Long-form reading can make room for the same discipline: not by slowing every passage to one uniform pace, but by letting dense evidence and quiet reflection alter how the next sentence is met."
+    },
+    {
+      "content_id": "endnote-station-note",
+      "role": "endnote",
+      "text": "Bellwater, its crew and its teaching protocol are fictional creations for this reference. The editorial device is an explicit methodological note beside the measurement it qualifies."
+    },
+    {
+      "content_id": "endnote-sampling-note",
+      "role": "endnote",
+      "text": "The variable intervals in this fictional notebook are a narrative and layout device, not a recommendation for scientific sampling or a substitute for a domain-approved observation protocol."
+    },
+    {
+      "content_id": "endnote-instrument-note",
+      "role": "endnote",
+      "text": "The shade, thread and repair details are invented to make state continuity inspectable. Real equipment maintenance belongs with the responsible operator and its documented procedure."
+    }
+  ],
+  "source_content_sha256": "7746badd1be972349f94860ca74fe6a368859058df2424dd4fea413b75738a7d",
+  "structural_signature": {
+    "chapter_spacing": "varied dense and calm",
+    "index": "sticky rail",
+    "instrument_limits_columns": 2,
+    "second_reading_offset_percent": 16
+  },
+  "variant": "paced"
+}

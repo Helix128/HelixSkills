@@ -1,0 +1,85 @@
+<svg data-baseline-mm="7" data-bleed-mm="3" data-columns="12" data-generator="helix-editorial-sequence-core" data-generator-version="1.0.0" data-page="3" data-piece="after" data-sequence="field-order" data-trim-mm="297x420" height="426mm" viewBox="0 0 303 426" width="303mm" xmlns="http://www.w3.org/2000/svg">
+  <title>LOW WATER ASSEMBLY — After the gauge: a handover in three voices</title>
+  <desc>Original fictional programme sheet with 297 by 420 millimetre trim, 3 millimetre bleed and procedural level bars. No PDF or physical proof is represented.</desc>
+  <metadata>helix-editorial-sequence-core 1.0.0; deterministic generic-font estimates; original fixture</metadata>
+  <rect fill="#e8eeeb" height="426" id="paper-and-bleed" width="303" x="0" y="0"/>
+  <rect data-trim="true" fill="none" height="420" id="trim" stroke="#526c70" stroke-width="0.25" width="297" x="3" y="3"/>
+  <rect data-safe="true" fill="none" height="384" id="safe-area" stroke="#8ca0a4" stroke-dasharray="1 2" stroke-width="0.18" width="261" x="21" y="21"/>
+  <g id="crop-marks" stroke="#142c33" stroke-width="0.25">
+    <line data-crop="top-left-horizontal" x1="0" x2="2" y1="3" y2="3"/>
+    <line data-crop="top-left-vertical" x1="3" x2="3" y1="0" y2="2"/>
+    <line data-crop="top-right-horizontal" x1="301" x2="303" y1="3" y2="3"/>
+    <line data-crop="top-right-vertical" x1="300" x2="300" y1="0" y2="2"/>
+    <line data-crop="bottom-left-horizontal" x1="0" x2="2" y1="423" y2="423"/>
+    <line data-crop="bottom-left-vertical" x1="3" x2="3" y1="424" y2="426"/>
+    <line data-crop="bottom-right-horizontal" x1="301" x2="303" y1="423" y2="423"/>
+    <line data-crop="bottom-right-vertical" x1="300" x2="300" y1="424" y2="426"/>
+  </g>
+  <g fill="none" id="fixed-recognition-rules" stroke="#142c33">
+    <line stroke-width="0.7" x1="21" x2="282" y1="40" y2="40"/>
+    <line stroke-width="0.7" x1="21" x2="282" y1="328" y2="328"/>
+    <line stroke-width="0.25" x1="99" x2="99" y1="338" y2="365"/>
+    <line stroke-width="0.25" x1="166" x2="166" y1="338" y2="365"/>
+  </g>
+  <g aria-label="Original procedural bars from the after level array" data-density="transition" data-piece="after" id="level-instrument">
+    <rect data-level-index="0" data-level-value="34" fill="#155c66" height="71.4" width="7" x="196" y="173.6"/>
+    <rect data-level-index="1" data-level-value="47" fill="#155c66" height="98.7" width="7" x="208" y="146.3"/>
+    <rect data-level-index="2" data-level-value="29" fill="#155c66" height="60.9" width="7" x="220" y="184.1"/>
+    <rect data-level-index="3" data-level-value="55" fill="#9a4b24" height="115.5" width="7" x="232" y="129.5"/>
+    <rect data-level-index="4" data-level-value="38" fill="#155c66" height="79.8" width="7" x="244" y="165.2"/>
+    <rect data-level-index="5" data-level-value="27" fill="#155c66" height="56.7" width="7" x="256" y="188.3"/>
+    <rect data-level-index="6" data-level-value="43" fill="#9a4b24" height="90.3" width="7" x="268" y="154.7"/>
+    <line stroke="#142c33" stroke-width="0.5" x1="196" x2="282" y1="245" y2="245"/>
+    <text fill="#425760" font-family="monospace" font-size="3.5" x="196" y="258">LEVEL ARRAY / AFTER / SYNTHETIC</text>
+  </g>
+  <g id="source-content">
+    <text aria-label="LOW WATER ASSEMBLY" data-column="masthead-left" data-content-id="after:series" data-measure="130" data-semantic-role="series" fill="#142c33" font-family="sans-serif" font-size="5.3" font-weight="700" id="text-after:series" x="21" y="32">
+      <tspan data-leading="7" data-line="1" x="21" y="32">LOW WATER ASSEMBLY</tspan>
+    </text>
+    <text aria-label="THREE EVENINGS AT THE WATERLINE · DECEMBER 2026" data-column="masthead-right" data-content-id="after:season" data-measure="107" data-semantic-role="season" fill="#142c33" font-family="sans-serif" font-size="3.8" font-weight="600" id="text-after:season" text-anchor="end" x="282" y="32">
+      <tspan data-leading="6" data-line="1" x="282" y="32">THREE EVENINGS AT THE WATERLINE · DECEMBER 2026</tspan>
+    </text>
+    <text aria-label="LISTENING ROOM / DOWNSTREAM" data-column="strand" data-content-id="after:strand" data-measure="150" data-semantic-role="strand" fill="#142c33" font-family="sans-serif" font-size="4" font-weight="700" id="text-after:strand" x="21" y="55">
+      <tspan data-leading="7" data-line="1" x="21" y="55">LISTENING ROOM / DOWNSTREAM</tspan>
+    </text>
+    <text aria-label="After the gauge: a handover in three voices" data-column="reading-main" data-content-id="after:title" data-measure="170" data-semantic-role="title" fill="#142c33" font-family="sans-serif" font-size="12" font-weight="700" id="text-after:title" x="21" y="88">
+      <tspan data-leading="13.5" data-line="1" x="21" y="88">After the gauge: a handover</tspan>
+      <tspan data-leading="13.5" data-line="2" x="21" y="101.5">in three voices</tspan>
+    </text>
+    <text aria-label="Three fictional observers inherit the same page and disagree about its most important mark. Their spoken handover is followed by a practical table where visitors can annotate a fresh sequence, preserve a deliberate absence and decide which conditions belong beside a number." data-column="reading-main" data-content-id="after:summary" data-measure="132" data-semantic-role="summary" fill="#142c33" font-family="sans-serif" font-size="5.1" font-weight="400" id="text-after:summary" x="21" y="143">
+      <tspan data-leading="7.6" data-line="1" x="21" y="143">Three fictional observers inherit the same page and</tspan>
+      <tspan data-leading="7.6" data-line="2" x="21" y="150.6">disagree about its most important mark. Their</tspan>
+      <tspan data-leading="7.6" data-line="3" x="21" y="158.2">spoken handover is followed by a practical table</tspan>
+      <tspan data-leading="7.6" data-line="4" x="21" y="165.8">where visitors can annotate a fresh sequence,</tspan>
+      <tspan data-leading="7.6" data-line="5" x="21" y="173.4">preserve a deliberate absence and decide which</tspan>
+      <tspan data-leading="7.6" data-line="6" x="21" y="181">conditions belong beside a number.</tspan>
+    </text>
+    <text aria-label="A low-light listening area opens after the final voice. The practical table has task lighting, large-print pages and a quieter exit route." data-column="reading-main" data-content-id="after:detail" data-measure="132" data-semantic-role="detail" fill="#142c33" font-family="sans-serif" font-size="4.1" font-weight="400" id="text-after:detail" x="21" y="239">
+      <tspan data-leading="6.3" data-line="1" x="21" y="239">A low-light listening area opens after the final voice. The</tspan>
+      <tspan data-leading="6.3" data-line="2" x="21" y="245.3">practical table has task lighting, large-print pages and a quieter</tspan>
+      <tspan data-leading="6.3" data-line="3" x="21" y="251.6">exit route.</tspan>
+    </text>
+    <text aria-label="The afternoon crew with guests from the repair table" data-column="context-right" data-content-id="after:speaker" data-measure="106" data-semantic-role="speaker" fill="#142c33" font-family="sans-serif" font-size="4.2" font-weight="600" id="text-after:speaker" x="176" y="286">
+      <tspan data-leading="6.3" data-line="1" x="176" y="286">The afternoon crew with guests from the repair</tspan>
+      <tspan data-leading="6.3" data-line="2" x="176" y="292.3">table</tspan>
+    </text>
+    <text aria-label="17 DECEMBER 2026" data-column="metadata-date" data-content-id="after:date" data-measure="74" data-semantic-role="date" fill="#142c33" font-family="sans-serif" font-size="4.5" font-weight="700" id="text-after:date" x="21" y="350">
+      <tspan data-leading="7" data-line="1" x="21" y="350">17 DECEMBER 2026</tspan>
+    </text>
+    <text aria-label="19:00—19:55" data-column="metadata-time" data-content-id="after:time" data-measure="43" data-semantic-role="time" fill="#142c33" font-family="monospace" font-size="4.5" font-weight="400" id="text-after:time" x="112" y="350">
+      <tspan data-leading="7" data-line="1" x="112" y="350">19:00—19:55</tspan>
+    </text>
+    <text aria-label="Bellwater Old Pump House, North Stair" data-column="metadata-venue" data-content-id="after:venue" data-measure="105" data-semantic-role="venue" fill="#142c33" font-family="sans-serif" font-size="4.5" font-weight="400" id="text-after:venue" x="177" y="350">
+      <tspan data-leading="7" data-line="1" x="177" y="350">Bellwater Old Pump House, North Stair</tspan>
+    </text>
+    <text aria-label="Doors 18:30 · step-free entry · fictional programme" data-column="footer-left" data-content-id="after:admission" data-measure="165" data-semantic-role="admission" fill="#142c33" font-family="sans-serif" font-size="3.7" font-weight="400" id="text-after:admission" x="21" y="380">
+      <tspan data-leading="6" data-line="1" x="21" y="380">Doors 18:30 · step-free entry · fictional programme</tspan>
+    </text>
+    <text aria-label="Original teaching fixture; all events, speakers and measurements are invented." data-column="footer-left" data-content-id="after:disclosure" data-measure="205" data-semantic-role="disclosure" fill="#142c33" font-family="sans-serif" font-size="3.2" font-weight="400" id="text-after:disclosure" x="21" y="396">
+      <tspan data-leading="5" data-line="1" x="21" y="396">Original teaching fixture; all events, speakers and measurements are invented.</tspan>
+    </text>
+    <text aria-label="03 / 03" data-column="pagination" data-content-id="after:page" data-measure="38" data-semantic-role="page-number" fill="#142c33" font-family="monospace" font-size="4.5" font-weight="700" id="text-after:page" text-anchor="end" x="282" y="399">
+      <tspan data-leading="7" data-line="1" x="282" y="399">03 / 03</tspan>
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,1763 @@
+{
+  "content_fixture_sha256": "bd33532906ce87c3f9f00e124b9708e5702c7366039b17d2ebe2f3945aa66d01",
+  "document": {
+    "baseline_mm": 7,
+    "bleed_mm": 3,
+    "columns": 12,
+    "gutter_mm": 6,
+    "outer_height_mm": 426,
+    "outer_width_mm": 303,
+    "safe_margin_mm": 18,
+    "trim_height_mm": 420,
+    "trim_width_mm": 297
+  },
+  "evidence_boundary": "Normalized SVG/JSON geometry only until an actual raster, PDF or physical output is separately generated and inspected.",
+  "generator": "helix-editorial-sequence-core",
+  "generator_version": "1.0.0",
+  "same_semantic_content": true,
+  "schema_version": 1,
+  "semantic_inventory": {
+    "after": [
+      {
+        "content_id": "after:series",
+        "role": "series",
+        "text": "LOW WATER ASSEMBLY"
+      },
+      {
+        "content_id": "after:season",
+        "role": "season",
+        "text": "THREE EVENINGS AT THE WATERLINE · DECEMBER 2026"
+      },
+      {
+        "content_id": "after:strand",
+        "role": "strand",
+        "text": "LISTENING ROOM / DOWNSTREAM"
+      },
+      {
+        "content_id": "after:title",
+        "role": "title",
+        "text": "After the gauge: a handover in three voices"
+      },
+      {
+        "content_id": "after:summary",
+        "role": "summary",
+        "text": "Three fictional observers inherit the same page and disagree about its most important mark. Their spoken handover is followed by a practical table where visitors can annotate a fresh sequence, preserve a deliberate absence and decide which conditions belong beside a number."
+      },
+      {
+        "content_id": "after:detail",
+        "role": "detail",
+        "text": "A low-light listening area opens after the final voice. The practical table has task lighting, large-print pages and a quieter exit route."
+      },
+      {
+        "content_id": "after:speaker",
+        "role": "speaker",
+        "text": "The afternoon crew with guests from the repair table"
+      },
+      {
+        "content_id": "after:date",
+        "role": "date",
+        "text": "17 DECEMBER 2026"
+      },
+      {
+        "content_id": "after:time",
+        "role": "time",
+        "text": "19:00—19:55"
+      },
+      {
+        "content_id": "after:venue",
+        "role": "venue",
+        "text": "Bellwater Old Pump House, North Stair"
+      },
+      {
+        "content_id": "after:admission",
+        "role": "admission",
+        "text": "Doors 18:30 · step-free entry · fictional programme"
+      },
+      {
+        "content_id": "after:disclosure",
+        "role": "disclosure",
+        "text": "Original teaching fixture; all events, speakers and measurements are invented."
+      }
+    ],
+    "crossing": [
+      {
+        "content_id": "crossing:series",
+        "role": "series",
+        "text": "LOW WATER ASSEMBLY"
+      },
+      {
+        "content_id": "crossing:season",
+        "role": "season",
+        "text": "THREE EVENINGS AT THE WATERLINE · DECEMBER 2026"
+      },
+      {
+        "content_id": "crossing:strand",
+        "role": "strand",
+        "text": "WALKING SCORE / NINE BANKS"
+      },
+      {
+        "content_id": "crossing:title",
+        "role": "title",
+        "text": "Nine crossings and the difficult work of describing the same water differently"
+      },
+      {
+        "content_id": "crossing:summary",
+        "role": "summary",
+        "text": "Nine short readings occupy nine positions along the pump-house floor. Each reader describes one fictional crossing without using the previous reader's nouns. The audience moves only when the bridge bell sounds. A large-print stationary score offers the complete sequence for anyone who prefers to remain seated."
+      },
+      {
+        "content_id": "crossing:detail",
+        "role": "detail",
+        "text": "The route covers 120 level metres. Seated and stationary versions carry the same spoken text; staff describe every change of position."
+      },
+      {
+        "content_id": "crossing:speaker",
+        "role": "speaker",
+        "text": "Sen Okafor, Jo Vale and nine guest readers"
+      },
+      {
+        "content_id": "crossing:date",
+        "role": "date",
+        "text": "10 DECEMBER 2026"
+      },
+      {
+        "content_id": "crossing:time",
+        "role": "time",
+        "text": "19:00—20:05"
+      },
+      {
+        "content_id": "crossing:venue",
+        "role": "venue",
+        "text": "Bellwater Old Pump House, North Stair"
+      },
+      {
+        "content_id": "crossing:admission",
+        "role": "admission",
+        "text": "Doors 18:30 · step-free entry · fictional programme"
+      },
+      {
+        "content_id": "crossing:disclosure",
+        "role": "disclosure",
+        "text": "Original teaching fixture; all events, speakers and measurements are invented."
+      }
+    ],
+    "source": [
+      {
+        "content_id": "source:series",
+        "role": "series",
+        "text": "LOW WATER ASSEMBLY"
+      },
+      {
+        "content_id": "source:season",
+        "role": "season",
+        "text": "THREE EVENINGS AT THE WATERLINE · DECEMBER 2026"
+      },
+      {
+        "content_id": "source:strand",
+        "role": "strand",
+        "text": "FIELD TALK / UPSTREAM"
+      },
+      {
+        "content_id": "source:title",
+        "role": "title",
+        "text": "Where a river keeps what the town forgets"
+      },
+      {
+        "content_id": "source:summary",
+        "role": "summary",
+        "text": "An evening with the unremarkable records that make a place legible over time: a changed fastening, a handwritten weather note, an empty box and the decision to return. Bring one ordinary observation from your own route home and leave with a way to hand it on without sanding away its uncertainty."
+      },
+      {
+        "content_id": "source:detail",
+        "role": "detail",
+        "text": "The hall remains quiet for the first ten minutes. Printed observation cards are available; no recording device or prior fieldwork is required."
+      },
+      {
+        "content_id": "source:speaker",
+        "role": "speaker",
+        "text": "Mara Venn with the Bellwater listening crew"
+      },
+      {
+        "content_id": "source:date",
+        "role": "date",
+        "text": "03 DECEMBER 2026"
+      },
+      {
+        "content_id": "source:time",
+        "role": "time",
+        "text": "19:00—19:45"
+      },
+      {
+        "content_id": "source:venue",
+        "role": "venue",
+        "text": "Bellwater Old Pump House, North Stair"
+      },
+      {
+        "content_id": "source:admission",
+        "role": "admission",
+        "text": "Doors 18:30 · step-free entry · fictional programme"
+      },
+      {
+        "content_id": "source:disclosure",
+        "role": "disclosure",
+        "text": "Original teaching fixture; all events, speakers and measurements are invented."
+      }
+    ]
+  },
+  "sequences": {
+    "attention-order": [
+      {
+        "blocks": [
+          {
+            "bounds_mm": [
+              21.0,
+              26.7,
+              83.646,
+              33.696
+            ],
+            "column": "masthead-left",
+            "content_id": "crossing:series",
+            "font_size": 5.3,
+            "leading": 7.0,
+            "lines": [
+              "LOW WATER ASSEMBLY"
+            ],
+            "measure_mm": 130.0,
+            "role": "series"
+          },
+          {
+            "bounds_mm": [
+              176.17,
+              28.2,
+              282.0,
+              33.216
+            ],
+            "column": "masthead-right",
+            "content_id": "crossing:season",
+            "font_size": 3.8,
+            "leading": 6.0,
+            "lines": [
+              "THREE EVENINGS AT THE WATERLINE · DECEMBER 2026"
+            ],
+            "measure_mm": 107.0,
+            "role": "season"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              51.0,
+              80.56,
+              56.28
+            ],
+            "column": "strand",
+            "content_id": "crossing:strand",
+            "font_size": 4.0,
+            "leading": 7.0,
+            "lines": [
+              "WALKING SCORE / NINE BANKS"
+            ],
+            "measure_mm": 150.0,
+            "role": "strand"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              76.0,
+              186.36,
+              118.84
+            ],
+            "column": "reading-main",
+            "content_id": "crossing:title",
+            "font_size": 12.0,
+            "leading": 13.5,
+            "lines": [
+              "Nine crossings and the",
+              "difficult work of describing",
+              "the same water differently"
+            ],
+            "measure_mm": 170.0,
+            "role": "title"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              137.9,
+              148.347,
+              190.232
+            ],
+            "column": "reading-main",
+            "content_id": "crossing:summary",
+            "font_size": 5.1,
+            "leading": 7.6,
+            "lines": [
+              "Nine short readings occupy nine positions along the",
+              "pump-house floor. Each reader describes one",
+              "fictional crossing without using the previous",
+              "reader's nouns. The audience moves only when the",
+              "bridge bell sounds. A large-print stationary score",
+              "offers the complete sequence for anyone who",
+              "prefers to remain seated."
+            ],
+            "measure_mm": 132.0,
+            "role": "summary"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              234.9,
+              139.736,
+              252.912
+            ],
+            "column": "reading-main",
+            "content_id": "crossing:detail",
+            "font_size": 4.1,
+            "leading": 6.3,
+            "lines": [
+              "The route covers 120 level metres. Seated and stationary",
+              "versions carry the same spoken text; staff describe every",
+              "change of position."
+            ],
+            "measure_mm": 132.0,
+            "role": "detail"
+          },
+          {
+            "bounds_mm": [
+              176.0,
+              281.8,
+              264.494,
+              287.344
+            ],
+            "column": "context-right",
+            "content_id": "crossing:speaker",
+            "font_size": 4.2,
+            "leading": 6.3,
+            "lines": [
+              "Sen Okafor, Jo Vale and nine guest readers"
+            ],
+            "measure_mm": 106.0,
+            "role": "speaker"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              345.5,
+              64.38,
+              351.44
+            ],
+            "column": "metadata-date",
+            "content_id": "crossing:date",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "10 DECEMBER 2026"
+            ],
+            "measure_mm": 74.0,
+            "role": "date"
+          },
+          {
+            "bounds_mm": [
+              112.0,
+              345.5,
+              137.425,
+              351.44
+            ],
+            "column": "metadata-time",
+            "content_id": "crossing:time",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "19:00—20:05"
+            ],
+            "measure_mm": 43.0,
+            "role": "time"
+          },
+          {
+            "bounds_mm": [
+              177.0,
+              345.5,
+              263.49,
+              351.44
+            ],
+            "column": "metadata-venue",
+            "content_id": "crossing:venue",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "Bellwater Old Pump House, North Stair"
+            ],
+            "measure_mm": 105.0,
+            "role": "venue"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              376.3,
+              117.311,
+              381.184
+            ],
+            "column": "footer-left",
+            "content_id": "crossing:admission",
+            "font_size": 3.7,
+            "leading": 6.0,
+            "lines": [
+              "Doors 18:30 · step-free entry · fictional programme"
+            ],
+            "measure_mm": 165.0,
+            "role": "admission"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              392.8,
+              145.096,
+              397.024
+            ],
+            "column": "footer-left",
+            "content_id": "crossing:disclosure",
+            "font_size": 3.2,
+            "leading": 5.0,
+            "lines": [
+              "Original teaching fixture; all events, speakers and measurements are invented."
+            ],
+            "measure_mm": 205.0,
+            "role": "disclosure"
+          },
+          {
+            "bounds_mm": [
+              267.285,
+              394.5,
+              282.0,
+              400.44
+            ],
+            "column": "pagination",
+            "content_id": "crossing:page",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "01 / 03"
+            ],
+            "measure_mm": 38.0,
+            "role": "page-number"
+          }
+        ],
+        "crop_marks_outside_trim": true,
+        "density": "dense",
+        "level_array": [
+          52,
+          66,
+          41,
+          72,
+          58,
+          69,
+          47
+        ],
+        "page": 1,
+        "pagination": "01 / 03",
+        "piece_id": "crossing",
+        "safe_bounds_mm": [
+          21.0,
+          21.0,
+          282.0,
+          405.0
+        ],
+        "trim_mm": [
+          297,
+          420
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "bounds_mm": [
+              21.0,
+              26.7,
+              83.646,
+              33.696
+            ],
+            "column": "masthead-left",
+            "content_id": "source:series",
+            "font_size": 5.3,
+            "leading": 7.0,
+            "lines": [
+              "LOW WATER ASSEMBLY"
+            ],
+            "measure_mm": 130.0,
+            "role": "series"
+          },
+          {
+            "bounds_mm": [
+              176.17,
+              28.2,
+              282.0,
+              33.216
+            ],
+            "column": "masthead-right",
+            "content_id": "source:season",
+            "font_size": 3.8,
+            "leading": 6.0,
+            "lines": [
+              "THREE EVENINGS AT THE WATERLINE · DECEMBER 2026"
+            ],
+            "measure_mm": 107.0,
+            "role": "season"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              51.0,
+              70.2,
+              56.28
+            ],
+            "column": "strand",
+            "content_id": "source:strand",
+            "font_size": 4.0,
+            "leading": 7.0,
+            "lines": [
+              "FIELD TALK / UPSTREAM"
+            ],
+            "measure_mm": 150.0,
+            "role": "strand"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              76.0,
+              172.44,
+              105.34
+            ],
+            "column": "reading-main",
+            "content_id": "source:title",
+            "font_size": 12.0,
+            "leading": 13.5,
+            "lines": [
+              "Where a river keeps what",
+              "the town forgets"
+            ],
+            "measure_mm": 170.0,
+            "role": "title"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              137.9,
+              150.234,
+              182.632
+            ],
+            "column": "reading-main",
+            "content_id": "source:summary",
+            "font_size": 5.1,
+            "leading": 7.6,
+            "lines": [
+              "An evening with the unremarkable records that",
+              "make a place legible over time: a changed fastening,",
+              "a handwritten weather note, an empty box and the",
+              "decision to return. Bring one ordinary observation",
+              "from your own route home and leave with a way to",
+              "hand it on without sanding away its uncertainty."
+            ],
+            "measure_mm": 132.0,
+            "role": "summary"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              234.9,
+              142.483,
+              252.912
+            ],
+            "column": "reading-main",
+            "content_id": "source:detail",
+            "font_size": 4.1,
+            "leading": 6.3,
+            "lines": [
+              "The hall remains quiet for the first ten minutes. Printed",
+              "observation cards are available; no recording device or prior",
+              "fieldwork is required."
+            ],
+            "measure_mm": 132.0,
+            "role": "detail"
+          },
+          {
+            "bounds_mm": [
+              176.0,
+              281.8,
+              269.45,
+              287.344
+            ],
+            "column": "context-right",
+            "content_id": "source:speaker",
+            "font_size": 4.2,
+            "leading": 6.3,
+            "lines": [
+              "Mara Venn with the Bellwater listening crew"
+            ],
+            "measure_mm": 106.0,
+            "role": "speaker"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              345.5,
+              64.38,
+              351.44
+            ],
+            "column": "metadata-date",
+            "content_id": "source:date",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "03 DECEMBER 2026"
+            ],
+            "measure_mm": 74.0,
+            "role": "date"
+          },
+          {
+            "bounds_mm": [
+              112.0,
+              345.5,
+              137.425,
+              351.44
+            ],
+            "column": "metadata-time",
+            "content_id": "source:time",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "19:00—19:45"
+            ],
+            "measure_mm": 43.0,
+            "role": "time"
+          },
+          {
+            "bounds_mm": [
+              177.0,
+              345.5,
+              263.49,
+              351.44
+            ],
+            "column": "metadata-venue",
+            "content_id": "source:venue",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "Bellwater Old Pump House, North Stair"
+            ],
+            "measure_mm": 105.0,
+            "role": "venue"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              376.3,
+              117.311,
+              381.184
+            ],
+            "column": "footer-left",
+            "content_id": "source:admission",
+            "font_size": 3.7,
+            "leading": 6.0,
+            "lines": [
+              "Doors 18:30 · step-free entry · fictional programme"
+            ],
+            "measure_mm": 165.0,
+            "role": "admission"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              392.8,
+              145.096,
+              397.024
+            ],
+            "column": "footer-left",
+            "content_id": "source:disclosure",
+            "font_size": 3.2,
+            "leading": 5.0,
+            "lines": [
+              "Original teaching fixture; all events, speakers and measurements are invented."
+            ],
+            "measure_mm": 205.0,
+            "role": "disclosure"
+          },
+          {
+            "bounds_mm": [
+              267.285,
+              394.5,
+              282.0,
+              400.44
+            ],
+            "column": "pagination",
+            "content_id": "source:page",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "02 / 03"
+            ],
+            "measure_mm": 38.0,
+            "role": "page-number"
+          }
+        ],
+        "crop_marks_outside_trim": true,
+        "density": "calm",
+        "level_array": [
+          18,
+          24,
+          21,
+          34,
+          30,
+          26,
+          19
+        ],
+        "page": 2,
+        "pagination": "02 / 03",
+        "piece_id": "source",
+        "safe_bounds_mm": [
+          21.0,
+          21.0,
+          282.0,
+          405.0
+        ],
+        "trim_mm": [
+          297,
+          420
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "bounds_mm": [
+              21.0,
+              26.7,
+              83.646,
+              33.696
+            ],
+            "column": "masthead-left",
+            "content_id": "after:series",
+            "font_size": 5.3,
+            "leading": 7.0,
+            "lines": [
+              "LOW WATER ASSEMBLY"
+            ],
+            "measure_mm": 130.0,
+            "role": "series"
+          },
+          {
+            "bounds_mm": [
+              176.17,
+              28.2,
+              282.0,
+              33.216
+            ],
+            "column": "masthead-right",
+            "content_id": "after:season",
+            "font_size": 3.8,
+            "leading": 6.0,
+            "lines": [
+              "THREE EVENINGS AT THE WATERLINE · DECEMBER 2026"
+            ],
+            "measure_mm": 107.0,
+            "role": "season"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              51.0,
+              86.4,
+              56.28
+            ],
+            "column": "strand",
+            "content_id": "after:strand",
+            "font_size": 4.0,
+            "leading": 7.0,
+            "lines": [
+              "LISTENING ROOM / DOWNSTREAM"
+            ],
+            "measure_mm": 150.0,
+            "role": "strand"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              76.0,
+              185.64,
+              105.34
+            ],
+            "column": "reading-main",
+            "content_id": "after:title",
+            "font_size": 12.0,
+            "leading": 13.5,
+            "lines": [
+              "After the gauge: a handover",
+              "in three voices"
+            ],
+            "measure_mm": 170.0,
+            "role": "title"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              137.9,
+              151.254,
+              182.632
+            ],
+            "column": "reading-main",
+            "content_id": "after:summary",
+            "font_size": 5.1,
+            "leading": 7.6,
+            "lines": [
+              "Three fictional observers inherit the same page and",
+              "disagree about its most important mark. Their",
+              "spoken handover is followed by a practical table",
+              "where visitors can annotate a fresh sequence,",
+              "preserve a deliberate absence and decide which",
+              "conditions belong beside a number."
+            ],
+            "measure_mm": 132.0,
+            "role": "summary"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              234.9,
+              149.781,
+              252.912
+            ],
+            "column": "reading-main",
+            "content_id": "after:detail",
+            "font_size": 4.1,
+            "leading": 6.3,
+            "lines": [
+              "A low-light listening area opens after the final voice. The",
+              "practical table has task lighting, large-print pages and a quieter",
+              "exit route."
+            ],
+            "measure_mm": 132.0,
+            "role": "detail"
+          },
+          {
+            "bounds_mm": [
+              176.0,
+              281.8,
+              277.514,
+              293.644
+            ],
+            "column": "context-right",
+            "content_id": "after:speaker",
+            "font_size": 4.2,
+            "leading": 6.3,
+            "lines": [
+              "The afternoon crew with guests from the repair",
+              "table"
+            ],
+            "measure_mm": 106.0,
+            "role": "speaker"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              345.5,
+              64.38,
+              351.44
+            ],
+            "column": "metadata-date",
+            "content_id": "after:date",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "17 DECEMBER 2026"
+            ],
+            "measure_mm": 74.0,
+            "role": "date"
+          },
+          {
+            "bounds_mm": [
+              112.0,
+              345.5,
+              137.425,
+              351.44
+            ],
+            "column": "metadata-time",
+            "content_id": "after:time",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "19:00—19:55"
+            ],
+            "measure_mm": 43.0,
+            "role": "time"
+          },
+          {
+            "bounds_mm": [
+              177.0,
+              345.5,
+              263.49,
+              351.44
+            ],
+            "column": "metadata-venue",
+            "content_id": "after:venue",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "Bellwater Old Pump House, North Stair"
+            ],
+            "measure_mm": 105.0,
+            "role": "venue"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              376.3,
+              117.311,
+              381.184
+            ],
+            "column": "footer-left",
+            "content_id": "after:admission",
+            "font_size": 3.7,
+            "leading": 6.0,
+            "lines": [
+              "Doors 18:30 · step-free entry · fictional programme"
+            ],
+            "measure_mm": 165.0,
+            "role": "admission"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              392.8,
+              145.096,
+              397.024
+            ],
+            "column": "footer-left",
+            "content_id": "after:disclosure",
+            "font_size": 3.2,
+            "leading": 5.0,
+            "lines": [
+              "Original teaching fixture; all events, speakers and measurements are invented."
+            ],
+            "measure_mm": 205.0,
+            "role": "disclosure"
+          },
+          {
+            "bounds_mm": [
+              267.285,
+              394.5,
+              282.0,
+              400.44
+            ],
+            "column": "pagination",
+            "content_id": "after:page",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "03 / 03"
+            ],
+            "measure_mm": 38.0,
+            "role": "page-number"
+          }
+        ],
+        "crop_marks_outside_trim": true,
+        "density": "transition",
+        "level_array": [
+          34,
+          47,
+          29,
+          55,
+          38,
+          27,
+          43
+        ],
+        "page": 3,
+        "pagination": "03 / 03",
+        "piece_id": "after",
+        "safe_bounds_mm": [
+          21.0,
+          21.0,
+          282.0,
+          405.0
+        ],
+        "trim_mm": [
+          297,
+          420
+        ]
+      }
+    ],
+    "field-order": [
+      {
+        "blocks": [
+          {
+            "bounds_mm": [
+              21.0,
+              26.7,
+              83.646,
+              33.696
+            ],
+            "column": "masthead-left",
+            "content_id": "source:series",
+            "font_size": 5.3,
+            "leading": 7.0,
+            "lines": [
+              "LOW WATER ASSEMBLY"
+            ],
+            "measure_mm": 130.0,
+            "role": "series"
+          },
+          {
+            "bounds_mm": [
+              176.17,
+              28.2,
+              282.0,
+              33.216
+            ],
+            "column": "masthead-right",
+            "content_id": "source:season",
+            "font_size": 3.8,
+            "leading": 6.0,
+            "lines": [
+              "THREE EVENINGS AT THE WATERLINE · DECEMBER 2026"
+            ],
+            "measure_mm": 107.0,
+            "role": "season"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              51.0,
+              70.2,
+              56.28
+            ],
+            "column": "strand",
+            "content_id": "source:strand",
+            "font_size": 4.0,
+            "leading": 7.0,
+            "lines": [
+              "FIELD TALK / UPSTREAM"
+            ],
+            "measure_mm": 150.0,
+            "role": "strand"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              76.0,
+              172.44,
+              105.34
+            ],
+            "column": "reading-main",
+            "content_id": "source:title",
+            "font_size": 12.0,
+            "leading": 13.5,
+            "lines": [
+              "Where a river keeps what",
+              "the town forgets"
+            ],
+            "measure_mm": 170.0,
+            "role": "title"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              137.9,
+              150.234,
+              182.632
+            ],
+            "column": "reading-main",
+            "content_id": "source:summary",
+            "font_size": 5.1,
+            "leading": 7.6,
+            "lines": [
+              "An evening with the unremarkable records that",
+              "make a place legible over time: a changed fastening,",
+              "a handwritten weather note, an empty box and the",
+              "decision to return. Bring one ordinary observation",
+              "from your own route home and leave with a way to",
+              "hand it on without sanding away its uncertainty."
+            ],
+            "measure_mm": 132.0,
+            "role": "summary"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              234.9,
+              142.483,
+              252.912
+            ],
+            "column": "reading-main",
+            "content_id": "source:detail",
+            "font_size": 4.1,
+            "leading": 6.3,
+            "lines": [
+              "The hall remains quiet for the first ten minutes. Printed",
+              "observation cards are available; no recording device or prior",
+              "fieldwork is required."
+            ],
+            "measure_mm": 132.0,
+            "role": "detail"
+          },
+          {
+            "bounds_mm": [
+              176.0,
+              281.8,
+              269.45,
+              287.344
+            ],
+            "column": "context-right",
+            "content_id": "source:speaker",
+            "font_size": 4.2,
+            "leading": 6.3,
+            "lines": [
+              "Mara Venn with the Bellwater listening crew"
+            ],
+            "measure_mm": 106.0,
+            "role": "speaker"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              345.5,
+              64.38,
+              351.44
+            ],
+            "column": "metadata-date",
+            "content_id": "source:date",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "03 DECEMBER 2026"
+            ],
+            "measure_mm": 74.0,
+            "role": "date"
+          },
+          {
+            "bounds_mm": [
+              112.0,
+              345.5,
+              137.425,
+              351.44
+            ],
+            "column": "metadata-time",
+            "content_id": "source:time",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "19:00—19:45"
+            ],
+            "measure_mm": 43.0,
+            "role": "time"
+          },
+          {
+            "bounds_mm": [
+              177.0,
+              345.5,
+              263.49,
+              351.44
+            ],
+            "column": "metadata-venue",
+            "content_id": "source:venue",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "Bellwater Old Pump House, North Stair"
+            ],
+            "measure_mm": 105.0,
+            "role": "venue"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              376.3,
+              117.311,
+              381.184
+            ],
+            "column": "footer-left",
+            "content_id": "source:admission",
+            "font_size": 3.7,
+            "leading": 6.0,
+            "lines": [
+              "Doors 18:30 · step-free entry · fictional programme"
+            ],
+            "measure_mm": 165.0,
+            "role": "admission"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              392.8,
+              145.096,
+              397.024
+            ],
+            "column": "footer-left",
+            "content_id": "source:disclosure",
+            "font_size": 3.2,
+            "leading": 5.0,
+            "lines": [
+              "Original teaching fixture; all events, speakers and measurements are invented."
+            ],
+            "measure_mm": 205.0,
+            "role": "disclosure"
+          },
+          {
+            "bounds_mm": [
+              267.285,
+              394.5,
+              282.0,
+              400.44
+            ],
+            "column": "pagination",
+            "content_id": "source:page",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "01 / 03"
+            ],
+            "measure_mm": 38.0,
+            "role": "page-number"
+          }
+        ],
+        "crop_marks_outside_trim": true,
+        "density": "calm",
+        "level_array": [
+          18,
+          24,
+          21,
+          34,
+          30,
+          26,
+          19
+        ],
+        "page": 1,
+        "pagination": "01 / 03",
+        "piece_id": "source",
+        "safe_bounds_mm": [
+          21.0,
+          21.0,
+          282.0,
+          405.0
+        ],
+        "trim_mm": [
+          297,
+          420
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "bounds_mm": [
+              21.0,
+              26.7,
+              83.646,
+              33.696
+            ],
+            "column": "masthead-left",
+            "content_id": "crossing:series",
+            "font_size": 5.3,
+            "leading": 7.0,
+            "lines": [
+              "LOW WATER ASSEMBLY"
+            ],
+            "measure_mm": 130.0,
+            "role": "series"
+          },
+          {
+            "bounds_mm": [
+              176.17,
+              28.2,
+              282.0,
+              33.216
+            ],
+            "column": "masthead-right",
+            "content_id": "crossing:season",
+            "font_size": 3.8,
+            "leading": 6.0,
+            "lines": [
+              "THREE EVENINGS AT THE WATERLINE · DECEMBER 2026"
+            ],
+            "measure_mm": 107.0,
+            "role": "season"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              51.0,
+              80.56,
+              56.28
+            ],
+            "column": "strand",
+            "content_id": "crossing:strand",
+            "font_size": 4.0,
+            "leading": 7.0,
+            "lines": [
+              "WALKING SCORE / NINE BANKS"
+            ],
+            "measure_mm": 150.0,
+            "role": "strand"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              76.0,
+              186.36,
+              118.84
+            ],
+            "column": "reading-main",
+            "content_id": "crossing:title",
+            "font_size": 12.0,
+            "leading": 13.5,
+            "lines": [
+              "Nine crossings and the",
+              "difficult work of describing",
+              "the same water differently"
+            ],
+            "measure_mm": 170.0,
+            "role": "title"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              137.9,
+              148.347,
+              190.232
+            ],
+            "column": "reading-main",
+            "content_id": "crossing:summary",
+            "font_size": 5.1,
+            "leading": 7.6,
+            "lines": [
+              "Nine short readings occupy nine positions along the",
+              "pump-house floor. Each reader describes one",
+              "fictional crossing without using the previous",
+              "reader's nouns. The audience moves only when the",
+              "bridge bell sounds. A large-print stationary score",
+              "offers the complete sequence for anyone who",
+              "prefers to remain seated."
+            ],
+            "measure_mm": 132.0,
+            "role": "summary"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              234.9,
+              139.736,
+              252.912
+            ],
+            "column": "reading-main",
+            "content_id": "crossing:detail",
+            "font_size": 4.1,
+            "leading": 6.3,
+            "lines": [
+              "The route covers 120 level metres. Seated and stationary",
+              "versions carry the same spoken text; staff describe every",
+              "change of position."
+            ],
+            "measure_mm": 132.0,
+            "role": "detail"
+          },
+          {
+            "bounds_mm": [
+              176.0,
+              281.8,
+              264.494,
+              287.344
+            ],
+            "column": "context-right",
+            "content_id": "crossing:speaker",
+            "font_size": 4.2,
+            "leading": 6.3,
+            "lines": [
+              "Sen Okafor, Jo Vale and nine guest readers"
+            ],
+            "measure_mm": 106.0,
+            "role": "speaker"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              345.5,
+              64.38,
+              351.44
+            ],
+            "column": "metadata-date",
+            "content_id": "crossing:date",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "10 DECEMBER 2026"
+            ],
+            "measure_mm": 74.0,
+            "role": "date"
+          },
+          {
+            "bounds_mm": [
+              112.0,
+              345.5,
+              137.425,
+              351.44
+            ],
+            "column": "metadata-time",
+            "content_id": "crossing:time",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "19:00—20:05"
+            ],
+            "measure_mm": 43.0,
+            "role": "time"
+          },
+          {
+            "bounds_mm": [
+              177.0,
+              345.5,
+              263.49,
+              351.44
+            ],
+            "column": "metadata-venue",
+            "content_id": "crossing:venue",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "Bellwater Old Pump House, North Stair"
+            ],
+            "measure_mm": 105.0,
+            "role": "venue"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              376.3,
+              117.311,
+              381.184
+            ],
+            "column": "footer-left",
+            "content_id": "crossing:admission",
+            "font_size": 3.7,
+            "leading": 6.0,
+            "lines": [
+              "Doors 18:30 · step-free entry · fictional programme"
+            ],
+            "measure_mm": 165.0,
+            "role": "admission"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              392.8,
+              145.096,
+              397.024
+            ],
+            "column": "footer-left",
+            "content_id": "crossing:disclosure",
+            "font_size": 3.2,
+            "leading": 5.0,
+            "lines": [
+              "Original teaching fixture; all events, speakers and measurements are invented."
+            ],
+            "measure_mm": 205.0,
+            "role": "disclosure"
+          },
+          {
+            "bounds_mm": [
+              267.285,
+              394.5,
+              282.0,
+              400.44
+            ],
+            "column": "pagination",
+            "content_id": "crossing:page",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "02 / 03"
+            ],
+            "measure_mm": 38.0,
+            "role": "page-number"
+          }
+        ],
+        "crop_marks_outside_trim": true,
+        "density": "dense",
+        "level_array": [
+          52,
+          66,
+          41,
+          72,
+          58,
+          69,
+          47
+        ],
+        "page": 2,
+        "pagination": "02 / 03",
+        "piece_id": "crossing",
+        "safe_bounds_mm": [
+          21.0,
+          21.0,
+          282.0,
+          405.0
+        ],
+        "trim_mm": [
+          297,
+          420
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "bounds_mm": [
+              21.0,
+              26.7,
+              83.646,
+              33.696
+            ],
+            "column": "masthead-left",
+            "content_id": "after:series",
+            "font_size": 5.3,
+            "leading": 7.0,
+            "lines": [
+              "LOW WATER ASSEMBLY"
+            ],
+            "measure_mm": 130.0,
+            "role": "series"
+          },
+          {
+            "bounds_mm": [
+              176.17,
+              28.2,
+              282.0,
+              33.216
+            ],
+            "column": "masthead-right",
+            "content_id": "after:season",
+            "font_size": 3.8,
+            "leading": 6.0,
+            "lines": [
+              "THREE EVENINGS AT THE WATERLINE · DECEMBER 2026"
+            ],
+            "measure_mm": 107.0,
+            "role": "season"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              51.0,
+              86.4,
+              56.28
+            ],
+            "column": "strand",
+            "content_id": "after:strand",
+            "font_size": 4.0,
+            "leading": 7.0,
+            "lines": [
+              "LISTENING ROOM / DOWNSTREAM"
+            ],
+            "measure_mm": 150.0,
+            "role": "strand"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              76.0,
+              185.64,
+              105.34
+            ],
+            "column": "reading-main",
+            "content_id": "after:title",
+            "font_size": 12.0,
+            "leading": 13.5,
+            "lines": [
+              "After the gauge: a handover",
+              "in three voices"
+            ],
+            "measure_mm": 170.0,
+            "role": "title"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              137.9,
+              151.254,
+              182.632
+            ],
+            "column": "reading-main",
+            "content_id": "after:summary",
+            "font_size": 5.1,
+            "leading": 7.6,
+            "lines": [
+              "Three fictional observers inherit the same page and",
+              "disagree about its most important mark. Their",
+              "spoken handover is followed by a practical table",
+              "where visitors can annotate a fresh sequence,",
+              "preserve a deliberate absence and decide which",
+              "conditions belong beside a number."
+            ],
+            "measure_mm": 132.0,
+            "role": "summary"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              234.9,
+              149.781,
+              252.912
+            ],
+            "column": "reading-main",
+            "content_id": "after:detail",
+            "font_size": 4.1,
+            "leading": 6.3,
+            "lines": [
+              "A low-light listening area opens after the final voice. The",
+              "practical table has task lighting, large-print pages and a quieter",
+              "exit route."
+            ],
+            "measure_mm": 132.0,
+            "role": "detail"
+          },
+          {
+            "bounds_mm": [
+              176.0,
+              281.8,
+              277.514,
+              293.644
+            ],
+            "column": "context-right",
+            "content_id": "after:speaker",
+            "font_size": 4.2,
+            "leading": 6.3,
+            "lines": [
+              "The afternoon crew with guests from the repair",
+              "table"
+            ],
+            "measure_mm": 106.0,
+            "role": "speaker"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              345.5,
+              64.38,
+              351.44
+            ],
+            "column": "metadata-date",
+            "content_id": "after:date",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "17 DECEMBER 2026"
+            ],
+            "measure_mm": 74.0,
+            "role": "date"
+          },
+          {
+            "bounds_mm": [
+              112.0,
+              345.5,
+              137.425,
+              351.44
+            ],
+            "column": "metadata-time",
+            "content_id": "after:time",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "19:00—19:55"
+            ],
+            "measure_mm": 43.0,
+            "role": "time"
+          },
+          {
+            "bounds_mm": [
+              177.0,
+              345.5,
+              263.49,
+              351.44
+            ],
+            "column": "metadata-venue",
+            "content_id": "after:venue",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "Bellwater Old Pump House, North Stair"
+            ],
+            "measure_mm": 105.0,
+            "role": "venue"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              376.3,
+              117.311,
+              381.184
+            ],
+            "column": "footer-left",
+            "content_id": "after:admission",
+            "font_size": 3.7,
+            "leading": 6.0,
+            "lines": [
+              "Doors 18:30 · step-free entry · fictional programme"
+            ],
+            "measure_mm": 165.0,
+            "role": "admission"
+          },
+          {
+            "bounds_mm": [
+              21.0,
+              392.8,
+              145.096,
+              397.024
+            ],
+            "column": "footer-left",
+            "content_id": "after:disclosure",
+            "font_size": 3.2,
+            "leading": 5.0,
+            "lines": [
+              "Original teaching fixture; all events, speakers and measurements are invented."
+            ],
+            "measure_mm": 205.0,
+            "role": "disclosure"
+          },
+          {
+            "bounds_mm": [
+              267.285,
+              394.5,
+              282.0,
+              400.44
+            ],
+            "column": "pagination",
+            "content_id": "after:page",
+            "font_size": 4.5,
+            "leading": 7.0,
+            "lines": [
+              "03 / 03"
+            ],
+            "measure_mm": 38.0,
+            "role": "page-number"
+          }
+        ],
+        "crop_marks_outside_trim": true,
+        "density": "transition",
+        "level_array": [
+          34,
+          47,
+          29,
+          55,
+          38,
+          27,
+          43
+        ],
+        "page": 3,
+        "pagination": "03 / 03",
+        "piece_id": "after",
+        "safe_bounds_mm": [
+          21.0,
+          21.0,
+          282.0,
+          405.0
+        ],
+        "trim_mm": [
+          297,
+          420
+        ]
+      }
+    ]
+  },
+  "structural_delta": "field-order calm/dense/transition changes to attention-order dense/calm/transition; per-piece roles and strings are unchanged, while piece positions and generated page numbers change.",
+  "width_method": "Deterministic conservative character factors in mm; not actual font metrics or a raster measurement."
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "fixture_version": "1.0.0",
+  "origin": "Original fictional programme, copy and procedural level-bar data authored for T302.",
+  "document": {
+    "trim_width_mm": 297,
+    "trim_height_mm": 420,
+    "bleed_mm": 3,
+    "safe_margin_mm": 18,
+    "outer_width_mm": 303,
+    "outer_height_mm": 426,
+    "columns": 12,
+    "gutter_mm": 6,
+    "baseline_mm": 7
+  },
+  "stress_case": {
+    "minimum_title_characters": 65,
+    "minimum_summary_words": 40,
+    "long_title_id": "crossing",
+    "long_summary_id": "source"
+  },
+  "programme": {
+    "series": "LOW WATER ASSEMBLY",
+    "season": "THREE EVENINGS AT THE WATERLINE · DECEMBER 2026",
+    "venue": "Bellwater Old Pump House, North Stair",
+    "admission": "Doors 18:30 · step-free entry · fictional programme",
+    "disclosure": "Original teaching fixture; all events, speakers and measurements are invented."
+  },
+  "pieces": [
+    {
+      "id": "source",
+      "strand": "FIELD TALK / UPSTREAM",
+      "density": "calm",
+      "title": "Where a river keeps what the town forgets",
+      "speaker": "Mara Venn with the Bellwater listening crew",
+      "date": "03 DECEMBER 2026",
+      "time": "19:00—19:45",
+      "duration_minutes": 45,
+      "summary": "An evening with the unremarkable records that make a place legible over time: a changed fastening, a handwritten weather note, an empty box and the decision to return. Bring one ordinary observation from your own route home and leave with a way to hand it on without sanding away its uncertainty.",
+      "detail": "The hall remains quiet for the first ten minutes. Printed observation cards are available; no recording device or prior fieldwork is required.",
+      "levels": [18, 24, 21, 34, 30, 26, 19]
+    },
+    {
+      "id": "crossing",
+      "strand": "WALKING SCORE / NINE BANKS",
+      "density": "dense",
+      "title": "Nine crossings and the difficult work of describing the same water differently",
+      "speaker": "Sen Okafor, Jo Vale and nine guest readers",
+      "date": "10 DECEMBER 2026",
+      "time": "19:00—20:05",
+      "duration_minutes": 65,
+      "summary": "Nine short readings occupy nine positions along the pump-house floor. Each reader describes one fictional crossing without using the previous reader's nouns. The audience moves only when the bridge bell sounds. A large-print stationary score offers the complete sequence for anyone who prefers to remain seated.",
+      "detail": "The route covers 120 level metres. Seated and stationary versions carry the same spoken text; staff describe every change of position.",
+      "levels": [52, 66, 41, 72, 58, 69, 47]
+    },
+    {
+      "id": "after",
+      "strand": "LISTENING ROOM / DOWNSTREAM",
+      "density": "transition",
+      "title": "After the gauge: a handover in three voices",
+      "speaker": "The afternoon crew with guests from the repair table",
+      "date": "17 DECEMBER 2026",
+      "time": "19:00—19:55",
+      "duration_minutes": 55,
+      "summary": "Three fictional observers inherit the same page and disagree about its most important mark. Their spoken handover is followed by a practical table where visitors can annotate a fresh sequence, preserve a deliberate absence and decide which conditions belong beside a number.",
+      "detail": "A low-light listening area opens after the final voice. The practical table has task lighting, large-print pages and a quieter exit route.",
+      "levels": [34, 47, 29, 55, 38, 27, 43]
+    }
+  ]
+}

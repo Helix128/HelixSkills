@@ -1,0 +1,2 @@
+Chromium 159.0.8154.112 Arch Linux
+Linux headless CDP; local file:// entrypoints; device scale factor 1

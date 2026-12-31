@@ -1,0 +1,86 @@
+<svg data-baseline-mm="7" data-bleed-mm="3" data-columns="12" data-generator="helix-editorial-sequence-core" data-generator-version="1.0.0" data-page="2" data-piece="crossing" data-sequence="field-order" data-trim-mm="297x420" height="426mm" viewBox="0 0 303 426" width="303mm" xmlns="http://www.w3.org/2000/svg">
+  <title>LOW WATER ASSEMBLY — Nine crossings and the difficult work of describing the same water differently</title>
+  <desc>Original fictional programme sheet with 297 by 420 millimetre trim, 3 millimetre bleed and procedural level bars. No PDF or physical proof is represented.</desc>
+  <metadata>helix-editorial-sequence-core 1.0.0; deterministic generic-font estimates; original fixture</metadata>
+  <rect fill="#e8eeeb" height="426" id="paper-and-bleed" width="303" x="0" y="0"/>
+  <rect data-trim="true" fill="none" height="420" id="trim" stroke="#526c70" stroke-width="0.25" width="297" x="3" y="3"/>
+  <rect data-safe="true" fill="none" height="384" id="safe-area" stroke="#8ca0a4" stroke-dasharray="1 2" stroke-width="0.18" width="261" x="21" y="21"/>
+  <g id="crop-marks" stroke="#142c33" stroke-width="0.25">
+    <line data-crop="top-left-horizontal" x1="0" x2="2" y1="3" y2="3"/>
+    <line data-crop="top-left-vertical" x1="3" x2="3" y1="0" y2="2"/>
+    <line data-crop="top-right-horizontal" x1="301" x2="303" y1="3" y2="3"/>
+    <line data-crop="top-right-vertical" x1="300" x2="300" y1="0" y2="2"/>
+    <line data-crop="bottom-left-horizontal" x1="0" x2="2" y1="423" y2="423"/>
+    <line data-crop="bottom-left-vertical" x1="3" x2="3" y1="424" y2="426"/>
+    <line data-crop="bottom-right-horizontal" x1="301" x2="303" y1="423" y2="423"/>
+    <line data-crop="bottom-right-vertical" x1="300" x2="300" y1="424" y2="426"/>
+  </g>
+  <g fill="none" id="fixed-recognition-rules" stroke="#142c33">
+    <line stroke-width="0.7" x1="21" x2="282" y1="40" y2="40"/>
+    <line stroke-width="0.7" x1="21" x2="282" y1="328" y2="328"/>
+    <line stroke-width="0.25" x1="99" x2="99" y1="338" y2="365"/>
+    <line stroke-width="0.25" x1="166" x2="166" y1="338" y2="365"/>
+  </g>
+  <g aria-label="Original procedural bars from the crossing level array" data-density="dense" data-piece="crossing" id="level-instrument">
+    <rect data-level-index="0" data-level-value="52" fill="#155c66" height="109.2" width="7" x="196" y="135.8"/>
+    <rect data-level-index="1" data-level-value="66" fill="#155c66" height="138.6" width="7" x="208" y="106.4"/>
+    <rect data-level-index="2" data-level-value="41" fill="#155c66" height="86.1" width="7" x="220" y="158.9"/>
+    <rect data-level-index="3" data-level-value="72" fill="#9a4b24" height="151.2" width="7" x="232" y="93.8"/>
+    <rect data-level-index="4" data-level-value="58" fill="#155c66" height="121.8" width="7" x="244" y="123.2"/>
+    <rect data-level-index="5" data-level-value="69" fill="#155c66" height="144.9" width="7" x="256" y="100.1"/>
+    <rect data-level-index="6" data-level-value="47" fill="#9a4b24" height="98.7" width="7" x="268" y="146.3"/>
+    <line stroke="#142c33" stroke-width="0.5" x1="196" x2="282" y1="245" y2="245"/>
+    <text fill="#425760" font-family="monospace" font-size="3.5" x="196" y="258">LEVEL ARRAY / CROSSING / SYNTHETIC</text>
+  </g>
+  <g id="source-content">
+    <text aria-label="LOW WATER ASSEMBLY" data-column="masthead-left" data-content-id="crossing:series" data-measure="130" data-semantic-role="series" fill="#142c33" font-family="sans-serif" font-size="5.3" font-weight="700" id="text-crossing:series" x="21" y="32">
+      <tspan data-leading="7" data-line="1" x="21" y="32">LOW WATER ASSEMBLY</tspan>
+    </text>
+    <text aria-label="THREE EVENINGS AT THE WATERLINE · DECEMBER 2026" data-column="masthead-right" data-content-id="crossing:season" data-measure="107" data-semantic-role="season" fill="#142c33" font-family="sans-serif" font-size="3.8" font-weight="600" id="text-crossing:season" text-anchor="end" x="282" y="32">
+      <tspan data-leading="6" data-line="1" x="282" y="32">THREE EVENINGS AT THE WATERLINE · DECEMBER 2026</tspan>
+    </text>
+    <text aria-label="WALKING SCORE / NINE BANKS" data-column="strand" data-content-id="crossing:strand" data-measure="150" data-semantic-role="strand" fill="#142c33" font-family="sans-serif" font-size="4" font-weight="700" id="text-crossing:strand" x="21" y="55">
+      <tspan data-leading="7" data-line="1" x="21" y="55">WALKING SCORE / NINE BANKS</tspan>
+    </text>
+    <text aria-label="Nine crossings and the difficult work of describing the same water differently" data-column="reading-main" data-content-id="crossing:title" data-measure="170" data-semantic-role="title" fill="#142c33" font-family="sans-serif" font-size="12" font-weight="700" id="text-crossing:title" x="21" y="88">
+      <tspan data-leading="13.5" data-line="1" x="21" y="88">Nine crossings and the</tspan>
+      <tspan data-leading="13.5" data-line="2" x="21" y="101.5">difficult work of describing</tspan>
+      <tspan data-leading="13.5" data-line="3" x="21" y="115">the same water differently</tspan>
+    </text>
+    <text aria-label="Nine short readings occupy nine positions along the pump-house floor. Each reader describes one fictional crossing without using the previous reader's nouns. The audience moves only when the bridge bell sounds. A large-print stationary score offers the complete sequence for anyone who prefers to remain seated." data-column="reading-main" data-content-id="crossing:summary" data-measure="132" data-semantic-role="summary" fill="#142c33" font-family="sans-serif" font-size="5.1" font-weight="400" id="text-crossing:summary" x="21" y="143">
+      <tspan data-leading="7.6" data-line="1" x="21" y="143">Nine short readings occupy nine positions along the</tspan>
+      <tspan data-leading="7.6" data-line="2" x="21" y="150.6">pump-house floor. Each reader describes one</tspan>
+      <tspan data-leading="7.6" data-line="3" x="21" y="158.2">fictional crossing without using the previous</tspan>
+      <tspan data-leading="7.6" data-line="4" x="21" y="165.8">reader's nouns. The audience moves only when the</tspan>
+      <tspan data-leading="7.6" data-line="5" x="21" y="173.4">bridge bell sounds. A large-print stationary score</tspan>
+      <tspan data-leading="7.6" data-line="6" x="21" y="181">offers the complete sequence for anyone who</tspan>
+      <tspan data-leading="7.6" data-line="7" x="21" y="188.6">prefers to remain seated.</tspan>
+    </text>
+    <text aria-label="The route covers 120 level metres. Seated and stationary versions carry the same spoken text; staff describe every change of position." data-column="reading-main" data-content-id="crossing:detail" data-measure="132" data-semantic-role="detail" fill="#142c33" font-family="sans-serif" font-size="4.1" font-weight="400" id="text-crossing:detail" x="21" y="239">
+      <tspan data-leading="6.3" data-line="1" x="21" y="239">The route covers 120 level metres. Seated and stationary</tspan>
+      <tspan data-leading="6.3" data-line="2" x="21" y="245.3">versions carry the same spoken text; staff describe every</tspan>
+      <tspan data-leading="6.3" data-line="3" x="21" y="251.6">change of position.</tspan>
+    </text>
+    <text aria-label="Sen Okafor, Jo Vale and nine guest readers" data-column="context-right" data-content-id="crossing:speaker" data-measure="106" data-semantic-role="speaker" fill="#142c33" font-family="sans-serif" font-size="4.2" font-weight="600" id="text-crossing:speaker" x="176" y="286">
+      <tspan data-leading="6.3" data-line="1" x="176" y="286">Sen Okafor, Jo Vale and nine guest readers</tspan>
+    </text>
+    <text aria-label="10 DECEMBER 2026" data-column="metadata-date" data-content-id="crossing:date" data-measure="74" data-semantic-role="date" fill="#142c33" font-family="sans-serif" font-size="4.5" font-weight="700" id="text-crossing:date" x="21" y="350">
+      <tspan data-leading="7" data-line="1" x="21" y="350">10 DECEMBER 2026</tspan>
+    </text>
+    <text aria-label="19:00—20:05" data-column="metadata-time" data-content-id="crossing:time" data-measure="43" data-semantic-role="time" fill="#142c33" font-family="monospace" font-size="4.5" font-weight="400" id="text-crossing:time" x="112" y="350">
+      <tspan data-leading="7" data-line="1" x="112" y="350">19:00—20:05</tspan>
+    </text>
+    <text aria-label="Bellwater Old Pump House, North Stair" data-column="metadata-venue" data-content-id="crossing:venue" data-measure="105" data-semantic-role="venue" fill="#142c33" font-family="sans-serif" font-size="4.5" font-weight="400" id="text-crossing:venue" x="177" y="350">
+      <tspan data-leading="7" data-line="1" x="177" y="350">Bellwater Old Pump House, North Stair</tspan>
+    </text>
+    <text aria-label="Doors 18:30 · step-free entry · fictional programme" data-column="footer-left" data-content-id="crossing:admission" data-measure="165" data-semantic-role="admission" fill="#142c33" font-family="sans-serif" font-size="3.7" font-weight="400" id="text-crossing:admission" x="21" y="380">
+      <tspan data-leading="6" data-line="1" x="21" y="380">Doors 18:30 · step-free entry · fictional programme</tspan>
+    </text>
+    <text aria-label="Original teaching fixture; all events, speakers and measurements are invented." data-column="footer-left" data-content-id="crossing:disclosure" data-measure="205" data-semantic-role="disclosure" fill="#142c33" font-family="sans-serif" font-size="3.2" font-weight="400" id="text-crossing:disclosure" x="21" y="396">
+      <tspan data-leading="5" data-line="1" x="21" y="396">Original teaching fixture; all events, speakers and measurements are invented.</tspan>
+    </text>
+    <text aria-label="02 / 03" data-column="pagination" data-content-id="crossing:page" data-measure="38" data-semantic-role="page-number" fill="#142c33" font-family="monospace" font-size="4.5" font-weight="700" id="text-crossing:page" text-anchor="end" x="282" y="399">
+      <tspan data-leading="7" data-line="1" x="282" y="399">02 / 03</tspan>
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "fixture_version": "1.0.0",
+  "origin": "Original fictional field essay and synthetic teaching observations; no third-party text or data.",
+  "article": {
+    "slug": "bellwater-field-notebook",
+    "title": "Reading a river between the ticks of a clock",
+    "dek": "A field notebook about patient observation, uncertain instruments and the useful interval between one measurement and the next.",
+    "author": "Mara Venn, field editor",
+    "publication": "Bellwater Letters · Field edition 04 · 18 November 2026",
+    "disclosure": "An original teaching essay set at the fictional Bellwater station. Every measurement and person named here is invented; this is not a research report."
+  },
+  "sections": [
+    {
+      "id": "first-light",
+      "title": "First light is not a starting gun",
+      "blocks": [
+        {
+          "id": "opening-paragraph",
+          "type": "paragraph",
+          "text": "At six the river looks dependable. The surface carries a smooth band of sky, the landing steps vanish one by one, and the brass scale on the gauge seems to offer a simple answer. I used to begin there: write down the height, note the hour, close the book. Bellwater taught me to leave the book open. A reading becomes useful only when I can also say what surrounded it, what I could not see, and when I returned to look again.",
+          "notes": ["station-note"]
+        },
+        {
+          "id": "arrival-paragraph",
+          "type": "paragraph",
+          "text": "Our small crew arrives without a countdown. Sen checks the staff gauge while I clear leaves from the platform. Jo unfolds a paper strip printed with empty boxes rather than a grid already filled with answers. We record the weather in plain words, then stand quietly for a minute. This pause is not ceremonial. It gives the water time to lose the small disturbances we made while stepping onto the dock, and it gives us time to notice what our preparation overlooked."
+        }
+      ]
+    },
+    {
+      "id": "useful-interval",
+      "title": "The useful interval",
+      "blocks": [
+        {
+          "id": "interval-paragraph",
+          "type": "paragraph",
+          "text": "The station clock ticks every second, but the notebook does not. Its intervals follow questions. When the surface is calm, we wait long enough to compare one quiet state with another. When a passing launch folds a wake toward the gauge, we shorten the interval and describe the disturbance. The aim is not to make the river behave like our timetable. It is to choose a rhythm that keeps the reason for each observation visible.",
+          "notes": ["sampling-note"]
+        },
+        {
+          "id": "interval-quotation",
+          "type": "quote",
+          "text": "Write the reason beside the number; a precise mark without its circumstance is only half an observation."
+        },
+        {
+          "id": "wake-paragraph",
+          "type": "paragraph",
+          "text": "A wake changes more than height. It alters the confidence we place in the mark. The first crest may strike the piling while the gauge is still reflecting the far bank; the second may arrive underneath a scatter of foam. Instead of averaging those signs into false calm, we keep their sequence. The notebook has room for a small diagram, a word such as ‘crossing’, or an arrow showing where the disturbance travelled. These are not decorations around the measurement. They explain how the measurement came to be."
+        },
+        {
+          "id": "chart",
+          "type": "figure"
+        }
+      ]
+    },
+    {
+      "id": "instrument-limits",
+      "title": "What the instrument declines to say",
+      "blocks": [
+        {
+          "id": "instrument-paragraph",
+          "type": "paragraph",
+          "text": "By midmorning the gauge is warm to the touch. Its markings remain legible, but the sun has moved the sharpest reflections directly into our line of sight. We could lean farther over the rail and pretend the view is unchanged. Instead we change position, add a shade made from the notebook cover, and record the adjustment. The instrument has not become inaccurate in any simple sense; our access to it has changed. That distinction matters because a later reader needs to know which part of the observation was revised.",
+          "notes": ["instrument-note"]
+        },
+        {
+          "id": "absence-paragraph",
+          "type": "paragraph",
+          "text": "There are absences in every page. We cannot see the bottom contour through the water. We do not know exactly when a leaf detached upstream. A gull crosses the chart and obliges us to wait, but no field records why the gull chose that moment. Leaving these gaps unnamed would make the page look more complete than the visit really was. We mark them with a short dash and a reason, never with an invented number copied from the previous row."
+        },
+        {
+          "id": "repair-paragraph",
+          "type": "paragraph",
+          "text": "One fastening on the gauge has worked loose. Sen could tighten it immediately, yet doing so would move the reference point in the middle of our series. We place a bright thread at the present position, take the final comparison readings, and only then make the repair. The next row begins with a new baseline and an explicit link to the old one. Continuity does not require pretending that nothing moved; it requires preserving the path from before to after."
+        }
+      ]
+    },
+    {
+      "id": "second-reading",
+      "title": "A second reading, differently composed",
+      "blocks": [
+        {
+          "id": "return-paragraph",
+          "type": "paragraph",
+          "text": "Near noon we read the notebook from the bottom upward. This reversal is a small act of skepticism. The latest mark is asked to explain itself against earlier conditions rather than inherit their authority. Did the wind change before the surface broke? Did the repair happen after the comparison we intended? Are any neat conclusions supported only by a blank where a condition should be? Reading backward exposes convenient stories that reading forward can conceal."
+        },
+        {
+          "id": "handover-paragraph",
+          "type": "paragraph",
+          "text": "The afternoon crew receives two things: a sequence of marks and a way to question them. We walk through one ordinary row and one difficult row, then leave the blank columns untouched. They will choose their own intervals. If the river is quiet, their page may contain fewer marks than ours and more description. If rain arrives, the reverse may be true. A shared method is not a demand for identical pages; it is a way for different pages to remain accountable to one another."
+        },
+        {
+          "id": "closing-quotation",
+          "type": "quote",
+          "text": "The handover is complete when the next observer can disagree with our reading without having to reconstruct the whole morning."
+        },
+        {
+          "id": "closing-paragraph",
+          "type": "paragraph",
+          "text": "When I leave Bellwater, the brass scale is still giving its apparently simple answer. The difference is that I no longer mistake it for the whole account. The clock ticks, the wake crosses, a fastening changes, someone returns. Meaning gathers in those relations. Long-form reading can make room for the same discipline: not by slowing every passage to one uniform pace, but by letting dense evidence and quiet reflection alter how the next sentence is met."
+        }
+      ]
+    }
+  ],
+  "chart": {
+    "title": "One wake, nine synthetic observations",
+    "caption": "Invented teaching data. The dark line shows gauge height in millimetres above the page's arbitrary local zero; the lower ticks mark independently noted signal disturbance. The gap at 06:11 is intentional, not interpolated.",
+    "accessible_summary": "Height stays near 420 millimetres before rising to 501 at 06:10. The 06:11 observation is explicitly missing. Height then falls through 468 and 437 before settling at 424. Disturbance rises with the wake and subsides afterward.",
+    "observations": [
+      {"time": "06:07", "height_mm": 418, "disturbance": 0},
+      {"time": "06:08", "height_mm": 423, "disturbance": 0},
+      {"time": "06:09", "height_mm": 431, "disturbance": 1},
+      {"time": "06:10", "height_mm": 501, "disturbance": 3},
+      {"time": "06:11", "height_mm": null, "disturbance": null},
+      {"time": "06:12", "height_mm": 468, "disturbance": 2},
+      {"time": "06:13", "height_mm": 437, "disturbance": 1},
+      {"time": "06:14", "height_mm": 426, "disturbance": 0},
+      {"time": "06:15", "height_mm": 424, "disturbance": 0}
+    ]
+  },
+  "notes": [
+    {
+      "id": "station-note",
+      "number": 1,
+      "text": "Bellwater, its crew and its teaching protocol are fictional creations for this reference. The editorial device is an explicit methodological note beside the measurement it qualifies."
+    },
+    {
+      "id": "sampling-note",
+      "number": 2,
+      "text": "The variable intervals in this fictional notebook are a narrative and layout device, not a recommendation for scientific sampling or a substitute for a domain-approved observation protocol."
+    },
+    {
+      "id": "instrument-note",
+      "number": 3,
+      "text": "The shade, thread and repair details are invented to make state continuity inspectable. Real equipment maintenance belongs with the responsible operator and its documented procedure."
+    }
+  ]
+}

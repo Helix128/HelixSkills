@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Verify editorial-reading twice from any copied installed package."""
+
+import argparse
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+DEMO = HERE / "demo"
+EXPECTED = HERE / "expected"
+SPEC = importlib.util.spec_from_file_location("helix_editorial_reading_core", DEMO / "core.py")
+core = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(core)
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run_core(output, variant, report=False, fixture=None):
+    command = [
+        sys.executable, "-B", str(DEMO / "core.py"),
+        "--fixture", str(fixture or DEMO / "fixture.json"),
+        "--variant", variant,
+        "--output", str(output),
+    ]
+    if report:
+        command.append("--report")
+    completed = subprocess.run(command, capture_output=True, text=True, timeout=15, check=False)
+    if completed.returncode:
+        raise AssertionError(f"{variant} core exited {completed.returncode}: {completed.stderr.strip()}")
+
+
+def expect_contract_error(name, callback, message_part):
+    try:
+        callback()
+    except core.ReadingContractError as exc:
+        if message_part not in str(exc):
+            raise AssertionError(f"{name} failed for an unexpected reason: {exc}") from exc
+        return {"check_id": name, "state": "pass", "observed_error": str(exc)}
+    raise AssertionError(f"negative path was accepted: {name}")
+
+
+def negative_checks(primary_html, alternative_html, fixture, primary_report, alternative_report):
+    checks = []
+    checks.append(expect_contract_error(
+        "broken-footnote-target-rejected",
+        lambda: core.inspect_html(primary_html.replace('href="#note-station-note"', 'href="#note-missing"', 1), fixture, "paced"),
+        "broken fragment target",
+    ))
+    checks.append(expect_contract_error(
+        "content-drift-rejected",
+        lambda: core.inspect_html(primary_html.replace("At six the river looks dependable.", "At six the river is simple.", 1), fixture, "paced"),
+        "canonical fixture",
+    ))
+    checks.append(expect_contract_error(
+        "role-drift-rejected",
+        lambda: core.inspect_html(alternative_html.replace('data-content-id="article-title" data-semantic-role="article-title"', 'data-content-id="article-title" data-semantic-role="paragraph"', 1), fixture, "linear"),
+        "canonical fixture",
+    ))
+    checks.append(expect_contract_error(
+        "note-focusability-required",
+        lambda: core.inspect_html(primary_html.replace('id="note-station-note" tabindex="-1"', 'id="note-station-note"', 1), fixture, "paced"),
+        "not programmatically focusable",
+    ))
+    checks.append(expect_contract_error(
+        "chapter-focusability-required",
+        lambda: core.inspect_html(primary_html.replace('id="chapter-first-light" data-chapter="first-light" tabindex="-1"', 'id="chapter-first-light" data-chapter="first-light"', 1), fixture, "paced"),
+        "not programmatically focusable",
+    ))
+    checks.append(expect_contract_error(
+        "remote-asset-rejected",
+        lambda: core.inspect_html(primary_html.replace('src="browser.js"', 'src="https://example.invalid/browser.js"', 1), fixture, "paced"),
+        "remote or embedded external assets",
+    ))
+    checks.append(expect_contract_error(
+        "non-structural-alternative-rejected",
+        lambda: core.assert_structural_alternatives(primary_report, copy.deepcopy(primary_report)),
+        "non-structural alternative",
+    ))
+    changed = copy.deepcopy(alternative_report)
+    changed["source_content"][0]["text"] = "Changed title"
+    checks.append(expect_contract_error(
+        "alternative-content-mutation-rejected",
+        lambda: core.assert_structural_alternatives(primary_report, changed),
+        "changed semantic content",
+    ))
+    return checks
+
+
+def check_static_accessibility_contract():
+    css = (DEMO / "style.css").read_text(encoding="utf-8")
+    javascript = (DEMO / "browser.js").read_text(encoding="utf-8")
+    required_css = (":focus-visible", "@media (max-width: 48rem)", "prefers-reduced-motion", "min-width: 2.75rem", "max-width: 66ch")
+    for token in required_css:
+        if token not in css:
+            raise AssertionError(f"CSS accessibility/responsive rule absent: {token}")
+    for token in ("keydown", 'event.key !== "Enter"', "target.focus", "preventDefault"):
+        if token not in javascript:
+            raise AssertionError(f"keyboard-focus implementation absent: {token}")
+    # WCAG relative-luminance checks for chosen body and UI text pairs.
+    def luminance(hex_color):
+        channels = [int(hex_color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+        linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in channels]
+        return sum(value * weight for value, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+    def contrast(first, second):
+        high, low = sorted((luminance(first), luminance(second)), reverse=True)
+        return (high + 0.05) / (low + 0.05)
+    ratios = {
+        "body": contrast("#172630", "#f3f6f4"),
+        "muted": contrast("#425760", "#f3f6f4"),
+        "links": contrast("#155c66", "#f3f6f4"),
+        "focus": contrast("#0958a5", "#f3f6f4"),
+        "skip_link": contrast("#ffffff", "#172630"),
+    }
+    for name, ratio in ratios.items():
+        minimum = 3.0 if name == "focus" else 4.5
+        if ratio < minimum:
+            raise AssertionError(f"{name} contrast {ratio:.3f} is below {minimum}")
+    return ratios
+
+
+def generate_run(output_root, run, fixture, raw_fixture):
+    run_root = output_root / f"run-{run}"
+    run_root.mkdir(parents=True, exist_ok=True)
+    fingerprints = {}
+    parsed = {}
+    reports = {}
+    checks = []
+    for variant, stem in (("paced", "primary"), ("linear", "alternative")):
+        html_path = run_root / f"{stem}.html"
+        json_path = run_root / f"{stem}.json"
+        run_core(html_path, variant)
+        run_core(json_path, variant, report=True)
+        committed = DEMO / ("index.html" if variant == "paced" else "linear.html")
+        if html_path.read_bytes() != committed.read_bytes():
+            raise AssertionError(f"{variant}: committed demo HTML differs from deterministic generation")
+        expected_hash = sha256(EXPECTED / f"{stem}.json")
+        actual_hash = sha256(json_path)
+        if actual_hash != expected_hash:
+            raise AssertionError(f"{stem}.json run {run}: actual {actual_hash}, expected {expected_hash}")
+        parsed[variant] = core.inspect_html(html_path.read_text(encoding="utf-8"), fixture, variant)
+        reports[variant] = json.loads(json_path.read_text(encoding="utf-8"))
+        fingerprints[stem] = {"html": sha256(html_path), "json": actual_hash}
+        checks.append({"run": run, "artifact": f"{stem}.json", "actual_sha256": actual_hash, "expected_sha256": expected_hash, "state": "pass"})
+    core.assert_structural_alternatives(reports["paced"], reports["linear"])
+    for variant in core.VARIANTS:
+        report = reports[variant]
+        if report["content_fixture_sha256"] != hashlib.sha256(raw_fixture).hexdigest():
+            raise AssertionError(f"{variant}: canonical fixture hash drift")
+        if report["source_content"] != parsed[variant]["source_content"]:
+            raise AssertionError(f"{variant}: HTML source semantics differ from normalized report")
+        if len(report["chart_observations"]) != 9 or report["chart_observations"][4]["height_mm"] is not None:
+            raise AssertionError("synthetic chart missing-data stress case was not preserved")
+        if len(report["footnote_targets"]) != 3 or len(report["chapter_targets"]) != 4:
+            raise AssertionError("required chapter and footnote anchors are incomplete")
+    return fingerprints, checks, negative_checks(
+        (run_root / "primary.html").read_text(encoding="utf-8"),
+        (run_root / "alternative.html").read_text(encoding="utf-8"),
+        fixture,
+        reports["paced"],
+        reports["linear"],
+    )
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path)
+    args = parser.parse_args(argv)
+    with tempfile.TemporaryDirectory(prefix="editorial-reading-") as automatic:
+        output_root = args.output_root or Path(automatic)
+        output_root.mkdir(parents=True, exist_ok=True)
+        fixture, raw_fixture = core.load_fixture(DEMO / "fixture.json")
+        runs = []
+        all_checks = []
+        negative = []
+        for run in (1, 2):
+            fingerprints, checks, negative_checks_for_run = generate_run(output_root, run, fixture, raw_fixture)
+            runs.append(fingerprints)
+            all_checks.extend(checks)
+            negative.append({"run": run, "checks": negative_checks_for_run})
+        if runs[0] != runs[1]:
+            raise AssertionError("editorial-reading HTML or JSON is nondeterministic across two runs")
+        report = {
+            "check_id": "verify-editorial-reading",
+            "state": "pass",
+            "runs": 2,
+            "comparison": "raw-html-sha256 normalized-json semantic-dom-source-and-mutation-assertions",
+            "checks": all_checks,
+            "negative_checks": negative,
+            "contrast_ratios": {name: round(value, 3) for name, value in check_static_accessibility_contract().items()},
+            "browser_status": "not_run_by_required_core; deterministic HTML/JSON checks are not browser, pixel or assistive-technology evidence",
+            "screen_reader_status": "unavailable; no screen reader was exercised by this required core",
+        }
+        print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

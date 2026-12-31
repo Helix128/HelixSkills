@@ -1,0 +1,216 @@
+{
+  "trace_id": "trace-t302-editorial-sequence-inspection",
+  "run_id": "run-t302-editorial-sequence-local-inspection",
+  "brief_sha256": "95ce0f25b998e417b5a305dc33df5e465acb56bd748d294f5298bf551f87920a",
+  "created_at": "2026-12-31T23:44:51Z",
+  "reference_id": "editorial-sequence",
+  "reference_schema_version": 1,
+  "reference_package_sha256": "004662253247d5df8ac7136d1ec5053110f533985f88bca9467f7811a2ed258c",
+  "route": {
+    "design_problem": "campaign-series",
+    "medium": "static",
+    "when_match": "An original multi-piece programme needs stable recognition roles, deliberate calm/dense sequence alternatives, long-copy columns and measurable static page/trim behavior.",
+    "not_when_check": "The original brief preserves explicit route exclusions and makes no dashboard, copied-identity, false-render, or aggregate-completeness claim.",
+    "selected_reference_ids": [
+      "editorial-sequence"
+    ],
+    "rejected_reference_ids": [],
+    "reason": "Problem and medium select this package before its original editorial surface; the alternative preserves the canonical fixture while changing actual structure."
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-public-series-published",
+      "label": "published",
+      "source_id": "pentagram-public-25-years",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2026-12-31T23:44:51Z",
+      "inspection_tool": "Read the exact T200-inherited/public proposal and package claim boundary; no upgraded source observation."
+    },
+    {
+      "evidence_id": "ev-sequence-geometry-observed",
+      "label": "observed",
+      "source_id": "original-low-water-sequence",
+      "package_locator": "expected/geometry.json",
+      "artifact_sha256": "aa73504f0d05dbfdc068989fe66eb6379ea660310ccd2126f2c631ef3f22ff6f",
+      "inspection_scope": "export",
+      "opened_at": "2026-12-31T23:44:51Z",
+      "inspection_tool": "python -B verify; normalized JSON/XML, geometry assertions and two-run hashes"
+    },
+    {
+      "evidence_id": "ev-sequence-alternative-observed",
+      "label": "observed",
+      "source_id": "original-low-water-sequence",
+      "package_locator": "expected/attention-order-01.normalized.xml",
+      "artifact_sha256": "7a8b0afdd0b7dea3fd9489df7a137070169675d8c56aa79999101f10847ff37f",
+      "inspection_scope": "export",
+      "opened_at": "2026-12-31T23:44:51Z",
+      "inspection_tool": "python -B verify; same-source sequence and non-structural mutation checks"
+    },
+    {
+      "evidence_id": "ev-sequence-raster-observed",
+      "label": "observed",
+      "source_id": "original-low-water-sequence",
+      "package_locator": "expected/raster-inspection.json",
+      "artifact_sha256": "9e01337a1542b7b68e731165a77f8990a8035f2938d2af22bd25cda9ef40e9d1",
+      "inspection_scope": "render",
+      "opened_at": "2026-12-31T23:44:51Z",
+      "inspection_tool": "rsvg-convert 2.63.5; ImageMagick identify; River view_image"
+    },
+    {
+      "evidence_id": "ev-sequence-transfer-inferred",
+      "label": "inferred",
+      "source_id": "pentagram-public-25-years",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2026-12-31T23:44:51Z",
+      "inspection_tool": "Read the exact T200-inherited/public proposal and package claim boundary; no upgraded source observation."
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "observed-sequence-document-geometry",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-raster-observed"
+      ],
+      "statement": "Six SVGs preserve exact 303x426mm outer geometry, 297x420mm trim, 18mm safe inset, eight bleed-only crop marks and safe text bounds; two full-page rasters expose those decisions visually.",
+      "locator": "expected/geometry.json",
+      "measured_value": "6 / 303x426 / 297x420 / 8",
+      "measured_unit": "pages / outer mm / trim mm / crop marks"
+    },
+    {
+      "observation_id": "observed-sequence-order-and-roles",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-alternative-observed"
+      ],
+      "statement": "The source/crossing/after and crossing/source/after sequences preserve twelve per-piece source roles and strings while changing pacing and generated counters.",
+      "locator": "expected/attention-order-01.normalized.xml",
+      "measured_value": "calm,dense,transition → dense,calm,transition",
+      "measured_unit": "three-piece order"
+    },
+    {
+      "observation_id": "observed-sequence-long-copy",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-raster-observed"
+      ],
+      "statement": "The 78-character title and 51-word summary wrap inside explicit columns without overlap; a 909x1278 long-title PNG was directly viewed.",
+      "locator": "expected/raster-field-order-02-full.png",
+      "measured_value": "78 chars/3 lines; 51 words/6 lines",
+      "measured_unit": "long-copy wrap evidence"
+    },
+    {
+      "observation_id": "observed-sequence-thumbnail-hierarchy",
+      "evidence_ids": [
+        "ev-sequence-raster-observed"
+      ],
+      "statement": "A direct 303px-per-page contact review distinguishes calm/dense order, fixed masthead/footer roles and 01/03→02/03 versus reordered 01/03, without claiming body text readable at thumbnail scale.",
+      "locator": "expected/raster-sequence-thumbnails.png",
+      "measured_value": 3,
+      "measured_unit": "303px-wide thumbnails inspected"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-fixed-programme-roles",
+      "observation_ids": [
+        "observed-sequence-order-and-roles",
+        "observed-sequence-thumbnail-hierarchy"
+      ],
+      "terminology_terms": [
+        "stable-role-continuity"
+      ],
+      "output_locator": "demo/core.py",
+      "implementation_change": "Generate piece-scoped source roles from one inventory and share masthead/metadata geometry across both orders.",
+      "rationale": "Recognition should come from inspectable role continuity rather than another organization’s visual identity.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-sequence-pacing",
+      "observation_ids": [
+        "observed-sequence-order-and-roles",
+        "observed-sequence-thumbnail-hierarchy"
+      ],
+      "terminology_terms": [
+        "pacing-by-sequence",
+        "subject-owned-level-array"
+      ],
+      "output_locator": "demo/attention-order-01.svg",
+      "implementation_change": "Generate an actually reordered attention sequence and position-specific page counters using the original calm/dense/transition labels and level bars.",
+      "rationale": "The alternative tests an audience’s entry into the programme through real sequence and density changes.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-trim-and-copy",
+      "observation_ids": [
+        "observed-sequence-document-geometry",
+        "observed-sequence-long-copy"
+      ],
+      "terminology_terms": [
+        "trim-safe-crop-geometry",
+        "long-copy-column-fit"
+      ],
+      "output_locator": "verify",
+      "implementation_change": "Constrain crop marks, trim-safe text, column measures, wrapped lines and pagination; inspect full and thumbnail rasters without promoting them to PDF/physical proof.",
+      "rationale": "Static sequence mechanics require both computed geometry and direct medium-specific observation with explicit limits.",
+      "hypothesis_label": "inferred"
+    }
+  ],
+  "same_content_alternatives": [
+    {
+      "alternative_id": "attention-led-sequence",
+      "decision_ids": [
+        "decision-fixed-programme-roles",
+        "decision-sequence-pacing",
+        "decision-trim-and-copy"
+      ],
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "bd33532906ce87c3f9f00e124b9708e5702c7366039b17d2ebe2f3945aa66d01",
+      "output_locator": "expected/attention-order-01.normalized.xml",
+      "structural_delta": "Reorder the three-page programme from source/crossing/after (calm/dense/transition) to crossing/source/after (dense/calm/transition), regenerate position-specific SVG entrypoints and 01/03–03/03 counters, and preserve the identical per-piece roles, source strings, level arrays, trim and stable metadata structure.",
+      "comparison_result": "The structure and canonical fixture were compared by the required two-run core and by the recorded medium-specific evidence where applicable. Neither alternative is declared a usability winner or independently QA-approved."
+    }
+  ],
+  "render_critiques": [
+    {
+      "critique_id": "critique-sequence-svg-rasters",
+      "observed_result": "Inspected two 909x1278 full pages and the three-page 303px-wide thumbnail contact after generating them with rsvg-convert. Long-copy wraps, stable roles, original bars, crop margins and pagination are visible; thumbnail body readability is not claimed. No PDF/physical artifact exists.",
+      "source_observation_comparison": "Pentagram remains a published case/account only. The original Low Water renders neither reproduce nor visually validate Public Theater artwork or identity.",
+      "defect_ids": [],
+      "revision_decision_ids": [],
+      "decision_ids": [
+        "decision-fixed-programme-roles",
+        "decision-sequence-pacing",
+        "decision-trim-and-copy"
+      ],
+      "alternative_ids": [
+        "attention-led-sequence"
+      ],
+      "capture_manifest_id": "expected-sequence-raster-manifest",
+      "status": "inspected"
+    }
+  ],
+  "verification": {
+    "core_check_id": "verify-editorial-sequence",
+    "core_state": "pass",
+    "offline_check_id": null,
+    "offline_state": "not_run",
+    "network_mode": "ordinary",
+    "render_status": "inspected",
+    "unavailable": [
+      "PDF export/font/color/trim inspection",
+      "Physical print/stock/ink/viewing-distance proof",
+      "OS-level network-isolation proof",
+      "Body-copy readability at 303px thumbnail scale"
+    ],
+    "residual_unknowns": [
+      "Raster observation is restricted to three listed rsvg-convert PNGs.",
+      "Two Editorial references do not complete the shared 12-reference corpus and no independent QA is claimed."
+    ],
+    "trace_validator_version": "1.0.0"
+  }
+}

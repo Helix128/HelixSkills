@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "inspected_at": "2026-12-31T23:44:51Z",
+  "inspector": "T302 implementation worker; not independent QA",
+  "generator": "rsvg-convert 2.63.5; cairo 1.18.6; pango 1.59.0; harfbuzz 15.2.0; fontconfig 2.19.0",
+  "inspection_tool": "River view_image direct PNG review; ImageMagick identify for dimensions; normalized XML/JSON separately verified",
+  "captures": [
+    {
+      "path": "expected/raster-field-order-01-full.png",
+      "sha256": "ad9514347e25f6333e9caec94329270035fbba3067cfa7ecbf0de52b030c3b8b",
+      "review": "909x1278 field-order page 1 at 3 px per SVG unit: title/summary/detail/speaker roles, seven original level bars, crop marks, three metadata columns and 01/03 remain visible."
+    },
+    {
+      "path": "expected/raster-field-order-02-full.png",
+      "sha256": "661c1c979d4bd34b6e315f90b6da2fb7b80d6aea52b19713b94b245a8fe109cd",
+      "review": "909x1278 field-order page 2: long title wraps in three lines, dense bar array and 02/03 pagination do not collide with copy or trim."
+    },
+    {
+      "path": "expected/raster-sequence-thumbnails.png",
+      "sha256": "6ba4d5bb882b100e9f8c0f87fac6ede4ab9342b15650875e806c4f70db466b3b",
+      "review": "909x426 contact of three 303x426 thumbnails: field source, field crossing and attention crossing; hierarchy/fixed recognition/pagination order are inspectable at thumbnail scale, body copy is not claimed readable at that scale."
+    }
+  ],
+  "geometry_review": "All six original SVGs were parsed through the required core. Normalized geometry checks cover 297x420mm trim, 303x426mm bleed document, safe bounds, crop marks, text columns, long-copy wrapping and per-position page counters.",
+  "limits": [
+    "Raster claims apply only to the three listed rsvg-convert PNGs actually generated and directly inspected; no arbitrary rasterizer equivalence is claimed.",
+    "No PDF was generated or inspected. No printer, physical trim, paper, ink, color profile or reading-distance proof was used.",
+    "The 303px thumbnails support hierarchy/sequence inspection only, not body-copy legibility.",
+    "Generic-font layout estimates are guards, not a universal font-metric model; the PNGs are the specific observed raster evidence."
+  ]
+}

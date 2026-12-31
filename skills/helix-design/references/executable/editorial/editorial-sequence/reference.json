@@ -1,0 +1,715 @@
+{
+  "schema_version": 1,
+  "id": "editorial-sequence",
+  "title": "Stable programme roles with reorderable dense and calm pages",
+  "atlas_base": "editorial",
+  "medium": "static",
+  "status": "ready",
+  "design_problems": [
+    "campaign-series",
+    "programme-pacing",
+    "variable-edition-continuity"
+  ],
+  "route": {
+    "when": "An original multi-piece programme needs stable recognition roles, deliberate calm/dense sequence alternatives, long-copy columns and measurable static page/trim behavior.",
+    "prefer_with": [
+      "three-piece-programmes",
+      "fixed-series-metadata",
+      "a3-programme-sheets",
+      "sequence-and-trim-review"
+    ],
+    "not_when": [
+      "Do not use sequence mechanics for a one-off notice with no series or pacing problem.",
+      "Do not recreate Public Theater typography, logo, seasonal identity, photography or poster artwork; this original programme transfers only continuity-plus-variation reasoning.",
+      "Do not treat SVG estimates or an SVG-derived PNG as PDF export, physical trim, printer color or reading-distance proof."
+    ],
+    "complements": [
+      "editorial-reading"
+    ],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "pentagram-public-25-years",
+      "title": "25 Years at the Public: A Love Story and associated archive entry",
+      "creators": [
+        "Pentagram"
+      ],
+      "publisher": "Pentagram",
+      "kind": "primary-account",
+      "locators": [
+        "https://www.pentagram.com/work/25-years-at-the-public-a-love-story",
+        "https://www.pentagram.com/archive/item/30824"
+      ],
+      "publication_date": null,
+      "version": null,
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "Project year 2020 is inherited from the T200 archive citation; exact day/month are not asserted by the source record and are not used in any claim. No Public Theater visual, typography, logo or artwork was newly observed or reused."
+    },
+    {
+      "source_id": "original-low-water-sequence",
+      "title": "Original Low Water Assembly programme and deterministic paired page sequences",
+      "creators": [
+        "HelixSkills project contributors"
+      ],
+      "publisher": "HelixSkills",
+      "kind": "repository-artifact",
+      "locators": [
+        "demo/brief.txt",
+        "demo/fixture.json"
+      ],
+      "publication_date": "2026-12-31",
+      "version": "1.0.0",
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T23:44:51Z",
+      "version_note": "Original fictional programme, copy, procedural level arrays, SVG geometry and raster observations. Revision is assigned only after commit; working-tree content is independently hashed."
+    }
+  ],
+  "provenance": {
+    "research_chain": [
+      ".hypercoop/artifacts/T200.md at d5b9036 §§1–4 and editorial-sequence candidate; T302 handoff in the assigned work request",
+      "T200 published Pentagram case/archive account supports only continuity-and-variation research; no Public Theater visual identity was used as a template",
+      "T302 original three-piece fixture, deterministic six-page model, normalized geometry, mutation checks and three directly inspected SVG-derived rasters"
+    ],
+    "inspected_at": "2026-12-31T23:44:51Z",
+    "inspector": "T302 implementation worker; independent QA remains separate",
+    "local_evidence": [
+      {
+        "path": "demo/core.py",
+        "sha256": "480e3374d47f8f122efab39da49d49f7028c1cb9e6dbbc98ae3b0757f2928c2c",
+        "inspection_tool": "python -B, direct source inspection and two-run verify",
+        "scope": "Original wrap, trim/bleed/crop, stable role, level-array, pagination and normalized XML/JSON generator"
+      },
+      {
+        "path": "demo/fixture.json",
+        "sha256": "bd33532906ce87c3f9f00e124b9708e5702c7366039b17d2ebe2f3945aa66d01",
+        "inspection_tool": "python -B JSON parser and stress-fixture assertions",
+        "scope": "Original three-piece programme; 78-character title and 51-word summary stress cases"
+      },
+      {
+        "path": "expected/geometry.json",
+        "sha256": "aa73504f0d05dbfdc068989fe66eb6379ea660310ccd2126f2c631ef3f22ff6f",
+        "inspection_tool": "python -B verify; normalized JSON and cross-page assertions",
+        "scope": "All six page geometries, same semantic inventory, calm/dense order, trim, crops and columns"
+      },
+      {
+        "path": "expected/field-order-01.normalized.xml",
+        "sha256": "70c2cb33deb7ced3cd1ba9e77510adc39a7124b02884236ad9f0ec2a6834af60",
+        "inspection_tool": "python -B verify; canonical raw/normalized XML comparison",
+        "scope": "Field-order opening page geometry and fixed role positions; not a raster claim"
+      },
+      {
+        "path": "expected/raster-inspection.json",
+        "sha256": "9e01337a1542b7b68e731165a77f8990a8035f2938d2af22bd25cda9ef40e9d1",
+        "inspection_tool": "rsvg-convert 2.63.5, ImageMagick identify and River view_image",
+        "scope": "Three actual SVG-derived PNGs generated, dimension-checked and directly inspected with precise PDF/physical limits"
+      },
+      {
+        "path": "expected/raster-field-order-02-full.png",
+        "sha256": "661c1c979d4bd34b6e315f90b6da2fb7b80d6aea52b19713b94b245a8fe109cd",
+        "inspection_tool": "rsvg-convert 2.63.5 and River view_image",
+        "scope": "909x1278 observed long-title/dense-page rendering with 02/03 pagination"
+      }
+    ],
+    "transformations": [
+      "No Pentagram/Public Theater quotation, poster layout, type treatment, logo, photography, illustration or code was imported; the published account became only an inferred continuity-plus-variation hypothesis.",
+      "Original Low Water Assembly copy, fictional programme details and seven-value level arrays replace all external event content and artwork.",
+      "Two real three-page sequences reorder calm/dense/transition pieces, regenerate pagination and preserve the same per-piece semantic inventory and fixed role system.",
+      "Three SVG-derived PNGs and thumbnails were generated and directly inspected; no PDF or physical material was generated or represented."
+    ],
+    "fixture_origin": {
+      "generator": "T302 authored JSON and helix-editorial-sequence-core",
+      "version": "1.0.0",
+      "seed": null,
+      "source_inputs": [
+        "Original implementation brief in demo/brief.txt"
+      ],
+      "modifications": "Original events, speakers, access descriptions and procedural level arrays; deterministic whitespace, wrap, position, crop and serialization logic.",
+      "omitted_assets": [
+        "Public Theater and Pentagram artwork or identity",
+        "third-party posters and screenshots",
+        "custom or downloaded fonts",
+        "external photography and logos",
+        "PDF and physical print material"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-public-series-published",
+      "label": "published",
+      "claim": "The T200-cited Pentagram case/archive describes a survey of Public Theater posters and campaign/identity material across identity updates, with the associated project identified as 2020.",
+      "source_ids": [
+        "pentagram-public-25-years"
+      ],
+      "locator": "https://www.pentagram.com/work/25-years-at-the-public-a-love-story",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Published case-study rationale is not a reusable design template, independent quality measurement or new visual observation of its posters."
+      ]
+    },
+    {
+      "evidence_id": "ev-sequence-geometry-observed",
+      "label": "observed",
+      "claim": "All six normalized pages preserve twelve per-piece source roles plus a generated page counter, computed wraps/bounds, a 303x426mm bleed document with 297x420mm trim, eight bleed-only crop marks and matching pagination.",
+      "source_ids": [
+        "original-low-water-sequence"
+      ],
+      "locator": "expected/geometry.json",
+      "observation_scope": "export",
+      "artifact_sha256": "aa73504f0d05dbfdc068989fe66eb6379ea660310ccd2126f2c631ef3f22ff6f",
+      "observed_at": "2026-12-31T23:44:51Z",
+      "tool": "python -B verify; normalized JSON/XML, geometry assertions and two-run hashes",
+      "limitations": [
+        "Deterministic character factors and XML bounds are not actual glyph metrics, PDF output or physical proof."
+      ]
+    },
+    {
+      "evidence_id": "ev-sequence-alternative-observed",
+      "label": "observed",
+      "claim": "The field sequence is source/crossing/after (calm/dense/transition), while attention-order is crossing/source/after (dense/calm/transition), with the same semantic inventory and regenerated page counters.",
+      "source_ids": [
+        "original-low-water-sequence"
+      ],
+      "locator": "expected/attention-order-01.normalized.xml",
+      "observation_scope": "export",
+      "artifact_sha256": "7a8b0afdd0b7dea3fd9489df7a137070169675d8c56aa79999101f10847ff37f",
+      "observed_at": "2026-12-31T23:44:51Z",
+      "tool": "python -B verify; same-source sequence and non-structural mutation checks",
+      "limitations": [
+        "The order survives structurally; it is not declared preferable for attention or attendance."
+      ]
+    },
+    {
+      "evidence_id": "ev-sequence-raster-observed",
+      "label": "observed",
+      "claim": "Three rsvg-convert PNGs were generated and directly inspected: two 909x1278 full pages and a 909x426 thumbnail contact. Long-copy wraps, procedural bars, fixed roles, crop marks and 01/03→02/03 plus attention-order 01/03 are visible without collision.",
+      "source_ids": [
+        "original-low-water-sequence"
+      ],
+      "locator": "expected/raster-inspection.json",
+      "observation_scope": "render",
+      "artifact_sha256": "9e01337a1542b7b68e731165a77f8990a8035f2938d2af22bd25cda9ef40e9d1",
+      "observed_at": "2026-12-31T23:44:51Z",
+      "tool": "rsvg-convert 2.63.5; ImageMagick identify; River view_image",
+      "limitations": [
+        "Only the three listed rasters are observed; thumbnail body legibility, other renderers, PDF and physical output are not claimed."
+      ]
+    },
+    {
+      "evidence_id": "ev-sequence-transfer-inferred",
+      "label": "inferred",
+      "claim": "Stable programme/venue roles combined with real same-content sequence changes and original subject-derived level bars are a HelixSkills continuity-plus-variation hypothesis, not a transferred Public Theater identity.",
+      "source_ids": [
+        "pentagram-public-25-years",
+        "original-low-water-sequence"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "The local implementation does not retroactively verify source artwork or establish campaign effectiveness."
+      ]
+    },
+    {
+      "evidence_id": "ev-sequence-pdf-physical-unresolved",
+      "label": "unresolved",
+      "claim": "PDF geometry/font embedding/color behavior and physical print, trim, ink, stock and viewing-distance legibility remain unobserved.",
+      "source_ids": [
+        "original-low-water-sequence"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "SVG/XML and SVG-derived PNG inspection cannot substitute for those unavailable checks."
+      ]
+    }
+  ],
+  "terminology": [
+    {
+      "term": "stable-role-continuity",
+      "definition": "Series, season, strand, title, summary, detail, speaker, date, time, venue, admission and disclosure retain source roles and fixed role systems across page orders.",
+      "observable_implementation": "Each SVG text node carries piece-scoped data-content-id/data-semantic-role/data-column; masthead/metadata rules are fixed.",
+      "verification": "verify-editorial-sequence compares per-piece semantic inventory and recomposed coordinates, rejecting source or role mutations.",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-alternative-observed"
+      ]
+    },
+    {
+      "term": "pacing-by-sequence",
+      "definition": "Calm, dense and transition pieces change real page order and page counters while content remains canonical.",
+      "observable_implementation": "SEQUENCES maps field-order and attention-order to distinct piece tuples; each SVG declares sequence/page/piece.",
+      "verification": "Core requires sorted-equivalent but different orders and exact 01/03, 02/03, 03/03 pagination at every position.",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-alternative-observed",
+        "ev-sequence-transfer-inferred"
+      ]
+    },
+    {
+      "term": "trim-safe-crop-geometry",
+      "definition": "The SVG outer page includes 3mm bleed around 297x420mm trim, text stays within an 18mm trim-safe inset and eight marks stay in the bleed.",
+      "observable_implementation": "Root is 303x426mm; trim rect=(3,3,297,420); safe bounds=(21,21,282,405); data-crop lines are generated explicitly.",
+      "verification": "Core parses exact root/trim/crop values and every text bound; trim/crop mutations fail.",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-raster-observed"
+      ]
+    },
+    {
+      "term": "long-copy-column-fit",
+      "definition": "Real title, summary, detail and metadata wrap inside declared measures rather than clipping or shrinking ad hoc.",
+      "observable_implementation": "The 78-character crossing title uses a 170mm measure and the 51-word source summary uses 132mm; metadata columns are 74/43/105mm.",
+      "verification": "Two-run core checks wrapped lines, conservative width estimates, baselines, overlap and safe bounds; an unbreakable 180-character token fails without output.",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-raster-observed"
+      ]
+    },
+    {
+      "term": "subject-owned-level-array",
+      "definition": "Seven original numeric level values per piece generate its bar geometry instead of borrowed poster artwork.",
+      "observable_implementation": "data-level-index/data-level-value SVG rects derive directly from each fixture levels array.",
+      "verification": "Core compares every rendered value and geometry; direct rasters inspect title/bar/text separation.",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-raster-observed",
+        "ev-sequence-transfer-inferred"
+      ]
+    }
+  ],
+  "observed_choices": [
+    {
+      "choice_id": "choice-trim-bleed-safe",
+      "statement": "Every page uses 303x426mm outer geometry with 297x420mm trim, 3mm bleed, 18mm safe inset and eight crop marks confined to the bleed.",
+      "source_locator": "expected/geometry.json",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-raster-observed"
+      ],
+      "measurement": {
+        "value": "303x426 / 297x420 / 3 / 18 / 8",
+        "unit": "outer mm / trim mm / bleed mm / safe inset mm / crop marks",
+        "method": "Parse SVG roots, trim rectangles and crop lines; inspect full-page raster margins."
+      }
+    },
+    {
+      "choice_id": "choice-real-sequence-pagination",
+      "statement": "Field-order is calm/dense/transition and attention-order dense/calm/transition, with each page counter generated from actual sequence position.",
+      "source_locator": "expected/geometry.json",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-alternative-observed",
+        "ev-sequence-raster-observed"
+      ],
+      "measurement": {
+        "value": "source,crossing,after → crossing,source,after",
+        "unit": "piece IDs by three-page sequence",
+        "method": "Compare normalized sequence arrays and pagination strings; reject a non-reordered alternative."
+      }
+    },
+    {
+      "choice_id": "choice-long-copy-columns",
+      "statement": "The 78-character title wraps in three lines and the 51-word summary in six lines in both sequences, with no text overlap or safe-area overflow.",
+      "source_locator": "expected/geometry.json",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-raster-observed"
+      ],
+      "measurement": {
+        "value": "78 chars/3 lines; 51 words/6 lines",
+        "unit": "title and summary stress wrap",
+        "method": "Read normalized block lines and bounds; view the 909x1278 long-title page."
+      }
+    },
+    {
+      "choice_id": "choice-three-metadata-columns",
+      "statement": "Date, time and venue retain separate 74, 43 and 105mm columns across all pages, with explicit gutter rules and no role mutation.",
+      "source_locator": "expected/field-order-01.normalized.xml",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-raster-observed"
+      ],
+      "measurement": {
+        "value": "74 / 43 / 105",
+        "unit": "date / time / venue column mm",
+        "method": "Inspect data-measure attributes and rendered footer columns."
+      }
+    },
+    {
+      "choice_id": "choice-original-level-bars",
+      "statement": "Seven level values per piece generate all procedural bars, with distinct source/crossing arrays rather than copied imagery.",
+      "source_locator": "expected/raster-inspection.json",
+      "evidence_ids": [
+        "ev-sequence-geometry-observed",
+        "ev-sequence-raster-observed"
+      ],
+      "measurement": {
+        "value": 7,
+        "unit": "original procedural bars per piece",
+        "method": "Compare data-level-value arrays and inspect two full SVG-derived pages and the thumbnail contact."
+      }
+    }
+  ],
+  "transfer": {
+    "principle_id": "stable-roles-variable-sequence",
+    "statement": "Keep recognition and source roles stable while varying actual programme order and subject-owned geometry; make long-copy, trim and pagination constraints executable before claiming continuity.",
+    "design_problem_slugs": [
+      "campaign-series",
+      "programme-pacing",
+      "variable-edition-continuity"
+    ],
+    "evidence_ids": [
+      "ev-public-series-published",
+      "ev-sequence-transfer-inferred",
+      "ev-sequence-geometry-observed",
+      "ev-sequence-alternative-observed",
+      "ev-sequence-raster-observed"
+    ],
+    "decisions": [
+      {
+        "decision_id": "decision-fixed-programme-roles",
+        "terminology_terms": [
+          "stable-role-continuity"
+        ],
+        "implementation_instruction": "Fix series/season masthead and metadata role geometry, but generate every piece’s source strings from the canonical inventory and validate role fidelity across sequences.",
+        "verification_ids": [
+          "verify-editorial-sequence",
+          "svg-raster-smoke"
+        ]
+      },
+      {
+        "decision_id": "decision-sequence-pacing",
+        "terminology_terms": [
+          "pacing-by-sequence",
+          "subject-owned-level-array"
+        ],
+        "implementation_instruction": "Compare calm/dense/transition with dense/calm/transition rather than recoloring the same page; regenerate page counters and derive bars only from original fixture arrays.",
+        "verification_ids": [
+          "verify-editorial-sequence",
+          "svg-raster-smoke"
+        ]
+      },
+      {
+        "decision_id": "decision-trim-and-copy",
+        "terminology_terms": [
+          "trim-safe-crop-geometry",
+          "long-copy-column-fit"
+        ],
+        "implementation_instruction": "Declare trim, bleed, safe insets and column measures before layout; reject long-token overflow, safe-area overlap, crop intrusion and pagination drift, then inspect actual SVG-derived rasters separately.",
+        "verification_ids": [
+          "verify-editorial-sequence",
+          "svg-raster-smoke"
+        ]
+      }
+    ],
+    "limits": [
+      "Pentagram’s published account does not grant reuse rights or prescribe this original programme, palette, type, bars or layout.",
+      "Raster evidence is specific to three listed rsvg-convert outputs and does not cover other renderers or thumbnail body readability.",
+      "No PDF, font embedding, physical trim/color, paper or viewing-distance approval is established.",
+      "No independent QA, OS-isolated network proof or aggregate corpus completion is claimed."
+    ]
+  },
+  "exclusions": [
+    {
+      "do_not_copy": "Do not copy or reconstruct Public Theater/Pentagram typography, cropped letterforms, logo, seasonal signature, posters, photography, illustrations or case-study assets.",
+      "reason": "Only the abstract continuity-plus-variation reasoning transfers; no visual identity or reusable artwork grant is present.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "Do not substitute black-and-white expressive type, a performance-identity palette or radical cropping for an original subject-owned sequence system.",
+      "reason": "The original level arrays and programme roles solve this brief without recognizable poster trade dress.",
+      "category": "aesthetic"
+    },
+    {
+      "do_not_copy": "Do not change per-piece source copy/roles between sequences, hard-code page numbers independently of order, silently clip long copy or call a color change a sequence alternative.",
+      "reason": "Those approaches undermine semantic continuity, actual pagination and the structural comparison.",
+      "category": "functional"
+    },
+    {
+      "do_not_copy": "Do not call SVG bounds, rsvg PNGs or successful commands PDF output, printer compliance, physical trimming or independent QA.",
+      "reason": "Each of those outcomes needs a distinct generated artifact and direct inspection.",
+      "category": "functional"
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "attention-led-sequence",
+      "entrypoint": "demo/attention-order-01.svg",
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "bd33532906ce87c3f9f00e124b9708e5702c7366039b17d2ebe2f3945aa66d01",
+      "structural_delta": "Reorder the three-page programme from source/crossing/after (calm/dense/transition) to crossing/source/after (dense/calm/transition), regenerate position-specific SVG entrypoints and 01/03–03/03 counters, and preserve the identical per-piece roles, source strings, level arrays, trim and stable metadata structure.",
+      "comparison_question": "Should the programme open by establishing a quiet observation method or by presenting the denser walking score first?",
+      "expected_artifact_ids": [
+        "expected-attention-01-xml",
+        "expected-attention-02-xml",
+        "expected-attention-03-xml",
+        "expected-sequence-geometry",
+        "expected-sequence-raster-manifest"
+      ]
+    }
+  ],
+  "demo": {
+    "entrypoint": "demo/field-order-01.svg",
+    "fixture_path": "demo/fixture.json",
+    "content_fixture_sha256": "bd33532906ce87c3f9f00e124b9708e5702c7366039b17d2ebe2f3945aa66d01",
+    "core_runtime": "Python standard library; original SVG opens directly without build, server or non-system assets",
+    "runtime_version_floor": "3.10",
+    "dependencies": [],
+    "core_open_command": "python3 demo/core.py --fixture demo/fixture.json --sequence field-order --page 1 --output /tmp/field-order-01.svg",
+    "network_required": false,
+    "writes": [
+      "field-order-01.normalized.xml",
+      "field-order-02.normalized.xml",
+      "field-order-03.normalized.xml",
+      "attention-order-01.normalized.xml",
+      "attention-order-02.normalized.xml",
+      "attention-order-03.normalized.xml",
+      "geometry.json"
+    ]
+  },
+  "expected": [
+    {
+      "expected_id": "expected-field-01-xml",
+      "path": "expected/field-order-01.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original canonical XML for field-order-01, generated from the shared programme fixture.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "70c2cb33deb7ced3cd1ba9e77510adc39a7124b02884236ad9f0ec2a6834af60",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-field-02-xml",
+      "path": "expected/field-order-02.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original canonical XML for field-order-02, generated from the shared programme fixture.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "10b40f67a7cba23f6f74fa86a2a39e1b8b59baac0a408a2cb2bc9532468709fa",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-field-03-xml",
+      "path": "expected/field-order-03.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original canonical XML for field-order-03, generated from the shared programme fixture.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "b3f67ccb27de0e43f08b3e807d51e8d646c109853dd992a6e3807c063fc86bc6",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-attention-01-xml",
+      "path": "expected/attention-order-01.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original canonical XML for attention-order-01, generated from the shared programme fixture.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "7a8b0afdd0b7dea3fd9489df7a137070169675d8c56aa79999101f10847ff37f",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-attention-02-xml",
+      "path": "expected/attention-order-02.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original canonical XML for attention-order-02, generated from the shared programme fixture.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "66388d4b45d43eba503a670de650a706f439f46e4d9e87765a1038830f8a4001",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-attention-03-xml",
+      "path": "expected/attention-order-03.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original canonical XML for attention-order-03, generated from the shared programme fixture.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "7f22d94c6a5a7d579ff0074d2d8e62324dd93e5ebbaee8a18523f7a41e86e7d2",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-sequence-geometry",
+      "path": "expected/geometry.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original normalized six-page geometry and same-source sequence report.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "aa73504f0d05dbfdc068989fe66eb6379ea660310ccd2126f2c631ef3f22ff6f",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-sequence-raster-manifest",
+      "path": "expected/raster-inspection.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Original T302 raster runtime and direct-review record for three local-demo exports.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "9e01337a1542b7b68e731165a77f8990a8035f2938d2af22bd25cda9ef40e9d1",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-field-order-01-full",
+      "path": "expected/raster-field-order-01-full.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original SVG-derived PNG from the bundled Low Water Assembly demo, generated with rsvg-convert 2.63.5 and directly reviewed.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "ad9514347e25f6333e9caec94329270035fbba3067cfa7ecbf0de52b030c3b8b",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-field-order-02-full",
+      "path": "expected/raster-field-order-02-full.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original SVG-derived PNG from the bundled Low Water Assembly demo, generated with rsvg-convert 2.63.5 and directly reviewed.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "661c1c979d4bd34b6e315f90b6da2fb7b80d6aea52b19713b94b245a8fe109cd",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-sequence-thumbnails",
+      "path": "expected/raster-sequence-thumbnails.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original SVG-derived PNG from the bundled Low Water Assembly demo, generated with rsvg-convert 2.63.5 and directly reviewed.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "6ba4d5bb882b100e9f8c0f87fac6ede4ab9342b15650875e806c4f70db466b3b",
+      "tolerance": null
+    }
+  ],
+  "verification": {
+    "check_id": "verify-editorial-sequence",
+    "entrypoint": "verify",
+    "command_argv": [
+      "python3",
+      "verify",
+      "--output-root",
+      "{scratch}"
+    ],
+    "working_directory": ".",
+    "expected_artifact_ids": [
+      "expected-field-01-xml",
+      "expected-field-02-xml",
+      "expected-field-03-xml",
+      "expected-attention-01-xml",
+      "expected-attention-02-xml",
+      "expected-attention-03-xml",
+      "expected-sequence-geometry"
+    ],
+    "assertions": [
+      "all six raw SVG documents and six normalized XML artifacts regenerate identically twice in scratch space",
+      "canonicalized committed demo SVG bytes equal freshly regenerated normalized evidence and expected hashes match both runs",
+      "303x426mm bleed documents contain exact 297x420mm trim, eight exact bleed-only crop marks and trim-safe text bounds",
+      "both sequences preserve the same twelve per-piece semantic source roles/strings and differ by real piece order with correct generated counters",
+      "78-character title and 51-word summary wrap within declared columns, baselines and non-overlap constraints",
+      "date/time/venue 74/43/105mm columns and seven-value procedural arrays are preserved on every applicable page",
+      "trim, crop, page counter, visible copy, role, measure, sequence and semantic mutations fail closed",
+      "an unbreakable long token is rejected before output and required verification never overwrites expected evidence"
+    ],
+    "timeout_seconds": 30,
+    "required": true,
+    "offline_safe": true,
+    "repeatability": {
+      "runs": 2,
+      "comparison": "raw-sha256 normalized-xml normalized-json trim-column-pagination-and-mutations",
+      "deterministic": true
+    },
+    "temporary_output_root": "{scratch}"
+  },
+  "optional_checks": [
+    {
+      "check_id": "svg-raster-smoke",
+      "runtime": "System rsvg-convert only; reviewed capture provenance and manual inspection are separate in expected/raster-inspection.json",
+      "probe_argv": [
+        "/usr/bin/rsvg-convert",
+        "--version"
+      ],
+      "command_argv": [
+        "/usr/bin/rsvg-convert",
+        "--width",
+        "909",
+        "--output",
+        "{scratch}/field-order-01.png",
+        "{package}/demo/field-order-01.svg"
+      ],
+      "expected_artifact_ids": [],
+      "fallback_check_id": "verify-editorial-sequence",
+      "unavailable_is_not_pass": true
+    }
+  ],
+  "license_reuse": {
+    "source_reuse_status": "reference-only",
+    "demo_reuse_status": "original",
+    "components": [
+      {
+        "path_glob": "demo/**",
+        "origin": "Original T302 implementation, programme fixture and procedural artwork",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution; no separate open-source license is invented or asserted. Published research sources remain reference-only.",
+        "modifications": "Not applicable; no external code, text, fonts, logos and artwork are bundled.",
+        "asset_scope": "Original Python, JSON, programme copy, access descriptions, level arrays and generated SVG."
+      },
+      {
+        "path_glob": "expected/**",
+        "origin": "Original T302 deterministic geometry and local demo raster captures",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution; no separate open-source license is invented or asserted. Published research sources remain reference-only.",
+        "modifications": "Not applicable; no external code, text, fonts, logos and artwork are bundled.",
+        "asset_scope": "Original normalized XML/JSON and three PNGs derived only from bundled original SVGs."
+      },
+      {
+        "path_glob": "DEMO.md",
+        "origin": "Original T302 documentation and evidence declarations",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution; no separate open-source license is invented or asserted. Published research sources remain reference-only.",
+        "modifications": "Not applicable; no external code, text, fonts, logos and artwork are bundled.",
+        "asset_scope": "Package-specific reproduction, provenance, evidence and limitations."
+      }
+    ],
+    "notices": [
+      "No Public Theater/Pentagram art, identity, type, source copy or reusable asset is bundled. The research source remains reference-only; no new open-source license is invented."
+    ]
+  },
+  "unknowns": [
+    {
+      "question": "How do a real PDF export, embedded/substituted fonts, color profile and printer instructions affect these pages?",
+      "attempted_route": "No PDF was exported or inspected; only original SVG/XML and three rsvg-derived PNGs were examined.",
+      "observed_at": "2026-12-31T23:44:51Z",
+      "resolution_required": "Export a named PDF standard with printer specifications, inspect that PDF and PDF-derived renders, and record font/color/trim properties.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Do physical trim, stock, ink, full-size viewing distance and thumbnail reproduction preserve the intended hierarchy?",
+      "attempted_route": "No printer, paper, physical trimming or viewing setup was used. Digital full-page and thumbnail PNGs only were inspected.",
+      "observed_at": "2026-12-31T23:44:51Z",
+      "resolution_required": "Print and trim representative pages, document device/stock/ink/viewing conditions and inspect the physical results before making physical claims.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Is deterministic package verification independent of networking at OS isolation level?",
+      "attempted_route": "The core reads only package files and contains no runtime network route, but this T302 trace did not use an OS network namespace.",
+      "observed_at": "2026-12-31T23:44:51Z",
+      "resolution_required": "Run the copied package verify or shared validator under an approved OS-isolated network environment before recording offline proof.",
+      "blocks_ready": false
+    }
+  ]
+}

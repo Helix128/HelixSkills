@@ -1,0 +1,15 @@
+T302 original editorial-reading implementation brief
+
+Problem: sustain an original long-form field essay while keeping chapter navigation, inline note references and endnote return journeys available to keyboard and narrow-screen readers. Use genuine dense and calm passages rather than a content-free editorial skin.
+
+Audience and medium: an offline reader opening a static HTML file in a browser, at desktop and 390px/320px mobile widths. Core verification also runs with Python 3.10+ without a browser or network.
+
+Original material: Bellwater station, Mara Venn, Sen and Jo are fictional. The essay, observations, chart geometry and all interface code were authored for T302. Numerical observations are synthetic teaching data, not scientific findings. No text, artwork, photograph, font, code or distinctive composition was imported from the published Jen Simmons interview or any other source.
+
+Primary composition: a chapter index occupies a separate rail, wide masthead typography establishes entry, the useful-interval chapter includes a synthetic-data figure, instrument-limits becomes the dense two-column passage at large widths, and second-reading becomes the calm indented passage. On narrow screens all chapters collapse to DOM reading order.
+
+Structural alternative: linear-flow retains exactly the same source IDs, roles, text, notes, chart data and link targets. It replaces the rail-and-spread composition with a single centered reading column, a static chapter index, regular chapter spacing and no two-column chapter. The comparison asks whether varied pacing aids the field-notebook sequence or whether a uniform linear flow is preferable; neither is declared a usability winner.
+
+Required checks: regenerate both HTML entrypoints and normalized semantic JSON twice in scratch space; compare exact fixture content, source order, note and chapter anchors, same-content alternative semantics, local-only assets, focus targets, and committed demo bytes. Mutation checks must reject broken note targets, role/content drift, non-structural alternatives and missing focusability.
+
+Browser evidence is separate from the dependency-free core. Record exact Chromium version, desktop/mobile viewports, full-page and crop screenshots, keyboard focus journeys and horizontal overflow results. Screen readers, other browser engines, physical devices and human reading-performance tests are not claimed unless actually run.
