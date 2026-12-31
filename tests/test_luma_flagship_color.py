@@ -307,6 +307,24 @@ class ColorOperationTest(unittest.TestCase):
             color._ROW_TILE = original_tile
         np.testing.assert_array_equal(tiled, untiled)
 
+    def test_numeric_overflow_and_array_types_raise_stable_value_errors(self):
+        overflowing = 10**400
+        cases = [({'op': GRADE, 'ev': overflowing}, 'invalid ev'),
+                 ({'op': SELECTIVE, 'selectors': [{'center': overflowing}]},
+                  'invalid selectors[0].center')]
+        for op, message in cases:
+            with self.subTest(op=op['op']), self.assertRaises(ValueError) as caught:
+                effects.apply(self.data, op, Path('.'))
+            self.assertEqual(str(caught.exception), message)
+        # Color operations use the shared array validators downstream; malformed
+        # source arrays must be rejected before NumPy type errors can escape.
+        for dtype in (object, 'U1', bool):
+            malformed = np.zeros((1, 1, 4), dtype=dtype)
+            for op in ({'op': GRADE}, {'op': SELECTIVE, 'selectors': [{'center': 0}]}):
+                with self.subTest(dtype=dtype, op=op['op']), self.assertRaises(ValueError):
+                    effects.apply(malformed, op, Path('.'))
+        np.testing.assert_array_equal(self.data, self.before)
+
     def test_wrong_shape_dtype_non_finite_and_unsupported_versions(self):
         for data in (None, np.zeros((2, 2, 3), np.float32), np.zeros((2, 2, 4), np.float64),
                      np.zeros((0, 2, 4), np.float32)):
@@ -606,6 +624,31 @@ class InstalledFixtureTest(unittest.TestCase):
                     output = scratch / f'invalid-{index}.png'
                     result = self.render(script, recipe, output)
                     self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertFalse(output.exists())
+
+    def test_overflow_cli_field_errors_have_no_output_or_traceback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            scratch = Path(directory)
+            installed = scratch / 'installed/helix-luma'
+            shutil.copytree(SKILL, installed)
+            script = installed / 'scripts/luma.py'
+            cases = [({'op': GRADE, 'ev': 10**400}, 'luma: invalid ev\n'),
+                     ({'op': SELECTIVE, 'selectors': [{'center': 10**400}]},
+                      'luma: invalid selectors[0].center\n')]
+            for index, (operation, expected_error) in enumerate(cases):
+                with self.subTest(operation=operation['op']):
+                    spec = {'version': 1, 'size': [2, 2],
+                            'layers': [{'type': 'shape', 'shape': 'rectangle', 'size': [2, 2],
+                                        'color': '#4b8060', 'operations': [operation]}]}
+                    recipe = scratch / f'overflow-{index}.json'
+                    recipe.write_text(json.dumps(spec))
+                    output = scratch / f'overflow-{index}.png'
+                    result = self.render(script, recipe, output)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertEqual(result.stderr, expected_error)
+                    self.assertEqual(result.stdout, '')
+                    self.assertNotIn('Traceback', result.stderr)
+                    self.assertNotIn('OverflowError', result.stderr)
                     self.assertFalse(output.exists())
 
 
