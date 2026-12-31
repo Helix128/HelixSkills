@@ -105,7 +105,11 @@ def _sample(data, x, y):
 def apply(data, op, root):
     if not isinstance(op, dict) or not isinstance(op.get('op'), str):
         raise ValueError('operation must have a name')
-    name = op['op']; out = data.copy(); rgb = out[..., :3]
+    name = op['op']
+    if name.startswith('flagship.'):
+        from flagship import registry
+        return registry.apply(data, op, root)
+    out = data.copy(); rgb = out[..., :3]
     h, w = data.shape[:2]
     if name == 'gradient_map':
         xs, colors = _points(op.get('stops', [[0, '#000000'], [1, '#ffffff']]), True)

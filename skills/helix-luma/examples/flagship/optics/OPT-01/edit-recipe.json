@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "size": [
+    65,
+    65
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "input.png",
+      "operations": [
+        {
+          "op": "flagship.optics.halation",
+          "version": 1,
+          "threshold": 0.65,
+          "knee": 0.2,
+          "sigma": 2,
+          "amount": 0.78,
+          "tint": "#ff6030",
+          "source_chroma": 0.25,
+          "mask": {
+            "shape": "ellipse",
+            "bounds": [
+              5,
+              5,
+              60,
+              60
+            ]
+          }
+        },
+        {
+          "op": "flagship.optics.bloom",
+          "version": 1,
+          "threshold": 0.55,
+          "knee": 0.25,
+          "sigma": 3,
+          "amount": 0.25,
+          "source_chroma": 0.75
+        }
+      ]
+    }
+  ]
+}

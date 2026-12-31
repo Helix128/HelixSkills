@@ -1,0 +1,158 @@
+[
+  {
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/previous-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/previous.png",
+      "--backend",
+      "cpu"
+    ],
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/previous.png",
+      "size": [
+        120,
+        80
+      ],
+      "events": []
+    },
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/output.png",
+      "--backend",
+      "cpu"
+    ],
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/output.png",
+      "size": [
+        120,
+        80
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.optics.halation",
+          "cpu_ms": 7.252652001625393,
+          "total_ms": 7.252652001625393,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.optics.bloom",
+          "cpu_ms": 8.158298998750979,
+          "total_ms": 8.158298998750979,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/gray-previous-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/gray-previous.png",
+      "--backend",
+      "cpu"
+    ],
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/gray-previous.png",
+      "size": [
+        120,
+        80
+      ],
+      "events": []
+    },
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/gray-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/gray-output.png",
+      "--backend",
+      "cpu"
+    ],
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/gray-output.png",
+      "size": [
+        120,
+        80
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.optics.halation",
+          "cpu_ms": 7.606054001371376,
+          "total_ms": 7.606054001371376,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.optics.bloom",
+          "cpu_ms": 7.6464240009954665,
+          "total_ms": 7.6464240009954665,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/edit-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/edited.png",
+      "--backend",
+      "cpu"
+    ],
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T400/skills/helix-luma/examples/flagship/optics/OPT-03/edited.png",
+      "size": [
+        120,
+        80
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.optics.halation",
+          "cpu_ms": 7.075112000165973,
+          "total_ms": 7.075112000165973,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.optics.bloom",
+          "cpu_ms": 8.127917997626355,
+          "total_ms": 8.127917997626355,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  }
+]

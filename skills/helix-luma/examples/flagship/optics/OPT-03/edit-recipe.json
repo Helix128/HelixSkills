@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "size": [
+    120,
+    80
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "background.jpg"
+    },
+    {
+      "type": "image",
+      "path": "glow-source.png",
+      "operations": [
+        {
+          "op": "flagship.optics.halation",
+          "version": 1,
+          "threshold": 0.65,
+          "knee": 0.2,
+          "sigma": 5,
+          "amount": 0.9,
+          "tint": "#ff6030",
+          "source_chroma": 0.25,
+          "mask": {
+            "shape": "rectangle",
+            "bounds": [
+              8,
+              12,
+              112,
+              68
+            ],
+            "feather": 2
+          }
+        },
+        {
+          "op": "flagship.optics.bloom",
+          "version": 1,
+          "threshold": 0.55,
+          "knee": 0.25,
+          "sigma": 8,
+          "amount": 0.3,
+          "source_chroma": 0.75
+        }
+      ],
+      "blend": "screen"
+    },
+    {
+      "type": "image",
+      "path": "cutout.png"
+    }
+  ]
+}

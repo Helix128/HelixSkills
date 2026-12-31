@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "size": [
+    120,
+    80
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "background.jpg"
+    },
+    {
+      "type": "image",
+      "path": "glow-source.png",
+      "operations": [],
+      "blend": "screen"
+    },
+    {
+      "type": "image",
+      "path": "cutout.png"
+    }
+  ]
+}
