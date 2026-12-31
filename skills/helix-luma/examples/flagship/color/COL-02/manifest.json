@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "id": "COL-02",
+  "family": "color",
+  "title": "Wrapped hue, skin-like volume and protected blue",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Wrapped hue, skin-like volume and protected blue; authored geometry, materials, masks and set",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Author's CC0 dedication in generate.py; no third-party artwork or network source",
+    "evidence": "../generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Wrapped hue, skin-like volume and protected blue (CC0-1.0)",
+  "generator": {
+    "entry": "generate.py",
+    "variant": "COL-02",
+    "command": "python -B generate.py --fixture COL-02 --seed 202 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "a6eb2b19181c9819af500bc274d55ae7549a109c61b26dbbfd1f5ecd2facc1c5"
+  },
+  "seed": 202,
+  "input": "input.png",
+  "input_sha256": "5172b0520980201fe14b1a4279d8b46b29626d7e687b8681b4a335a19d1ec892",
+  "source_sha256": {
+    "input.png": "5172b0520980201fe14b1a4279d8b46b29626d7e687b8681b4a335a19d1ec892",
+    "mask.png": "5410ae523805d243d1b614a9caf3bedc039035aec1749b8e99842fd3531b6861"
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [
+    {
+      "id": "COL-02-hard-gamut",
+      "input": "input.png",
+      "previous": "previous.png",
+      "recipe": "alternative-recipe.json",
+      "output": "alternative.png",
+      "alternative_branch": true,
+      "expected": {
+        "size": [
+          256,
+          128
+        ],
+        "sha256": "50347f6a4695bfd752655a32767209743be2d4436276bd0d30063414ad6df817",
+        "numeric": [
+          "wrapped-selector-analytic-weights",
+          "outside-support-2e-6",
+          "alpha-and-blue-mask-exact",
+          "sequential-selector-reference",
+          "ten-step-gamut-in-range",
+          "source-sha-no-overwrite"
+        ],
+        "visual_evidence": [
+          "red wrap remains continuous in the feathered primary, without a 0/360 seam",
+          "warm skin-like ellipses retain volume and do not become gray",
+          "blue badge is protected and neighboring hard-saturated chips show no contour artifacts",
+          "independent hard-boundary alternative makes the deliberate seam and gamut limit inspectable"
+        ]
+      },
+      "review": {
+        "status": "reviewed-local",
+        "reviewer": "Kimi implementation worker",
+        "date": "2026-12-31T22:43:43Z",
+        "notes": "Inspected the independent hard-boundary/high-chroma alternative against the same unselected previous stage and the feathered primary in its contact sheet and native hard/gamut crop. The deliberately hard selector transition and compressed saturated patches are visible without NaN/black dropout; the skin-like ellipses keep their authored shading and the blue badge stays protected.",
+        "limitations": "This implementation-worker alternative review is not independent QA. Saturation 2.6 deliberately stresses fixed-L/hue SDR gamut reduction; reduced chroma and 8-bit contouring are documented limitations, not editor differences.",
+        "required": [
+          "red wrap remains continuous in the feathered primary, without a 0/360 seam",
+          "warm skin-like ellipses retain volume and do not become gray",
+          "blue badge is protected and neighboring hard-saturated chips show no contour artifacts",
+          "independent hard-boundary alternative makes the deliberate seam and gamut limit inspectable"
+        ]
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      256,
+      128
+    ],
+    "sha256": "33374f83456745f74d9c38dc69bd9c73c4cf60fd77defd475297974aeac0aaed",
+    "numeric": [
+      "wrapped-selector-analytic-weights",
+      "outside-support-2e-6",
+      "alpha-and-blue-mask-exact",
+      "sequential-selector-reference",
+      "ten-step-gamut-in-range",
+      "source-sha-no-overwrite"
+    ],
+    "visual_evidence": [
+      "red wrap remains continuous in the feathered primary, without a 0/360 seam",
+      "warm skin-like ellipses retain volume and do not become gray",
+      "blue badge is protected and neighboring hard-saturated chips show no contour artifacts",
+      "independent hard-boundary alternative makes the deliberate seam and gamut limit inspectable"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-hue-wrap.png",
+      "review/critical-skin-blue.png",
+      "review/critical-hard-gamut.png"
+    ],
+    "crop_boxes_native": {
+      "review/critical-hue-wrap.png": [
+        0,
+        0,
+        64,
+        74
+      ],
+      "review/critical-skin-blue.png": [
+        12,
+        72,
+        250,
+        128
+      ],
+      "review/critical-hard-gamut.png": [
+        0,
+        0,
+        100,
+        74
+      ]
+    },
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Kimi implementation worker",
+    "date": "2026-12-31T22:43:43Z",
+    "notes": "Inspected the unselected previous stage, feathered result, edited render, independent hard/gamut alternative, mask overlay, contact sheet, and native hue-wrap, skin/blue and hard/gamut crops. Red hues shift through the 0/360 wrap without a deliberately hard seam in the primary; shaded warm ellipses retain volume and warm identity; the blue badge and border stay exact-looking and saturated neighboring chips show no contour-like gamut failure.",
+    "limitations": "Implementation-worker visual review only; no independent QA or editor parity claim. Feathered 8-bit gradients may show quantization banding, and fixed-lightness/hue gamut mapping necessarily reduces requested chroma."
+  }
+}

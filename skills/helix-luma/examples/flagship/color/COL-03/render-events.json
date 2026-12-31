@@ -1,0 +1,101 @@
+[
+  {
+    "recipe": "original-recipe.json",
+    "output": "original.png",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T401/skills/helix-luma/examples/flagship/color/COL-03/original.png",
+      "size": [
+        144,
+        96
+      ],
+      "events": []
+    },
+    "stderr": ""
+  },
+  {
+    "recipe": "previous-recipe.json",
+    "output": "previous.png",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T401/skills/helix-luma/examples/flagship/color/COL-03/previous.png",
+      "size": [
+        144,
+        96
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.color.grade",
+          "cpu_ms": 5.45661999785807,
+          "total_ms": 5.45661999785807,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "recipe": "recipe.json",
+    "output": "output.png",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T401/skills/helix-luma/examples/flagship/color/COL-03/output.png",
+      "size": [
+        144,
+        96
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.color.grade",
+          "cpu_ms": 5.119771998579381,
+          "total_ms": 5.119771998579381,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.color.selective",
+          "cpu_ms": 19.84589799758396,
+          "total_ms": 19.84589799758396,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "recipe": "edit-recipe.json",
+    "output": "edited.png",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T401/skills/helix-luma/examples/flagship/color/COL-03/edited.png",
+      "size": [
+        144,
+        96
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.color.grade",
+          "cpu_ms": 5.178368999622762,
+          "total_ms": 5.178368999622762,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.color.selective",
+          "cpu_ms": 20.95512899904861,
+          "total_ms": 20.95512899904861,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  }
+]

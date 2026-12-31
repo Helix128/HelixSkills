@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "COL-03",
+  "family": "color",
+  "title": "Profiled oriented product with transparent cutout",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Profiled oriented product with transparent cutout; authored geometry, materials, masks and set",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Author's CC0 dedication in generate.py; no third-party artwork or network source",
+    "evidence": "../generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Profiled oriented product with transparent cutout (CC0-1.0)",
+  "generator": {
+    "entry": "generate.py",
+    "variant": "COL-03",
+    "command": "python -B generate.py --fixture COL-03 --seed 203 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "a6eb2b19181c9819af500bc274d55ae7549a109c61b26dbbfd1f5ecd2facc1c5"
+  },
+  "seed": 203,
+  "input": "product.jpg",
+  "input_sha256": "a978560ab6fa7b83d747b2c85774bfa109f7c08cce0bf104dceade9bdf1851d3",
+  "source_sha256": {
+    "product.jpg": "a978560ab6fa7b83d747b2c85774bfa109f7c08cce0bf104dceade9bdf1851d3",
+    "cutout.png": "34119ba5b411c2cd487ce39ff341c0a24834c44eaacdddfa3e8d9f6d4b7d7493",
+    "mask.png": "7c232601e2c75a2769103b1ab3a046a4725a0d0a65b649b130d2a8102420bac8"
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      144,
+      96
+    ],
+    "sha256": "dadaf20def0fd002c806022609297ee5aa8a48851fdee5c75b3bb4c76d5ae374",
+    "numeric": [
+      "exif-size-144x96-and-srgb-icc",
+      "littlecms-import-reference",
+      "alpha-hidden-mask-previous-exact",
+      "repeat-byte-exact",
+      "invalid-inputs-exit-2-no-output",
+      "source-sha-no-overwrite"
+    ],
+    "visual_evidence": [
+      "EXIF-oriented product, mask and neutral set geometry align",
+      "green selection changes inside the feathered spatial mask without a hard product-boundary spill",
+      "transparent antialiased edges remain clean and neutral label materials stay neutral"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-product-edge.png",
+      "review/critical-hidden-neutral.png"
+    ],
+    "crop_boxes_native": {
+      "review/critical-product-edge.png": [
+        20,
+        0,
+        124,
+        96
+      ],
+      "review/critical-hidden-neutral.png": [
+        0,
+        68,
+        48,
+        96
+      ]
+    },
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json",
+    "original": "original.png",
+    "original_recipe": "original-recipe.json"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Kimi implementation worker",
+    "date": "2026-12-31T22:43:43Z",
+    "notes": "Inspected the original oriented composition, mild-grade previous stage, selected-green result, edited render, mask overlay, contact sheet, and native product-edge and hidden/neutral crops. EXIF set and product geometry align; the green body changes to ochre inside the feathered mask while its residual green rim shows the intended spatial falloff; antialiased transparent edges have no magenta/dark fringe and the off-white label and calibration materials remain neutral.",
+    "limitations": "Implementation-worker visual review only; no independent QA or editor parity claim. The profiled JPEG is an 8-bit SDR source, and the feathered mask intentionally leaves a narrow unshifted green rim at this authored product boundary."
+  }
+}
