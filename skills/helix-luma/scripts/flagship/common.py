@@ -29,11 +29,58 @@ __all__ = [
 ]
 
 
+def _check_array_inputs(value, message):
+    """Reject booleans, strings, complex values and non-numeric dtypes early.
+
+    Python lists and tuples are inspected element-wise before NumPy can coerce
+    mixed values such as ``[True, 0.5]`` into a numeric dtype.
+    """
+    if isinstance(value, np.ndarray):
+        if value.dtype.kind not in ('i', 'u', 'f'):
+            raise ValueError(message)
+        return
+    if isinstance(value, (list, tuple)):
+        for item in value:
+            _check_array_inputs(item, message)
+        return
+    if isinstance(value, (bool, np.bool_, str, bytes, bytearray,
+                          complex, np.complexfloating)):
+        raise ValueError(message)
+
+
+def _float64_array(value, message):
+    """Coerce a numeric array-like to float64 or raise a clean ValueError.
+
+    Only natural integer and floating dtypes are accepted. Booleans, strings,
+    complex values, object arrays (including numeric objects), and values that
+    cannot be represented as finite float64 are rejected rather than coerced.
+    """
+    _check_array_inputs(value, message)
+    try:
+        source = np.asarray(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(message) from exc
+    if source.dtype.kind not in ('i', 'u', 'f'):
+        raise ValueError(message)
+    try:
+        return source.astype(np.float64, copy=False)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(message) from exc
+
+
 def finite_number(value, name, minimum=None, maximum=None):
-    """Return *value* as float after rejecting booleans and non-finite values."""
+    """Return *value* as float after rejecting invalid or overflowing numbers.
+
+    Booleans, non-numeric values, non-finite floats and integers too large to
+    convert to a finite float64 raise ``ValueError`` instead of leaking a
+    host overflow error or rounding through an inaccurate value.
+    """
     if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, float, np.integer, np.floating)):
         raise ValueError(f'invalid {name}')
-    value = float(value)
+    try:
+        value = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f'invalid {name}') from exc
     if (not math.isfinite(value) or
             (minimum is not None and value < minimum) or
             (maximum is not None and value > maximum)):
@@ -45,7 +92,10 @@ def finite_integer(value, name, minimum=None, maximum=None):
     """Return an integer without accepting booleans or integral floats."""
     if isinstance(value, (bool, np.bool_)) or not isinstance(value, Integral):
         raise ValueError(f'invalid {name}')
-    value = int(value)
+    try:
+        value = int(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f'invalid {name}') from exc
     if ((minimum is not None and value < minimum) or
             (maximum is not None and value > maximum)):
         raise ValueError(f'invalid {name}')
@@ -72,7 +122,7 @@ def smoothstep(a, b, x):
     b = finite_number(b, 'smoothstep maximum')
     if b <= a:
         raise ValueError('smoothstep maximum must exceed minimum')
-    values = np.asarray(x, dtype=np.float64)
+    values = _float64_array(x, 'smoothstep input must be finite')
     if not np.isfinite(values).all():
         raise ValueError('smoothstep input must be finite')
     t = np.clip((values - a) / (b - a), 0, 1)
@@ -81,7 +131,7 @@ def smoothstep(a, b, x):
 
 def srgb_to_linear(rgb):
     """Decode the last three or one sRGB channel(s) to linear light."""
-    values = np.asarray(rgb, dtype=np.float64)
+    values = _float64_array(rgb, 'sRGB values must be finite')
     if not np.isfinite(values).all():
         raise ValueError('sRGB values must be finite')
     result = np.where(values <= 0.04045, values / 12.92,
@@ -91,9 +141,10 @@ def srgb_to_linear(rgb):
 
 def linear_to_srgb(rgb):
     """Encode clipped linear-light values to sRGB."""
-    values = np.clip(np.asarray(rgb, dtype=np.float64), 0, 1)
+    values = _float64_array(rgb, 'linear RGB values must be finite')
     if not np.isfinite(values).all():
         raise ValueError('linear RGB values must be finite')
+    values = np.clip(values, 0, 1)
     result = np.where(values <= 0.0031308, values * 12.92,
                       1.055 * values ** (1 / 2.4) - 0.055)
     return result.astype(np.float32)
@@ -101,8 +152,8 @@ def linear_to_srgb(rgb):
 
 def luminance(rgb):
     """Compute Rec.709/D65 linear luminance from an RGB final axis."""
-    values = np.asarray(rgb, dtype=np.float64)
-    if values.shape[-1] != 3 or not np.isfinite(values).all():
+    values = _float64_array(rgb, 'luminance requires finite RGB values')
+    if values.ndim < 1 or values.shape[-1] != 3 or not np.isfinite(values).all():
         raise ValueError('luminance requires finite RGB values')
     return (values @ LUMA_WEIGHTS).astype(np.float32)
 
@@ -158,7 +209,8 @@ def sample_premultiplied(data, x, y):
     transparent black and no half-pixel offset is introduced.
     """
     validate_rgba(data)
-    x, y = np.asarray(x, dtype=np.float64), np.asarray(y, dtype=np.float64)
+    x = _float64_array(x, 'sample coordinates must be finite')
+    y = _float64_array(y, 'sample coordinates must be finite')
     if not np.isfinite(x).all() or not np.isfinite(y).all():
         raise ValueError('sample coordinates must be finite')
     h, w = data.shape[:2]
@@ -179,7 +231,10 @@ def gaussian_kernel(sigma):
     sigma = finite_number(sigma, 'sigma', 0)
     if sigma == 0:
         return np.ones(1, dtype=np.float64)
-    radius = int(math.ceil(3 * sigma))
+    try:
+        radius = int(math.ceil(3 * sigma))
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError('invalid sigma') from exc
     distance = np.arange(-radius, radius + 1, dtype=np.float64)
     kernel = np.exp(-(distance * distance) / (2 * sigma * sigma))
     return kernel / kernel.sum()
@@ -213,7 +268,10 @@ def separable_gaussian(values, sigma):
     the emitted array is float32. This helper does not premultiply implicitly;
     callers filtering RGB must supply premultiplied channels.
     """
-    array = np.asarray(values)
+    try:
+        array = np.asarray(values)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError('Gaussian input must be a nonempty finite float32 HxW or HxWxC array') from exc
     if (array.dtype != np.float32 or array.ndim not in (2, 3) or
             not array.shape[0] or not array.shape[1] or not np.isfinite(array).all()):
         raise ValueError('Gaussian input must be a nonempty finite float32 HxW or HxWxC array')
@@ -291,7 +349,8 @@ def hash2(ix, iy, seed=0):
 def value_noise(x, y, seed=0):
     """Sample cubic value noise at floating-point lattice coordinates."""
     seed = validate_seed(seed)
-    x, y = np.asarray(x, dtype=np.float64), np.asarray(y, dtype=np.float64)
+    x = _float64_array(x, 'noise coordinates must be finite')
+    y = _float64_array(y, 'noise coordinates must be finite')
     if not np.isfinite(x).all() or not np.isfinite(y).all():
         raise ValueError('noise coordinates must be finite')
     x0, y0 = np.floor(x).astype(np.int64), np.floor(y).astype(np.int64)
@@ -311,8 +370,12 @@ def fbm(x, y, seed=0, octaves=4, lacunarity=2, gain=0.5):
     octaves = finite_integer(octaves, 'octaves', 1, 6)
     lacunarity = finite_number(lacunarity, 'lacunarity', 1.5, 3)
     gain = finite_number(gain, 'gain', 0.1, 0.9)
-    x, y = np.broadcast_arrays(np.asarray(x, dtype=np.float64),
-                               np.asarray(y, dtype=np.float64))
+    x = _float64_array(x, 'noise coordinates must be finite')
+    y = _float64_array(y, 'noise coordinates must be finite')
+    try:
+        x, y = np.broadcast_arrays(x, y)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError('noise coordinates must be finite') from exc
     if not np.isfinite(x).all() or not np.isfinite(y).all():
         raise ValueError('noise coordinates must be finite')
     result = np.zeros(x.shape, dtype=np.float64)
@@ -338,8 +401,8 @@ def pixel_area_centers(shape):
 
 def linear_srgb_to_oklab(rgb):
     """Convert linear sRGB to OKLab using the published frozen matrices."""
-    values = np.asarray(rgb, dtype=np.float64)
-    if values.shape[-1] != 3 or not np.isfinite(values).all():
+    values = _float64_array(rgb, 'OKLab conversion requires finite RGB values')
+    if values.ndim < 1 or values.shape[-1] != 3 or not np.isfinite(values).all():
         raise ValueError('OKLab conversion requires finite RGB values')
     l = values @ np.array([0.4122214708, 0.5363325363, 0.0514459929])
     m = values @ np.array([0.2119034982, 0.6806995451, 0.1073969566])
@@ -355,8 +418,8 @@ def linear_srgb_to_oklab(rgb):
 
 def oklab_to_linear_srgb(lab):
     """Convert OKLab to unclipped linear sRGB."""
-    values = np.asarray(lab, dtype=np.float64)
-    if values.shape[-1] != 3 or not np.isfinite(values).all():
+    values = _float64_array(lab, 'OKLab conversion requires finite Lab values')
+    if values.ndim < 1 or values.shape[-1] != 3 or not np.isfinite(values).all():
         raise ValueError('OKLab conversion requires finite Lab values')
     l = values @ np.array([1.0, 0.3963377774, 0.2158037573])
     m = values @ np.array([1.0, -0.1055613458, -0.0638541728])
@@ -372,8 +435,8 @@ def oklab_to_linear_srgb(lab):
 
 def oklab_to_oklch(lab):
     """Convert OKLab to OKLCh with hue in radians."""
-    values = np.asarray(lab, dtype=np.float64)
-    if values.shape[-1] != 3 or not np.isfinite(values).all():
+    values = _float64_array(lab, 'OKLCh conversion requires finite Lab values')
+    if values.ndim < 1 or values.shape[-1] != 3 or not np.isfinite(values).all():
         raise ValueError('OKLCh conversion requires finite Lab values')
     chroma = np.hypot(values[..., 1], values[..., 2])
     hue = np.arctan2(values[..., 2], values[..., 1]) % (2 * np.pi)
@@ -382,8 +445,8 @@ def oklab_to_oklch(lab):
 
 def oklch_to_oklab(lch):
     """Convert OKLCh (hue in radians) to OKLab."""
-    values = np.asarray(lch, dtype=np.float64)
-    if values.shape[-1] != 3 or not np.isfinite(values).all():
+    values = _float64_array(lch, 'OKLab conversion requires finite LCh values')
+    if values.ndim < 1 or values.shape[-1] != 3 or not np.isfinite(values).all():
         raise ValueError('OKLab conversion requires finite LCh values')
     return np.stack((values[..., 0], values[..., 1] * np.cos(values[..., 2]),
                      values[..., 1] * np.sin(values[..., 2])), axis=-1).astype(np.float32)
@@ -395,9 +458,9 @@ def gamut_map_oklab(lab, steps=10):
     Lightness must already lie in [0,1]. Only numerical residue should be
     clipped after converting the returned Lab value back to linear sRGB.
     """
-    values = np.asarray(lab, dtype=np.float64)
+    values = _float64_array(lab, 'gamut mapping requires finite OKLab values with L in [0,1]')
     steps = finite_integer(steps, 'gamut bisection steps', 1, 32)
-    if (values.shape[-1] != 3 or not np.isfinite(values).all() or
+    if (values.ndim < 1 or values.shape[-1] != 3 or not np.isfinite(values).all() or
             np.any(values[..., 0] < 0) or np.any(values[..., 0] > 1)):
         raise ValueError('gamut mapping requires finite OKLab values with L in [0,1]')
     lightness = values[..., 0]
