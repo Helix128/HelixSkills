@@ -59,9 +59,23 @@ python3 skills/helix-design/scripts/validate_references.py \
   --report /tmp/swiss-reference-report.json
 ```
 
-An isolated run can use `unshare -Urn` **only when that OS facility actually succeeds**. The validator additionally runs a declared outbound-HTTP negative sentinel. Its expected denial is the only accepted nonzero network exception; a retrieved response, zero exit, unexplained timeout or unrelated nonzero command fails. Read [the local execution record](offline-run.json) for the exact command, namespace mechanism, core states, hashes, sentinel result and any unavailable facility. A proxy variable, prompt instruction, Python socket guard, or successful ordinary run is not OS-level offline proof.
+An isolated run requires an actual pre-isolation namespace descriptor in addition to `unshare`:
+
+```sh
+sh -c 'exec 3</proc/self/ns/net; exec unshare -Urn -- \
+  python3 skills/helix-design/scripts/validate_references.py \
+  --root skills/helix-design/references/executable \
+  --network-sentinel --network-reference-fd 3 \
+  --report /tmp/swiss-reference-offline.json'
+```
+
+The validator uses `stat`/`fstat` and `readlink` on the current namespace and inherited external namespace descriptor. The namespace must differ; a missing descriptor, same namespace, fake declaration, or unreadable handle fails closed. The declared negative sentinel makes a direct numeric-IP HTTP request without DNS or proxies and returns a versioned JSON outcome. Only an `OSError` with an allowed network-denial `errno`, the required protocol exit status, and verified namespace identity can pass. Retrieved HTTP, success, timeout, DNS targets, invalid JSON, traceback prose (including `urlerror`) and unrelated errors fail. `--isolation-mechanism` and `--isolation-command` are retained only as non-evidentiary annotations, never as proof.
+
+Read [the local execution record](offline-run.json) for the exact execution route, namespace identities, core states, hashes and structured sentinel result. A proxy variable, prompt instruction, declared command, Python socket guard, or successful ordinary run is not OS-level offline proof.
 
 Optional Chromium capture is probed and reported separately. A successful capture command is not an inspected visual-quality claim; an unavailable browser is not a failed deterministic core and is never converted into a render pass.
+
+`RealChromiumNavigationTests` uses matching ChromeDriver/Chromium when both binaries exist and otherwise reports an explicit real-browser skip. It drives the actual no-build HTML over `file://` (the local WebDriver control connection is not an application service) and checks four coordinate-based grid directions, Enter selection, occupied-slot focus/collision in both views, and the 390 px scroll affordance. It also scrolls to and measures the second day instead of treating JSON or process exit zero as browser evidence.
 
 ## What transfers — and what does not
 

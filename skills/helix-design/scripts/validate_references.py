@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from datetime import datetime
+import errno
 import fnmatch
 import hashlib
 import json
@@ -807,7 +808,7 @@ def _route_errors(references):
     return errors
 
 
-def validate_root(root, complete=False, exact_initial=False, run_checks=True, schema_path=None, isolation_mechanism=None, isolation_command=None, network_sentinel=False):
+def validate_root(root, complete=False, exact_initial=False, run_checks=True, schema_path=None, isolation_mechanism=None, isolation_command=None, network_sentinel=False, network_reference_fd=None):
     root = Path(root).resolve()
     schema = json.loads(Path(schema_path).read_text(encoding="utf-8")) if schema_path else json.loads((root / "schema.json").read_text(encoding="utf-8"))
     packages = sorted({path.parent for path in root.rglob("reference.json") if not any(part.startswith(".") for part in path.relative_to(root).parts)}, key=lambda p: p.as_posix())
@@ -819,24 +820,28 @@ def validate_root(root, complete=False, exact_initial=False, run_checks=True, sc
         public["errors"] = item["errors"]
         deduped.append(public)
     global_errors = _route_errors(references)
+    namespace = observe_network_namespace(network_reference_fd) if network_sentinel else {
+        "kind": "unknown", "status": "not_checked", "verified": False,
+    }
     report = {
         "validator_version": VALIDATOR_VERSION, "root": str(root),
         "runtime": {"python": platform.python_version(), "platform": platform.platform()},
         "references": deduped, "errors": global_errors,
-        "network_isolation": isolation_mechanism or "unavailable",
+        "network_isolation": namespace,
         "offline_proof": "not_proven",
     }
+    if isolation_mechanism or isolation_command:
+        report["isolation_annotations_not_evidence"] = {
+            "mechanism": isolation_mechanism, "command": isolation_command,
+            "note": "Caller annotations are never used to establish isolation or offline proof.",
+        }
     if complete:
         report["coverage"] = _coverage(references, exact_initial=False)
         report["initial_corpus"] = _coverage(references, exact_initial=True) if exact_initial else None
     if network_sentinel:
-        record = run_network_sentinel(isolation_mechanism=isolation_mechanism, isolation_command=isolation_command)
+        record = run_network_sentinel(namespace_observation=namespace)
         report["sentinel_results"] = [record]
-        report["network_isolation"] = isolation_mechanism or "unavailable"
-        if not isolation_mechanism:
-            record["result"] = "fail"
-            record["observed_error_class"] = (record.get("observed_error_class") or "") + "; OS isolation mechanism was not declared"
-        report["offline_proof"] = "proven" if record["result"] == "pass" and isolation_mechanism else ("failed" if record["result"] == "fail" else "not_proven")
+        report["offline_proof"] = "proven" if record["result"] == "pass" and namespace["verified"] else "failed"
     failed = bool(global_errors or any(item["state"] == "fail" for item in references))
     if complete:
         failed = failed or report["coverage"]["state"] == "fail" or (exact_initial and report["initial_corpus"]["state"] == "fail")
@@ -849,43 +854,137 @@ def validate_root(root, complete=False, exact_initial=False, run_checks=True, sc
     return report
 
 
-def run_network_sentinel(argv=None, target="https://example.invalid/", isolation_mechanism=None, isolation_command=None):
+NETWORK_DENIAL_ERRNOS = frozenset({
+    errno.ENETUNREACH, errno.EHOSTUNREACH, errno.EACCES, errno.EPERM,
+})
+
+
+def observe_network_namespace(reference_fd=None):
+    """Compare live namespace handles; an inherited external FD is mandatory evidence."""
+    observation = {
+        "kind": "linux-network-namespace", "status": "unverified", "verified": False,
+        "current": None, "external_reference": None, "distinct_from_reference": False,
+    }
+    if not sys.platform.startswith("linux"):
+        observation.update(kind="unsupported-os", status="unavailable", error={"type": "unsupported_os"})
+        return observation
+    if reference_fd is None:
+        observation["error"] = {"type": "external_namespace_handle_required"}
+        return observation
+    try:
+        current_path = "/proc/self/ns/net"
+        reference_path = f"/proc/self/fd/{reference_fd}"
+        current_stat = os.stat(current_path)
+        reference_stat_from_path = os.stat(reference_path)
+        reference_stat = os.fstat(reference_fd)
+        if (reference_stat.st_dev, reference_stat.st_ino) != (reference_stat_from_path.st_dev, reference_stat_from_path.st_ino):
+            raise OSError("namespace path and inherited descriptor differ")
+        current = os.readlink(current_path)
+        external = os.readlink(reference_path)
+        if not current.startswith("net:[") or not external.startswith("net:["):
+            raise OSError("procfs handles are not network namespaces")
+        distinct = (current_stat.st_dev, current_stat.st_ino) != (reference_stat.st_dev, reference_stat.st_ino)
+        observation.update({
+            "status": "verified" if distinct else "unverified",
+            "verified": distinct,
+            "current": current,
+            "external_reference": external,
+            "current_device_inode": [current_stat.st_dev, current_stat.st_ino],
+            "reference_device_inode": [reference_stat.st_dev, reference_stat.st_ino],
+            "distinct_from_reference": distinct,
+            "monitor": "os.stat/fstat and os.readlink on current namespace and inherited external namespace descriptor",
+        })
+    except OSError as exc:
+        observation["error"] = {"type": type(exc).__name__, "errno": exc.errno}
+    return observation
+
+
+def _network_sentinel_source(target):
+    # A numeric HTTP endpoint avoids DNS and every proxy/environment variable. The
+    # machine protocol, not stderr prose, distinguishes denial from unrelated faults.
+    return r'''import errno, http.client, ipaddress, json, socket, sys
+from urllib.parse import urlsplit
+TARGET = ''' + repr(target) + r'''
+PROTOCOL = "helix-network-sentinel/v1"
+
+def emit(outcome, code, network):
+    print(json.dumps({"protocol": PROTOCOL, "network": network, "outcome": outcome}, sort_keys=True))
+    raise SystemExit(code)
+
+try:
+    parsed = urlsplit(TARGET)
+    host = parsed.hostname
+    address = ipaddress.ip_address(host)
+    if parsed.scheme != "http" or parsed.username or parsed.password:
+        raise ValueError("only direct numeric HTTP is permitted")
+    port = parsed.port or 80
+    network = {"kind": "ipv" + str(address.version), "transport": "http-over-tcp", "host": str(address), "port": port, "dns_used": False, "url": TARGET}
+except (ValueError, TypeError) as exc:
+    emit({"type": "invalid_target", "exception_type": type(exc).__name__}, 43, {"dns_used": False, "url": TARGET})
+
+try:
+    connection = http.client.HTTPConnection(str(address), port, timeout=3)
+    connection.request("GET", parsed.path or "/", headers={"Connection": "close"})
+    response = connection.getresponse()
+    body = response.read(64)
+    emit({"type": "http_response", "http_status": response.status, "bytes_read": len(body)}, 0, network)
+except socket.timeout as exc:
+    emit({"type": "timeout", "exception_type": type(exc).__name__}, 44, network)
+except OSError as exc:
+    outcome = {"type": "network_denied" if exc.errno in {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.EACCES, errno.EPERM} else "os_error", "exception_type": type(exc).__name__, "errno": exc.errno}
+    emit(outcome, 41 if outcome["type"] == "network_denied" else 42, network)
+except Exception as exc:
+    emit({"type": "unexpected_error", "exception_type": type(exc).__name__}, 42, network)
+'''
+
+
+def run_network_sentinel(argv=None, target="http://192.0.2.1/", isolation_mechanism=None, isolation_command=None, namespace_observation=None):
+    namespace = namespace_observation if namespace_observation is not None else observe_network_namespace()
     if argv is None:
-        argv = [
-            sys.executable, "-c",
-            "import urllib.request; urllib.request.urlopen(" + repr(target) + ", timeout=3).read()",
-        ]
+        argv = [sys.executable, "-c", _network_sentinel_source(target)]
     argv = [sys.executable if item == "python3" else item for item in argv]
     record = {
         "check_id": "network-sentinel-expected-failure", "target": target,
         "expect_network_failure": True, "argv": argv, "exit_status": None,
-        "observed_error_class": None, "isolation_monitor_evidence": isolation_command,
-        "isolation_mechanism": isolation_mechanism, "result": "fail",
+        "denial_verified": False, "result": "fail",
+        "isolation_monitor_evidence": namespace,
+        "outcome": {"type": "not_run"},
     }
     try:
         completed = subprocess.run(argv, capture_output=True, text=True, timeout=8, check=False, env={"PATH": os.environ.get("PATH", ""), "HOME": os.environ.get("HOME", ""), "LANG": "C.UTF-8"})
         record["exit_status"] = completed.returncode
-        output = (completed.stdout + "\n" + completed.stderr)[-2000:]
-        record["output"] = output
-        if completed.returncode == 0:
-            record["observed_error_class"] = "network_sentinel_unexpected_success"
-            record["result"] = "fail"
-        else:
-            lowered = output.casefold()
-            denied = any(token in lowered for token in (
-                "network is unreachable", "network unreachable", "no route to host", "connection refused",
-                "temporary failure in name resolution", "name or service not known", "nodename nor servname",
-                "permission denied", "operation not permitted", "blocked by network policy", "gaierror",
-                "urlerror", "connectionerror", "network_denied",
-            ))
-            record["observed_error_class"] = "network_denial" if denied else "undeclared_error"
-            record["result"] = "pass" if denied else "fail"
+        record["stderr"] = completed.stderr[-1000:]
+        try:
+            payload = json.loads(completed.stdout)
+        except (json.JSONDecodeError, TypeError):
+            record["outcome"] = {"type": "protocol_error"}
+            return record
+        if not isinstance(payload, dict) or payload.get("protocol") != "helix-network-sentinel/v1":
+            record["outcome"] = {"type": "protocol_error"}
+            return record
+        network = payload.get("network")
+        outcome = payload.get("outcome")
+        record["network"] = network
+        record["outcome"] = outcome
+        structurally_valid = (
+            isinstance(network, dict) and network.get("url") == target
+            and network.get("kind") in ("ipv4", "ipv6")
+            and network.get("transport") == "http-over-tcp"
+            and network.get("dns_used") is False
+            and isinstance(outcome, dict)
+        )
+        denial = (
+            structurally_valid and completed.returncode == 41
+            and outcome.get("type") == "network_denied"
+            and outcome.get("exception_type") == "OSError"
+            and outcome.get("errno") in NETWORK_DENIAL_ERRNOS
+        )
+        record["denial_verified"] = denial
+        record["result"] = "pass" if denial and namespace.get("verified") is True else "fail"
     except subprocess.TimeoutExpired:
-        record["observed_error_class"] = "unexplained_timeout"
-        record["result"] = "fail"
+        record["outcome"] = {"type": "parent_timeout"}
     except OSError as exc:
-        record["observed_error_class"] = type(exc).__name__
-        record["result"] = "fail"
+        record["outcome"] = {"type": "runner_error", "exception_type": type(exc).__name__, "errno": exc.errno}
     return record
 
 
@@ -939,7 +1038,8 @@ def main(argv=None):
     parser.add_argument("--skip-run", action="store_true", help="structural-only diagnostics; cannot pass --complete")
     parser.add_argument("--isolation-mechanism")
     parser.add_argument("--isolation-command")
-    parser.add_argument("--network-sentinel", action="store_true", help="run declared HTTP denial sentinel; required for offline_proof=proven")
+    parser.add_argument("--network-sentinel", action="store_true", help="run structured direct-IP denial sentinel; required for offline_proof=proven")
+    parser.add_argument("--network-reference-fd", type=int, help="inherited OS descriptor for the pre-isolation network namespace; required with --network-sentinel")
     args = parser.parse_args(argv)
     if args.generate_index:
         report = validate_root(args.root, run_checks=not args.skip_run)
@@ -953,6 +1053,7 @@ def main(argv=None):
             run_checks=not args.skip_run and not args.validate_trace,
             schema_path=args.schema, isolation_mechanism=args.isolation_mechanism,
             isolation_command=args.isolation_command, network_sentinel=args.network_sentinel,
+            network_reference_fd=args.network_reference_fd,
         )
     failed = report["state"] == "fail"
     if args.validate_trace:

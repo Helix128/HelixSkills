@@ -1,7 +1,9 @@
 import copy
+import http.client
 import importlib.util
 import json
 import os
+import socket
 from pathlib import Path
 import shutil
 import subprocess
@@ -573,24 +575,230 @@ class CoverageTests(ReferenceFixture):
         self.assertFalse((root / "INDEX.md").exists())
 
 
-class SentinelTests(unittest.TestCase):
-    def test_network_sentinel_expected_failure(self):
-        result = validator.run_network_sentinel(
-            argv=[sys.executable, "-c", "import sys; print('OSError: [Errno 101] Network is unreachable', file=sys.stderr); sys.exit(1)"],
-            isolation_mechanism="synthetic-test-only",
+@unittest.skipUnless(
+    shutil.which("chromedriver") and shutil.which("chromium"),
+    "REAL BROWSER SKIP: chromedriver and chromium are both required",
+)
+class RealChromiumNavigationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory(prefix="swiss-chromedriver-")
+        cls.chromium = shutil.which("chromium")
+        cls.driver_log = (Path(cls.temp.name) / "chromedriver.log").open("wb")
+        with socket.socket() as listener:
+            listener.bind(("127.0.0.1", 0))
+            cls.port = listener.getsockname()[1]
+        cls.process = subprocess.Popen(
+            [shutil.which("chromedriver"), f"--port={cls.port}", "--allowed-ips=127.0.0.1", "--log-level=WARNING"],
+            stdout=cls.driver_log, stderr=subprocess.STDOUT,
         )
-        self.assertEqual("pass", result["result"])
-        self.assertNotEqual(0, result["exit_status"])
+        for _ in range(60):
+            if cls.process.poll() is not None:
+                raise RuntimeError("ChromeDriver exited before accepting sessions")
+            try:
+                cls.raw("GET", "/status")
+                break
+            except OSError:
+                import time
+                time.sleep(0.1)
+        else:
+            raise RuntimeError("ChromeDriver did not become ready")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.process.terminate()
+        try:
+            cls.process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            cls.process.kill()
+            cls.process.wait(timeout=5)
+        cls.driver_log.close()
+        cls.temp.cleanup()
+
+    @classmethod
+    def raw(cls, method, path, payload=None):
+        body = None if payload is None else json.dumps(payload).encode("utf-8")
+        connection = http.client.HTTPConnection("127.0.0.1", cls.port, timeout=35)
+        connection.request(method, path, body=body, headers={"Content-Type": "application/json"})
+        response = connection.getresponse()
+        raw = response.read()
+        connection.close()
+        decoded = json.loads(raw.decode("utf-8")) if raw else {}
+        if response.status >= 400:
+            raise AssertionError(f"WebDriver {method} {path}: {response.status}: {decoded}")
+        return decoded.get("value")
+
+    def setUp(self):
+        value = self.raw("POST", "/session", {"capabilities": {"alwaysMatch": {
+            "browserName": "chrome",
+            "goog:chromeOptions": {"binary": self.chromium, "args": [
+                "--headless=new", "--no-sandbox", "--disable-gpu",
+                "--disable-background-networking", "--no-proxy-server", "--window-size=1440,900",
+            ]},
+        }}})
+        self.session = value["sessionId"]
+
+    def tearDown(self):
+        if hasattr(self, "session"):
+            self.raw("DELETE", f"/session/{self.session}")
+
+    def request(self, method, suffix, payload=None):
+        return self.raw(method, f"/session/{self.session}{suffix}", payload)
+
+    def open_demo(self, name="index.html"):
+        self.request("POST", "/url", {"url": (PACKAGE / "demo" / name).as_uri()})
+        self.assertEqual("mon-0900-brake", self.execute("return document.activeElement.dataset.slotId || 'mon-0900-brake'"))
+
+    def execute(self, script):
+        return self.request("POST", "/execute/sync", {"script": script, "args": []})
+
+    def key(self, key):
+        active = self.request("GET", "/element/active")
+        element_id = active["element-6066-11e4-a52e-4f735466cecf"]
+        self.request("POST", f"/element/{element_id}/value", {"text": key})
+        return self.execute("return document.activeElement.dataset.slotId")
+
+    def focus(self, slot_id):
+        self.execute(f"document.querySelector('[data-slot-id=\"{slot_id}\"]').focus(); return true;")
+
+    def test_real_four_direction_grid_navigation_and_collision(self):
+        self.open_demo()
+        self.focus("mon-0900-brake")
+        self.assertEqual("tue-0900-gear", self.key("\ue014"), "ArrowRight")
+        self.assertEqual("tue-1000-brake", self.key("\ue015"), "ArrowDown")
+        self.assertEqual("mon-1000-gear", self.key("\ue012"), "ArrowLeft")
+        self.assertEqual("mon-0900-brake", self.key("\ue013"), "ArrowUp")
+        self.assertEqual("mon-1000-gear", self.key("\ue015"), "ArrowDown into occupied slot")
+        self.key("\ue007")
+        self.assertEqual("mon-1000-gear", self.execute("return document.activeElement.dataset.slotId"))
+        self.assertEqual("true", self.execute("return document.querySelector('[data-slot-id=\"mon-1000-gear\"]').getAttribute('aria-disabled')"))
+        self.assertEqual("true", self.execute("return document.querySelector('[data-slot-id=\"mon-0900-brake\"]').getAttribute('aria-pressed')"))
+        self.assertIn("remains selected", self.execute("return document.getElementById('status').textContent"))
+
+    def test_real_enter_selects_available_and_day_collision_keeps_current_focus(self):
+        self.open_demo()
+        self.focus("mon-0900-brake")
+        self.key("\ue014")
+        self.key("\ue007")
+        self.assertEqual("true", self.execute("return document.querySelector('[data-slot-id=\"tue-0900-gear\"]').getAttribute('aria-pressed')"))
+        self.open_demo("day-grouped.html")
+        self.focus("mon-1000-gear")
+        self.key("\ue007")
+        self.assertEqual("mon-1000-gear", self.execute("return document.activeElement.dataset.slotId"))
+        self.assertEqual("true", self.execute("return document.querySelector('[data-slot-id=\"mon-0900-brake\"]').getAttribute('aria-pressed')"))
+        self.assertIn("remains selected", self.execute("return document.getElementById('status').textContent"))
+
+    def test_real_390px_scroll_affordance_and_second_day_access(self):
+        self.open_demo()
+        self.request("POST", "/window/rect", {"width": 390, "height": 844, "x": 0, "y": 0})
+        metrics = self.execute("""
+          const root = document.getElementById('availability');
+          const note = document.getElementById('grid-scroll-note');
+          root.scrollLeft = root.scrollWidth;
+          const second = document.querySelector('[data-slot-id=\"tue-0900-gear\"]').getBoundingClientRect();
+          const bounds = root.getBoundingClientRect();
+          return {pageWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth, noteDisplay: getComputedStyle(note).display,
+            noteText: note.textContent, describedBy: root.getAttribute('aria-describedby'),
+            overflowX: getComputedStyle(root).overflowX, scrollWidth: root.scrollWidth,
+            clientWidth: root.clientWidth, tabIndex: root.tabIndex,
+            secondVisible: second.left >= bounds.left - 1 && second.right <= bounds.right + 1};
+        """)
+        self.assertLessEqual(metrics["pageWidth"], metrics["innerWidth"])
+        self.assertNotEqual("none", metrics["noteDisplay"])
+        self.assertIn("Tue 12 Jan", metrics["noteText"])
+        self.assertEqual("grid-scroll-note", metrics["describedBy"])
+        self.assertEqual("auto", metrics["overflowX"])
+        self.assertGreater(metrics["scrollWidth"], metrics["clientWidth"])
+        self.assertEqual(0, metrics["tabIndex"])
+        self.assertTrue(metrics["secondVisible"], metrics)
+
+
+def _sentinel_payload(target, outcome):
+    return {"protocol": "helix-network-sentinel/v1", "network": {
+        "kind": "ipv4", "transport": "http-over-tcp", "host": "192.0.2.1",
+        "port": 80, "dns_used": False, "url": target,
+    }, "outcome": outcome}
+
+
+def _sentinel_child(target, outcome, exit_status):
+    return [sys.executable, "-c", (
+        "import json,sys; "
+        f"print(json.dumps({_sentinel_payload(target, outcome)!r})); sys.exit({exit_status})"
+    )]
+
+
+class SentinelTests(unittest.TestCase):
+    def test_no_namespace_fails_even_if_numeric_probe_reports_denial(self):
+        result = validator.run_network_sentinel()
+        self.assertEqual("fail", result["result"])
+        self.assertFalse(result["isolation_monitor_evidence"]["verified"])
+        self.assertIsInstance(result["outcome"], dict)
+        self.assertEqual("http://192.0.2.1/", result["target"])
+
+    def test_structured_denial_without_namespace_still_fails(self):
+        target = "http://192.0.2.1/"
+        result = validator.run_network_sentinel(argv=_sentinel_child(
+            target, {"type": "network_denied", "exception_type": "OSError", "errno": 101}, 41,
+        ))
+        self.assertTrue(result["denial_verified"])
+        self.assertEqual("fail", result["result"])
+
+    def test_invalid_dns_target_cannot_be_network_evidence(self):
+        result = validator.run_network_sentinel(target="https://example.invalid/")
+        self.assertEqual("fail", result["result"])
+        self.assertEqual("invalid_target", result["outcome"]["type"])
+        self.assertFalse(result["denial_verified"])
 
     def test_network_sentinel_unexpected_success(self):
-        result = validator.run_network_sentinel(argv=[sys.executable, "-c", "print('HTTP 200')"])
+        target = "http://192.0.2.1/"
+        result = validator.run_network_sentinel(argv=_sentinel_child(
+            target, {"type": "http_response", "http_status": 302, "bytes_read": 60}, 0,
+        ))
         self.assertEqual("fail", result["result"])
-        self.assertEqual("network_sentinel_unexpected_success", result["observed_error_class"])
+        self.assertEqual("http_response", result["outcome"]["type"])
+        self.assertFalse(result["denial_verified"])
 
     def test_ordinary_nonzero_command_does_not_inherit_sentinel_exception(self):
         result = validator.run_network_sentinel(argv=[sys.executable, "-c", "raise ValueError('not network denial')"])
         self.assertEqual("fail", result["result"])
-        self.assertEqual("undeclared_error", result["observed_error_class"])
+        self.assertEqual("protocol_error", result["outcome"]["type"])
+        self.assertFalse(result["denial_verified"])
+
+    def test_process_declaration_cannot_fake_validate_root_offline_proof(self):
+        report = validator.validate_root(
+            EXECUTABLE, run_checks=False, network_sentinel=True,
+            isolation_mechanism="linux-user-network-namespace",
+            isolation_command="unshare -Urn -- deliberately-not-executed",
+        )
+        self.assertEqual("failed", report["offline_proof"])
+        self.assertEqual("fail", report["state"])
+        self.assertFalse(report["network_isolation"]["verified"])
+        self.assertIn("isolation_annotations_not_evidence", report)
+
+    @unittest.skipUnless(shutil.which("unshare"), "OS ISOLATION SKIP: Linux unshare is unavailable")
+    def test_real_unshare_namespace_and_structured_direct_http_denial(self):
+        with tempfile.TemporaryDirectory(prefix="real-offline-proof-") as temp:
+            report_path = Path(temp) / "offline.json"
+            command = (
+                "exec 3</proc/self/ns/net; exec unshare -Urn -- "
+                f"{sys.executable} -B {VALIDATOR_PATH} --root {EXECUTABLE} "
+                f"--network-sentinel --network-reference-fd 3 --report {report_path}"
+            )
+            completed = subprocess.run([
+                "sh", "-c", command,
+            ], capture_output=True, text=True, timeout=90, check=False)
+            self.assertEqual(0, completed.returncode, completed.stdout + completed.stderr)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual("proven", report["offline_proof"])
+            self.assertTrue(report["network_isolation"]["verified"])
+            self.assertTrue(report["network_isolation"]["distinct_from_reference"])
+            sentinel = report["sentinel_results"][0]
+            self.assertEqual("pass", sentinel["result"])
+            self.assertTrue(sentinel["denial_verified"])
+            self.assertEqual("network_denied", sentinel["outcome"]["type"])
+            self.assertEqual("ipv4", sentinel["network"]["kind"])
+            self.assertFalse(sentinel["network"]["dns_used"])
 
 
 def sha(path):

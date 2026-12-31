@@ -154,7 +154,7 @@
     {
       "evidence_id": "ev-render-unresolved",
       "label": "unresolved",
-      "claim": "Visual hierarchy, actual browser focus behavior, screen-reader announcements and narrow-screen overflow remain unestablished by deterministic evidence.",
+      "claim": "Screen-reader announcements, complete visual quality, and broader responsive/browser interaction beyond the automated four-direction, Enter and 390 px scroll checks remain unestablished.",
       "source_ids": ["original-repair-availability"],
       "locator": null,
       "observation_scope": "none",
@@ -356,10 +356,10 @@
   },
   "unknowns": [
     {
-      "question": "Do actual browser rendering, keyboard interaction, screen-reader announcements and narrow-screen layouts preserve the intended hierarchy and usability?",
-      "attempted_route": "Optional Chromium capture is separately probed; deterministic JSON verification establishes state only and no manual visual or assistive-technology review is claimed here.",
-      "observed_at": "2026-12-31T22:17:05Z",
-      "resolution_required": "Review original browser captures and exercise keyboard/screen-reader and 390 px layouts in their real runtimes before making visual or accessibility-quality claims.",
+      "question": "Do screen readers and the full range of responsive layouts and visual interactions preserve the intended hierarchy and usability?",
+      "attempted_route": "Matching ChromeDriver/Chromium 159 exercised four directions, Enter and collision focus in both views; 390 px tests checked the explicit scroll affordance and second-day visibility, and one 390 px capture was visually inspected for that limited issue. No screen-reader or general visual-quality review is claimed.",
+      "observed_at": "2026-12-31T22:45:58Z",
+      "resolution_required": "Exercise screen readers and broader real-device viewport/interaction coverage before making general visual or accessibility-quality claims.",
       "blocks_ready": false
     }
   ]

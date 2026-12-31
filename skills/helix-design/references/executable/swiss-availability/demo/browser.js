@@ -18,9 +18,9 @@
   }
 
   function choose(slot) {
+    focusId = slot.slot_id;
     if (slot.availability === "available") {
       selectedId = slot.slot_id;
-      focusId = slot.slot_id;
       status.textContent = announcement(slot, false);
     } else {
       status.textContent = announcement(slot, true);
@@ -48,12 +48,15 @@
     grid.setAttribute("role", "grid");
     grid.setAttribute("aria-label", "Repair slots grouped by time");
     const times = [...new Set(fixture.slots.map((slot) => slot.time))].sort();
+    const matrix = times.map((time) => fixture.days.map((day) => (
+      fixture.slots.find((slot) => slot.date === day.date && slot.time === time)
+    )));
     const head = document.createElement("div");
     head.setAttribute("role", "row");
     head.className = "grid-row grid-head";
     head.innerHTML = '<span role="columnheader">Time</span>' + fixture.days.map((day) => `<span role="columnheader">${day.label}</span>`).join("");
     grid.appendChild(head);
-    times.forEach((time) => {
+    times.forEach((time, rowIndex) => {
       const row = document.createElement("div");
       row.setAttribute("role", "row");
       row.className = "grid-row";
@@ -62,24 +65,28 @@
       label.className = "row-label";
       label.textContent = time;
       row.appendChild(label);
-      fixture.days.forEach((day) => {
-        const slot = fixture.slots.find((item) => item.date === day.date && item.time === time);
+      fixture.days.forEach((day, columnIndex) => {
+        const slot = matrix[rowIndex][columnIndex];
         const cell = document.createElement("div");
         cell.setAttribute("role", "gridcell");
         cell.setAttribute("aria-selected", String(slot.slot_id === selectedId));
         const control = slotControl(slot);
         control.tabIndex = slot.slot_id === focusId ? 0 : -1;
         control.addEventListener("keydown", (event) => {
-          const ids = fixture.slots.map((item) => item.slot_id);
-          let index = ids.indexOf(focusId);
-          if (event.key === "ArrowRight") index += 1;
-          else if (event.key === "ArrowLeft") index -= 1;
-          else if (event.key === "ArrowDown") index += fixture.days.length;
-          else if (event.key === "ArrowUp") index -= fixture.days.length;
-          else return;
+          const offsets = {
+            ArrowRight: [0, 1],
+            ArrowLeft: [0, -1],
+            ArrowDown: [1, 0],
+            ArrowUp: [-1, 0],
+          };
+          const offset = offsets[event.key];
+          if (!offset) return;
           event.preventDefault();
-          if (index >= 0 && index < ids.length) {
-            focusId = ids[index];
+          const nextRow = rowIndex + offset[0];
+          const nextColumn = columnIndex + offset[1];
+          const nextSlot = matrix[nextRow] && matrix[nextRow][nextColumn];
+          if (nextSlot) {
+            focusId = nextSlot.slot_id;
             render();
             document.querySelector(`[data-slot-id="${focusId}"]`).focus();
           }

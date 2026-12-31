@@ -5,7 +5,7 @@
   "created_at": "2026-12-31T22:23:38Z",
   "reference_id": "swiss-availability",
   "reference_schema_version": 1,
-  "reference_package_sha256": "5ec892261cbd8dfdd87380f790650908258c2da5024e7978709029f1a65117ab",
+  "reference_package_sha256": "3fb0d29044986c95f49fe9faa803407c99fd5e29cfeb7d74918a99245eedfc02",
   "route": {
     "design_problem": "availability-comparison",
     "medium": "web",
