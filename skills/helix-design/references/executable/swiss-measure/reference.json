@@ -1,0 +1,511 @@
+{
+  "schema_version": 1,
+  "id": "swiss-measure",
+  "title": "Content-led measure, grid and wrap for a static workshop sheet",
+  "atlas_base": "swiss",
+  "medium": "static",
+  "status": "ready",
+  "design_problems": ["reading-measure", "baseline-grid-construction", "long-copy-fitting"],
+  "route": {
+    "when": "A static schedule, notice or instruction sheet must choose its measure and grid from real copy, information roles, trim and resizing behavior rather than a decorative scale ratio.",
+    "prefer_with": ["static-schedules", "measured-reading-columns", "baseline-grids", "long-copy-fitting"],
+    "not_when": [
+      "Do not use this reference for decorative golden ratios, Swiss surface styling or a poster with no measurable reading or scheduling problem.",
+      "Do not use a deterministic SVG as proof of interactive browser reflow, actual-font raster quality, PDF appearance or physical reading distance.",
+      "Do not freeze 55 and 75 units into unrelated content, trims or media without regenerating and inspecting the resulting fit."
+    ],
+    "complements": ["swiss-availability"],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "tim-brown-more-meaningful-typography",
+      "title": "More Meaningful Typography",
+      "creators": ["Tim Brown"],
+      "publisher": "A List Apart",
+      "kind": "primary-account",
+      "locators": ["https://alistapart.com/article/more-meaningful-typography/"],
+      "publication_date": "2011-05-03",
+      "version": null,
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "Live page facts and publication date are carried from the direct T200 research inspection. This package does not claim a new upstream observation or bundle the article, code, fonts or screenshots."
+    },
+    {
+      "source_id": "original-measure-workshop",
+      "title": "Original Open Bench fixture, geometry model and paired SVG proofs",
+      "creators": ["HelixSkills project contributors"],
+      "publisher": "HelixSkills",
+      "kind": "repository-artifact",
+      "locators": ["demo/brief.txt", "demo/fixture.json"],
+      "publication_date": "2026-12-31",
+      "version": "1.0.0",
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T23:04:07Z",
+      "version_note": "Original fictitious workshop content and new standard-library code. The working-tree contribution is pinned by independent file, artifact and package hashes; its repository revision is assigned only after commit."
+    }
+  ],
+  "provenance": {
+    "research_chain": [
+      ".hypercoop/artifacts/T200.md at d5b9036 sections 1 through 4, Swiss swiss-measure candidate and T301 handoff",
+      "T200 published Tim Brown route; no Niggli poster, catalog content, unauthorized PDF or source geometry was inspected or reused",
+      "T301 original brief, content fixture, standard-library measurement model, paired SVGs and deterministic geometry verification"
+    ],
+    "inspected_at": "2026-12-31T23:04:07Z",
+    "inspector": "T301 implementation worker",
+    "local_evidence": [
+      {
+        "path": "demo/core.py",
+        "sha256": "44073af6764228a26a0d1926e1b8e576f9c7d14b4f5b93df08e301867c9e3510",
+        "inspection_tool": "python -B and direct source inspection",
+        "scope": "Original deterministic wrap, trim, module, baseline, role, alignment and physical-resize model"
+      },
+      {
+        "path": "demo/fixture.json",
+        "sha256": "7c33dc9afed42c995a41899a4cea04b986d5929f4cbe4d03d81ae7c45ea374fd",
+        "inspection_tool": "python -B json parser and semantic fixture assertions",
+        "scope": "Fourteen original content records, including the 97-character title and 29-word introduction stress case"
+      },
+      {
+        "path": "expected/schedule-led.normalized.xml",
+        "sha256": "79986e60694389a0d37f9a24363d581aa7d4217c8c1e04d0ca031b16d539bb4b",
+        "inspection_tool": "python -B verify; normalized XML, SHA-256 and geometry assertions",
+        "scope": "Schedule-led 55-unit measure, numeral axis, long-copy wrapping and bounds; not a raster observation"
+      },
+      {
+        "path": "expected/reading-led.normalized.xml",
+        "sha256": "2730129cb861500eb8dde0a4c09e14a11f7c130d59bbfa8fe0c5f8cb6b4d7af4",
+        "inspection_tool": "python -B verify; normalized XML and same-content alternative assertions",
+        "scope": "Reading-led 75-unit introduction, separate schedule column and identical semantic content"
+      },
+      {
+        "path": "expected/resized.normalized.xml",
+        "sha256": "471619c2591e1e35aea27d43c37dcbb3fc1853575453627fceb4f2036244ce32",
+        "inspection_tool": "python -B verify; root-dimension and recursive geometry comparison",
+        "scope": "Physical-only 1.25 resize to 262.5 by 350 mm with unchanged viewBox, geometry, roles and wrapping"
+      },
+      {
+        "path": "expected/geometry.json",
+        "sha256": "ec3f1501487f3cf29bfde83baeac77149d4fc01807270d39f177c8e1b601f777",
+        "inspection_tool": "python -B verify; normalized JSON and semantic report comparison",
+        "scope": "Stable role, line, estimated-width, bound, same-content and resize evidence for both variants"
+      }
+    ],
+    "transformations": [
+      "No source quotation, code or image was imported; the published modular-scale account was re-expressed as a content-and-measurement transfer hypothesis.",
+      "New fictitious workshop copy, 8-unit module, 4-unit baseline, 55/75-unit measures and procedural rules replace all external compositions and event content.",
+      "Source pages, fonts, screenshots, raster files, PDFs and physical materials were omitted; deterministic SVG/XML/JSON were generated solely from the bundled original fixture."
+    ],
+    "fixture_origin": {
+      "generator": "T301 authored JSON and helix-swiss-measure-core",
+      "version": "1.0.0",
+      "seed": null,
+      "source_inputs": ["Original inspection brief in demo/brief.txt"],
+      "modifications": "Original event copy and role inventory; deterministic whitespace, wrapping and XML/JSON serialization; no upstream content or asset adaptation.",
+      "omitted_assets": ["third-party screenshots", "source poster compositions", "custom or downloaded fonts", "remote stylesheets", "raster and PDF captures", "physical print material"]
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-modular-scale-published",
+      "label": "published",
+      "claim": "Tim Brown describes a modular scale as related numbers and discusses applying meaningful numerical relationships to typographic measurement.",
+      "source_ids": ["tim-brown-more-meaningful-typography"],
+      "locator": "https://alistapart.com/article/more-meaningful-typography/",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": ["This published account does not specify this package's trim, 8/4 grid, 55/75 measures or static workshop design and is not a rendered-quality result."]
+    },
+    {
+      "evidence_id": "ev-primary-geometry-observed",
+      "label": "observed",
+      "claim": "The schedule-led normalized SVG retains 210 by 280 trim, an 8-unit module, 4-unit baseline, six session/detail roles at a 55-unit measure, three times end-aligned at x=54 and wrapped long copy within deterministic estimated bounds.",
+      "source_ids": ["original-measure-workshop"],
+      "locator": "expected/schedule-led.normalized.xml",
+      "observation_scope": "export",
+      "artifact_sha256": "79986e60694389a0d37f9a24363d581aa7d4217c8c1e04d0ca031b16d539bb4b",
+      "observed_at": "2026-12-31T23:04:07Z",
+      "tool": "python -B verify; SHA-256, normalized XML parsing and geometric assertions",
+      "limitations": ["XML coordinates and conservative character-width estimates are not actual-font raster, PDF, physical-print or visual-quality evidence."]
+    },
+    {
+      "evidence_id": "ev-alternative-geometry-observed",
+      "label": "observed",
+      "claim": "The reading-led normalized SVG gives the unchanged introduction a 75-unit measure, relocates the schedule into a separate 71-unit column with times at x=115, and preserves all fourteen content IDs, roles and source strings while changing wrapping and geometry.",
+      "source_ids": ["original-measure-workshop"],
+      "locator": "expected/reading-led.normalized.xml",
+      "observation_scope": "export",
+      "artifact_sha256": "2730129cb861500eb8dde0a4c09e14a11f7c130d59bbfa8fe0c5f8cb6b4d7af4",
+      "observed_at": "2026-12-31T23:04:07Z",
+      "tool": "python -B verify; same-content normalized XML and structural-difference assertions",
+      "limitations": ["The structural alternative is not declared easier, more attractive or universally superior; no human reading or rendered comparison was performed."]
+    },
+    {
+      "evidence_id": "ev-resize-observed",
+      "label": "observed",
+      "claim": "A 1.25 resize changes only physical SVG dimensions to 262.5 by 350 mm; viewBox, role copy, wrap lines, numeral axes and all geometry remain equal after normalizing away only physical width and height.",
+      "source_ids": ["original-measure-workshop"],
+      "locator": "expected/resized.normalized.xml",
+      "observation_scope": "export",
+      "artifact_sha256": "471619c2591e1e35aea27d43c37dcbb3fc1853575453627fceb4f2036244ce32",
+      "observed_at": "2026-12-31T23:04:07Z",
+      "tool": "python -B verify; recursive normalized XML comparison and dimension assertions",
+      "limitations": ["Uniform physical resize is intentionally not responsive reflow and does not establish legibility at the new physical size."]
+    },
+    {
+      "evidence_id": "ev-geometry-report-observed",
+      "label": "observed",
+      "claim": "The normalized geometry report records matching fixture and semantic-content hashes, both role maps, title/body wrap lines, estimated widths, text bounds and the fixed grid for two deterministic runs.",
+      "source_ids": ["original-measure-workshop"],
+      "locator": "expected/geometry.json",
+      "observation_scope": "export",
+      "artifact_sha256": "ec3f1501487f3cf29bfde83baeac77149d4fc01807270d39f177c8e1b601f777",
+      "observed_at": "2026-12-31T23:04:07Z",
+      "tool": "python -B verify; normalized JSON, SHA-256 and cross-artifact assertions",
+      "limitations": ["The report makes generated values inspectable but does not add independent visual review or actual glyph metrics."]
+    },
+    {
+      "evidence_id": "ev-measure-transfer-inferred",
+      "label": "inferred",
+      "claim": "For content-heavy static sheets, an explicit module, baseline, role-led measure, aligned numerals and same-copy structural alternatives are a HelixSkills transfer hypothesis informed by the published typographic account and tested here only as deterministic geometry.",
+      "source_ids": ["tim-brown-more-meaningful-typography", "original-measure-workshop"],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": ["Implementing the hypothesis does not promote it to a source recommendation, a universal Swiss rule or evidence of reading performance."]
+    },
+    {
+      "evidence_id": "ev-raster-pdf-physical-unresolved",
+      "label": "unresolved",
+      "claim": "Actual-font raster appearance, PDF output and physical-print legibility at reading distance remain unobserved for this package.",
+      "source_ids": ["original-measure-workshop"],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": ["No raster or PDF was generated or inspected and no physical print was produced or inspected; XML evidence cannot substitute for these checks."]
+    }
+  ],
+  "terminology": [
+    {
+      "term": "named-module-baseline",
+      "definition": "The layout uses an explicit 8-unit vertical module and 4-unit horizontal baseline rather than unnamed decorative spacing.",
+      "observable_implementation": "The SVG root and guide groups expose data-module=8 and data-baseline=4; guide coordinates are generated by repeated fixed increments.",
+      "verification": "verify-swiss-measure checks the exact trim, grid declarations, guide geometry and boundary constraints.",
+      "evidence_ids": ["ev-primary-geometry-observed", "ev-geometry-report-observed"]
+    },
+    {
+      "term": "content-led-measure",
+      "definition": "Column width is a testable copy-and-role constraint: 55 units for schedule-led session/detail copy and 75 units for the reading-led introduction.",
+      "observable_implementation": "demo/core.py wraps actual fixture words to the declared measure; each measured SVG text node carries data-max-width and data-measure.",
+      "verification": "verify-swiss-measure compares every line estimate to its declared width, enforces variant measures and rejects long-copy overflow and unbroken tokens.",
+      "evidence_ids": ["ev-modular-scale-published", "ev-primary-geometry-observed", "ev-alternative-geometry-observed", "ev-measure-transfer-inferred"]
+    },
+    {
+      "term": "role-fidelity",
+      "definition": "Changing layout does not change a title into metadata, a session into body copy or any other source information role.",
+      "observable_implementation": "All fourteen data-content-id values and data-role values are generated from the same canonical fixture in both SVGs.",
+      "verification": "verify-swiss-measure compares visible and accessible copy, exact role maps and content IDs, and rejects a role-mutated alternative.",
+      "evidence_ids": ["ev-alternative-geometry-observed", "ev-geometry-report-observed"]
+    },
+    {
+      "term": "numeral-axis",
+      "definition": "Session times share one end-aligned monospaced axis within a variant, with tabular-number declarations rather than digit placement by eye.",
+      "observable_implementation": "Schedule-led time nodes use x=54; reading-led nodes use x=115; all use text-anchor=end, monospace and font-variant-numeric.",
+      "verification": "verify-swiss-measure asserts three matching time axes and rejects a one-time-axis mutation.",
+      "evidence_ids": ["ev-primary-geometry-observed", "ev-alternative-geometry-observed"]
+    },
+    {
+      "term": "physical-scale-invariance",
+      "definition": "Uniform physical resizing changes width and height while preserving the viewBox coordinate system and all laid-out content.",
+      "observable_implementation": "--scale 1.25 emits 262.5mm by 350mm and the unchanged 0 0 210 280 viewBox.",
+      "verification": "verify-swiss-measure compares all normalized nodes after excluding only root physical width/height and rejects a viewBox mutation.",
+      "evidence_ids": ["ev-resize-observed"]
+    }
+  ],
+  "observed_choices": [
+    {
+      "choice_id": "choice-trim-module-baseline",
+      "statement": "The original sheet fixes trim at 210 by 280 units, safe area at 16..194 by 16..264, an 8-unit module and 4-unit baseline.",
+      "source_locator": "expected/geometry.json",
+      "evidence_ids": ["ev-primary-geometry-observed", "ev-geometry-report-observed"],
+      "measurement": {"value": "210x280 / 8 / 4", "unit": "trim / module / baseline units", "method": "Inspect normalized JSON document fields and generated SVG line/rect coordinates."}
+    },
+    {
+      "choice_id": "choice-measure-by-role",
+      "statement": "The primary constrains six schedule roles to 55 units; the alternative gives the same introduction 75 units and moves the schedule to a structurally separate 71-unit column.",
+      "source_locator": "expected/reading-led.normalized.xml",
+      "evidence_ids": ["ev-primary-geometry-observed", "ev-alternative-geometry-observed", "ev-geometry-report-observed"],
+      "measurement": {"value": "55 / 75 / 71", "unit": "primary schedule / alternative introduction / alternative schedule units", "method": "Read data-max-width/data-measure and measure-indicator line lengths from normalized XML."}
+    },
+    {
+      "choice_id": "choice-longest-copy-wrap",
+      "statement": "The 97-character title and 29-word introduction wrap in both variants without changing roles or source copy; regenerated lines remain inside estimated text bounds and trim.",
+      "source_locator": "expected/geometry.json",
+      "evidence_ids": ["ev-primary-geometry-observed", "ev-alternative-geometry-observed", "ev-geometry-report-observed"],
+      "measurement": {"value": "97 characters / 29 words", "unit": "longest title / introduction", "method": "Count source length and words, compare wrapped lines with the fixture, and check deterministic width estimates and bounds."}
+    },
+    {
+      "choice_id": "choice-numeral-axis",
+      "statement": "Each variant aligns all three session times by their right edge, at x=54 for schedule-led and x=115 for reading-led.",
+      "source_locator": "expected/schedule-led.normalized.xml",
+      "evidence_ids": ["ev-primary-geometry-observed", "ev-alternative-geometry-observed"],
+      "measurement": {"value": 3, "unit": "aligned time roles per variant", "method": "Assert identical x, text-anchor=end, monospaced family and tabular-number style on every time role."}
+    },
+    {
+      "choice_id": "choice-physical-only-resize",
+      "statement": "The 1.25 physical resize changes only width and height to 262.5 by 350 mm and does not reflow copy or scale the viewBox.",
+      "source_locator": "expected/resized.normalized.xml",
+      "evidence_ids": ["ev-resize-observed"],
+      "measurement": {"value": 1.25, "unit": "uniform physical scale", "method": "Compare normalized XML recursively after aligning only root physical width/height; reject any other changed node."}
+    }
+  ],
+  "transfer": {
+    "principle_id": "measure-by-content-and-role",
+    "statement": "Derive a static sheet's measure and spacing from explicit content roles, longest-copy constraints, output dimensions and a testable structural comparison rather than applying a memorable ratio or visual skin.",
+    "design_problem_slugs": ["reading-measure", "baseline-grid-construction", "long-copy-fitting"],
+    "evidence_ids": ["ev-modular-scale-published", "ev-measure-transfer-inferred", "ev-primary-geometry-observed", "ev-alternative-geometry-observed", "ev-geometry-report-observed"],
+    "decisions": [
+      {
+        "decision_id": "decision-grid-from-trim",
+        "terminology_terms": ["named-module-baseline"],
+        "implementation_instruction": "Name trim, safe area, module and baseline before placing copy; generate guide coordinates and reject any text or rule that exceeds those constraints.",
+        "verification_ids": ["verify-swiss-measure"]
+      },
+      {
+        "decision_id": "decision-measure-from-role",
+        "terminology_terms": ["content-led-measure", "role-fidelity"],
+        "implementation_instruction": "Choose measure according to the reading or scheduling task and compare genuinely different columns using the same canonical content IDs, roles and strings; recalculate wrapping for every variant.",
+        "verification_ids": ["verify-swiss-measure"]
+      },
+      {
+        "decision_id": "decision-long-copy-and-numerals",
+        "terminology_terms": ["content-led-measure", "numeral-axis"],
+        "implementation_instruction": "Stress the longest real copy, reject unbreakable overflow rather than clipping, and align repeated numeric roles on a stable explicit axis.",
+        "verification_ids": ["verify-swiss-measure"]
+      },
+      {
+        "decision_id": "decision-resize-without-reflow",
+        "terminology_terms": ["physical-scale-invariance"],
+        "implementation_instruction": "For a uniform physical print resize, scale only physical width/height and keep the coordinate system unchanged; specify a separate reflow model when dimensions or content measure must respond structurally.",
+        "verification_ids": ["verify-swiss-measure"]
+      }
+    ],
+    "limits": [
+      "The published modular-scale account is not a prescription for these numbers; 55 and 75 units are hypotheses for this fixture, not universal Swiss values.",
+      "Deterministic character factors are layout guards, not actual font metrics; generic fonts can rasterize differently.",
+      "No raster, PDF, physical-print, reading-distance or human-performance conclusion is established.",
+      "Uniform physical resizing is not browser responsiveness, arbitrary aspect-ratio adaptation or proof of legibility at another size."
+    ]
+  },
+  "exclusions": [
+    {
+      "do_not_copy": "Do not copy Tim Brown's article text, code, imagery or any other article assets into the package.",
+      "reason": "The source supports a published measurement account, not a reusable-code or asset grant.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "Do not copy Niggli catalog material, Müller-Brockmann posters, book covers, unauthorized PDFs, logos or branded trade dress.",
+      "reason": "No such visual source was inspected or cleared here and the reference is an original measurement implementation, not a historical reconstruction.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "Do not substitute Swiss red, Helvetica, a golden ratio, asymmetric poster decoration or generic minimalist styling for measurable content constraints.",
+      "reason": "Those surfaces do not solve reading-measure, baseline-grid or longest-copy problems and would obscure the actual transfer.",
+      "category": "aesthetic"
+    },
+    {
+      "do_not_copy": "Do not freeze 55 or 75 units across arbitrary content and trim, silently clip long tokens, change content roles between variants, or call a color-only variant structural.",
+      "reason": "Every measure needs copy-specific recalculation; alternatives must retain semantic content while changing real information structure.",
+      "category": "functional"
+    },
+    {
+      "do_not_copy": "Do not treat XML bounds or uniform physical scale as actual-font, PDF, physical-print or reading-distance approval.",
+      "reason": "Those claims require separately captured and inspected evidence; the package records them as unresolved.",
+      "category": "functional"
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "reading-led-75",
+      "entrypoint": "demo/reading-led.svg",
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "7c33dc9afed42c995a41899a4cea04b986d5929f4cbe4d03d81ae7c45ea374fd",
+      "structural_delta": "Move the introduction into a measured 75-unit reading column and relocate the same schedule into a separate 71-unit right-hand column; replace the schedule-led 110-unit introductory block and 55-unit full-row schedule with different line wrapping, region geometry and numeral axis without changing content or roles.",
+      "comparison_question": "Is the sheet primarily scanned by session time, or read as a sustained invitation before consulting the schedule?",
+      "expected_artifact_ids": ["expected-reading-svg", "expected-reading-xml", "expected-geometry-report"]
+    }
+  ],
+  "demo": {
+    "entrypoint": "demo/schedule-led.svg",
+    "fixture_path": "demo/fixture.json",
+    "content_fixture_sha256": "7c33dc9afed42c995a41899a4cea04b986d5929f4cbe4d03d81ae7c45ea374fd",
+    "core_runtime": "Python standard library only; SVG is directly viewable without a build or server",
+    "runtime_version_floor": "3.10",
+    "dependencies": [],
+    "core_open_command": "python3 demo/core.py --fixture demo/fixture.json --variant schedule-led",
+    "network_required": false,
+    "writes": ["schedule-led.svg", "schedule-led.normalized.xml", "reading-led.svg", "reading-led.normalized.xml", "resized.normalized.xml", "geometry.json"]
+  },
+  "expected": [
+    {
+      "expected_id": "expected-schedule-svg",
+      "path": "expected/schedule-led.svg",
+      "kind": "deterministic",
+      "media_type": "image/svg+xml",
+      "origin": "Original output of helix-swiss-measure-core 1.0.0 from demo/fixture.json; no third-party capture or asset.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "6e990af8a12428a054b69d8b8ade7b2764df4ce4a64bba30206c098212a0e987",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-reading-svg",
+      "path": "expected/reading-led.svg",
+      "kind": "deterministic",
+      "media_type": "image/svg+xml",
+      "origin": "Original output of helix-swiss-measure-core 1.0.0 from the identical demo/fixture.json; no third-party capture or asset.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "818ad82bdef9bbb066bdfc31da7d8a3b42830b1462f03ddddbc89becaa6526ca",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-schedule-xml",
+      "path": "expected/schedule-led.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Normalized original schedule-led SVG with canonical namespace, sorted attributes and deterministic whitespace.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "79986e60694389a0d37f9a24363d581aa7d4217c8c1e04d0ca031b16d539bb4b",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-reading-xml",
+      "path": "expected/reading-led.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Normalized original reading-led SVG using the identical content fixture and semantic role inventory.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "2730129cb861500eb8dde0a4c09e14a11f7c130d59bbfa8fe0c5f8cb6b4d7af4",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-resized-xml",
+      "path": "expected/resized.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Normalized original schedule-led SVG at a physical-only 1.25 scale; geometry and wrapping are otherwise unchanged.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "471619c2591e1e35aea27d43c37dcbb3fc1853575453627fceb4f2036244ce32",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-geometry-report",
+      "path": "expected/geometry.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original normalized JSON geometry report generated from the same fixture and both original variants.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "ec3f1501487f3cf29bfde83baeac77149d4fc01807270d39f177c8e1b601f777",
+      "tolerance": null
+    }
+  ],
+  "verification": {
+    "check_id": "verify-swiss-measure",
+    "entrypoint": "verify",
+    "command_argv": ["python3", "verify", "--output-root", "{scratch}"],
+    "working_directory": ".",
+    "expected_artifact_ids": ["expected-schedule-svg", "expected-reading-svg", "expected-schedule-xml", "expected-reading-xml", "expected-resized-xml", "expected-geometry-report"],
+    "assertions": [
+      "raw regenerated SVG bytes and normalized XML/JSON hashes match expected evidence in both runs",
+      "fixed 210 by 280 trim, safe area, 8-unit module, 4-unit baseline and geometric measure indicators are present",
+      "both variants preserve all fourteen content IDs, roles, visible copy, accessible copy and canonical fixture hash",
+      "long title and introduction wrap within estimated measures and text bounds; unbroken overflow is rejected",
+      "three time numerals per variant share the required end-aligned monospaced tabular axis; mutations fail",
+      "schedule-led 55-unit roles differ structurally from the reading-led 75-unit introduction and separate 71-unit schedule",
+      "color-only, role, copy, overflow, numeral, trim, unknown-variant and invalid-fixture negative paths fail closed",
+      "1.25 resizing changes only physical width/height to 262.5 by 350 mm and preserves viewBox, content, wrapping and geometry",
+      "demo SVG entrypoints equal freshly generated expected SVG bytes and verification does not overwrite package content"
+    ],
+    "timeout_seconds": 30,
+    "required": true,
+    "offline_safe": true,
+    "repeatability": {"runs": 2, "comparison": "raw-sha256 canonical-xml normalized-json", "deterministic": true},
+    "temporary_output_root": "{scratch}"
+  },
+  "optional_checks": [],
+  "license_reuse": {
+    "source_reuse_status": "reference-only",
+    "demo_reuse_status": "original",
+    "components": [
+      {
+        "path_glob": "demo/**",
+        "origin": "Original T301 implementation, SVG geometry and fictitious fixture",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution. No separate open-source license is invented or asserted by this package; external sources remain reference-only.",
+        "modifications": "Not applicable; no third-party code, copy, fonts, trade dress, screenshots or assets are bundled.",
+        "asset_scope": "All original Python, JSON, brief text and generated SVG content under demo/."
+      },
+      {
+        "path_glob": "expected/**",
+        "origin": "Original deterministic T301 SVG, normalized XML and JSON artifacts",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "Generated solely from the bundled original code and fixture; no third-party screenshots or source images are included.",
+        "modifications": "Canonical XML namespace, attribute ordering and whitespace plus deterministic JSON formatting; no source assets transformed.",
+        "asset_scope": "Deterministic SVG, normalized XML and normalized JSON expected artifacts only."
+      },
+      {
+        "path_glob": "verify",
+        "origin": "Original T301 package verification runner using the shared T300 validator interface",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution with no third-party runner code or independent aggregate pass path.",
+        "modifications": "Not applicable.",
+        "asset_scope": "The packaged executable verification script and its explicit negative assertions."
+      }
+    ],
+    "notices": [
+      "Tim Brown and A List Apart are named to attribute studied published guidance, not to claim review, endorsement, code reuse or a license for this original demo.",
+      "No Niggli or Müller-Brockmann asset is included or relied upon; no open-source license is asserted absent repository evidence."
+    ]
+  },
+  "unknowns": [
+    {
+      "question": "Do the original SVGs preserve intended actual-font wrapping, numeral appearance, role hierarchy and readability in raster output?",
+      "attempted_route": "status=not_run / render_status=unavailable. No raster renderer or image viewer was invoked for either package SVG. The deterministic core inspected XML coordinates and estimated character widths only. optional_checks is intentionally empty because no optional capture was commissioned; this is not a claim that a raster runtime was unavailable on the host.",
+      "observed_at": "2026-12-31T23:04:07Z",
+      "resolution_required": "Generate same-size raster captures of both variants with a pinned runtime, inspect them directly, record capture hashes and actual-font defects, and only then add scoped observed/render evidence.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Does PDF export preserve fonts, trim, wrapping and the geometric measure at actual output size?",
+      "attempted_route": "status=not_run / pdf_status=unavailable. No PDF exporter was invoked and no PDF file or PDF-derived capture was generated or inspected. Deterministic SVG/XML hashes provide no PDF evidence.",
+      "observed_at": "2026-12-31T23:04:07Z",
+      "resolution_required": "Export both variants with a pinned PDF path, inspect the actual PDF and a rendered PDF capture, record versions, dimensions and hashes, and retain any rendering distinctions from raw SVG.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Is the sheet legible and useful as a physical print at its intended reading distance?",
+      "attempted_route": "status=unavailable / physical_proof_status=not_run. No print device, paper output, physical measurement or viewing-distance review was used; there is no physical capture or inspection record.",
+      "observed_at": "2026-12-31T23:04:07Z",
+      "resolution_required": "Print at 210 by 280 mm and inspect physical trim, longest copy, time numerals and reading distance; record paper, device, scale and observations before making a physical-proof claim.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Do the five base and three medium coverage targets form a complete corpus after this second Swiss package?",
+      "attempted_route": "The shared T300 validator remains unchanged. T301 adds only the second named ready reference; no index or aggregate report is authored and no 12-package completeness claim is made.",
+      "observed_at": "2026-12-31T23:04:07Z",
+      "resolution_required": "Land and independently validate the later assigned references before using the shared --complete gate as a corpus result.",
+      "blocks_ready": false
+    }
+  ]
+}
