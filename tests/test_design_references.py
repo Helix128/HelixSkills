@@ -140,11 +140,44 @@ class RealPackageTests(ReferenceFixture):
         self.assertEqual(2, report["runs"])
         self.assertEqual(4, len(report["checks"]))
 
-    def test_complete_does_not_fake_one_package_coverage_or_index(self):
+    def test_complete_reports_discovered_ready_corpus_without_index(self):
+        reference_paths = sorted(EXECUTABLE.rglob("reference.json"))
+        discovered_ids = set()
+        declared_ready_ids = set()
+        for reference_path in reference_paths:
+            data = json.loads(reference_path.read_text(encoding="utf-8"))
+            discovered_ids.add(data["id"])
+            if data["status"] == "ready":
+                declared_ready_ids.add(data["id"])
+        index = EXECUTABLE / "INDEX.md"
+        self.assertFalse(index.exists())
         report = validator.validate_root(EXECUTABLE, complete=True, run_checks=True)
         self.assertEqual("fail", report["state"])
         self.assertEqual("fail", report["coverage"]["state"])
+        self.assertEqual([], report["errors"])
+        self.assertTrue(all(not item["errors"] for item in report["references"]))
+        self.assertEqual(discovered_ids, {item["reference_id"] for item in report["references"]})
+        self.assertEqual(declared_ready_ids, set(report["coverage"]["ready_ids"]))
+        self.assertEqual(len(declared_ready_ids), report["coverage"]["ready"])
+        self.assertIn("swiss-measure", report["coverage"]["ready_ids"])
+        self.assertLess(report["coverage"]["ready"], 12)
+        self.assertIn("invalid_ready_total", {error["code"] for error in report["coverage"]["errors"]})
+        self.assertFalse(index.exists())
+
+    def test_complete_isolated_single_package_stays_incomplete_without_index(self):
+        root = self.temp / "single-package-executable"
+        root.mkdir()
+        shutil.copytree(PACKAGE, root / "swiss-availability", ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copy2(EXECUTABLE / "schema.json", root / "schema.json")
+        self.assertFalse((root / "INDEX.md").exists())
+        report = validator.validate_root(root, complete=True, run_checks=True)
+        self.assertEqual("fail", report["state"])
+        self.assertEqual("fail", report["coverage"]["state"])
+        self.assertEqual(["swiss-availability"], report["coverage"]["ready_ids"])
         self.assertEqual(1, report["coverage"]["ready"])
+        self.assertLess(report["coverage"]["ready"], 12)
+        self.assertIn("invalid_ready_total", {error["code"] for error in report["coverage"]["errors"]})
+        self.assertFalse((root / "INDEX.md").exists())
         self.assertFalse((EXECUTABLE / "INDEX.md").exists())
 
     def test_index_writer_is_opt_in_and_outputs_only_temp_fixture(self):

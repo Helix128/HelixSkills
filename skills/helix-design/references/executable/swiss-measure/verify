@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Regenerate Swiss measure evidence twice and fail closed on geometry mutations."""
+
+import argparse
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+# Import the original model without creating bytecode in an installed copied package.
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+DEMO = HERE / "demo"
+EXPECTED = HERE / "expected"
+SPEC = importlib.util.spec_from_file_location("helix_swiss_measure_core", DEMO / "core.py")
+core = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = core
+SPEC.loader.exec_module(core)
+
+EXPECTED_FILES = {
+    "schedule-led.svg": "schedule-led.svg",
+    "schedule-led.normalized.xml": "schedule-led.normalized.xml",
+    "reading-led.svg": "reading-led.svg",
+    "reading-led.normalized.xml": "reading-led.normalized.xml",
+    "resized.normalized.xml": "resized.normalized.xml",
+    "geometry.json": "geometry.json",
+}
+
+
+def sha256_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path):
+    return sha256_bytes(Path(path).read_bytes())
+
+
+def run_core(fixture, variant, output, normalized=False, scale="1", report=False):
+    command = [sys.executable, "-B", str(DEMO / "core.py"), "--fixture", str(fixture), "--variant", variant, "--scale", scale, "--output", str(output)]
+    if normalized:
+        command.append("--normalized")
+    if report:
+        command.append("--report")
+    return subprocess.run(command, check=False, capture_output=True, text=True, timeout=15)
+
+
+def require_success(completed, label):
+    if completed.returncode:
+        raise AssertionError(f"{label} exited {completed.returncode}: {completed.stderr.strip()}")
+
+
+def generated(path):
+    return Path(path).read_bytes()
+
+
+def text_node(root, content_id):
+    matches = root.findall(f".//{{{core.SVG_NS}}}text[@data-content-id='{content_id}']")
+    if len(matches) != 1:
+        raise AssertionError(f"mutation setup could not find {content_id}")
+    return matches[0]
+
+
+def expect_geometry_error(name, callback, message_part=None):
+    try:
+        callback()
+    except core.GeometryError as exc:
+        if message_part and message_part not in str(exc):
+            raise AssertionError(f"{name} failed for an unexpected reason: {exc}") from exc
+        return {"check_id": name, "state": "pass", "observed_error": str(exc)}
+    raise AssertionError(f"negative path was accepted: {name}")
+
+
+def expect_cli_rejection(name, completed, message_part):
+    combined = completed.stdout + completed.stderr
+    if completed.returncode != 2 or message_part not in combined:
+        raise AssertionError(f"{name}: expected exit 2 containing {message_part!r}, got {completed.returncode}: {combined}")
+    return {"check_id": name, "state": "pass", "observed_error": combined.strip().splitlines()[-1]}
+
+
+def negative_paths(primary_xml, alternative_xml, resized_xml, fixture, scratch):
+    checks = []
+    primary = core.inspect_geometry(primary_xml, fixture, "schedule-led")
+    alternative = core.inspect_geometry(alternative_xml, fixture, "reading-led")
+
+    color_only = copy.deepcopy(primary["root"])
+    trim = color_only.find(f".//{{{core.SVG_NS}}}rect[@data-trim='true']")
+    trim.set("fill", "#f2f2ed")
+    color_inspected = core.inspect_geometry(color_only, fixture, "schedule-led")
+    checks.append(expect_geometry_error(
+        "color-only-alternative-rejected",
+        lambda: core.assert_structural_alternatives(primary, color_inspected),
+        "non-structural",
+    ))
+
+    numeral = copy.deepcopy(primary["root"])
+    moved = text_node(numeral, "session-1-time")
+    moved.set("x", "55")
+    for tspan in moved:
+        tspan.set("x", "55")
+    checks.append(expect_geometry_error(
+        "numeral-misalignment-rejected",
+        lambda: core.inspect_geometry(numeral, fixture, "schedule-led"),
+        "end-aligned",
+    ))
+
+    role = copy.deepcopy(alternative["root"])
+    text_node(role, "title").set("data-role", "body")
+    checks.append(expect_geometry_error(
+        "role-fidelity-rejected",
+        lambda: core.inspect_geometry(role, fixture, "reading-led"),
+        "role fidelity",
+    ))
+
+    overflow = copy.deepcopy(primary["root"])
+    text_node(overflow, "introduction").set("data-max-width", "1")
+    checks.append(expect_geometry_error(
+        "text-overflow-rejected",
+        lambda: core.inspect_geometry(overflow, fixture, "schedule-led"),
+        "long text exceeds",
+    ))
+
+    content = copy.deepcopy(alternative["root"])
+    title = text_node(content, "title")
+    next(child for child in title if core.local_name(child.tag) == "tspan").text = "Changed copy"
+    checks.append(expect_geometry_error(
+        "same-content-mutation-rejected",
+        lambda: core.inspect_geometry(content, fixture, "reading-led"),
+        "visible wrapped copy differs",
+    ))
+
+    trim_mutation = copy.deepcopy(primary["root"])
+    trim_mutation.set("height", "279mm")
+    checks.append(expect_geometry_error(
+        "trim-dimension-rejected",
+        lambda: core.inspect_geometry(trim_mutation, fixture, "schedule-led"),
+        "trim dimensions",
+    ))
+
+    resize_mutation = copy.deepcopy(core.parse_root(resized_xml))
+    resize_mutation.set("viewBox", "0 0 211 280")
+    checks.append(expect_geometry_error(
+        "resize-geometry-mutation-rejected",
+        lambda: core.assert_resize_semantics(primary_xml, ET.tostring(resize_mutation, encoding="utf-8"), fixture),
+        "viewBox",
+    ))
+
+    negative = scratch / "negative"
+    negative.mkdir(parents=True, exist_ok=True)
+    unbroken = copy.deepcopy(fixture)
+    for item in unbroken["content"]:
+        if item["id"] == "title":
+            item["text"] = "X" * 160
+    unbroken_path = negative / "unbroken-token.json"
+    unbroken_path.write_text(json.dumps(unbroken, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    checks.append(expect_cli_rejection(
+        "unbroken-token-rejected",
+        run_core(unbroken_path, "schedule-led", negative / "must-not-exist.svg"),
+        "unbroken token exceeds",
+    ))
+    if (negative / "must-not-exist.svg").exists():
+        raise AssertionError("rejected unbroken token still produced an SVG")
+
+    invalid_trim = copy.deepcopy(fixture)
+    invalid_trim["document"]["trim_width"] = 200
+    invalid_trim_path = negative / "invalid-trim.json"
+    invalid_trim_path.write_text(json.dumps(invalid_trim, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    checks.append(expect_cli_rejection(
+        "invalid-fixture-trim-rejected",
+        run_core(invalid_trim_path, "schedule-led", negative / "invalid-trim.svg"),
+        "fixture trim",
+    ))
+    checks.append(expect_cli_rejection(
+        "unknown-variant-rejected",
+        run_core(DEMO / "fixture.json", "wider", negative / "unknown.svg"),
+        "invalid choice",
+    ))
+    return checks
+
+
+def check_semantics(primary_xml, alternative_xml, resized_xml, report_xml, fixture):
+    primary = core.inspect_geometry(primary_xml, fixture, "schedule-led")
+    alternative = core.inspect_geometry(alternative_xml, fixture, "reading-led")
+    core.assert_structural_alternatives(primary, alternative)
+    core.assert_resize_semantics(primary_xml, resized_xml, fixture)
+    report = json.loads(report_xml)
+    fixture_bytes = (DEMO / "fixture.json").read_bytes()
+    if report["content_fixture_sha256"] != sha256_bytes(fixture_bytes):
+        raise AssertionError("geometry report pins a different content fixture")
+    if not report["same_content"] or report["variants"]["schedule-led"]["roles"] != report["variants"]["reading-led"]["roles"]:
+        raise AssertionError("roles/content differ between measurement alternatives")
+    if report["variants"]["schedule-led"]["primary_measure"] != 55 or report["variants"]["reading-led"]["primary_measure"] != 75:
+        raise AssertionError("55/75-unit alternative measures are absent")
+    for variant in core.VARIANTS:
+        stress = report["variants"][variant]["longest_copy"]
+        if stress["title_characters"] < 90 or stress["body_words"] < 24 or stress["title_line_count"] < 2 or stress["body_line_count"] < 2:
+            raise AssertionError(f"{variant}: longest-copy stress evidence is incomplete")
+    if report["variants"]["reading-led"]["longest_copy"]["body_line_count"] <= report["variants"]["schedule-led"]["longest_copy"]["body_line_count"]:
+        raise AssertionError("75-unit reading-led measure did not exercise a distinct wrap")
+    if report["resizing"]["geometry_and_wrapping"] != "unchanged":
+        raise AssertionError("resizing semantics are not explicit")
+
+
+def generate_run(output_root, run, checks, negative_checks):
+    fixture = DEMO / "fixture.json"
+    run_root = output_root / f"run-{run}"
+    run_root.mkdir(parents=True, exist_ok=True)
+    paths = {}
+    for variant in core.VARIANTS:
+        raw_path = run_root / f"{variant}.svg"
+        normalized_path = run_root / f"{variant}.normalized.xml"
+        require_success(run_core(fixture, variant, raw_path), f"{variant} SVG")
+        require_success(run_core(fixture, variant, normalized_path, normalized=True), f"{variant} normalized XML")
+        paths[f"{variant}.svg"] = raw_path
+        paths[f"{variant}.normalized.xml"] = normalized_path
+        if core.canonical_xml(raw_path.read_bytes()).encode("utf-8") != normalized_path.read_bytes():
+            raise AssertionError(f"{variant}: normalized output differs from canonicalized raw SVG")
+    resized = run_root / "resized.normalized.xml"
+    require_success(run_core(fixture, "schedule-led", resized, normalized=True, scale="1.25"), "1.25 physical resize")
+    paths["resized.normalized.xml"] = resized
+    report_path = run_root / "geometry.json"
+    require_success(run_core(fixture, "schedule-led", report_path, report=True), "geometry report")
+    paths["geometry.json"] = report_path
+    for output_name, actual_path in paths.items():
+        actual = sha256_file(actual_path)
+        expected_path = EXPECTED / EXPECTED_FILES[output_name]
+        expected = sha256_file(expected_path)
+        if actual != expected:
+            raise AssertionError(f"{output_name} run {run}: actual {actual}, expected {expected}")
+        checks.append({"run": run, "artifact": output_name, "actual_sha256": actual, "expected_sha256": expected, "state": "pass"})
+    for entrypoint, output_name in (("schedule-led.svg", "schedule-led.svg"), ("reading-led.svg", "reading-led.svg")):
+        if (DEMO / entrypoint).read_bytes() != paths[output_name].read_bytes():
+            raise AssertionError(f"demo/{entrypoint} differs from freshly generated deterministic SVG")
+    primary_xml = paths["schedule-led.svg"].read_bytes()
+    alternative_xml = paths["reading-led.svg"].read_bytes()
+    resized_xml = resized.read_bytes()
+    report_xml = report_path.read_bytes()
+    fixture_data = core.load_fixture(fixture)[0]
+    check_semantics(primary_xml, alternative_xml, resized_xml, report_xml, fixture_data)
+    negative_checks.append({"run": run, "checks": negative_paths(primary_xml, alternative_xml, resized_xml, fixture_data, run_root)})
+    return {name: sha256_file(path) for name, path in paths.items()}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path)
+    args = parser.parse_args(argv)
+    with tempfile.TemporaryDirectory(prefix="swiss-measure-") as automatic:
+        output_root = args.output_root or Path(automatic)
+        output_root.mkdir(parents=True, exist_ok=True)
+        checks = []
+        negative_checks = []
+        fingerprints = []
+        for run in (1, 2):
+            fingerprints.append(generate_run(output_root, run, checks, negative_checks))
+        if fingerprints[0] != fingerprints[1]:
+            raise AssertionError("Swiss measure output is nondeterministic across two runs")
+        report = {
+            "check_id": "verify-swiss-measure",
+            "state": "pass",
+            "runs": 2,
+            "comparison": "raw-sha256 normalized-xml normalized-json geometry-and-negative-assertions",
+            "checks": checks,
+            "negative_checks": negative_checks,
+            "raster_status": "not_run; no raster artifact was generated or inspected",
+            "pdf_status": "not_run; no PDF artifact was generated or inspected",
+            "physical_proof_status": "unavailable; no physical print device or printed output was exercised or inspected",
+            "evidence_limit": "Deterministic SVG/XML geometry and estimated text measures are not raster, PDF, physical or independent-quality evidence.",
+        }
+        print(json.dumps(report, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

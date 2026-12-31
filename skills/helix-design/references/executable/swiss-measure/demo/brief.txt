@@ -1,0 +1,11 @@
+Original T301 Swiss measurement reference brief
+
+Design a static, fictitious community repair-workshop sheet. The information task is to choose whether a schedule-led narrow measure or a reading-led wider measure better supports the same announcement copy. This is not a real event, commercial identity, copied poster or source screenshot.
+
+Required fixed output: 210 x 280 mm trim, safe area x=16..194 and y=16..264 units, 8-unit module and 4-unit baseline. Use only original JSON copy, standard-library Python and procedural SVG geometry. The primary schedule-led layout must give session title/detail text a 55-unit measure. The reading-led alternative must give the introduction a 75-unit measure and move the schedule into a separate right-hand column. Both retain every content ID and role byte-for-byte as semantic source content.
+
+The longest title and introduction are intentional wrapping stress cases. Reject an unbroken token that cannot fit rather than silently clipping it. Session times stay end-aligned on one axis within each variant and use a generic monospaced font stack. A 1.25 resize changes only physical width/height to 262.5 x 350 mm; the viewBox and all geometry remain unchanged.
+
+Expected evidence is deterministic raw SVG, normalized XML and a normalized JSON geometry report. Regenerate twice and check actual hashes and semantic geometry. Negative checks must establish that content, roles, dimensions, numeral axes, overflow, structural difference and resize semantics fail closed when mutated.
+
+No font file, branded asset, source code, upstream screenshot, remote resource or network call is included. Do not claim raster, PDF or physical-print inspection unless it is separately performed and recorded. Deterministic text-width estimates and XML bounds are not actual-font raster, PDF, physical-reading-quality or independent-QA evidence.

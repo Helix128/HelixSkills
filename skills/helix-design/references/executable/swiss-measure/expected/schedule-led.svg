@@ -1,0 +1,200 @@
+<svg xmlns="http&#x3A;//www.w3.org/2000/svg" width="210mm" height="280mm" viewBox="0 0 210 280" data-generator="helix-swiss-measure-core" data-generator-version="1.0.0" data-variant="schedule-led" data-module="8" data-baseline="4">
+  <title id="document-title">Open Bench — measurement study</title>
+  <desc id="document-description">Original procedural geometry comparing two measures over identical fictitious workshop copy.</desc>
+  <metadata>helix-swiss-measure-core 1.0.0; deterministic layout estimates; no external assets</metadata>
+  <rect id="trim" data-trim="true" x="0" y="0" width="210" height="280" fill="#ffffff"/>
+  <rect id="safe-area" x="16" y="16" width="178" height="248" fill="none" stroke="#c8d0d2" stroke-width="0.25" stroke-dasharray="1 2"/>
+  <g id="module-grid" data-module="8" stroke="#28565f" stroke-width="0.15" opacity="0.10">
+    <line x1="16" y1="16" x2="16" y2="264"/>
+    <line x1="24" y1="16" x2="24" y2="264"/>
+    <line x1="32" y1="16" x2="32" y2="264"/>
+    <line x1="40" y1="16" x2="40" y2="264"/>
+    <line x1="48" y1="16" x2="48" y2="264"/>
+    <line x1="56" y1="16" x2="56" y2="264"/>
+    <line x1="64" y1="16" x2="64" y2="264"/>
+    <line x1="72" y1="16" x2="72" y2="264"/>
+    <line x1="80" y1="16" x2="80" y2="264"/>
+    <line x1="88" y1="16" x2="88" y2="264"/>
+    <line x1="96" y1="16" x2="96" y2="264"/>
+    <line x1="104" y1="16" x2="104" y2="264"/>
+    <line x1="112" y1="16" x2="112" y2="264"/>
+    <line x1="120" y1="16" x2="120" y2="264"/>
+    <line x1="128" y1="16" x2="128" y2="264"/>
+    <line x1="136" y1="16" x2="136" y2="264"/>
+    <line x1="144" y1="16" x2="144" y2="264"/>
+    <line x1="152" y1="16" x2="152" y2="264"/>
+    <line x1="160" y1="16" x2="160" y2="264"/>
+    <line x1="168" y1="16" x2="168" y2="264"/>
+    <line x1="176" y1="16" x2="176" y2="264"/>
+    <line x1="184" y1="16" x2="184" y2="264"/>
+    <line x1="192" y1="16" x2="192" y2="264"/>
+  </g>
+  <g id="baseline-grid" data-baseline="4" stroke="#28565f" stroke-width="0.12" opacity="0.08">
+    <line x1="16" y1="16" x2="194" y2="16"/>
+    <line x1="16" y1="20" x2="194" y2="20"/>
+    <line x1="16" y1="24" x2="194" y2="24"/>
+    <line x1="16" y1="28" x2="194" y2="28"/>
+    <line x1="16" y1="32" x2="194" y2="32"/>
+    <line x1="16" y1="36" x2="194" y2="36"/>
+    <line x1="16" y1="40" x2="194" y2="40"/>
+    <line x1="16" y1="44" x2="194" y2="44"/>
+    <line x1="16" y1="48" x2="194" y2="48"/>
+    <line x1="16" y1="52" x2="194" y2="52"/>
+    <line x1="16" y1="56" x2="194" y2="56"/>
+    <line x1="16" y1="60" x2="194" y2="60"/>
+    <line x1="16" y1="64" x2="194" y2="64"/>
+    <line x1="16" y1="68" x2="194" y2="68"/>
+    <line x1="16" y1="72" x2="194" y2="72"/>
+    <line x1="16" y1="76" x2="194" y2="76"/>
+    <line x1="16" y1="80" x2="194" y2="80"/>
+    <line x1="16" y1="84" x2="194" y2="84"/>
+    <line x1="16" y1="88" x2="194" y2="88"/>
+    <line x1="16" y1="92" x2="194" y2="92"/>
+    <line x1="16" y1="96" x2="194" y2="96"/>
+    <line x1="16" y1="100" x2="194" y2="100"/>
+    <line x1="16" y1="104" x2="194" y2="104"/>
+    <line x1="16" y1="108" x2="194" y2="108"/>
+    <line x1="16" y1="112" x2="194" y2="112"/>
+    <line x1="16" y1="116" x2="194" y2="116"/>
+    <line x1="16" y1="120" x2="194" y2="120"/>
+    <line x1="16" y1="124" x2="194" y2="124"/>
+    <line x1="16" y1="128" x2="194" y2="128"/>
+    <line x1="16" y1="132" x2="194" y2="132"/>
+    <line x1="16" y1="136" x2="194" y2="136"/>
+    <line x1="16" y1="140" x2="194" y2="140"/>
+    <line x1="16" y1="144" x2="194" y2="144"/>
+    <line x1="16" y1="148" x2="194" y2="148"/>
+    <line x1="16" y1="152" x2="194" y2="152"/>
+    <line x1="16" y1="156" x2="194" y2="156"/>
+    <line x1="16" y1="160" x2="194" y2="160"/>
+    <line x1="16" y1="164" x2="194" y2="164"/>
+    <line x1="16" y1="168" x2="194" y2="168"/>
+    <line x1="16" y1="172" x2="194" y2="172"/>
+    <line x1="16" y1="176" x2="194" y2="176"/>
+    <line x1="16" y1="180" x2="194" y2="180"/>
+    <line x1="16" y1="184" x2="194" y2="184"/>
+    <line x1="16" y1="188" x2="194" y2="188"/>
+    <line x1="16" y1="192" x2="194" y2="192"/>
+    <line x1="16" y1="196" x2="194" y2="196"/>
+    <line x1="16" y1="200" x2="194" y2="200"/>
+    <line x1="16" y1="204" x2="194" y2="204"/>
+    <line x1="16" y1="208" x2="194" y2="208"/>
+    <line x1="16" y1="212" x2="194" y2="212"/>
+    <line x1="16" y1="216" x2="194" y2="216"/>
+    <line x1="16" y1="220" x2="194" y2="220"/>
+    <line x1="16" y1="224" x2="194" y2="224"/>
+    <line x1="16" y1="228" x2="194" y2="228"/>
+    <line x1="16" y1="232" x2="194" y2="232"/>
+    <line x1="16" y1="236" x2="194" y2="236"/>
+    <line x1="16" y1="240" x2="194" y2="240"/>
+    <line x1="16" y1="244" x2="194" y2="244"/>
+    <line x1="16" y1="248" x2="194" y2="248"/>
+    <line x1="16" y1="252" x2="194" y2="252"/>
+    <line x1="16" y1="256" x2="194" y2="256"/>
+    <line x1="16" y1="260" x2="194" y2="260"/>
+    <line x1="16" y1="264" x2="194" y2="264"/>
+  </g>
+  <line x1="12" y1="16" x2="12" y2="108" stroke="#28565f" stroke-width="1.4"/>
+  <g id="content" data-measure-region="schedule" data-primary-measure="55">
+    <g data-region="kicker">
+      <text id="text-kicker" data-content-id="kicker" data-role="kicker" data-region="kicker" data-max-width="110" data-leading="6" x="16" y="24" font-family="sans-serif" font-size="4" font-weight="700" fill="#28565f" aria-label="OPEN BENCH / PRACTICAL SESSION 01">
+        <tspan data-line="1" x="16" y="24">OPEN BENCH / PRACTICAL SESSION 01</tspan>
+      </text>
+    </g>
+    <g data-region="reading">
+      <text id="text-title" data-content-id="title" data-role="title" data-region="reading" data-max-width="110" data-leading="10.4" x="16" y="40" font-family="sans-serif" font-size="8.4" font-weight="700" fill="#17242a" aria-label="Keeping everyday objects in use: a practical workshop on inspection, diagnosis and careful repair">
+        <tspan data-line="1" x="16" y="40">Keeping everyday objects</tspan>
+        <tspan data-line="2" x="16" y="50.4">in use: a practical</tspan>
+        <tspan data-line="3" x="16" y="60.8">workshop on inspection,</tspan>
+        <tspan data-line="4" x="16" y="71.2">diagnosis and careful</tspan>
+        <tspan data-line="5" x="16" y="81.6">repair</tspan>
+      </text>
+    </g>
+    <g data-region="reading">
+      <text id="text-introduction" data-content-id="introduction" data-role="body" data-region="reading" data-max-width="110" data-leading="7" x="16" y="98.12" font-family="sans-serif" font-size="4.4" font-weight="400" fill="#17242a" aria-label="Bring one small object that still matters to you. We will map its condition, name the next safe action and record what should be left to a trained technician.">
+        <tspan data-line="1" x="16" y="98.12">Bring one small object that still matters to you.</tspan>
+        <tspan data-line="2" x="16" y="105.12">We will map its condition, name the next safe</tspan>
+        <tspan data-line="3" x="16" y="112.12">action and record what should be left to a</tspan>
+        <tspan data-line="4" x="16" y="119.12">trained technician.</tspan>
+      </text>
+    </g>
+    <g data-region="date">
+      <text id="text-date" data-content-id="date" data-role="date" data-region="date" data-max-width="62" data-leading="7" x="132" y="40" font-family="sans-serif" font-size="4.6" font-weight="400" fill="#17242a" aria-label="SATURDAY 17 OCTOBER / 10:00—16:00">
+        <tspan data-line="1" x="132" y="40">SATURDAY 17 OCTOBER /</tspan>
+        <tspan data-line="2" x="132" y="47">10:00—16:00</tspan>
+      </text>
+    </g>
+    <g data-region="location">
+      <text id="text-venue" data-content-id="venue" data-role="location" data-region="location" data-max-width="62" data-leading="6.6" x="132" y="62.38" font-family="sans-serif" font-size="4.2" font-weight="400" fill="#17242a" aria-label="North Room, Civic Workshop / 8 Field Lane / Materials provided">
+        <tspan data-line="1" x="132" y="62.38">North Room, Civic Workshop /</tspan>
+        <tspan data-line="2" x="132" y="68.98">8 Field Lane / Materials</tspan>
+        <tspan data-line="3" x="132" y="75.58">provided</tspan>
+      </text>
+    </g>
+    <g data-region="schedule">
+      <text id="text-session-1-time" data-content-id="session-1-time" data-role="time" data-region="schedule" data-max-width="30" data-leading="6.6" style="font-variant-numeric: tabular-nums" x="54" y="134.44" font-family="monospace" font-size="5.4" font-weight="600" fill="#17242a" aria-label="10:00" text-anchor="end">
+        <tspan data-line="1" x="54" y="134.44">10:00</tspan>
+      </text>
+    </g>
+    <g data-region="schedule">
+      <text id="text-session-1-title" data-content-id="session-1-title" data-role="session" data-region="schedule" data-max-width="55" data-leading="6.5" data-measure="55" x="62" y="134.44" font-family="sans-serif" font-size="5" font-weight="400" fill="#17242a" aria-label="See before you solve">
+        <tspan data-line="1" x="62" y="134.44">See before you solve</tspan>
+      </text>
+    </g>
+    <g data-region="schedule">
+      <text id="text-session-1-detail" data-content-id="session-1-detail" data-role="detail" data-region="schedule" data-max-width="55" data-leading="5.4" data-measure="55" x="62" y="140.94" font-family="sans-serif" font-size="3.8" font-weight="400" fill="#17242a" aria-label="A guided condition survey: surfaces, fasteners, cords, seams and the clues worth recording.">
+        <tspan data-line="1" x="62" y="140.94">A guided condition survey:</tspan>
+        <tspan data-line="2" x="62" y="146.34">surfaces, fasteners, cords,</tspan>
+        <tspan data-line="3" x="62" y="151.74">seams and the clues worth</tspan>
+        <tspan data-line="4" x="62" y="157.14">recording.</tspan>
+      </text>
+    </g>
+    <g data-region="schedule">
+      <text id="text-session-2-time" data-content-id="session-2-time" data-role="time" data-region="schedule" data-max-width="30" data-leading="6.6" style="font-variant-numeric: tabular-nums" x="54" y="170.28" font-family="monospace" font-size="5.4" font-weight="600" fill="#17242a" aria-label="11:30" text-anchor="end">
+        <tspan data-line="1" x="54" y="170.28">11:30</tspan>
+      </text>
+    </g>
+    <g data-region="schedule">
+      <text id="text-session-2-title" data-content-id="session-2-title" data-role="session" data-region="schedule" data-max-width="55" data-leading="6.5" data-measure="55" x="62" y="170.28" font-family="sans-serif" font-size="5" font-weight="400" fill="#17242a" aria-label="Make the smallest useful change">
+        <tspan data-line="1" x="62" y="170.28">Make the smallest</tspan>
+        <tspan data-line="2" x="62" y="176.78">useful change</tspan>
+      </text>
+    </g>
+    <g data-region="schedule">
+      <text id="text-session-2-detail" data-content-id="session-2-detail" data-role="detail" data-region="schedule" data-max-width="55" data-leading="5.4" data-measure="55" x="62" y="183.28" font-family="sans-serif" font-size="3.8" font-weight="400" fill="#17242a" aria-label="Cleaning, tightening and testing with reversible steps. Parts and protective equipment supplied.">
+        <tspan data-line="1" x="62" y="183.28">Cleaning, tightening and</tspan>
+        <tspan data-line="2" x="62" y="188.68">testing with reversible</tspan>
+        <tspan data-line="3" x="62" y="194.08">steps. Parts and protective</tspan>
+        <tspan data-line="4" x="62" y="199.48">equipment supplied.</tspan>
+      </text>
+    </g>
+    <g data-region="schedule">
+      <text id="text-session-3-time" data-content-id="session-3-time" data-role="time" data-region="schedule" data-max-width="30" data-leading="6.6" style="font-variant-numeric: tabular-nums" x="54" y="212.62" font-family="monospace" font-size="5.4" font-weight="600" fill="#17242a" aria-label="14:20" text-anchor="end">
+        <tspan data-line="1" x="54" y="212.62">14:20</tspan>
+      </text>
+    </g>
+    <g data-region="schedule">
+      <text id="text-session-3-title" data-content-id="session-3-title" data-role="session" data-region="schedule" data-max-width="55" data-leading="6.5" data-measure="55" x="62" y="212.62" font-family="sans-serif" font-size="5" font-weight="400" fill="#17242a" aria-label="Know when to stop">
+        <tspan data-line="1" x="62" y="212.62">Know when to stop</tspan>
+      </text>
+    </g>
+    <g data-region="schedule">
+      <text id="text-session-3-detail" data-content-id="session-3-detail" data-role="detail" data-region="schedule" data-max-width="55" data-leading="5.4" data-measure="55" x="62" y="219.12" font-family="sans-serif" font-size="3.8" font-weight="400" fill="#17242a" aria-label="A plain-language handover for repairs that need specialist tools, training or a sealed workshop.">
+        <tspan data-line="1" x="62" y="219.12">A plain-language handover</tspan>
+        <tspan data-line="2" x="62" y="224.52">for repairs that need</tspan>
+        <tspan data-line="3" x="62" y="229.92">specialist tools, training or</tspan>
+        <tspan data-line="4" x="62" y="235.32">a sealed workshop.</tspan>
+      </text>
+    </g>
+  </g>
+  <g id="schedule-rules" stroke="#17242a" stroke-width="0.35">
+    <line x1="16" y1="162.28" x2="117" y2="162.28"/>
+    <line x1="16" y1="204.62" x2="117" y2="204.62"/>
+    <line x1="16" y1="240.46" x2="117" y2="240.46"/>
+  </g>
+  <g id="measure-indicator" data-value="55" data-unit="mm" stroke="#28565f" stroke-width="0.5" fill="none">
+    <line data-measure-indicator="true" x1="62" y1="245.46" x2="117" y2="245.46"/>
+    <line x1="62" y1="243.46" x2="62" y2="247.46"/>
+    <line x1="117" y1="243.46" x2="117" y2="247.46"/>
+  </g>
+</svg>
