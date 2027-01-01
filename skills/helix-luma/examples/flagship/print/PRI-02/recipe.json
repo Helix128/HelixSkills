@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "size": [
+    320,
+    240
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "previous.png",
+      "operations": [
+        {
+          "op": "flagship.print.riso",
+          "version": 1,
+          "paper_color": "#f4eedd",
+          "seed": 502,
+          "grain": 0.12,
+          "grain_scale": 3,
+          "mask": "mask.png",
+          "inks": [
+            {
+              "color": "#dd7040",
+              "offset": [
+                2,
+                -1
+              ],
+              "density": 1,
+              "opacity": 0.82,
+              "gamma": 1
+            },
+            {
+              "color": "#287d78",
+              "offset": [
+                -2,
+                1
+              ],
+              "density": 0.65,
+              "opacity": 0.82,
+              "gamma": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
