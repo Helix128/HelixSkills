@@ -1412,7 +1412,9 @@ def main(argv=None):
     if args.timing_report:
         args.timing_report.parent.mkdir(parents=True, exist_ok=True)
     if args.generate_index:
-        report = validate_root(args.root, run_checks=not args.skip_run, timing_report=args.timing_report)
+        report = validate_root(args.root, run_checks=False, timing_report=args.timing_report)
+        if not args.skip_run and report["state"] == "pass":
+            report = validate_root(args.root, run_checks=True, timing_report=args.timing_report)
         failed = report["state"] == "fail"
         if not failed:
             generate_index(args.root, report["_internal_references"], write=True)

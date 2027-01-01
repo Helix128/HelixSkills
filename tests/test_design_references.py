@@ -286,6 +286,9 @@ class RealPackageTests(ReferenceFixture):
                 self.assertEqual(shipped_index, INDEX.read_bytes())
 
     def test_json_document_boundaries_return_controlled_cli_failures(self):
+        self._exercise_json_document_boundary_cases()
+
+    def _exercise_json_document_boundary_cases(self):
         installed = self.temp / "installed boundary CLI with spaces" / "skills/helix-design"
         shutil.copytree(ROOT / "skills/helix-design", installed, ignore=shutil.ignore_patterns("__pycache__"))
         script = installed / "scripts/validate_references.py"
@@ -314,56 +317,94 @@ class RealPackageTests(ReferenceFixture):
             with self.subTest(name=name):
                 self.assertEqual(pristine, document.read_bytes())
                 document.write_bytes(payload)
-                inputs = {path.relative_to(root).as_posix(): path.read_bytes() for path in root.rglob("*") if path.is_file()}
-                report_path = self.temp / f"{name} boundary report.json"
-                command = [
-                    sys.executable, "-B", str(script), "--root", str(root),
-                    "--complete", "--initial-corpus", "--generate-index",
-                    "--report", str(report_path),
-                ]
-                if skip_run:
-                    command.append("--skip-run")
-                completed = validator.GroupExecutor(timing_report=self.temp / f"{name} boundary timing.jsonl").run(
-                    command, cwd=other_cwd, capture_output=True, text=True,
-                    timeout=90, check=False, phase=f"document-{name}",
-                )
-                output = completed.stdout + completed.stderr
-                self.assertEqual(1, completed.returncode, output)
-                self.assertNotIn("Traceback", output, output)
-                self.assertNotIn("AttributeError", output, output)
-                summary = json.loads(completed.stdout)
-                self.assertEqual("fail", summary["state"])
-                self.assertEqual(12, summary["references"])
-                self.assertGreater(summary["errors"], 0)
-                self.assertNotIn("ready", summary)
-                report = json.loads(report_path.read_text(encoding="utf-8"))
-                self.assertEqual("fail", report["state"])
-                failed = next(item for item in report["references"] if item["reference_id"] == "swiss-availability")
-                self.assertEqual("fail", failed["state"])
-                self.assertEqual([], failed["checks"])
-                self.assertEqual([], failed["optional_checks"])
-                codes = {item["code"] for item in failed["errors"]}
-                if expected_type is not None:
-                    self.assertEqual("invalid", failed["status"])
-                    self.assertEqual({"reference_document_invalid"}, codes)
-                    error = failed["errors"][0]
-                    self.assertIn("swiss-availability/reference.json", error["message"])
-                    self.assertTrue(
-                        error["message"].endswith(f": expected JSON object, got {expected_type}"),
-                        error["message"],
+                try:
+                    inputs = {path.relative_to(root).as_posix(): path.read_bytes() for path in root.rglob("*") if path.is_file()}
+                    report_path = self.temp / f"{name} boundary report.json"
+                    command = [
+                        sys.executable, "-B", str(script), "--root", str(root),
+                        "--complete", "--initial-corpus", "--generate-index",
+                        "--report", str(report_path),
+                    ]
+                    if skip_run:
+                        command.append("--skip-run")
+                    completed = validator.GroupExecutor(timing_report=self.temp / f"{name} boundary timing.jsonl").run(
+                        command, cwd=other_cwd, capture_output=True, text=True,
+                        timeout=90, check=False, phase=f"document-{name}",
                     )
-                else:
-                    self.assertNotIn("status", failed)
-                    self.assertIn("schema_required", codes)
-                    self.assertNotIn("reference_document_invalid", codes)
-                    paths = {item["path"] for item in failed["errors"]}
-                    self.assertIn("$.id", paths)
-                    self.assertIn("$.medium", paths)
-                self.assertFalse(list(root.rglob("INDEX.md")), output)
-                self.assertEqual(inputs, {path.relative_to(root).as_posix(): path.read_bytes() for path in root.rglob("*") if path.is_file()})
-                self.assertEqual(pristine, (PACKAGE / "reference.json").read_bytes())
-                self.assertEqual(shipped_index, INDEX.read_bytes())
-                document.write_bytes(pristine)
+                    output = completed.stdout + completed.stderr
+                    self.assertEqual(1, completed.returncode, output)
+                    self.assertNotIn("Traceback", output, output)
+                    self.assertNotIn("AttributeError", output, output)
+                    summary = json.loads(completed.stdout)
+                    self.assertEqual("fail", summary["state"])
+                    self.assertEqual(12, summary["references"])
+                    self.assertGreater(summary["errors"], 0)
+                    self.assertNotIn("ready", summary)
+                    report = json.loads(report_path.read_text(encoding="utf-8"))
+                    self.assertEqual("fail", report["state"])
+                    failed = next(item for item in report["references"] if item["reference_id"] == "swiss-availability")
+                    self.assertEqual("fail", failed["state"])
+                    self.assertEqual([], failed["checks"])
+                    self.assertEqual([], failed["optional_checks"])
+                    codes = {item["code"] for item in failed["errors"]}
+                    if expected_type is not None:
+                        self.assertEqual("invalid", failed["status"])
+                        self.assertEqual({"reference_document_invalid"}, codes)
+                        error = failed["errors"][0]
+                        self.assertIn("swiss-availability/reference.json", error["message"])
+                        self.assertTrue(
+                            error["message"].endswith(f": expected JSON object, got {expected_type}"),
+                            error["message"],
+                        )
+                    else:
+                        self.assertNotIn("status", failed)
+                        self.assertIn("schema_required", codes)
+                        self.assertNotIn("reference_document_invalid", codes)
+                        paths = {item["path"] for item in failed["errors"]}
+                        self.assertIn("$.id", paths)
+                        self.assertIn("$.medium", paths)
+                    self.assertFalse(list(root.rglob("INDEX.md")), output)
+                    self.assertEqual(inputs, {path.relative_to(root).as_posix(): path.read_bytes() for path in root.rglob("*") if path.is_file()})
+                    self.assertEqual(pristine, (PACKAGE / "reference.json").read_bytes())
+                    self.assertEqual(shipped_index, INDEX.read_bytes())
+                finally:
+                    document.write_bytes(pristine)
+
+    def test_timeout_restoration_does_not_cascade_boundary_cases(self):
+        """An intentional timeout stays an error, without seven stale-fixture cascades."""
+        original_run = validator.GroupExecutor.run
+        phases = []
+        marker = "deliberate T500 timeout for fixture-restoration regression"
+
+        def fail_first_boundary_command(group_executor, command, **kwargs):
+            phase = kwargs["phase"]
+            if phase.startswith("document-"):
+                phases.append(phase)
+                if len(phases) == 1:
+                    error = subprocess.TimeoutExpired(command, kwargs["timeout"])
+                    error.add_note(marker)
+                    raise error
+            return original_run(group_executor, command, **kwargs)
+
+        isolated_result = unittest.TestResult()
+        isolated_case = type(self)("_exercise_json_document_boundary_cases")
+        with mock.patch.object(validator.GroupExecutor, "run", fail_first_boundary_command):
+            isolated_case.run(isolated_result)
+
+        self.assertEqual(1, len(isolated_result.errors), isolated_result.errors)
+        self.assertFalse(isolated_result.failures, isolated_result.failures)
+        error_text = isolated_result.errors[0][1]
+        self.assertIn("TimeoutExpired", error_text)
+        self.assertIn(marker, error_text)
+        self.assertEqual(
+            [
+                "document-array", "document-empty-array", "document-null",
+                "document-boolean", "document-integer", "document-float",
+                "document-string", "document-empty-object",
+            ],
+            phases,
+            error_text,
+        )
 
 
 class ReferenceIndexTests(unittest.TestCase):
@@ -491,6 +532,12 @@ class ReferenceIndexTests(unittest.TestCase):
                     f"--prefix={EXECUTABLE.relative_to(ROOT).as_posix()}/",
                     f"--add-file={INDEX}", "--prefix=",
                 ])
+            # Include the working-tree validator too: before commit, HEAD alone
+            # would make this positive test exercise the old implementation.
+            archive_command.extend([
+                f"--prefix={VALIDATOR_PATH.relative_to(ROOT).parent.as_posix()}/",
+                f"--add-file={VALIDATOR_PATH}", "--prefix=",
+            ])
             archive_command.extend(["HEAD", "--", "skills/helix-design"])
             archived = subprocess.run(
                 archive_command, cwd=ROOT, capture_output=True, text=True, timeout=15, check=False,
@@ -508,7 +555,28 @@ class ReferenceIndexTests(unittest.TestCase):
             archived_index = archived_index_path.read_bytes()
             self.assertEqual(original_index, archived_index)
             private_validator = installed / "skills/helix-design/scripts/validate_references.py"
+            self.assertEqual(VALIDATOR_PATH.read_bytes(), private_validator.read_bytes())
             private_root = installed / "skills/helix-design/references/executable"
+            # Generate the expected table through the ordinary runtime path. The
+            # shipped INDEX additionally contains authored routing cards and is
+            # intentionally not equal to renderer output.
+            expected_report = validator.validate_root(private_root, run_checks=True)
+            self.assertEqual("pass", expected_report["state"])
+            self.assertEqual(12, len(expected_report["references"]))
+            self.assertEqual(24, sum(len(item["checks"]) for item in expected_report["references"]))
+            self.assertTrue(
+                all(
+                    check["state"] == "pass"
+                    for item in expected_report["references"]
+                    for check in item["checks"]
+                )
+            )
+            expected_optional_states = [
+                (item["reference_id"], [check["state"] for check in item["optional_checks"]])
+                for item in expected_report["references"]
+            ]
+            validator.generate_index(private_root, expected_report["_internal_references"], write=True)
+            expected_index = private_index.read_bytes()
             private_report = scratch / "private index report.json"
             unrelated_cwd = scratch / "unrelated working directory"
             unrelated_cwd.mkdir()
@@ -525,6 +593,22 @@ class ReferenceIndexTests(unittest.TestCase):
                 )
                 self.assertTrue(private_index.is_file(), completed.stdout + completed.stderr)
                 generated = private_index.read_text(encoding="utf-8")
+                self.assertEqual(expected_index, private_index.read_bytes())
+                generation_report = json.loads(private_report.read_text(encoding="utf-8"))
+                self.assertEqual(
+                    expected_optional_states,
+                    [
+                        (item["reference_id"], [check["state"] for check in item["optional_checks"]])
+                        for item in generation_report["references"]
+                    ],
+                )
+                self.assertTrue(
+                    all(
+                        check["state"] == "pass"
+                        for item in generation_report["references"]
+                        for check in item["checks"]
+                    )
+                )
                 self.assert_markdown_links_resolve(private_index)
                 # Coverage gating is a separate normal validation; generation above
                 # validates discovered packages without deriving --complete coverage.
