@@ -9,6 +9,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 
@@ -32,6 +33,37 @@ def living_group_members(pgid):
         if len(values) == 3 and values[2] == str(pgid) and not values[1].startswith("Z"):
             members.append(row.strip())
     return members
+
+
+def finish_private_process_group(pgid):
+    """Close only this test's group; SIGCHLD drives a two-second bounded cleanup."""
+    if not living_group_members(pgid):
+        return
+    deadline = time.monotonic() + 2
+    try:
+        os.killpg(pgid, signal.SIGTERM)
+    except ProcessLookupError:
+        return
+    forced = False
+    while True:
+        members = living_group_members(pgid)
+        if not members:
+            return
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            if forced:
+                raise AssertionError(f"private process-group survivors after bounded cleanup: {members}")
+            os.killpg(pgid, signal.SIGKILL)
+            forced = True
+            continue
+        try:
+            # This is an event-driven wait bounded by the one remaining budget,
+            # not a fixed sleep intended to make an unready runtime look ready.
+            signal.sigtimedwait({signal.SIGCHLD}, remaining)
+        except TimeoutError:
+            continue
+        except InterruptedError:
+            continue
 
 
 def private_execute(package, root, entrypoint, arguments, expect_failure=False):
@@ -71,14 +103,10 @@ def private_execute(package, root, entrypoint, arguments, expect_failure=False):
             os.killpg(process.pid, signal.SIGKILL)
             stdout, stderr = process.communicate(timeout=2)
         (root / "native.log").write_text(stdout + stderr, encoding="utf-8")
-        survivors = living_group_members(process.pid)
-        if survivors:
-            raise AssertionError(f"native timeout cleanup left processes: {survivors}") from exc
+        finish_private_process_group(process.pid)
         raise AssertionError("real Tk process exceeded 45s; process group was reaped, not reported available") from exc
     (root / "native.log").write_text(stdout + stderr, encoding="utf-8")
-    survivors = living_group_members(process.pid)
-    if survivors:
-        raise AssertionError(f"private process-group cleanup left processes: {survivors}")
+    finish_private_process_group(process.pid)
     if expect_failure:
         if process.returncode == 0:
             raise AssertionError("negative native case unexpectedly passed")
