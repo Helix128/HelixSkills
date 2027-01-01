@@ -82,6 +82,16 @@ event-tree → event-detail → acknowledge → recheck
 
 The real smoke compares `root.focus_get()` with the model's focus after each generated key event, including independent focus changes, Tab, F6, Return and Home/End.
 
+Before any input-focus request or key event, `prepare_native_window` maps the **root, event tree and Acknowledge button** using real Tk `Map` events and `wait_variable`, with a bounded `after(2000, ...)` deadline rather than a sleep. The smoke then initializes event-tree focus and verifies the actual model/widget target before generating **every** key. Its total deadline is 40 seconds, inside the captured-reference optional 45-second runner and the original 15-second probe budget. A mapping, interaction or timeout failure is a genuine failure, not `unavailable`, and Return is never replaced by `invoke()`. The first key report records `open → acknowledged`, with both model and actual focus at `recheck`.
+
+### Logical font resource and observable widths
+
+Tk named fonts are logical resources, not literal font families. The shell resolves `nametofont("TkFixedFont")` and gives the **same logical name** to Treeview, detail and announcement text. It never redefines the user's `TkFixedFont`, changes a client fontconfig/desktop preference, installs a font or assumes a global scale. Heading choices use derived per-shell font objects rather than passing the logical name as a physical family.
+
+The old tuple `("TkFixedFont", 9)` accidentally asks Tk for a *literal family* named `TkFixedFont`; in the reproduction it resolved to **Noto Sans 9** and `ACKNOWLEDGED=100`. The correctly resolved named resource in the retained Xvfb profile is **Noto Sans Mono 10**, with `ACKNOWLEDGED=96`. These are different observed resolutions, not interchangeable evidence, and the earlier 148-pixel value is not preserved as a universal invariant or asserted as proof of an undocumented distinct profile.
+
+The retained generator checks that the actual Treeview font family, size, weight and slant match that named resource. After all states and routes, it requires **every** text column's measured content plus `max(10px, measured two spaces)` to fit its actual column width. `ACKNOWLEDGED` must be the maximum measured state without hardcoding its pixel count. In this profile its guard is 96 + 16 = **112 ≤ 170**, not a requirement to choose 148, 100 or 96 elsewhere. A separate copied-source clipping case must still fail with actual font-dependent widths and no PNG; it is not reported unavailable.
+
 ## Same-content structural alternative
 
 | Decision | Raw-flow primary | Grouped-disclosure alternative |
@@ -114,7 +124,7 @@ The runner performs two generations, exact expected comparisons and fail-closed 
 | [Grouped state SVG](expected/grouped-disclosure.state.svg) and [normalized XML](expected/grouped-disclosure.normalized.xml) | Deterministic hierarchical state/focus geometry. | Native interaction behavior. |
 | [Native shell structure](expected/shell-structure.json) | Original AST/widgets/actions/core linkage/alternate entrypoint/exact dependency lock, plus negative shell checks. | Display execution or rendered quality. |
 
-Negative checks cover missing selection/focus targets, illegal transitions, unknown operations, no-open traversal, duplicate event IDs, non-structural and content-mutated alternatives, state/focus SVG mutations, bad variants and missing core/widget/dependency pins. JSON map ordering does not erase the explicit focus-order array.
+Negative checks cover missing selection/focus targets, illegal transitions, unknown operations, no-open traversal, duplicate event IDs, non-structural and content-mutated alternatives, state/focus SVG mutations, bad variants, missing core/widget/dependency pins, `'TkFixedFont'` treated as a literal family, and declining-window map/readiness. JSON map ordering does not erase the explicit focus-order array. The repository-owned `tests/test_brutalist_native_contract.py` adds persistent real-Xvfb initialization, first-Return, named-font, 19-route, PNG, cleanup and clipping-regression coverage without mocking Tk.
 
 Shared validation from a checkout or installed skill containing the shared schema/scripts:
 
@@ -126,18 +136,18 @@ python3 -B skills/helix-design/scripts/validate_references.py \
 
 The shared validator independently copies each package and runs its required verification twice. No alternate aggregate pass or corpus-completeness result is claimed.
 
-## Actual real-display optional check
+## Actual private X11 optional check
 
-The inspected host provided `DISPLAY=:0` and real Tk 8.6.16, so this entrypoint was actually run—not marked unavailable:
+The inspected runtime includes Xvfb and real Tk 8.6.16. Use a private display so startup does not depend on a current desktop/window focus; no host or user-display/font setting is rewritten:
 
 ```sh
-python3 -B demo/native.py --probe
-python3 -B demo/native.py --smoke --output-root /tmp/brutalist-native-smoke
-python3 -B demo/native.py --variant grouped-disclosure --smoke --output-root /tmp/brutalist-native-grouped-smoke
-python3 -B demo/grouped.py --smoke --output-root /tmp/brutalist-grouped-entrypoint-smoke
+xvfb-run -d -s '-screen 0 1920x1200x24' python3 -B demo/native.py --probe
+xvfb-run -d -s '-screen 0 1920x1200x24' python3 -B demo/native.py --smoke --output-root /tmp/brutalist-native-smoke
+xvfb-run -d -s '-screen 0 1920x1200x24' python3 -B demo/native.py --variant grouped-disclosure --smoke --output-root /tmp/brutalist-native-grouped-smoke
+xvfb-run -d -s '-screen 0 1920x1200x24' python3 -B demo/grouped.py --smoke --output-root /tmp/brutalist-grouped-entrypoint-smoke
 ```
 
-The optional probe may return unavailable when a real display is absent. It can never turn missing GUI execution into a pass. A nonzero smoke assertion is a failure, not a headless fallback pass.
+An absent Xvfb/Tk runtime may be reported `unavailable`. A present runtime whose map, widget action, font fit or timeout fails is a **failure**, never a pass or an availability excuse. Lifecycle cleanup is bounded; creation of a real window is only a probe, not a GUI-behavior result.
 
 The retained [native interaction JSON](expected/native-smoke.json) and [own-window PNG](expected/native-smoke.png) record:
 
@@ -149,7 +159,7 @@ The retained [native interaction JSON](expected/native-smoke.json) and [own-wind
 
 The analogous [grouped-start interaction JSON](expected/native-grouped-smoke.json) records `grouped-disclosure → raw-flow` through `demo/grouped.py`; `demo/native.py --variant grouped-disclosure --smoke` was separately executed with exit 0.
 
-**Late dynamic measurements:** after all state transitions and focus routes, the smoke measures `OPEN=49`, `ACKNOWLEDGED=148`, `RESOLVED=89` pixels. It requires 148 + 10 = **158 px** for the state column, which is **170 px** on the captured window. Earlier initial-only measurement saw OPEN/RESOLVED at 89 and concealed the last acknowledged letter at 150 px. The regression now runs immediately before capture and fails if any dynamic source width plus margin exceeds its actual column.
+**Late dynamic measurements:** after all states and focus routes, `OPEN`, `ACKNOWLEDGED` and `RESOLVED` are all measured through the resolved named tree font. In the retained profile their widths are 32/96/64 px and the computed two-space margin is 16, but those pixels remain evidence for that root/profile only. The guard checks ACKNOWLEDGED as the maximum measured state and each content-plus-margin fit immediately before capture. Clipping or incorrect logical-font resolution fails; a numerical target does not manufacture a pass.
 
 Direct image inspection confirmed complete `ACKNOWLEDGED` text in both retained directions and the visible selected full condition/action. `Text.dlineinfo` still guards final source-character visibility. These focused X11 runs do not establish screen-reader behavior, another platform/theme, comprehensive resizing, rapid physical input, device safety or independent QA.
 
