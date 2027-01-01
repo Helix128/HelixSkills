@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "STY-01",
+  "family": "stylize",
+  "title": "Botanical structure and tonal planes",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Botanical structure and tonal planes; newly authored vector/analytic regions, seeded materials, masks and set",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Authors' CC0 dedication in generate.py; no stock photograph, third-party artwork, model or network source",
+    "evidence": "../generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Botanical structure and tonal planes (CC0-1.0)",
+  "generator": {
+    "entry": "generate.py",
+    "variant": "STY-01",
+    "command": "python -B generate.py --fixture STY-01 --seed 701 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "a7bcaa06e957839481ddb9c64ac8ba19993bdc448279588f78f045929fca6d38"
+  },
+  "seed": 701,
+  "input": "input.png",
+  "input_sha256": "ebf9c199fca106f7fa145d02b1f763162c650a2dc6c58cef3e0e5e5bb89b235f",
+  "source_sha256": {
+    "input.png": "ebf9c199fca106f7fa145d02b1f763162c650a2dc6c58cef3e0e5e5bb89b235f",
+    "structure-mask.png": "21665dd4749dc7f620eb7174f5ab0baded1b336c845b7a2b13c24dfcea1aa8c6"
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      256,
+      192
+    ],
+    "sha256": "ec505d9179e6c6dc17cc45d5129408c08acd78e158cad867a923bf887f93059d",
+    "numeric": [
+      "bilateral-independent-scalar-weights-and-complete-iterations-2e-6",
+      "quantization-level-neutral-roundtrip-2e-6-and-ab-retention",
+      "authored-silhouette-gradient-shift-at-most-one-source-pixel",
+      "alpha-hidden-rgb-exact-and-source-readonly",
+      "source-installed-repeat-png-byte-exact"
+    ],
+    "visual_evidence": [
+      "broad leaves and both radial flowers retain identity and the one-pixel veins remain legible",
+      "broad tonal regions simplify without obvious stair-step bands or generic RGB posterization",
+      "reinforced contours follow authored botanical forms rather than the low-contrast background gradient",
+      "transparent hidden-color calibration remains exact and the result reads as local stylization, not neural detail synthesis"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "delivery_contact_sheet": "review/delivery-contact-sheet.png",
+    "native_crops": [
+      "review/critical-leaves-veins.png",
+      "review/critical-radial-flower.png"
+    ],
+    "crop_boxes_native": {
+      "review/critical-leaves-veins.png": [
+        12,
+        22,
+        134,
+        179
+      ],
+      "review/critical-radial-flower.png": [
+        161,
+        15,
+        231,
+        81
+      ]
+    },
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "previous_delivery": "previous-delivery.png",
+    "delivery": "output-delivery.png",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json",
+    "structure": "structure.json"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "River Pilot T406 implementation-worker self-review",
+    "date": "2027-01-01",
+    "notes": "SelfQA, not acceptance: inspected original, immediate previous, primary/edited results, delivery previews, critical leaf/vein and radial-flower crops, plus affected-region overlay. Leaf and flower identity and one-pixel veins remain readable; broad planes simplify without obvious stair bands in the primary. No neural/new-detail or universal structure-identity claim.",
+    "required": [
+      "broad leaves and both radial flowers retain identity and the one-pixel veins remain legible",
+      "broad tonal regions simplify without obvious stair-step bands or generic RGB posterization",
+      "reinforced contours follow authored botanical forms rather than the low-contrast background gradient",
+      "transparent hidden-color calibration remains exact and the result reads as local stylization, not neural detail synthesis"
+    ],
+    "limitations": "Implementation-worker self-review is not independent QA or acceptance; no editor parity, neural style or universal structure-identity claim.",
+    "evidence_opened": [
+      "previous.png",
+      "output.png",
+      "edited.png",
+      "review/contact-sheet.png",
+      "review/delivery-contact-sheet.png",
+      "review/mask-overlay.png",
+      "review/critical-leaves-veins.png",
+      "review/critical-radial-flower.png"
+    ],
+    "record_command": "python -B record_review.py",
+    "acceptance": "independent evaluator still required; this SelfQA is not acceptance"
+  },
+  "performance": {
+    "status": "expensive-stress-opt-in-not-run-by-default",
+    "complexity": "O(HW*iterations*(2*radius+1)^2), two complete OKLab buffers plus 16-row neighborhood tiles",
+    "opt_in": "LUMA_STYLIZE_STRESS=1 python -B -m unittest tests.test_luma_flagship_stylize.StylizationStressTest -v",
+    "strategy": "2 MP deterministic source at radius 6 and four iterations; report actual elapsed time and runtime only when explicitly requested; no universal speed guarantee"
+  }
+}

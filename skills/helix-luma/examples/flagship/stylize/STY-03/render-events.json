@@ -1,0 +1,310 @@
+[
+  {
+    "recipe": "original-recipe.json",
+    "output": "original.png",
+    "backend_requested": "cpu",
+    "preview": null,
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T406/skills/helix-luma/scripts/luma.py",
+      "render",
+      "STY-03/original-recipe.json",
+      "STY-03/original.png",
+      "--backend",
+      "cpu"
+    ],
+    "repository_equivalent": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/stylize/STY-03/original-recipe.json skills/helix-luma/examples/flagship/stylize/STY-03/original.png --backend cpu",
+    "result": {
+      "output": "STY-03/original.png",
+      "size": [
+        180,
+        120
+      ],
+      "events": []
+    },
+    "stderr": "",
+    "sha256": "1f2a7dad001ad07ac923f78a1e8a70be8edb5beaf23bf02f0a51a820bcd3fe45"
+  },
+  {
+    "recipe": "previous-recipe.json",
+    "output": "previous.png",
+    "backend_requested": "cpu",
+    "preview": null,
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T406/skills/helix-luma/scripts/luma.py",
+      "render",
+      "STY-03/previous-recipe.json",
+      "STY-03/previous.png",
+      "--backend",
+      "cpu"
+    ],
+    "repository_equivalent": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/stylize/STY-03/previous-recipe.json skills/helix-luma/examples/flagship/stylize/STY-03/previous.png --backend cpu",
+    "result": {
+      "output": "STY-03/previous.png",
+      "size": [
+        180,
+        120
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "exposure",
+          "cpu_ms": 1.325119003013242,
+          "total_ms": 1.325119003013242,
+          "reason": "CPU requested"
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "e409ad1a7943b2a3967842835939827afdef1e33af7d17821d92ff77999a8b89"
+  },
+  {
+    "recipe": "recipe.json",
+    "output": "output.png",
+    "backend_requested": "cpu",
+    "preview": null,
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T406/skills/helix-luma/scripts/luma.py",
+      "render",
+      "STY-03/recipe.json",
+      "STY-03/output.png",
+      "--backend",
+      "cpu"
+    ],
+    "repository_equivalent": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/stylize/STY-03/recipe.json skills/helix-luma/examples/flagship/stylize/STY-03/output.png --backend cpu",
+    "result": {
+      "output": "STY-03/output.png",
+      "size": [
+        180,
+        120
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "exposure",
+          "cpu_ms": 0.8404830005019903,
+          "total_ms": 0.8404830005019903,
+          "reason": "CPU requested"
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.stylize.paint",
+          "cpu_ms": 227.66445000161184,
+          "total_ms": 227.66445000161184,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "fb38ec0595058ff659875fef2e6bbc67820a35d7d1c71f9bba12619d5c370bd1"
+  },
+  {
+    "recipe": "edit-recipe.json",
+    "output": "edited.png",
+    "backend_requested": "cpu",
+    "preview": null,
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T406/skills/helix-luma/scripts/luma.py",
+      "render",
+      "STY-03/edit-recipe.json",
+      "STY-03/edited.png",
+      "--backend",
+      "cpu"
+    ],
+    "repository_equivalent": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/stylize/STY-03/edit-recipe.json skills/helix-luma/examples/flagship/stylize/STY-03/edited.png --backend cpu",
+    "result": {
+      "output": "STY-03/edited.png",
+      "size": [
+        180,
+        120
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "exposure",
+          "cpu_ms": 0.9517419966869056,
+          "total_ms": 0.9517419966869056,
+          "reason": "CPU requested"
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.stylize.paint",
+          "cpu_ms": 259.0121449975413,
+          "total_ms": 259.0121449975413,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "a26525fd094ac906e7b81f638bf636268e0f97701cb83c5ea5ca737a33c2be9b"
+  },
+  {
+    "recipe": "cutout-previous-recipe.json",
+    "output": "cutout-previous.png",
+    "backend_requested": "cpu",
+    "preview": null,
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T406/skills/helix-luma/scripts/luma.py",
+      "render",
+      "STY-03/cutout-previous-recipe.json",
+      "STY-03/cutout-previous.png",
+      "--backend",
+      "cpu"
+    ],
+    "repository_equivalent": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/stylize/STY-03/cutout-previous-recipe.json skills/helix-luma/examples/flagship/stylize/STY-03/cutout-previous.png --backend cpu",
+    "result": {
+      "output": "STY-03/cutout-previous.png",
+      "size": [
+        180,
+        120
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "exposure",
+          "cpu_ms": 0.6730009990860708,
+          "total_ms": 0.6730009990860708,
+          "reason": "CPU requested"
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "6aadaab34c188d581f656dba8e6368371b09c2dc52d5778f0492b7c704ea4597"
+  },
+  {
+    "recipe": "cutout-recipe.json",
+    "output": "cutout-output.png",
+    "backend_requested": "cpu",
+    "preview": null,
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T406/skills/helix-luma/scripts/luma.py",
+      "render",
+      "STY-03/cutout-recipe.json",
+      "STY-03/cutout-output.png",
+      "--backend",
+      "cpu"
+    ],
+    "repository_equivalent": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/stylize/STY-03/cutout-recipe.json skills/helix-luma/examples/flagship/stylize/STY-03/cutout-output.png --backend cpu",
+    "result": {
+      "output": "STY-03/cutout-output.png",
+      "size": [
+        180,
+        120
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "exposure",
+          "cpu_ms": 0.7198649982456118,
+          "total_ms": 0.7198649982456118,
+          "reason": "CPU requested"
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.stylize.paint",
+          "cpu_ms": 185.14385799790034,
+          "total_ms": 185.14385799790034,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "9e12b28279c5ebdfa3b9954fa4b70574b48c433fd6378e88c55bdf86ebf8e495"
+  },
+  {
+    "recipe": "previous-recipe.json",
+    "output": "previous-delivery.png",
+    "backend_requested": "cpu",
+    "preview": 160,
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T406/skills/helix-luma/scripts/luma.py",
+      "render",
+      "STY-03/previous-recipe.json",
+      "STY-03/previous-delivery.png",
+      "--backend",
+      "cpu",
+      "--preview",
+      "160"
+    ],
+    "repository_equivalent": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/stylize/STY-03/previous-recipe.json skills/helix-luma/examples/flagship/stylize/STY-03/previous-delivery.png --backend cpu --preview 160",
+    "result": {
+      "output": "STY-03/previous-delivery.png",
+      "size": [
+        160,
+        107
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "exposure",
+          "cpu_ms": 0.9529300004942343,
+          "total_ms": 0.9529300004942343,
+          "reason": "CPU requested"
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "f0b1686bac271bba752522f4943d843c045fa174e3d9d352f35ed08529a6aaa3"
+  },
+  {
+    "recipe": "recipe.json",
+    "output": "output-delivery.png",
+    "backend_requested": "cpu",
+    "preview": 160,
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T406/skills/helix-luma/scripts/luma.py",
+      "render",
+      "STY-03/recipe.json",
+      "STY-03/output-delivery.png",
+      "--backend",
+      "cpu",
+      "--preview",
+      "160"
+    ],
+    "repository_equivalent": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/stylize/STY-03/recipe.json skills/helix-luma/examples/flagship/stylize/STY-03/output-delivery.png --backend cpu --preview 160",
+    "result": {
+      "output": "STY-03/output-delivery.png",
+      "size": [
+        160,
+        107
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "exposure",
+          "cpu_ms": 0.8251170002040453,
+          "total_ms": 0.8251170002040453,
+          "reason": "CPU requested"
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.stylize.paint",
+          "cpu_ms": 227.30887799843913,
+          "total_ms": 227.30887799843913,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "2abec041b82ff4578803644ec38d487ec07f2ec243afe09ea90ea38b346f996c"
+  }
+]

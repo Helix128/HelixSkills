@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "id": "STY-03",
+  "family": "stylize",
+  "title": "Profiled oriented toy cutout and hidden color",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Profiled oriented toy cutout and hidden color; newly authored vector/analytic regions, seeded materials, masks and set",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Authors' CC0 dedication in generate.py; no stock photograph, third-party artwork, model or network source",
+    "evidence": "../generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Profiled oriented toy cutout and hidden color (CC0-1.0)",
+  "generator": {
+    "entry": "generate.py",
+    "variant": "STY-03",
+    "command": "python -B generate.py --fixture STY-03 --seed 703 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "a7bcaa06e957839481ddb9c64ac8ba19993bdc448279588f78f045929fca6d38"
+  },
+  "seed": 703,
+  "input": "backing.jpg",
+  "input_sha256": "01743e38028e0e8672b8688e23a47cd204311ef0829e35225774b3a1566199fc",
+  "source_sha256": {
+    "backing.jpg": "01743e38028e0e8672b8688e23a47cd204311ef0829e35225774b3a1566199fc",
+    "cutout.png": "d3eaa39d75c95f2e741bd7712218db304c50df2cf012bd03b6b21aeb093318c6",
+    "mask.png": "57e0e79d73abd011f86eb84d76ac1337cce0db623b798e43efd822b7d3ff870e",
+    "edit-mask.png": "ef494d55f0cbe8faaabc775ba4e6de2168a357b3d0879e9e35439b1f8525bd8c"
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      180,
+      120
+    ],
+    "sha256": "fb38ec0595058ff659875fef2e6bbc67820a35d7d1c71f9bba12619d5c370bd1",
+    "numeric": [
+      "exif-size-180x120-and-srgb-icc",
+      "layer-alpha-and-zero-mask-eyes-hidden-magenta-exact",
+      "independent-transparent-hidden-rgb-exclusion-reference",
+      "every-bound-wrong-mask-version-nan-inf-bool-exit-2-no-output",
+      "source-installed-repeat-png-byte-exact-and-no-destination-overwrite"
+    ],
+    "visual_evidence": [
+      "EXIF-oriented body curves remain smooth and the small protected eyes are completely unaltered",
+      "lightness quantization avoids unintended facial bands and preserves the authored toy structure",
+      "antialiased transparent edges show neither magenta nor dark fringes on light and dark review backings",
+      "hidden magenta never contributes to visible color; this finite local pass invents no facial details"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "delivery_contact_sheet": "review/delivery-contact-sheet.png",
+    "native_crops": [
+      "review/critical-face-body.png",
+      "review/critical-transparent-contours.png"
+    ],
+    "crop_boxes_native": {
+      "review/critical-face-body.png": [
+        28,
+        5,
+        153,
+        119
+      ],
+      "review/critical-transparent-contours.png": [
+        25,
+        3,
+        155,
+        120
+      ]
+    },
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "previous_delivery": "previous-delivery.png",
+    "delivery": "output-delivery.png",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json",
+    "protection": "protection.json",
+    "transparent_previous_recipe": "cutout-previous-recipe.json",
+    "transparent_previous": "cutout-previous.png",
+    "transparent_recipe": "cutout-recipe.json",
+    "transparent_output": "cutout-output.png",
+    "light_dark_backings": "review/light-dark-backings.png",
+    "original": "original.png",
+    "original_recipe": "original-recipe.json"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "River Pilot T406 implementation-worker self-review",
+    "date": "2027-01-01",
+    "notes": "SelfQA, not acceptance: inspected original, immediate previous, primary/edited results, delivery previews, native face/body and transparent-contour crops, mask overlay, and light/dark backings. Body curves are smooth; eyes and protected muzzle remain unchanged; no facial bands or magenta/dark transparent fringes were observed. Hidden RGB and alpha assertions remain separate machine evidence.",
+    "required": [
+      "EXIF-oriented body curves remain smooth and the small protected eyes are completely unaltered",
+      "lightness quantization avoids unintended facial bands and preserves the authored toy structure",
+      "antialiased transparent edges show neither magenta nor dark fringes on light and dark review backings",
+      "hidden magenta never contributes to visible color; this finite local pass invents no facial details"
+    ],
+    "limitations": "Implementation-worker self-review is not independent QA or acceptance; no editor parity, neural style or universal structure-identity claim.",
+    "evidence_opened": [
+      "previous.png",
+      "output.png",
+      "edited.png",
+      "review/contact-sheet.png",
+      "review/delivery-contact-sheet.png",
+      "review/mask-overlay.png",
+      "review/critical-face-body.png",
+      "review/critical-transparent-contours.png",
+      "original.png",
+      "review/light-dark-backings.png",
+      "cutout-previous.png",
+      "cutout-output.png"
+    ],
+    "record_command": "python -B record_review.py",
+    "acceptance": "independent evaluator still required; this SelfQA is not acceptance"
+  },
+  "performance": {
+    "status": "expensive-stress-opt-in-not-run-by-default",
+    "complexity": "O(HW*iterations*(2*radius+1)^2), two complete OKLab buffers plus 16-row neighborhood tiles",
+    "opt_in": "LUMA_STYLIZE_STRESS=1 python -B -m unittest tests.test_luma_flagship_stylize.StylizationStressTest -v",
+    "strategy": "2 MP deterministic source at radius 6 and four iterations; report actual elapsed time and runtime only when explicitly requested; no universal speed guarantee"
+  }
+}
