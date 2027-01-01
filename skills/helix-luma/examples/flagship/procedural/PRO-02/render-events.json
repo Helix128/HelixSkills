@@ -1,0 +1,153 @@
+[
+  {
+    "sequence": 1,
+    "recipe": "previous-recipe.json",
+    "output": "previous.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/previous-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/previous.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      384,
+      256
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/previous.png",
+      "size": [
+        384,
+        256
+      ],
+      "events": []
+    },
+    "stdout_newlines": 1,
+    "stderr": "",
+    "output_sha256": "ee3d5f3228d9f679a3c2bc3c383d27f9b45e47358b703fbd5ea769d73915a6b6"
+  },
+  {
+    "sequence": 2,
+    "recipe": "pre-recipe.json",
+    "output": "pre.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/pre-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/pre.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      384,
+      256
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/pre.png",
+      "size": [
+        384,
+        256
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.procedural.flow",
+          "cpu_ms": 55.08755100163398,
+          "total_ms": 55.08755100163398,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stdout_newlines": 1,
+    "stderr": "",
+    "output_sha256": "c373bd7b74e8025ddeabefe203254f70462c27b6062b942bfd494203ab259cf7"
+  },
+  {
+    "sequence": 3,
+    "recipe": "recipe.json",
+    "output": "output.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/output.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      384,
+      256
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/output.png",
+      "size": [
+        384,
+        256
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.procedural.flow",
+          "cpu_ms": 45.987379002326634,
+          "total_ms": 45.987379002326634,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stdout_newlines": 1,
+    "stderr": "",
+    "output_sha256": "74f31f27f9c2b9a8884049b5e0d11dfeba117108f7cf04dfebb5c18c8917babb"
+  },
+  {
+    "sequence": 4,
+    "recipe": "phase-zero-recipe.json",
+    "output": "phase-zero.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/phase-zero-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/phase-zero.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      384,
+      256
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/phase-zero.png",
+      "size": [
+        384,
+        256
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.procedural.flow",
+          "cpu_ms": 61.08714400033932,
+          "total_ms": 61.08714400033932,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stdout_newlines": 1,
+    "stderr": "",
+    "output_sha256": "39b8ff68c6747d3c1fc2c8b1fc29c8848e31685acca633885e59624b076ffc16"
+  }
+]
