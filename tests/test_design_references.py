@@ -741,7 +741,8 @@ class StructuredStreamTests(unittest.TestCase):
         check = result["optional_checks"][0]
         self.assertEqual("fail", check["state"])
         self.assertEqual(0, check["exit_code"])
-        self.assertIn("text before structured JSON", check["output"])
+        self.assertIn("structured state", check["output"])
+        self.assertIn("unavailable", check["output"])
         self.optional_fixture.assertCode(result, "optional_check_failed")
         huge_prefix = "ordinary log line\n" * 30000 + json.dumps({"state": "pass"})
         self.assertIn("text before structured JSON", validator._optional_output_failure(huge_prefix))
@@ -803,6 +804,82 @@ class StructuredStreamTests(unittest.TestCase):
         self.assertIsNotNone(validator._optional_output_failure("", '[[{"state":"pass"}]'))
         self.assertIn("stderr", validator._optional_output_failure(
             "SVG render completed", dbus_log + json.dumps({"state": "unavailable"})))
+
+    def test_arrays_scalars_and_prefixed_values_cannot_become_legacy(self):
+        cases = {
+            "prefix_array_unavailable": "warning line\n" + json.dumps(["unavailable"]),
+            "prefix_quoted_unavailable": "warning line\n" + json.dumps("unavailable"),
+            "prefix_null": "warning line\nnull",
+            "prefix_scalar_pass": "warning line\n" + json.dumps("pass"),
+            "prefix_scalar_42": "warning line\n42",
+            "prefix_json_unavailable": "warning line\n" + json.dumps({"state": "unavailable"}),
+        }
+        for name, text in cases.items():
+            with self.subTest(name=name):
+                self.assertIsNotNone(validator._optional_output_failure(text), name)
+        result = self.run_protocol_child(
+            "optional-prefix-array",
+            "import json,sys; print('warning line'); sys.stdout.write(json.dumps(['unavailable']))",
+        )
+        self.assertEqual("fail", result["state"])
+        self.assertEqual(0, result["optional_checks"][0]["exit_code"])
+        self.assertIn("optional_check_failed", [error["code"] for error in result["errors"]])
+        self.assertIsNone(validator._optional_output_failure(
+            json.dumps({"state": "pass"}) + "\n" + json.dumps({"status": "pass"})))
+
+    def test_fenced_result_always_requires_positive_json_objects(self):
+        plain_bodies = ["unavailable", "pass", "JSON pass", "JSONpass", "null", "true", "42"]
+        for body in plain_bodies:
+            with self.subTest(body=body):
+                error = validator._optional_output_failure("```json\n" + body + "\n```\n")
+                self.assertIsInstance(error, str)
+                if body in ("null", "true", "42"):
+                    self.assertIn("structured result must be a JSON object", error)
+                else:
+                    self.assertIn("fenced result must be complete positive JSON object", error)
+        for body in ["[\"unavailable\"]", '"unavailable"', '{"state":pass}']:
+            with self.subTest(wrong_object=body):
+                self.assertIsNotNone(validator._optional_output_failure("```json\n" + body + "\n```\n"))
+        successful = "```json\n" + json.dumps({"state": "pass"}) + "\n" + json.dumps({"status": "pass"}) + "\n```\n"
+        self.assertIsNone(validator._optional_output_failure(successful))
+
+    def test_bracket_and_curly_dbus_logs_stay_human_readable(self):
+        log = (
+            "[1484602:1:0101/063140.793019:ERROR:dbus/object_proxy.cc:572] "
+            "Failed to call method: org.freedesktop.DBus.NameHasOwner {name=org.x}\n"
+            "92811 bytes written to file /tmp/example.png\n"
+        )
+        self.assertIsNone(validator._optional_output_failure("SVG rendering completed\n", log))
+        self.assertIsNone(validator._optional_output_failure(
+            json.dumps({"state": "pass"}), log))
+        result = self.run_protocol_child(
+            "optional-dbus-with-brace",
+            "import sys; sys.stdout.write('SVG rendering completed\\n'); "
+            "sys.stderr.write(" + repr(log) + ")",
+        )
+        self.assertEqual("pass", result["state"], result)
+        self.assertEqual([], result["errors"])
+        self.assertEqual(0, result["optional_checks"][0]["exit_code"])
+        self.assertIn("text before structured JSON", validator._optional_output_failure(
+            "warning\n" + json.dumps({"state": "pass"})))
+
+    def test_inline_json_array_is_not_a_bracketed_human_log(self):
+        self.assertIsNotNone(validator._optional_output_failure('warning ["unavailable"]'))
+        self.assertIsNotNone(validator._optional_output_failure('warning ["pass"]'))
+        self.assertIsNotNone(validator._optional_output_failure('warning []'))
+        self.assertIsNotNone(validator._optional_output_failure("warning [123] text"))
+        for legitimate in ("warning [0x123] text", "[120:dbus] WARNING bus disconnected at [0x123]"):
+            with self.subTest(legitimate=legitimate):
+                self.assertIsNone(validator._optional_output_failure(legitimate))
+        self.assertIsNone(validator._optional_output_failure(
+            json.dumps({"state": "pass"}) + "\n" + json.dumps({"status": "pass"})))
+        result = self.run_protocol_child(
+            "optional-inline-array",
+            "import json; print('warning '+json.dumps(['unavailable']))",
+        )
+        self.assertEqual("fail", result["state"])
+        self.assertEqual(0, result["optional_checks"][0]["exit_code"])
+        self.assertEqual(["optional_check_failed"], [error["code"] for error in result["errors"]])
 
 
 class NativeShellTests(ReferenceFixture):

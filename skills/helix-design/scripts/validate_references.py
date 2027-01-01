@@ -812,6 +812,82 @@ def _optional_json_stream_failure(text, channel):
     return None
 
 
+def _optional_mixed_json_failure(text, channel):
+    """Locate structured payloads without treating ordinary brace logs as JSON."""
+    decoder = json.JSONDecoder(object_pairs_hook=_optional_object_without_duplicate_keys)
+    saw_text = False
+    for line in text.splitlines():
+        candidate = line.strip()
+        if not candidate:
+            continue
+        inline_failure = _optional_inline_array_failure(candidate, channel)
+        if inline_failure:
+            return inline_failure
+        if "{" in candidate:
+            # A quoted JSON key, not an arbitrary brace, marks an object intent.
+            marker = re.search(r'\{\s*"(?:[^"\\]|\\.)*"\s*:', candidate)
+            if marker:
+                try:
+                    document, _ = decoder.raw_decode(candidate, marker.start())
+                except (json.JSONDecodeError, ValueError) as exc:
+                    return f"{channel}: malformed structured object mixed with text: {exc}"
+                failure = _optional_json_object_failure(document, channel)
+                if failure:
+                    return failure
+                if saw_text or candidate[:marker.start()].strip():
+                    return f"{channel}: text before structured JSON object is not permitted"
+                return f"{channel}: trailing text after structured JSON object is not permitted"
+        try:
+            document = json.loads(candidate, object_pairs_hook=_optional_object_without_duplicate_keys)
+        except (json.JSONDecodeError, ValueError):
+            # Human logs (including numbers and bracketed Chromium/DBus lines) stay text.
+            saw_text = True
+            continue
+        failure = _optional_json_object_failure(document, channel)
+        if failure:
+            return failure
+        position = "before" if saw_text else "after"
+        return f"{channel}: text {position} structured JSON value is not permitted"
+    return None
+
+
+def _optional_inline_array_failure(text, channel):
+    """Recognize complete inline JSON arrays without guessing at bracketed logs."""
+    decoder = json.JSONDecoder(object_pairs_hook=_optional_object_without_duplicate_keys)
+    for line in text.splitlines():
+        start = 0
+        while True:
+            start = line.find("[", start)
+            if start < 0:
+                break
+            try:
+                document, end = decoder.raw_decode(line, start)
+            except (json.JSONDecodeError, ValueError) as exc:
+                # A quoted value gives clear JSON intent, unlike SDK hex/log brackets.
+                if line[start + 1:].lstrip().startswith('"'):
+                    return f"{channel}: malformed structured array embedded in text: {exc}"
+                close = line.find("]", start + 1)
+                if close < 0:
+                    break
+                start = close + 1
+                continue
+            if isinstance(document, list) and line[end - 1] == "]":
+                return _optional_json_object_failure(document, channel)
+            start = max(end, start + 1)
+    return None
+
+
+def _optional_fenced_payload_failure(body, channel):
+    """A JSON fence is a declaration, never permission for legacy plain text."""
+    if body.lstrip().startswith("{"):
+        return _optional_json_stream_failure(body, channel)
+    try:
+        document = json.loads(body, object_pairs_hook=_optional_object_without_duplicate_keys)
+    except (json.JSONDecodeError, ValueError) as exc:
+        return f"{channel}: fenced result must be complete positive JSON object(s): {exc}"
+    return _optional_json_object_failure(document, channel)
+
+
 def _optional_fenced_report_failure(text, channel):
     """Accept exactly one complete JSON code fence, with no outer prose."""
     fence = "`" * 3
@@ -828,7 +904,7 @@ def _optional_fenced_report_failure(text, channel):
             return f"{channel}: JSON fence contains no structured object"
         if body.startswith(fence):
             return f"{channel}: nested or multiple JSON fences are not supported"
-        return _optional_stream_failure(body, channel)
+        return _optional_fenced_payload_failure(body, channel)
     return f"{channel}: unterminated JSON code fence"
 
 
@@ -850,11 +926,9 @@ def _optional_stream_failure(stream, channel):
     try:
         document = json.loads(text, object_pairs_hook=_optional_object_without_duplicate_keys)
     except (json.JSONDecodeError, ValueError):
-        # A leading bracket or quote in a human diagnostic is not JSON intent.
-        # Chromium can emit [pid:...:ERROR:dbus/...] on stderr after a real capture.
-        if "{" in text or "`" * 3 in text or chr(0xFEFF) in text:
-            return f"{channel}: text before structured JSON or markup is not permitted"
-        return None
+        # Only actual decoded values become structured evidence. Ordinary SDK logs
+        # retain their text protocol; multi-line object candidates reject mixing.
+        return _optional_mixed_json_failure(text, channel)
     return _optional_json_object_failure(document, channel)
 
 
