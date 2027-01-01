@@ -782,47 +782,96 @@ def _optional_object_without_duplicate_keys(pairs):
     return dict(pairs)
 
 
-def _optional_output_failure(stdout):
-    """Validate full command stdout, separately from the probe and stderr.
+def _optional_json_object_failure(document, channel):
+    if not isinstance(document, dict):
+        return f"{channel}: structured result must be a JSON object, got {type(document).__name__}"
+    if "state" not in document and "status" not in document:
+        return f"{channel}: structured result lacks the required top-level state/status"
+    for field in ("state", "status"):
+        if field in document and (type(document[field]) is not str or document[field] != "pass"):
+            return f"{channel}: structured {field} is not literal 'pass': {document[field]!r}"
+    return None
 
-    A structured adapter emits one JSON object, or a whitespace-separated sequence
-    of complete JSON objects (the existing browser adapter emits one report per
-    stage). Each object must have every declared top-level ``state``/``status``
-    literal equal to ``pass``. Extra text, incomplete documents, duplicate keys,
-    arrays/scalars, and absent/contradictory states fail. Non-JSON human-readable
-    adapters retain their existing exit-code and expected-artifact protocol.
-    """
-    text = stdout.strip()
-    if not text:
-        return None
-    structured_candidate = text.startswith(("{", "[", '"')) or text in ("null", "true", "false")
+
+def _optional_json_stream_failure(text, channel):
+    """Each document consumes its span once; log framing is not accepted."""
+    decoder = json.JSONDecoder(object_pairs_hook=_optional_object_without_duplicate_keys)
+    position = 0
     try:
-        if text.startswith("{"):
-            decoder = json.JSONDecoder(object_pairs_hook=_optional_object_without_duplicate_keys)
-            documents = []
-            position = 0
-            while position < len(text):
-                document, position = decoder.raw_decode(text, position)
-                if not isinstance(document, dict):
-                    return f"structured optional entry must be a JSON object, got {type(document).__name__}"
-                documents.append(document)
-                while position < len(text) and text[position].isspace():
-                    position += 1
-        else:
-            parsed = json.loads(text, object_pairs_hook=_optional_object_without_duplicate_keys)
-            if not isinstance(parsed, dict):
-                return f"structured optional output must be a top-level JSON object, got {type(parsed).__name__}"
-            documents = [parsed]
+        while position < len(text):
+            document, position = decoder.raw_decode(text, position)
+            failure = _optional_json_object_failure(document, channel)
+            if failure:
+                return failure
+            while position < len(text) and text[position].isspace():
+                position += 1
+            if position < len(text) and text[position] != "{":
+                return f"{channel}: trailing text or non-object following structured output"
     except (json.JSONDecodeError, ValueError) as exc:
-        if structured_candidate:
-            return f"structured optional output is not valid unambiguous JSON: {exc}"
+        return f"{channel}: invalid complete or trailing structured JSON: {exc}"
+    return None
+
+
+def _optional_fenced_report_failure(text, channel):
+    """Accept exactly one complete JSON code fence, with no outer prose."""
+    fence = "`" * 3
+    lines = text.splitlines(keepends=True)
+    if not lines or lines[0].strip().lower() != fence + "json":
+        return f"{channel}: unsupported structured markdown fence"
+    for index in range(1, len(lines)):
+        if lines[index].strip() != fence:
+            continue
+        if "".join(lines[index + 1:]).strip():
+            return f"{channel}: extra text outside a JSON fence"
+        body = "".join(lines[1:index]).strip()
+        if not body:
+            return f"{channel}: JSON fence contains no structured object"
+        if body.startswith(fence):
+            return f"{channel}: nested or multiple JSON fences are not supported"
+        return _optional_stream_failure(body, channel)
+    return f"{channel}: unterminated JSON code fence"
+
+
+def _optional_stream_failure(stream, channel):
+    """Require deliberate structured framing instead of mixed-text fallbacks."""
+    text = stream.lstrip()
+    if text.startswith(chr(0xFEFF)):
+        text = text[1:].lstrip()
+        if not text or text.startswith(chr(0xFEFF)):
+            return f"{channel}: empty or repeated BOM prefix is not a supported report"
+        if not (text.startswith("{") or text.startswith("`" * 3)):
+            return f"{channel}: BOM must introduce JSON or an explicit JSON fence, not legacy text"
+    if not text.strip():
         return None
-    for document in documents:
-        if "state" not in document and "status" not in document:
-            return "structured optional output lacks the required top-level state/status"
-        for field in ("state", "status"):
-            if field in document and (type(document[field]) is not str or document[field] != "pass"):
-                return f"structured optional {field} is not the supported literal 'pass': {document[field]!r}"
+    if text.startswith("{"):
+        return _optional_json_stream_failure(text.rstrip(), channel)
+    if text.startswith("`" * 3):
+        return _optional_fenced_report_failure(text, channel)
+    try:
+        document = json.loads(text, object_pairs_hook=_optional_object_without_duplicate_keys)
+    except (json.JSONDecodeError, ValueError):
+        # A leading bracket or quote in a human diagnostic is not JSON intent.
+        # Chromium can emit [pid:...:ERROR:dbus/...] on stderr after a real capture.
+        if "{" in text or "`" * 3 in text or chr(0xFEFF) in text:
+            return f"{channel}: text before structured JSON or markup is not permitted"
+        return None
+    return _optional_json_object_failure(document, channel)
+
+
+def _optional_output_failure(stdout, stderr=""):
+    """Validate full stdout and stderr separately, not their mixed tails.
+
+    Structured streams contain complete positive JSON objects; existing adapters
+    may emit consecutive reports. One complete JSON code fence is allowed, never
+    arbitrary prefix/trailing prose, partial fences or mixed log output. One
+    leading BOM on structured data is supported. Human-readable adapters retain
+    their exit-code/artifact contract. Ordinary stderr warnings are separate from
+    a structured stdout result even when no structured result exists in stderr.
+    """
+    for channel, stream in (("stdout", stdout), ("stderr", stderr)):
+        failure = _optional_stream_failure(stream or "", channel)
+        if failure:
+            return failure
     return None
 
 
@@ -860,7 +909,7 @@ def probe_optional_checks(result, package, timing_report=None):
                     if run.returncode == 0 and re.search(r"(?:ERR_[A-Z_]+|Page load failed|Traceback \(most recent call last\))", output):
                         state = "fail"
                         output += " command reported a runtime/load failure despite exit zero"
-                    structured_failure = _optional_output_failure(run.stdout) if run.returncode == 0 else None
+                    structured_failure = _optional_output_failure(run.stdout, run.stderr) if run.returncode == 0 else None
                     if structured_failure:
                         state = "fail"
                         output += " " + structured_failure

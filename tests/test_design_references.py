@@ -716,7 +716,97 @@ class OptionalRuntimeTests(ReferenceFixture):
         self.assert_source_unchanged(package, before)
 
 
+class StructuredStreamTests(unittest.TestCase):
+    def setUp(self):
+        self.optional_fixture = OptionalRuntimeTests("test_successful_probe_and_command_pass")
+        self.optional_fixture.setUp()
+
+    def tearDown(self):
+        self.optional_fixture.tearDown()
+    def run_protocol_child(self, check_id, code):
+        package, result, probe, command, before = OptionalRuntimeTests.optional_result(self.optional_fixture, check_id)
+        option = result["data"]["optional_checks"][0]
+        option["probe_argv"] = [sys.executable, "-B", "-c", "print('runtime-present-not-a-ui-pass')"]
+        option["command_argv"] = [sys.executable, "-B", "-c", code]
+        validator.probe_optional_checks(result, package)
+        OptionalRuntimeTests.assert_source_unchanged(self.optional_fixture, package, before)
+        return result
+
+    def test_prefixed_unavailable_exit_zero_and_large_prefix_fail(self):
+        result = self.run_protocol_child(
+            "optional-mixed-prefix",
+            "import json; print('warning line'); print(json.dumps({'state':'unavailable','reason':'synthetic failed function after available probe'}))",
+        )
+        self.assertEqual("fail", result["state"])
+        check = result["optional_checks"][0]
+        self.assertEqual("fail", check["state"])
+        self.assertEqual(0, check["exit_code"])
+        self.assertIn("text before structured JSON", check["output"])
+        self.optional_fixture.assertCode(result, "optional_check_failed")
+        huge_prefix = "ordinary log line\n" * 30000 + json.dumps({"state": "pass"})
+        self.assertIn("text before structured JSON", validator._optional_output_failure(huge_prefix))
+        self.assertIn("trailing text", validator._optional_output_failure(json.dumps({"state": "pass"}) + " trailing text"))
+        malformed_fence = "```json\n" + json.dumps({"state": "pass"})
+        self.assertIn("unterminated", validator._optional_output_failure(malformed_fence))
+
+    def test_explicit_fenced_json_and_bom_policies(self):
+        positive_fence = "```json\n" + json.dumps({"state": "pass"}) + "\n```\n"
+        self.assertIsNone(validator._optional_output_failure(positive_fence))
+        self.assertIsNone(validator._optional_output_failure("```json\n" + json.dumps({"state": "pass"}) + "\n" + json.dumps({"status": "pass"}) + "\n```\n"))
+        self.assertIsNone(validator._optional_output_failure("\ufeff" + json.dumps({"state": "pass"})))
+        self.assertIsNotNone(validator._optional_output_failure("\ufeff" + json.dumps({"state": "unavailable"})))
+        self.assertIn("BOM", validator._optional_output_failure("\ufeff\ufeff" + json.dumps({"state": "pass"})))
+        self.assertIn("BOM", validator._optional_output_failure("\ufeffSVG rendering completed"))
+        self.assertIn("text before structured JSON", validator._optional_output_failure("# Comment\n" + positive_fence))
+        self.assertIn("unterminated", validator._optional_output_failure("```json\n" + json.dumps({"state": "pass"})))
+        self.assertIn("outside", validator._optional_output_failure(positive_fence + "# trailing"))
+        self.assertIn("trailing", validator._optional_output_failure(json.dumps({"state": "pass"}) + "\nnot-json"))
+        positive = json.dumps({"state": "pass"})
+        self.assertIsNotNone(validator._optional_output_failure(positive[:-1]))
+        self.assertIsNone(validator._optional_output_failure('{"state":"pass"}\n{"status":"pass"}'))
+        self.assertIsNotNone(validator._optional_output_failure('{"state":"pass"}\n{"state":"unavailable"}'))
+        self.assertIsNotNone(validator._optional_output_failure(positive_fence.replace("json", "text")))
+        self.assertIsNone(validator._optional_output_failure("Chromium 159.0.8154.112"))
+        self.assertIsNone(validator._optional_output_failure("SVG rendering completed"))
+
+    def test_stdout_and_stderr_are_evaluated_separately(self):
+        self.assertIsNone(validator._optional_output_failure('{"state":"pass"}', "warning text only"))
+        stderr_pass = self.run_protocol_child(
+            "optional-stderr-positive",
+            "import json,sys; sys.stdout.write('SVG rendering completed\\n'); sys.stderr.write(json.dumps({'state':'pass'}))",
+        )
+        self.assertEqual("pass", stderr_pass["state"], stderr_pass)
+        stderr_failure = self.run_protocol_child(
+            "optional-stderr-failure",
+            "import json,sys; sys.stdout.write('SVG rendering completed\\n'); sys.stderr.write(json.dumps({'state':'unavailable'}))",
+        )
+        self.assertEqual("fail", stderr_failure["state"])
+        self.assertEqual(0, stderr_failure["optional_checks"][0]["exit_code"])
+        self.assertIn("stderr", stderr_failure["optional_checks"][0]["output"])
+        self.optional_fixture.assertCode(stderr_failure, "optional_check_failed")
+        self.assertIn("stderr", validator._optional_output_failure(
+            "warning text", "warning line\n" + json.dumps({"state": "unavailable"})))
+        self.assertIn("stdout", validator._optional_output_failure('{"state":pass}', json.dumps({"state": "pass"})))
+        self.assertIn("stdout", validator._optional_output_failure(
+            json.dumps({"state": "unavailable"}), json.dumps({"state": "pass"})))
+        self.assertIsNone(validator._optional_output_failure("Chromium 159.0.8154.112", "ordinary warning text"))
+
+        dbus_log = (
+            "[1484602:1484602:0101/063140.793019:ERROR:dbus/object_proxy.cc:572] "
+            "Failed to call method: org.freedesktop.DBus.NameHasOwner\n"
+            "92811 bytes written to file /tmp/example.png\n"
+        )
+        # Human SDK logs, even with bracket prefixes, are not JSON reports.
+        self.assertIsNone(validator._optional_output_failure("", dbus_log))
+        self.assertIsNone(validator._optional_output_failure('{"state":"pass"}', dbus_log))
+        self.assertIsNotNone(validator._optional_output_failure("", '[{"state":"pass"}]'))
+        self.assertIsNotNone(validator._optional_output_failure("", '[[{"state":"pass"}]'))
+        self.assertIn("stderr", validator._optional_output_failure(
+            "SVG render completed", dbus_log + json.dumps({"state": "unavailable"})))
+
+
 class NativeShellTests(ReferenceFixture):
+
     def test_structurally_valid_synthetic_native_shell(self):
         package, data = self.copy_package("synthetic-native", native=True)
         result = self.validate(package, run_checks=True)
