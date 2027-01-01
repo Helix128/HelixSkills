@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "id": "GRA-03",
+  "family": "texture",
+  "title": "Oriented alpha and ICC material label",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Oriented alpha and ICC material label; original geometry, controls and masks generated locally by generate.py",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Dedicated by the generator author header",
+    "evidence": "generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Oriented alpha and ICC material label (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "GRA-03",
+    "command": "python -B generate.py --fixture GRA-03 --seed 403 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "887d6111b1c43461427fb058a00b462dedf1913071b80702d59c6389de6fff9d"
+  },
+  "seed": 403,
+  "input": "backing.png",
+  "input_sha256": "782f837dcb514f9715cebded2cf6d203be634d0c4616fa108e36aa7a75a60849",
+  "source_sha256": {
+    "backing.png": "782f837dcb514f9715cebded2cf6d203be634d0c4616fa108e36aa7a75a60849",
+    "label.png": "929b752cb9afa2f291ad687999f3f9389c32ab5bd8b2d537c24615f2fad551cf",
+    "protection.png": "650d04ac4706e63f04f105f52bf69b51a4c12d154f76f458a3e2250bd10c1ad0",
+    "edit-protection.png": "c757c7dae4095ea45da7b2ff5e60ccea760fcd308da8c06e58e5847118d2b783",
+    "opaque-control.png": "112e09842e02a4db79a67bef82e4af8bc48313a5bc88346938abc367691458df"
+  },
+  "previous": "previous.png",
+  "previous_sha256": "dfbab9225c7d1eefc10e71a27c7dde083f4225600e9c47013ef4db2d4762d41a",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      180,
+      120
+    ],
+    "sha256": "eee35b496d47594d35ea9d698cd7867f5ff1fd50eb0ddcce2d084349f07d94de",
+    "numeric": [
+      "exif6-oriented-180x120-and-srgb-icc-exact",
+      "source-alpha-and-hidden-magenta-exact",
+      "inverted-mask-zero-rgba-exact",
+      "outer-16-band-variance-at-least-92-percent",
+      "invalid-parameters-exit-2-without-output",
+      "source-sha-no-overwrite"
+    ],
+    "visual_evidence": [
+      "EXIF-oriented label, lines and protection mask align at native size",
+      "transparent edges have no dark or chroma fringe and alpha does not look eroded",
+      "low relief and fine chroma grain show no visible lattice repeat"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-alpha-label.png",
+      "review/critical-printed-lines.png"
+    ],
+    "delivery_size": "review/delivery-size.png",
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json",
+    "original": "original.png",
+    "original_recipe": "original-recipe.json",
+    "opaque_control_recipe": "control-recipe.json",
+    "opaque_control_output": "control-output.png"
+  },
+  "protection": {
+    "protection.png": {
+      "sha256": "650d04ac4706e63f04f105f52bf69b51a4c12d154f76f458a3e2250bd10c1ad0",
+      "provenance": "authored in generate.py; no third-party pixels"
+    },
+    "edit-protection.png": {
+      "sha256": "c757c7dae4095ea45da7b2ff5e60ccea760fcd308da8c06e58e5847118d2b783",
+      "provenance": "authored in generate.py; no third-party pixels"
+    }
+  },
+  "calibration": null,
+  "capabilities": {
+    "littlecms": true,
+    "littlecms_version": "2.20",
+    "source_profile": "normalized in-memory luma.SRGB; no external profile file"
+  },
+  "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "date": null,
+    "notes": "Awaiting independent visual QA; implementation self-inspection is not independent QA."
+  },
+  "mask_provenance": {
+    "primary": {
+      "spec": {
+        "combine": "subtract",
+        "masks": [
+          {
+            "shape": "rectangle",
+            "bounds": [
+              0,
+              0,
+              180,
+              120
+            ]
+          },
+          {
+            "shape": "ellipse",
+            "bounds": [
+              18,
+              14,
+              162,
+              106
+            ],
+            "invert": true
+          }
+        ]
+      },
+      "source": "authored geometric primary_bounds in generate.py",
+      "preview": "protection.png"
+    },
+    "edited": {
+      "spec": {
+        "combine": "subtract",
+        "masks": [
+          {
+            "shape": "rectangle",
+            "bounds": [
+              0,
+              0,
+              180,
+              120
+            ]
+          },
+          {
+            "shape": "ellipse",
+            "bounds": [
+              20,
+              16,
+              160,
+              104
+            ],
+            "invert": true
+          }
+        ]
+      },
+      "source": "authored geometric edit_bounds in generate.py",
+      "preview": "edit-protection.png"
+    },
+    "raster_note": "Preview PNGs are provenance/review evidence, not recipe masks; geometric subtraction preserves exact zero coverage and hidden RGB."
+  }
+}

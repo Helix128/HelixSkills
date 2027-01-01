@@ -1,0 +1,55 @@
+[
+  {
+    "schema_version": 1,
+    "id": "flagship.texture.grain",
+    "algorithm_version": 1,
+    "family": "texture",
+    "module": "texture.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "amount": {"type": "number", "default": 0.06, "min": 0, "max": 0.5, "units": "linear RGB standard-deviation scale"},
+      "sigma": {"type": "number", "default": 0.65, "min": 0, "max": 8, "units": "native-layer pixels; zero retains independent pixel noise"},
+      "chroma": {"type": "number", "default": 0, "min": 0, "max": 1, "description": "0 monochrome; 1 independent RGB; fixed three-field draws"},
+      "highlight_protection": {"type": "number", "default": 0.5, "min": 0, "max": 1},
+      "seed": {"type": "integer", "default": 0, "min": 0, "max": 4294967295},
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB; straight RGBA; Rec.709/D65 luminance for highlight protection",
+    "alpha_behavior": "preserve",
+    "edge_behavior": "three ordered PCG64 standard-normal fields over H+2r by W+2r, r=ceil(3*sigma); separable normalized Gaussian filtered then L2-normalized per axis before center crop; sigma zero skips filtering and is not identity",
+    "determinism": "PCG64",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.00002, "png_code_max": 1},
+    "limits": "same-shape finite float32 RGBA; sigma <= 8; one extended channel at a time and no three-channel retention for monochrome; analytic chroma variance compensation; amount zero exact identity; output clipped to SDR; no film-density, scanner-texture or recovered-HDR claim",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  },
+  {
+    "schema_version": 1,
+    "id": "flagship.texture.paper",
+    "algorithm_version": 1,
+    "family": "texture",
+    "module": "texture.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "scale": {"type": "number", "default": 18, "min": 1, "max": 256, "units": "pixels per base lattice cell"},
+      "octaves": {"type": "integer", "default": 4, "min": 1, "max": 6},
+      "lacunarity": {"type": "number", "default": 2, "min": 1.5, "max": 3},
+      "gain": {"type": "number", "default": 0.5, "min": 0.1, "max": 0.9},
+      "fiber": {"type": "number", "default": 0.35, "min": 0, "max": 1},
+      "fiber_length": {"type": "number", "default": 48, "min": 2, "max": 256, "units": "native-layer pixels"},
+      "fiber_width": {"type": "number", "default": 1.5, "min": 0.5, "max": 32, "units": "native-layer pixels"},
+      "strength": {"type": "number", "default": 0.12, "min": 0, "max": 1},
+      "relief": {"type": "number", "default": 0.15, "min": 0, "max": 1},
+      "seed": {"type": "integer", "default": 0, "min": 0, "max": 4294967295},
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB; straight RGBA; multiplicative material shading of existing color",
+    "alpha_behavior": "preserve",
+    "edge_behavior": "analytic unbounded hash2/value-noise lattice at pixel area centers; zero-centered normalized fBm and fiber field without empirical renormalization; one-pixel central derivatives with replicate outer samples",
+    "determinism": "hash2",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.00002, "png_code_max": 1},
+    "limits": "same-shape finite float32 RGBA; 1-6 octaves; O(HW*octaves) with four hashes per value-noise sample; strength and relief both zero exact identity; black, alpha and hidden RGB stay exact; no paper behind transparency, physical fiber geometry, natural-paper benchmark or measured print profile",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  }
+]
