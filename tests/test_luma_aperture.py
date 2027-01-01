@@ -26,6 +26,16 @@ def midpoint_kernel_reference(radius, subdivisions=192):
     return result / result.sum()
 
 
+def continuous_radial_moment_reference(radius, subdivisions=4096):
+    """Independent polar midpoint integration of Z and E[r^2]."""
+    step = radius / subdivisions
+    radii = (np.arange(subdivisions, dtype=np.float64) + .5) * step
+    density = 1 - (radii / radius) ** 2
+    normalizer = 2 * math.pi * float(np.sum(density * radii) * step)
+    second_moment = 2 * math.pi * float(np.sum(density * radii ** 3) * step)
+    return normalizer, second_moment / normalizer
+
+
 def rgba_reference(data, kernel):
     """Independent scalar-loop, fixed-denominator premultiplied convolution."""
     height, width = data.shape[:2]
@@ -85,6 +95,31 @@ class ApertureKernelTest(unittest.TestCase):
         self.assertGreaterEqual(kernel[8, 8], kernel[8, 7])
         self.assertGreaterEqual(kernel[8, 7], kernel[8, 6])
         self.assertEqual(kernel[0, 0], 0)
+
+    def test_radial_and_per_axis_moments_include_pixel_cell_variance(self):
+        # Independently integrate q=(1-r^2/R^2) in polar coordinates. For the
+        # continuous density E[r^2]=R^2/3 and each axis has half that moment.
+        # Averaging over centered unit pixel cells adds 1/12 variance per axis.
+        for radius, axis_tolerance in ((2, .005), (10, .001)):
+            with self.subTest(radius=radius):
+                normalizer, continuous_radial = continuous_radial_moment_reference(radius)
+                self.assertAlmostEqual(normalizer, math.pi * radius ** 2 / 2,
+                                       delta=1e-6 * radius ** 2)
+                self.assertAlmostEqual(continuous_radial, radius ** 2 / 3,
+                                       delta=1e-6 * radius ** 2)
+
+                kernel = aperture.aperture_kernel(radius)
+                extent = kernel.shape[0] // 2
+                yy, xx = np.mgrid[-extent:extent + 1, -extent:extent + 1]
+                axis_target = continuous_radial / 2 + 1 / 12
+                radial_target = continuous_radial + 1 / 6
+                x_moment = float(np.sum(kernel * xx ** 2))
+                y_moment = float(np.sum(kernel * yy ** 2))
+                radial_moment = float(np.sum(kernel * (xx ** 2 + yy ** 2)))
+                self.assertAlmostEqual(x_moment, axis_target, delta=axis_tolerance)
+                self.assertAlmostEqual(y_moment, axis_target, delta=axis_tolerance)
+                self.assertAlmostEqual(radial_moment, radial_target,
+                                       delta=2 * axis_tolerance)
 
     def test_subnormal_positive_radius_falls_back_without_warning(self):
         radius = np.nextafter(np.float64(0), np.float64(1))
