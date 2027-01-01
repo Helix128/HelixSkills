@@ -1,0 +1,113 @@
+{
+  "encoding": "untagged 8-bit RGB; n=2*code/255-1; normalized per sample",
+  "coordinate_space": "oriented 180x120 receiver raster; no EXIF vector rotation or ICC conversion",
+  "regions": [
+    {
+      "polygon": [
+        [
+          18,
+          68
+        ],
+        [
+          72,
+          18
+        ],
+        [
+          87,
+          61
+        ],
+        [
+          59,
+          93
+        ]
+      ],
+      "analytic_direction": [
+        -0.28,
+        0.13,
+        0.95
+      ]
+    },
+    {
+      "polygon": [
+        [
+          87,
+          61
+        ],
+        [
+          145,
+          27
+        ],
+        [
+          124,
+          92
+        ],
+        [
+          61,
+          93
+        ]
+      ],
+      "analytic_direction": [
+        0.24,
+        -0.08,
+        0.97
+      ]
+    },
+    {
+      "polygon": [
+        [
+          59,
+          93
+        ],
+        [
+          87,
+          61
+        ],
+        [
+          124,
+          92
+        ],
+        [
+          95,
+          103
+        ]
+      ],
+      "analytic_direction": [
+        0,
+        -0.22,
+        0.98
+      ]
+    },
+    {
+      "polygon": [
+        [
+          87,
+          61
+        ],
+        [
+          105,
+          43
+        ],
+        [
+          133,
+          49
+        ],
+        [
+          112,
+          60
+        ]
+      ],
+      "analytic_direction": [
+        0.12,
+        -0.28,
+        0.95
+      ]
+    }
+  ],
+  "background": [
+    0,
+    0,
+    1
+  ],
+  "icc_profile": null,
+  "alpha": false
+}

@@ -1,0 +1,46 @@
+{
+  "encoding": "n=2*code/255-1; per-pixel normalization in renderer",
+  "sphere": {
+    "center": [
+      72,
+      96
+    ],
+    "radius": 52,
+    "formula": "nx=(x-72)/52; ny=(y-96)/52; nz=sqrt(max(0,1-nx*nx-ny*ny))"
+  },
+  "ribs": {
+    "bounds": [
+      140,
+      25,
+      238,
+      168
+    ],
+    "period": 12,
+    "amplitude": 0.72,
+    "formula": "nx=.72*sin(2*pi*(x-140)/12); ny=0; nz=sqrt(1-nx*nx)"
+  },
+  "background": [
+    0,
+    0,
+    1
+  ],
+  "symmetric_probe_coordinates": [
+    [
+      46,
+      96
+    ],
+    [
+      98,
+      96
+    ],
+    [
+      46,
+      70
+    ],
+    [
+      98,
+      70
+    ]
+  ],
+  "note": "Original analytic raster geometry; encoded normal 128 is +1/255, never an exact zero convention."
+}

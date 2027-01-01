@@ -1,0 +1,53 @@
+[
+  {
+    "schema_version": 1,
+    "id": "flagship.relight.pool",
+    "algorithm_version": 1,
+    "family": "relight",
+    "module": "relight.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "center": {"type": "number-vector", "length": 2, "dynamic_default": "[(W-1)/2,(H-1)/2]", "units": "raster pixel-center coordinates; may be outside the layer"},
+      "radii": {"type": "number-vector", "length": 2, "item_min": 0.01, "item_max": 100000, "dynamic_default": "[W/2,H/2]", "units": "native-layer pixels"},
+      "falloff": {"type": "number", "default": 2, "min": 0.01, "max": 8},
+      "ev": {"type": "number", "default": 1, "min": -4, "max": 4, "units": "stops"},
+      "light_color": {"type": "sRGB-color", "default": "#ffffff", "nonzero_luminance": true},
+      "color_strength": {"type": "number", "default": 0, "min": 0, "max": 1},
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB; straight RGBA; Rec.709/D65-luminance-normalized light color",
+    "alpha_behavior": "preserve",
+    "edge_behavior": "same-pixel raster-center elliptical field; zero weight outside radii; exact fully transparent hidden RGB restoration",
+    "determinism": "none",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.000002, "png_code_max": 1},
+    "limits": "same-shape finite float32 RGBA; local O(HW) 2D pool only, no neighbors or geometry inference; exact copy when ev=0 and color_strength=0",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  },
+  {
+    "schema_version": 1,
+    "id": "flagship.relight.surface",
+    "algorithm_version": 1,
+    "family": "relight",
+    "module": "relight.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "normals": {"type": "untagged-RGB-normal-PNG-path", "required": true, "encoding": "2*code/255-1; same oriented layer dimensions"},
+      "direction": {"type": "number-vector", "default": [-0.5, -0.5, 0.7071], "length": 3, "constraint": "finite and nonzero; normalized by implementation"},
+      "ambient": {"type": "number", "default": 0.2, "min": 0, "max": 1},
+      "diffuse": {"type": "number", "default": 0.8, "min": 0, "max": 4},
+      "ev": {"type": "number", "default": 0, "min": -4, "max": 4, "units": "stops"},
+      "light_color": {"type": "sRGB-color", "default": "#ffffff", "nonzero_luminance": true},
+      "color_strength": {"type": "number", "default": 0, "min": 0, "max": 1},
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB albedo; straight RGBA; raw non-color normal components; Rec.709/D65-luminance-normalized light color",
+    "alpha_behavior": "preserve",
+    "edge_behavior": "same-pixel relative matte D1/D0 shading; no color management of normals; exact fully transparent hidden RGB restoration",
+    "determinism": "none",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.000002, "png_code_max": 1},
+    "limits": "same-shape finite float32 RGBA and aligned untagged 8-bit RGB normals; O(HW); reject normal length <1e-6 and every D0 <1e-6; no shadows, occlusion, specular or light transport",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  }
+]

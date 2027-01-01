@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "id": "REL-02",
+  "family": "relight",
+  "title": "Authored sphere and ribbed matte relief",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Authored sphere and ribbed matte relief; all raster content and geometry generated locally without downloads",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Dedicated by the generator author header",
+    "evidence": "generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Authored sphere and ribbed matte relief (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "REL-02",
+    "command": "python -B generate.py --fixture REL-02 --seed 602 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "14227337b4f81862716c57e3c2be35cbe4db3063e8232271c25a4b91f6e125c2"
+  },
+  "dependency_lock": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "seed": 602,
+  "input": "input.png",
+  "input_sha256": "2ec71da8c07c10b4094e74075c08e6374404c657cb899df0ce2987728d72e7b1",
+  "auxiliary_inputs": {
+    "normals": {
+      "path": "normals.png",
+      "sha256": "a10cf37bc15852c3097b93bbad00b966627a9c2efded6e1ad7d02818c80c00de"
+    },
+    "normal_geometry": {
+      "path": "normal-geometry.json",
+      "sha256": "4b79e5b7c947d5087f8f2df2017de42c352d01a9b2783e20a5fd27dc69c208ce"
+    }
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [
+    {
+      "id": "right-up",
+      "input": "input.png",
+      "previous": "previous.png",
+      "recipe": "right-up-recipe.json",
+      "output": "right-up.png",
+      "alternative_branch": true,
+      "review": {
+        "status": "reviewed-local",
+        "reviewer": "Implementation worker visual self-review (not independent QA)",
+        "date": "2027-01-01T03:10:47Z",
+        "notes": "The independent right-up branch was inspected beside the same original albedo/previous and left-up primary in contact and native sphere/rib crops. It reverses coherent matte relief without using the other output as input.",
+        "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/relight/REL-02/right-up-recipe.json skills/helix-luma/examples/flagship/relight/REL-02/right-up.png --backend cpu",
+        "limitations": "Implementation-worker visual self-review only; no independent QA."
+      },
+      "expected": {
+        "size": [
+          256,
+          192
+        ],
+        "sha256": "cbe22a9e4838e6ee82da5c444bc9ffb25cb79fac7daae89b2d15201e90fd1afb",
+        "numeric": [
+          "analytic-flat-and-coded-flat-reference-2e-6",
+          "two-directions-reverse-symmetric-luminance-sign",
+          "eight-known-normal-code-ratios-2e-6",
+          "normalized-texture-correlation-over-0-98",
+          "zero-mask-alpha-hidden-rgb-exact",
+          "zero-normal-and-zero-denominator-rejected"
+        ],
+        "visual_evidence": [
+          "left/up and right/up branches produce coherent distinct matte relief",
+          "sphere grain and rib albedo remain correlated and unsmoothed",
+          "original albedo is shown independently beside both lights",
+          "no invented cast shadow, reflection or physical-lighting claim"
+        ]
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      256,
+      192
+    ],
+    "sha256": "a3a14c16aa4bf057d070cba297bb541f22651070b4c6e268df0343319ed8490b",
+    "numeric": [
+      "analytic-flat-and-coded-flat-reference-2e-6",
+      "two-directions-reverse-symmetric-luminance-sign",
+      "eight-known-normal-code-ratios-2e-6",
+      "normalized-texture-correlation-over-0-98",
+      "zero-mask-alpha-hidden-rgb-exact",
+      "zero-normal-and-zero-denominator-rejected"
+    ],
+    "visual_evidence": [
+      "left/up and right/up branches produce coherent distinct matte relief",
+      "sphere grain and rib albedo remain correlated and unsmoothed",
+      "original albedo is shown independently beside both lights",
+      "no invented cast shadow, reflection or physical-lighting claim"
+    ]
+  },
+  "operation_metadata": {
+    "mask": {
+      "combine": "union",
+      "masks": [
+        {
+          "shape": "ellipse",
+          "bounds": [
+            19,
+            43,
+            124,
+            148
+          ]
+        },
+        {
+          "shape": "rectangle",
+          "bounds": [
+            139,
+            24,
+            239,
+            169
+          ]
+        }
+      ]
+    },
+    "matte_approximation": true,
+    "physical_light_transport": false,
+    "downloaded_assets": 0,
+    "normal_maps": 1,
+    "normal_map_profile_default": null,
+    "normal_map_alpha_default": false
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/albedo-left-right.png",
+      "review/left-up-sphere.png",
+      "review/right-up-sphere.png",
+      "review/critical-ribs.png"
+    ],
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Implementation worker visual self-review (not independent QA)",
+    "date": "2027-01-01T03:10:47Z",
+    "notes": "Re-inspected regenerated original albedo independently plus left-up and right-up outputs, normal-map display, mask overlay and native sphere/rib crops; bytes match the preceding reviewed evidence. The directions reverse coherent matte relief; ribs and albedo grain remain stable and unsmoothed. No cast shadow, reflection or physical transport is claimed.",
+    "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/relight/REL-02/recipe.json skills/helix-luma/examples/flagship/relight/REL-02/output.png --backend cpu",
+    "limitations": "Implementation-worker self-review only, not independent QA. Local CPU/Pillow/NumPy result; no editor comparison, photometric measurement, IBL or physically based light-transport claim.",
+    "pixel_evidence": {
+      "symmetric_points_xy": [
+        [
+          46,
+          96
+        ],
+        [
+          98,
+          96
+        ]
+      ],
+      "left_up_left_minus_right_luminance": 0.1439584493637085,
+      "right_up_left_minus_right_luminance": -0.165336012840271,
+      "normalized_albedo_correlation": 0.9999520259058099,
+      "unclipped_full_coverage_sample_count": 21778,
+      "transparent_hidden_pixel_count": 950,
+      "albedo_rgba8_equals_previous": true
+    }
+  }
+}
