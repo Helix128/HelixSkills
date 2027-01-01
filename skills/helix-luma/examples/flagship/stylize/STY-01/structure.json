@@ -1,0 +1,40 @@
+{
+  "coordinate_system": "oriented native source pixels; gradients compared on horizontal scanlines",
+  "silhouette_probes": [
+    {
+      "id": "leaf-left",
+      "y": 94,
+      "x0": 18,
+      "x1": 57,
+      "expected_boundary": 39
+    },
+    {
+      "id": "leaf-diagonal",
+      "y": 126,
+      "x0": 87,
+      "x1": 151,
+      "expected_boundary": 113
+    },
+    {
+      "id": "leaf-right",
+      "y": 150,
+      "x0": 173,
+      "x1": 216,
+      "expected_boundary": 195
+    }
+  ],
+  "one_pixel_veins_authored": true,
+  "max_allowed_gradient_shift": 1,
+  "hidden_rgba_srgb": [
+    123,
+    45,
+    67,
+    0
+  ],
+  "hidden_box": [
+    239,
+    174,
+    253,
+    187
+  ]
+}

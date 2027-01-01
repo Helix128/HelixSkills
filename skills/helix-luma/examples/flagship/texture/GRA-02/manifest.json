@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "GRA-02",
+  "family": "texture",
+  "title": "Chromatic grain over authored paper fibers",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Chromatic grain over authored paper fibers; original geometry, controls and masks generated locally by generate.py",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Dedicated by the generator author header",
+    "evidence": "generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Chromatic grain over authored paper fibers (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "GRA-02",
+    "command": "python -B generate.py --fixture GRA-02 --seed 402 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "887d6111b1c43461427fb058a00b462dedf1913071b80702d59c6389de6fff9d"
+  },
+  "seed": 402,
+  "input": "input.png",
+  "input_sha256": "1e18d026ca7b6faedf86d28b843f454f8c7be587ce2d4b98caddd704549c0842",
+  "source_sha256": {
+    "input.png": "1e18d026ca7b6faedf86d28b843f454f8c7be587ce2d4b98caddd704549c0842",
+    "mask.png": "4f103a7da47b582985994624793bedfd87e1ed8d012c671db0995baf28de9b33",
+    "grain-mask.png": "c90cb27a465752d39621d91621e427dab73b13fd1abe608e2eea73302dab0ece",
+    "edit-mask.png": "735d80ae8da705b23ec05a2651b0ff7a21322f405f6b5c26e8b4ce65339fcaec",
+    "height.npy": "2a22a3911a762af6727449b57ba1755d0750c43fb947ee16ec715b6027abdfb1",
+    "height.png": "276edf5b4ed213884be6c6d64e387a19cbe1f39af2c208e51ea418fb025861b5"
+  },
+  "previous": "previous.png",
+  "previous_sha256": "e7b4c26396d7e6b5bcc2302080b908133f563f5c9c9d371e01ff504af3961762",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      320,
+      240
+    ],
+    "sha256": "bbb6043a7b07e38efbae6117ac9572f310288d06811e4931f5c0557c5f8a0ce2",
+    "numeric": [
+      "grain-output-is-paper-previous-stage",
+      "badge-exact-at-both-masked-stages",
+      "black-multiply-exact-and-flat-multiplier-mean-within-0.02",
+      "independent-authored-height-field-and-anisotropic-autocorrelation",
+      "same-runtime-png-byte-repeat-and-cpu-fallback-event"
+    ],
+    "visual_evidence": [
+      "fine red, green and blue line pairs retain their colors and edges",
+      "sky has no obvious banding or noise blotches and relief is not gross embossing",
+      "directional fibers suit the authored height field and the badge has no texture spill"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-lines.png",
+      "review/critical-badge.png",
+      "review/critical-fibers.png"
+    ],
+    "delivery_size": "review/delivery-size.png",
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json"
+  },
+  "protection": {
+    "mask.png": {
+      "sha256": "4f103a7da47b582985994624793bedfd87e1ed8d012c671db0995baf28de9b33",
+      "provenance": "authored in generate.py; no third-party pixels"
+    },
+    "grain-mask.png": {
+      "sha256": "c90cb27a465752d39621d91621e427dab73b13fd1abe608e2eea73302dab0ece",
+      "provenance": "authored in generate.py; no third-party pixels"
+    },
+    "edit-mask.png": {
+      "sha256": "735d80ae8da705b23ec05a2651b0ff7a21322f405f6b5c26e8b4ce65339fcaec",
+      "provenance": "authored in generate.py; no third-party pixels"
+    }
+  },
+  "calibration": null,
+  "capabilities": {
+    "littlecms": true,
+    "littlecms_version": "2.20"
+  },
+  "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "date": null,
+    "notes": "Awaiting independent visual QA; implementation self-inspection is not independent QA."
+  },
+  "authored_height": {
+    "array": "height.npy",
+    "preview": "height.png",
+    "sha256": "2a22a3911a762af6727449b57ba1755d0750c43fb947ee16ec715b6027abdfb1",
+    "definition": "independent hash2/value-noise/fBm implementation in generate.py; no empirical normalization or natural-paper reference"
+  }
+}

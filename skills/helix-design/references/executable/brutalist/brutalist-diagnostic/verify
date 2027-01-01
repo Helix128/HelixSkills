@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Two deterministic runs plus mandatory native shell structure checks."""
+
+import argparse
+import ast
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+DEMO = HERE / "demo"
+EXPECTED = HERE / "expected"
+SPEC = importlib.util.spec_from_file_location("helix_brutalist_diagnostic_core", DEMO / "core.py")
+core = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = core
+SPEC.loader.exec_module(core)
+
+EXPECTED_FILES = {
+    "raw-flow.json": "raw-flow.json",
+    "grouped-disclosure.json": "grouped-disclosure.json",
+    "raw-flow.state.svg": "raw-flow.state.svg",
+    "grouped-disclosure.state.svg": "grouped-disclosure.state.svg",
+    "raw-flow.normalized.xml": "raw-flow.normalized.xml",
+    "grouped-disclosure.normalized.xml": "grouped-disclosure.normalized.xml",
+    "shell-structure.json": "shell-structure.json",
+}
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run_core(fixture, variant, output, fmt="json", normalized=False):
+    command = [sys.executable, "-B", str(DEMO / "core.py"), "--fixture", str(fixture), "--variant", variant, "--format", fmt, "--output", str(output)]
+    if normalized:
+        command.append("--normalized")
+    return subprocess.run(command, capture_output=True, text=True, timeout=15, check=False)
+
+
+def require_success(completed, label):
+    if completed.returncode:
+        raise AssertionError(f"{label}: exit {completed.returncode}: {completed.stderr.strip()}")
+
+
+def shell_violations(source, grouped_source, lock):
+    errors = []
+    try:
+        tree = ast.parse(source)
+        ast.parse(grouped_source)
+    except SyntaxError as exc:
+        return [f"native-entrypoint-syntax: {exc}"]
+    classes = {node.name: node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)}
+    shell = classes.get("DiagnosticShell")
+    if shell is None or not any(ast.unparse(base) == "tk.Frame" for base in shell.bases):
+        errors.append("native-widget-shell")
+    methods = {node.name for node in shell.body if isinstance(node, ast.FunctionDef)} if shell else set()
+    required_methods = {"_build_widgets", "_populate_tree", "_on_tree_select", "select_event", "acknowledge", "recheck", "next_open", "toggle_layout", "cycle_focus", "_set_focus", "focused_target", "_on_focus_in", "_first_event", "_last_event"}
+    for method in sorted(required_methods - methods):
+        errors.append(f"native-action:{method}")
+    required_source = [
+        "import tkinter as tk", "from tkinter import ttk", "import core", "ttk.Treeview", "tk.Text",
+        "ttk.Button", "takefocus=1", "bind_all", "selection_set", "focus_set", "core.DiagnosticSession",
+        '"event-tree"', '"event-detail"', '"acknowledge"', '"recheck"', '"next-open"', '"toggle-layout"', '"cycle-focus"', '"announce"',
+        'sys.dont_write_bytecode = True', '"<Return>"', '"<Home>"', '"<End>"', '"<FocusIn>"', "self.focused_target()", "measure_layout(shell)",
+    ]
+    for token in required_source:
+        if token not in source:
+            errors.append(f"native-linkage-or-widget:{token}")
+    if "import native" not in grouped_source or "grouped-disclosure" not in grouped_source or "native.main" not in grouped_source or "sys.dont_write_bytecode = True" not in grouped_source:
+        errors.append("grouped-native-entrypoint")
+    deps = lock.get("dependencies")
+    expected = {
+        ("python-stdlib-tkinter", "3.14.10"),
+        ("tcl-tk", "8.6.16"),
+    }
+    if not isinstance(deps, list) or {(item.get("name"), item.get("version")) for item in deps} != expected:
+        errors.append("native-exact-dependency-lock")
+    for item in deps if isinstance(deps, list) else []:
+        if item.get("source", "").startswith(("http:", "https:")) or item.get("integrity_or_local_evidence") != "demo/dependencies.lock.json":
+            errors.append(f"native-dependency-source:{item.get('name')}")
+    try:
+        runtime = lock["runtime_observation"]
+        if runtime["python"] != "3.14.10" or runtime["tcl_tk_patchlevel"] != "8.6.16":
+            errors.append("native-runtime-observation")
+    except (KeyError, TypeError):
+        errors.append("native-runtime-observation")
+    return errors
+
+
+def structural_shell_record():
+    source = (DEMO / "native.py").read_text(encoding="utf-8")
+    grouped = (DEMO / "grouped.py").read_text(encoding="utf-8")
+    lock = json.loads((DEMO / "dependencies.lock.json").read_text(encoding="utf-8"))
+    errors = shell_violations(source, grouped, lock)
+    if errors:
+        raise AssertionError(f"mandatory native shell structural failures: {errors}")
+    missing_core = source.replace("import core", "# shell has no model link")
+    if "native-linkage-or-widget:import core" not in shell_violations(missing_core, grouped, lock):
+        raise AssertionError("negative native core-linkage check was not exercised")
+    missing_tree = source.replace("ttk.Treeview", "None")
+    if "native-linkage-or-widget:ttk.Treeview" not in shell_violations(missing_tree, grouped, lock):
+        raise AssertionError("negative native widget check was not exercised")
+    bad_lock = copy.deepcopy(lock)
+    bad_lock["dependencies"][0]["version"] = ">=3.10"
+    if "native-exact-dependency-lock" not in shell_violations(source, grouped, bad_lock):
+        raise AssertionError("negative native dependency-pin check was not exercised")
+    return {
+        "schema_version": 1,
+        "check_id": "native-shell-structural",
+        "state": "pass",
+        "scope": "AST and original source structure only: real widget/action declarations, core linkage, keyboard focus, alternate native entrypoint and exact dependency lock. This is not a display execution or capture claim.",
+        "entrypoint": "demo/native.py",
+        "entrypoint_sha256": hashlib.sha256(source.encode("utf-8")).hexdigest(),
+        "alternative_entrypoint": "demo/grouped.py",
+        "alternative_entrypoint_sha256": hashlib.sha256(grouped.encode("utf-8")).hexdigest(),
+        "dependency_lock": "demo/dependencies.lock.json",
+        "dependency_lock_sha256": sha256(DEMO / "dependencies.lock.json"),
+        "dependencies": lock["dependencies"],
+        "class": "DiagnosticShell(tk.Frame)",
+        "actual_widgets": ["ttk.Treeview", "tk.Text[event-detail]", "ttk.Button[acknowledge]", "ttk.Button[recheck]", "ttk.Button[next-open]", "ttk.Button[toggle-layout]", "tk.Text[announce]"],
+        "keyboard_routes": ["Alt+A", "Alt+R", "Alt+N", "Alt+G", "F6 from focus_get/FocusIn", "Return on focused button", "Treeview Up/Down/Left/Right", "Home/End explicit selection", "Tab with synchronized FocusIn"],
+        "dynamic_measurement_guard": "Required real-display smoke measures OPEN/RESOLVED and the 148px ACKNOWLEDGED string after all transitions, with measured width + 10px <= actual column width before capture.",
+        "negative_structure_paths": ["missing-core-linkage", "missing-tree-widget", "nonexact-dependency-pin"],
+        "execution_status": "not_run_by_required_headless_check; optional real-display evidence is separate",
+        "installed_copy_import_safety": "Both native entrypoints disable bytecode before importing package modules; the separate installed-copy check compares package bytes around optional and required runs.",
+    }
+
+
+def expect_model_error(name, callback, text):
+    try:
+        callback()
+    except core.ModelError as exc:
+        if text not in str(exc):
+            raise AssertionError(f"{name}: wrong failure: {exc}") from exc
+        return {"check_id": name, "state": "pass", "observed_error": str(exc)}
+    raise AssertionError(f"negative path was accepted: {name}")
+
+
+def negative_paths(primary, alternative, primary_xml, fixture, scratch):
+    checks = []
+    missing = core.DiagnosticSession(fixture)
+    before = missing.state_digest()
+    result = missing.apply({"op": "select", "event_id": "not-an-event"})
+    if result["collision"] != "selection-target-missing" or before != missing.state_digest():
+        raise AssertionError("missing selection target mutated model state")
+    checks.append({"check_id": "missing-selection-preserves-state", "state": "pass", "collision": result["collision"]})
+    focus_before = missing.state_digest()
+    result = missing.apply({"op": "focus", "target": "not-a-target"})
+    if result["collision"] != "focus-target-unavailable" or focus_before != missing.state_digest():
+        raise AssertionError("missing focus target mutated model state")
+    checks.append({"check_id": "missing-focus-preserves-state", "state": "pass", "collision": result["collision"]})
+    missing.apply({"op": "select", "event_id": "air-feed"})
+    result = missing.apply({"op": "recheck"})
+    if result["collision"] != "invalid-transition" or missing.events["air-feed"]["state"] != "open":
+        raise AssertionError("open event was rechecked without acknowledgement")
+    checks.append({"check_id": "recheck-transition-guard", "state": "pass"})
+    checks.append(expect_model_error("unknown-action-rejected", lambda: missing.apply({"op": "delete"}), "unsupported diagnostic operation"))
+    all_resolved = core.DiagnosticSession(fixture)
+    for event in all_resolved.events.values():
+        event["state"] = "resolved"
+    all_resolved.selected = "fan-belt"
+    before = all_resolved.state_digest()
+    result = all_resolved.apply({"op": "next-open"})
+    if result["collision"] != "no-open-event" or before != all_resolved.state_digest():
+        raise AssertionError("no-open path changed selection or focus")
+    checks.append({"check_id": "no-open-event-preserves-state", "state": "pass"})
+    core.assert_structural_alternatives(primary, alternative)
+    nonstructural = copy.deepcopy(alternative)
+    nonstructural["topology"] = copy.deepcopy(primary["topology"])
+    checks.append(expect_model_error("nonstructural-alternative-rejected", lambda: core.assert_structural_alternatives(primary, nonstructural), "non-structural"))
+    changed = copy.deepcopy(alternative)
+    changed["events"][0]["detail"] = "Silently dropped source condition."
+    checks.append(expect_model_error("alternative-content-mutation-rejected", lambda: core.assert_structural_alternatives(primary, changed), "semantic state"))
+    root = ET.fromstring(primary_xml)
+    target = root.find(f".//{{{core.SVG_NS}}}g[@data-event-id='return-sensor']")
+    target.set("data-state", "open")
+    checks.append(expect_model_error("state-proof-mutation-rejected", lambda: core.inspect_state_svg(ET.tostring(root), primary), "state proof text/state"))
+    focus_root = ET.fromstring(primary_xml)
+    focus_root.find(f".//{{{core.SVG_NS}}}g[@data-focus-step='1']").set("data-focus-target", "recheck")
+    checks.append(expect_model_error("focus-proof-mutation-rejected", lambda: core.inspect_state_svg(ET.tostring(focus_root), primary), "focus targets"))
+    duplicate = copy.deepcopy(fixture)
+    duplicate["events"][1]["id"] = duplicate["events"][0]["id"]
+    bad_path = scratch / "duplicate-events.json"
+    bad_path.write_text(core.canonical_json(duplicate), encoding="utf-8")
+    completed = run_core(bad_path, "raw-flow", scratch / "must-not-exist.json")
+    if completed.returncode != 2 or "duplicate event IDs" not in completed.stderr or (scratch / "must-not-exist.json").exists():
+        raise AssertionError("duplicate event fixture did not fail closed")
+    checks.append({"check_id": "duplicate-event-cli-rejection", "state": "pass", "exit_code": completed.returncode})
+    completed = run_core(DEMO / "fixture.json", "unknown", scratch / "unknown.json")
+    if completed.returncode != 2 or "invalid choice" not in completed.stderr:
+        raise AssertionError("unknown variant was not rejected")
+    checks.append({"check_id": "unknown-variant-cli-rejection", "state": "pass", "exit_code": completed.returncode})
+    return checks
+
+
+def semantic_checks(primary, alternative, primary_xml, alternative_xml, fixture):
+    core.assert_structural_alternatives(primary, alternative)
+    for report, xml in ((primary, primary_xml), (alternative, alternative_xml)):
+        core.assert_report(report, fixture)
+        core.inspect_state_svg(xml, report)
+    if primary["semantic_event_sha256"] != alternative["semantic_event_sha256"]:
+        raise AssertionError("same-content hash differs between structures")
+    if len(primary["collisions"]) != 2 or primary["final_state"]["focus"] != "announce":
+        raise AssertionError("collision/focus evidence did not survive exports")
+
+
+def generate_run(output_root, run, checks, negative_checks):
+    fixture_path = DEMO / "fixture.json"
+    fixture = core.read_fixture(fixture_path)[0]
+    run_root = output_root / f"run-{run}"
+    run_root.mkdir(parents=True, exist_ok=True)
+    paths = {}
+    reports = {}
+    for variant in core.VARIANTS:
+        json_path = run_root / f"{variant}.json"
+        svg_path = run_root / f"{variant}.state.svg"
+        xml_path = run_root / f"{variant}.normalized.xml"
+        require_success(run_core(fixture_path, variant, json_path), f"{variant} JSON")
+        require_success(run_core(fixture_path, variant, svg_path, "svg"), f"{variant} SVG")
+        require_success(run_core(fixture_path, variant, xml_path, "svg", True), f"{variant} normalized XML")
+        paths.update({f"{variant}.json": json_path, f"{variant}.state.svg": svg_path, f"{variant}.normalized.xml": xml_path})
+        if core.canonical_xml(svg_path.read_bytes()).encode("utf-8") != xml_path.read_bytes():
+            raise AssertionError(f"{variant}: normalized XML differs from canonicalized SVG")
+        reports[variant] = json.loads(json_path.read_text(encoding="utf-8"))
+    structure_path = run_root / "shell-structure.json"
+    structure_path.write_text(core.canonical_json(structural_shell_record()), encoding="utf-8")
+    paths["shell-structure.json"] = structure_path
+    for output_name, path in paths.items():
+        actual, expected = sha256(path), sha256(EXPECTED / EXPECTED_FILES[output_name])
+        if actual != expected:
+            raise AssertionError(f"{output_name} run {run}: actual {actual}, expected {expected}")
+        checks.append({"run": run, "artifact": output_name, "actual_sha256": actual, "expected_sha256": expected, "state": "pass"})
+    primary_xml = paths["raw-flow.state.svg"].read_bytes()
+    alternative_xml = paths["grouped-disclosure.state.svg"].read_bytes()
+    semantic_checks(reports["raw-flow"], reports["grouped-disclosure"], primary_xml, alternative_xml, fixture)
+    negative_checks.append({"run": run, "checks": negative_paths(reports["raw-flow"], reports["grouped-disclosure"], primary_xml, fixture, run_root)})
+    return {name: sha256(path) for name, path in paths.items()}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path)
+    args = parser.parse_args(argv)
+    with tempfile.TemporaryDirectory(prefix="brutalist-diagnostic-") as automatic:
+        output_root = args.output_root or Path(automatic)
+        output_root.mkdir(parents=True, exist_ok=True)
+        checks, negative_checks, fingerprints = [], [], []
+        for run in (1, 2):
+            fingerprints.append(generate_run(output_root, run, checks, negative_checks))
+        if fingerprints[0] != fingerprints[1]:
+            raise AssertionError("diagnostic output is nondeterministic")
+        report = {
+            "check_id": "verify-brutalist-diagnostic",
+            "state": "pass",
+            "runs": 2,
+            "comparison": "normalized-json raw-svg-sha256 normalized-xml model-semantics native-source-structure negative-paths",
+            "checks": checks,
+            "negative_checks": negative_checks,
+            "native_execution_status": "not run by this required headless check; optional real-display interaction/capture remains separately labeled",
+            "native_structure_state": "pass; source/AST/dependency evidence only",
+            "evidence_limit": "A deterministic headless model, SVG state proof or AST check is not a real native-window, screen-reader, device-control or independent-quality result.",
+        }
+        print(json.dumps(report, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

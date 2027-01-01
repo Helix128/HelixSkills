@@ -1,0 +1,75 @@
+[
+  {
+    "command": "python -B scripts/luma.py render previous-recipe.json previous.png --backend cpu",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "previous.png",
+      "size": [
+        256,
+        256
+      ],
+      "events": []
+    },
+    "stderr": ""
+  },
+  {
+    "command": "python -B scripts/luma.py render recipe.json output.png --backend cpu",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "output.png",
+      "size": [
+        256,
+        256
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.texture.grain",
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": "python -B scripts/luma.py render edit-recipe.json edited.png --backend cpu",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "edited.png",
+      "size": [
+        256,
+        256
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.texture.grain",
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": "python -B scripts/luma.py render calibration-recipe.json calibration-output.png --backend cpu",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "calibration-output.png",
+      "size": [
+        256,
+        256
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.texture.grain",
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  }
+]

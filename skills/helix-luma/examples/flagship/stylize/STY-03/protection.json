@@ -1,0 +1,79 @@
+{
+  "eye_zero_boxes": [
+    [
+      61,
+      35,
+      78,
+      54
+    ],
+    [
+      101,
+      35,
+      118,
+      54
+    ]
+  ],
+  "muzzle_zero_box": [
+    76,
+    52,
+    102,
+    68
+  ],
+  "hidden_box": [
+    3,
+    91,
+    25,
+    113
+  ],
+  "hidden_rgba_srgb": [
+    255,
+    0,
+    255,
+    0
+  ],
+  "mask": {
+    "combine": "subtract",
+    "masks": [
+      {
+        "shape": "ellipse",
+        "bounds": [
+          31,
+          11,
+          150,
+          116
+        ],
+        "feather": 1.5
+      },
+      {
+        "shape": "rectangle",
+        "bounds": [
+          57,
+          32,
+          80,
+          57
+        ]
+      },
+      {
+        "shape": "rectangle",
+        "bounds": [
+          97,
+          32,
+          120,
+          57
+        ]
+      },
+      {
+        "shape": "ellipse",
+        "bounds": [
+          68,
+          46,
+          110,
+          74
+        ]
+      }
+    ]
+  },
+  "backing_review": "review/light-dark-backings.png",
+  "transparent_previous": "cutout-previous.png",
+  "transparent_output": "cutout-output.png"
+}

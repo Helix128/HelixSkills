@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Regenerate original notice geometry twice and fail on content/layout mutations."""
+
+import argparse
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+DEMO = HERE / "demo"
+EXPECTED = HERE / "expected"
+SPEC = importlib.util.spec_from_file_location("helix_brutalist_notice_core", DEMO / "core.py")
+core = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = core
+SPEC.loader.exec_module(core)
+
+EXPECTED_FILES = {
+    "raw-stack.svg": "raw-stack.svg",
+    "neo-grid.svg": "neo-grid.svg",
+    "raw-stack.normalized.xml": "raw-stack.normalized.xml",
+    "neo-grid.normalized.xml": "neo-grid.normalized.xml",
+    "geometry.json": "geometry.json",
+}
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run_core(fixture, variant, output, normalized=False, report=False):
+    command = [sys.executable, "-B", str(DEMO / "core.py"), "--fixture", str(fixture), "--variant", variant, "--output", str(output)]
+    if normalized:
+        command.append("--normalized")
+    if report:
+        command.append("--report")
+    return subprocess.run(command, capture_output=True, text=True, timeout=15, check=False)
+
+
+def require_success(completed, label):
+    if completed.returncode:
+        raise AssertionError(f"{label}: exit {completed.returncode}: {completed.stderr.strip()}")
+
+
+def expect_error(name, callback, text):
+    try:
+        callback()
+    except (core.NoticeError, ET.ParseError) as exc:
+        if text not in str(exc):
+            raise AssertionError(f"{name}: unexpected failure: {exc}") from exc
+        return {"check_id": name, "state": "pass", "observed_error": str(exc)}
+    raise AssertionError(f"negative path was accepted: {name}")
+
+
+def negative_paths(primary, alternative, fixture, scratch):
+    checks = []
+    color_only = copy.deepcopy(primary)
+    color_only["variant"] = "neo-grid"
+    checks.append(expect_error("color-only-alternative-rejected", lambda: core.assert_structural_alternatives(primary, color_only), "non-structural"))
+    role = copy.deepcopy(alternative["root"])
+    role.find(f".//{{{core.SVG_NS}}}text[@data-content-id='title']").set("data-role", "body")
+    checks.append(expect_error("role-mutation-rejected", lambda: core.inspect_svg(role, fixture, "neo-grid"), "role changed"))
+    content = copy.deepcopy(alternative["root"])
+    title = content.find(f".//{{{core.SVG_NS}}}text[@data-content-id='title']")
+    title.find(f"{{{core.SVG_NS}}}tspan").text = "Unrelated promotional text"
+    checks.append(expect_error("copy-mutation-rejected", lambda: core.inspect_svg(content, fixture, "neo-grid"), "source text changed"))
+    trim = copy.deepcopy(primary["root"])
+    trim.set("height", "341mm")
+    checks.append(expect_error("trim-mutation-rejected", lambda: core.inspect_svg(trim, fixture, "raw-stack"), "trim or viewBox"))
+    status = copy.deepcopy(primary["root"])
+    band = status.find(f".//{{{core.SVG_NS}}}rect[@data-band-for='state']")
+    band.set("y", str(float(band.get("y")) + 20))
+    checks.append(expect_error("state-band-mutation-rejected", lambda: core.inspect_svg(status, fixture, "raw-stack"), "contrast-providing ink band"))
+    time = copy.deepcopy(alternative["root"])
+    band = time.find(f".//{{{core.SVG_NS}}}rect[@data-cell-for='time']")
+    band.set("y", str(float(band.get("y")) + 20))
+    checks.append(expect_error("time-band-mutation-rejected", lambda: core.inspect_svg(time, fixture, "neo-grid"), "contrast-providing ink band"))
+    admission = copy.deepcopy(alternative["root"])
+    rect = admission.find(f".//{{{core.SVG_NS}}}rect[@data-cell-for='admission']")
+    rect.set("height", str(float(rect.get("height")) + 20))
+    checks.append(expect_error("frame-collision-rejected", lambda: core.inspect_svg(admission, fixture, "neo-grid"), "collides with instruction"))
+    unbreakable = copy.deepcopy(fixture)
+    for item in unbreakable["content"]:
+        if item["id"] == "title":
+            item["text"] = "X" * 160
+    bad_path = scratch / "unbreakable.json"
+    bad_path.write_text(core.canonical_json(unbreakable), encoding="utf-8")
+    output = scratch / "must-not-exist.svg"
+    completed = run_core(bad_path, "raw-stack", output)
+    if completed.returncode != 2 or "unbreakable token" not in completed.stderr or output.exists():
+        raise AssertionError("long token did not fail without output")
+    checks.append({"check_id": "long-token-cli-rejection", "state": "pass", "exit_code": completed.returncode})
+    invalid = copy.deepcopy(fixture)
+    invalid["document"]["trim_height"] = 320
+    invalid_path = scratch / "invalid-trim.json"
+    invalid_path.write_text(core.canonical_json(invalid), encoding="utf-8")
+    completed = run_core(invalid_path, "raw-stack", scratch / "invalid.svg")
+    if completed.returncode != 2 or "trim, safe area" not in completed.stderr:
+        raise AssertionError("invalid trim fixture was accepted")
+    checks.append({"check_id": "invalid-trim-cli-rejection", "state": "pass", "exit_code": completed.returncode})
+    completed = run_core(DEMO / "fixture.json", "unknown", scratch / "unknown.svg")
+    if completed.returncode != 2 or "invalid choice" not in completed.stderr:
+        raise AssertionError("unknown variant was accepted")
+    checks.append({"check_id": "unknown-variant-cli-rejection", "state": "pass", "exit_code": completed.returncode})
+    return checks
+
+
+def semantic_checks(primary_svg, alternative_svg, report, fixture, fixture_bytes):
+    primary = core.inspect_svg(primary_svg, fixture, "raw-stack")
+    alternative = core.inspect_svg(alternative_svg, fixture, "neo-grid")
+    core.assert_structural_alternatives(primary, alternative)
+    parsed = json.loads(report)
+    if parsed["content_fixture_sha256"] != hashlib.sha256(fixture_bytes).hexdigest() or not parsed["same_content"]:
+        raise AssertionError("geometry report does not pin same fixture identity")
+    if parsed["variants"]["raw-stack"]["roles"] != parsed["variants"]["neo-grid"]["roles"]:
+        raise AssertionError("same-content roles changed")
+    if parsed["palette"]["carbon_on_stock_contrast"] < 7 or parsed["palette"]["signal_on_stock_contrast"] < 4.5:
+        raise AssertionError("ink contrast values are absent or unsafe")
+    if not parsed["variants"]["neo-grid"]["lines"]["time"]:
+        raise AssertionError("neo-grid time copy disappeared")
+    return primary, alternative
+
+
+def generate_run(output_root, run, checks, negative_checks):
+    fixture_path = DEMO / "fixture.json"
+    fixture, fixture_bytes = core.read_fixture(fixture_path)
+    run_root = output_root / f"run-{run}"
+    run_root.mkdir(parents=True, exist_ok=True)
+    paths = {}
+    for variant in core.VARIANTS:
+        raw = run_root / f"{variant}.svg"
+        normalized = run_root / f"{variant}.normalized.xml"
+        require_success(run_core(fixture_path, variant, raw), f"{variant} SVG")
+        require_success(run_core(fixture_path, variant, normalized, True), f"{variant} normalized XML")
+        paths.update({f"{variant}.svg": raw, f"{variant}.normalized.xml": normalized})
+        if core.canonical_xml(raw.read_bytes()).encode("utf-8") != normalized.read_bytes():
+            raise AssertionError(f"{variant}: normalized XML does not canonicalize raw SVG")
+        if (DEMO / ("raw.svg" if variant == "raw-stack" else "neo.svg")).read_bytes() != raw.read_bytes():
+            raise AssertionError(f"demo SVG entrypoint differs from regenerated {variant}")
+    geometry = run_root / "geometry.json"
+    require_success(run_core(fixture_path, "raw-stack", geometry, report=True), "geometry report")
+    paths["geometry.json"] = geometry
+    for name, path in paths.items():
+        actual, expected = sha256(path), sha256(EXPECTED / EXPECTED_FILES[name])
+        if actual != expected:
+            raise AssertionError(f"{name}: run {run} actual {actual}, expected {expected}")
+        checks.append({"run": run, "artifact": name, "actual_sha256": actual, "expected_sha256": expected, "state": "pass"})
+    primary, alternative = semantic_checks(paths["raw-stack.svg"].read_bytes(), paths["neo-grid.svg"].read_bytes(), geometry.read_bytes(), fixture, fixture_bytes)
+    negative_checks.append({"run": run, "checks": negative_paths(primary, alternative, fixture, run_root)})
+    return {name: sha256(path) for name, path in paths.items()}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path)
+    args = parser.parse_args(argv)
+    with tempfile.TemporaryDirectory(prefix="brutalist-notice-") as automatic:
+        output_root = args.output_root or Path(automatic)
+        output_root.mkdir(parents=True, exist_ok=True)
+        checks, negative_checks, fingerprints = [], [], []
+        for run in (1, 2):
+            fingerprints.append(generate_run(output_root, run, checks, negative_checks))
+        if fingerprints[0] != fingerprints[1]:
+            raise AssertionError("notice outputs are nondeterministic")
+        report = {
+            "check_id": "verify-brutalist-notice",
+            "state": "pass",
+            "runs": 2,
+            "comparison": "raw-svg-sha256 normalized-xml normalized-json role-copy-palette-frame-geometry-and-negative-paths",
+            "checks": checks,
+            "negative_checks": negative_checks,
+            "raster_status": "not run by required core; optional pinned Rsvg capture and direct visual inspection are separate",
+            "pdf_status": "not_run; no PDF generated or inspected",
+            "physical_proof_status": "not_run; no print device or physical output used",
+            "evidence_limit": "Normalized geometry and conservative character estimates are not actual-font pixel quality, PDF, physical-print, accessibility or independent-QA evidence.",
+        }
+        print(json.dumps(report, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

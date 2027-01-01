@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "size": [
+    180,
+    120
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "backing.png",
+      "operations": [
+        {
+          "op": "flagship.texture.grain",
+          "version": 1,
+          "seed": 403,
+          "amount": 0.01,
+          "sigma": 0.55,
+          "chroma": 0.45,
+          "highlight_protection": 0.35,
+          "mask": {
+            "combine": "subtract",
+            "masks": [
+              {
+                "shape": "rectangle",
+                "bounds": [
+                  0,
+                  0,
+                  180,
+                  120
+                ]
+              },
+              {
+                "shape": "ellipse",
+                "bounds": [
+                  18,
+                  14,
+                  162,
+                  106
+                ],
+                "invert": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "flagship.texture.paper",
+          "version": 1,
+          "seed": 403,
+          "scale": 14,
+          "octaves": 4,
+          "lacunarity": 2,
+          "gain": 0.5,
+          "fiber": 0.7,
+          "fiber_length": 42,
+          "fiber_width": 1.2,
+          "strength": 0.07,
+          "relief": 0.12,
+          "mask": {
+            "combine": "subtract",
+            "masks": [
+              {
+                "shape": "rectangle",
+                "bounds": [
+                  0,
+                  0,
+                  180,
+                  120
+                ]
+              },
+              {
+                "shape": "ellipse",
+                "bounds": [
+                  20,
+                  16,
+                  160,
+                  104
+                ],
+                "invert": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

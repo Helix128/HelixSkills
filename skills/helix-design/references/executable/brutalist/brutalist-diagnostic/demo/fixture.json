@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "fixture_version": "1.0.0",
+  "system": {
+    "name": "BENCH 04 / AIR LOOP",
+    "mode": "offline-simulation",
+    "notice": "Stored readings only. No actuator or external device is connected."
+  },
+  "focus_order": [
+    "event-tree",
+    "event-detail",
+    "acknowledge",
+    "recheck",
+    "next-open",
+    "toggle-layout",
+    "announce"
+  ],
+  "events": [
+    {
+      "id": "air-feed",
+      "group": "attention",
+      "title": "Feed pressure below test floor",
+      "state": "open",
+      "reading": "18.2 kPa",
+      "expected": "floor 24.0 kPa",
+      "detail": "The stored sample is six kilopascals below the bench rule. Treat this as an open inspection item, not a live control command.",
+      "next_action": "Inspect valve V-2, then acknowledge before rechecking the stored probe.",
+      "probe_result": "fail"
+    },
+    {
+      "id": "return-sensor",
+      "group": "attention",
+      "title": "Return packet failed checksum",
+      "state": "open",
+      "reading": "CRC MISMATCH",
+      "expected": "checksum valid",
+      "detail": "One captured return packet is invalid. The substitute packet in this fixture is valid and exercises the recovery transition.",
+      "next_action": "Acknowledge the packet fault, then recheck the substitute packet.",
+      "probe_result": "pass"
+    },
+    {
+      "id": "filter-delta",
+      "group": "attention",
+      "title": "Filter differential needs review",
+      "state": "open",
+      "reading": "4.8 kPa",
+      "expected": "review at 4.5 kPa",
+      "detail": "The recorded differential crosses the review line. This open item tests next-open traversal and remains open in the completed script.",
+      "next_action": "Inspect the filter record before acknowledging or rechecking.",
+      "probe_result": "pass"
+    },
+    {
+      "id": "fan-belt",
+      "group": "ledger",
+      "title": "Fan belt inspection recorded",
+      "state": "resolved",
+      "reading": "PASS / 15:42",
+      "expected": "visual check complete",
+      "detail": "A prior inspection is retained as history. Acknowledge is deliberately unavailable for this resolved record.",
+      "next_action": "Read the record; no further scripted action is required.",
+      "probe_result": "pass"
+    },
+    {
+      "id": "self-test",
+      "group": "ledger",
+      "title": "Power-on self-test recorded",
+      "state": "resolved",
+      "reading": "12 / 12 PASS",
+      "expected": "all checks present",
+      "detail": "The completed startup ledger is preserved so grouping changes cannot accidentally delete history.",
+      "next_action": "Read the record; no further scripted action is required.",
+      "probe_result": "pass"
+    }
+  ],
+  "groups": [
+    {"id": "attention", "label": "ATTENTION / OPEN"},
+    {"id": "ledger", "label": "LEDGER / RESOLVED"}
+  ],
+  "script": [
+    {"op": "select", "event_id": "air-feed"},
+    {"op": "acknowledge"},
+    {"op": "acknowledge"},
+    {"op": "recheck"},
+    {"op": "next-open"},
+    {"op": "acknowledge"},
+    {"op": "recheck"},
+    {"op": "acknowledge"},
+    {"op": "focus", "target": "announce"}
+  ]
+}

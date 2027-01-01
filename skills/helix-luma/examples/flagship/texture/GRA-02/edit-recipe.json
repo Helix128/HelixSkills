@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "size": [
+    320,
+    240
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "input.png",
+      "operations": [
+        {
+          "op": "flagship.texture.grain",
+          "version": 1,
+          "seed": 402,
+          "amount": 0.035,
+          "sigma": 0.65,
+          "chroma": 0.35,
+          "highlight_protection": 0.5,
+          "mask": "grain-mask.png"
+        },
+        {
+          "op": "flagship.texture.paper",
+          "version": 1,
+          "seed": 402,
+          "scale": 18,
+          "octaves": 4,
+          "lacunarity": 2,
+          "gain": 0.5,
+          "fiber": 0.65,
+          "fiber_length": 48,
+          "fiber_width": 1.5,
+          "strength": 0.18,
+          "relief": 0.2,
+          "mask": "edit-mask.png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "size": [
+    112,
+    80
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "edge-control-input.png",
+      "operations": [
+        {
+          "op": "flagship.stylize.paint",
+          "version": 1,
+          "radius": 2,
+          "spatial_sigma": 1.25,
+          "range_sigma": 0.045,
+          "iterations": 2,
+          "levels": 10,
+          "quantize": 0.25,
+          "edge_amount": 0.28,
+          "edge_threshold": 0.13,
+          "edge_softness": 0.05
+        }
+      ]
+    }
+  ]
+}

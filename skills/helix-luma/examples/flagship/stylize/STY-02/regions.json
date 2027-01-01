@@ -1,0 +1,22 @@
+{
+  "texture_roi": [
+    8,
+    69,
+    48,
+    191
+  ],
+  "glyph_zero_mask_roi": [
+    209,
+    146,
+    310,
+    217
+  ],
+  "painted_highlight_roi": [
+    71,
+    43,
+    191,
+    181
+  ],
+  "edge_control": "edge-control.json",
+  "interpretation": "F1 applies only to the separately authored wide-edge control; it is not a universality claim"
+}

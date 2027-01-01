@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "id": "PRI-01",
+  "family": "print",
+  "title": "Duotone tonal endpoints and geometric facial detail",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Duotone tonal endpoints and geometric facial detail; original pixels, geometry and 5x7 block glyphs from generate.py",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Author's CC0 dedication; no external artwork, font or network source",
+    "evidence": "../generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Duotone tonal endpoints and geometric facial detail (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "PRI-01",
+    "command": "python -B generate.py --fixture PRI-01 --seed 501 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "efc80058846f875a2d6527927472eb4782885f00f4d6d89d267b60f9c3190b30"
+  },
+  "seed": 501,
+  "input": "input.png",
+  "input_sha256": "e5639dd82131bc8d75ad103f0e0998ef412597f6a78f73036ee251e8536ce690",
+  "source_dimensions": {
+    "raw": [
+      240,
+      160
+    ],
+    "oriented": [
+      240,
+      160
+    ],
+    "exif_orientation": 1,
+    "icc": "normalized deterministic luma.SRGB"
+  },
+  "auxiliary_inputs": {
+    "mask": {
+      "path": "mask.png",
+      "sha256": "924494c9923c8bedf81cf3c952bdec075de72ccb4c1401ab4a83da8628178eda",
+      "dimensions": {
+        "raw": [
+          240,
+          160
+        ],
+        "oriented": [
+          240,
+          160
+        ],
+        "exif_orientation": 1,
+        "icc": "untagged sRGB input"
+      }
+    }
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "material": {
+    "paper_color": "#f4eedd",
+    "working_space": "linear-sRGB; Rec.709",
+    "input_profile": "sRGB through established luma.load; output ICC is luma.SRGB",
+    "claim": "local deterministic appearance only; no measured press, fluorescent ink or spectral profile"
+  },
+  "expected": {
+    "size": [
+      240,
+      160
+    ],
+    "sha256": "3f419ff889dcdb689a92efe176be4ca44ad31512cd11c2ad3d4be11bfa694ac1",
+    "numeric": [
+      "rec709-y-gamma-reference-2e-6",
+      "decoded-endpoints-exact-before-png",
+      "monotonic-wedge",
+      "alpha-hidden-and-zero-mask-rgba-exact",
+      "repeat-png-byte-identical"
+    ],
+    "visual_evidence": [
+      "native one-pixel eye and mouth traits remain readable",
+      "the 21-step tone order and navy/warm-paper endpoints are obvious",
+      "saturated patches collapse to the declared two-color interpolation, not random third inks",
+      "protected type and delivery-size tonal structure remain inspectable"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-face.png",
+      "review/critical-wedge.png",
+      "review/critical-protected.png"
+    ],
+    "delivery_preview": "review/delivery-preview.png",
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json",
+    "crop_boxes_native": {
+      "review/critical-face.png": [
+        72,
+        78,
+        158,
+        148
+      ],
+      "review/critical-wedge.png": [
+        8,
+        4,
+        226,
+        31
+      ],
+      "review/critical-protected.png": [
+        184,
+        122,
+        236,
+        158
+      ]
+    }
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "T404 implementation self-review (not independent QA)",
+    "date": "2027-01-01T03:10:41Z",
+    "notes": "Inspected original, previous, native result, gamma-1.2 edit, mask overlay, face/wedge/protected native crops and the actual 160 px delivery preview. The 21 wedge samples are nondecreasing; one-pixel eye/mouth lines remain readable; saturated patches follow only the two declared endpoint colors; TYPE is unchanged and both endpoint colors remain obvious at delivery size.",
+    "measurements": {
+      "dark_endpoint_max_abs": 0.0,
+      "light_endpoint_max_abs": 0.0,
+      "wedge_steps": 21,
+      "wedge_min_luminance_step": 0.0,
+      "alpha_mismatch_values": 0,
+      "protected_rgba_mismatch_values": 0,
+      "repeat_png_sha256": "3f419ff889dcdb689a92efe176be4ca44ad31512cd11c2ad3d4be11bfa694ac1"
+    },
+    "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/print/PRI-01/recipe.json skills/helix-luma/examples/flagship/print/PRI-01/output.png --backend cpu",
+    "limitations": "Implementation-worker visual review only, not independent QA or editor parity. The linear-light endpoints are checked before 8-bit PNG quantization; flattened delivery preview resampling can soften one-pixel source traits."
+  }
+}

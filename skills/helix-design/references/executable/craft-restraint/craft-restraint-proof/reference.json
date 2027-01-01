@@ -1,0 +1,1069 @@
+{
+  "schema_version": 1,
+  "id": "craft-restraint-proof",
+  "title": "Instruction-led reduction with same-content role preservation and measured proof",
+  "atlas_base": "craft-restraint",
+  "medium": "static",
+  "status": "ready",
+  "design_problems": [
+    "hierarchy-reduction",
+    "long-lived-signage",
+    "proof-before-finish"
+  ],
+  "route": {
+    "when": "A durable maintenance or wayfinding instruction must decide what information leads, preserve every required role through reduction, and prove longest-copy/trim/font behavior in actual exports.",
+    "prefer_with": [
+      "instruction-led-safety-notices",
+      "same-content-hierarchy-testing",
+      "deterministic-trim-and-raster-proofs",
+      "long-copy-and-font-fit-review"
+    ],
+    "not_when": [
+      "Do not use restraint as a beige/grey palette, empty-space preset, generic sans styling or a reason to delete instructions, warnings, contacts, reading order or state.",
+      "Do not copy Rams/Vitsœ/Braun product forms, brand assets, typography or effects as a complete visual identity.",
+      "Do not promote SVG/host PNG evidence into PDF, physical trim/ink, VR, physical-distance or universal effectiveness claims."
+    ],
+    "complements": [
+      "craft-annotation"
+    ],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "vitsoe-rams-good-design",
+      "title": "Good design",
+      "creators": [
+        "Dieter Rams",
+        "Vitsœ"
+      ],
+      "publisher": "Vitsœ",
+      "kind": "primary-account",
+      "locators": [
+        "https://www.vitsoe.com/us/about/good-design"
+      ],
+      "publication_date": null,
+      "version": null,
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "Inherited T200 live-page pointer, accessed 2026-12-31 there, with no identified document version. The published principles are distinct from this inferred static transfer and no source layout was newly inspected."
+    },
+    {
+      "source_id": "original-t306-restraint-proof",
+      "title": "Original T306 fictional maintenance/wayfinding fixture, proof generator and measured inspection",
+      "creators": [
+        "HelixSkills project contributors"
+      ],
+      "publisher": "HelixSkills",
+      "kind": "repository-artifact",
+      "locators": [
+        "demo/brief.txt",
+        "demo/fixture.json",
+        "demo/core.py",
+        "demo/raster.py",
+        "expected/raster-inspection.json"
+      ],
+      "publication_date": "2027-01-01",
+      "version": "1.0.0",
+      "revision_or_commit": null,
+      "accessed_at": "2027-01-01T01:51:29Z",
+      "version_note": "Original bilingual fixture, procedural seal/geometry and expected evidence pinned by real hashes. The longest Spanish translation is authored in this fixture, not web translated or downloaded. Host DejaVu is measured by path but not bundled."
+    }
+  ],
+  "provenance": {
+    "research_chain": [
+      ".hypercoop/artifacts/T200.md lines 202–206 plus §§3.3/4 and §7 handoff line 350",
+      "Vitsœ/Rams [P] for honesty/longevity/as-little-as-possible; cross-medium static use remains [I] rather than a source-prescribed layout",
+      "T300 common deterministic verification and expected-artifact gates",
+      "T306 original role inventory → same-content alternative → canonical mutation checks → actual renderer/fonts → direct corrected PNG inspection"
+    ],
+    "inspected_at": "2027-01-01T01:51:29Z",
+    "inspector": "T306 implementation worker; independent QA not claimed",
+    "local_evidence": [
+      {
+        "path": "demo/brief.txt",
+        "sha256": "23d035e6a3c20aa12de0e1b6538ac3d08dcfb5df4a2011f906479db9d73f5a9d",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model, reduction, rejection or measured-runtime evidence"
+      },
+      {
+        "path": "demo/fixture.json",
+        "sha256": "7f22e8c03725e1081bd8aa7b779c17f7edb4054b9716b82216120263c9b12079",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Owned English and authored longest Spanish source roles"
+      },
+      {
+        "path": "demo/core.py",
+        "sha256": "c30e0d57fcf6c29b50f2adcfa94ab9657e7150539fb923df33ca91bdb2b369dc",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model, reduction, rejection or measured-runtime evidence"
+      },
+      {
+        "path": "demo/raster.py",
+        "sha256": "23db7a1d089ce0e23ca0f8044619805d7e4522041d198e73a6ce4a13fa64578d",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model, reduction, rejection or measured-runtime evidence"
+      },
+      {
+        "path": "expected/rationale.json",
+        "sha256": "b3401f3f210d3fbe3424a7ffef3e315c765685f2bcec96cfee1f93a3fc328f39",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model, reduction, rejection or measured-runtime evidence"
+      },
+      {
+        "path": "expected/instruction-led.normalized.xml",
+        "sha256": "bbbc7f8ac34f9ba5648fb7d48ed94b6010da5e768d19729c9c6be04e40979486",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model, reduction, rejection or measured-runtime evidence"
+      },
+      {
+        "path": "expected/seal-led.normalized.xml",
+        "sha256": "a819f4af09dbfc72a44909aa0b0f9df48f892f2e78f9b9107aeb072db1f7074c",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model, reduction, rejection or measured-runtime evidence"
+      },
+      {
+        "path": "expected/instruction-long.normalized.xml",
+        "sha256": "b963c0525de96bef0601934065368a758f8bd4673e1228f657c2ad5ebcf70175",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model, reduction, rejection or measured-runtime evidence"
+      },
+      {
+        "path": "expected/negative-paths.json",
+        "sha256": "a712d8611f646405cd63899bde0a34ba17c76b6b3419e0b5797af55004ec70fd",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model, reduction, rejection or measured-runtime evidence"
+      },
+      {
+        "path": "expected/raster-report.json",
+        "sha256": "2612680d5104d460b6665012511ffecaf1753964aedc99757105cf5062094b32",
+        "inspection_tool": "Pillow/fontTools/actual rsvg runtime measurements",
+        "scope": "Original deterministic model, reduction, rejection or measured-runtime evidence"
+      },
+      {
+        "path": "expected/raster-inspection.json",
+        "sha256": "ffe66671f298dc4a4a49e825dc7aed9249bd64db4c80ca8345fd8ca9647ec486",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Direct visual review of all final PNGs with precise limits"
+      },
+      {
+        "path": "expected/raster-avatar-unit.png",
+        "sha256": "0ed52a8aeca69a89cf92178e02dc21bf768dbb79b9f106480cd78b775199c5af",
+        "inspection_tool": "River view_image at native pixels",
+        "scope": "Original actual rendered/cropped native-pixel evidence"
+      },
+      {
+        "path": "expected/raster-decor-a.png",
+        "sha256": "4e160b71e57c7f41912629774fb9c131ea1c075cde9d475b66f89164b4ae6e9b",
+        "inspection_tool": "River view_image at native pixels",
+        "scope": "Original actual rendered/cropped native-pixel evidence"
+      },
+      {
+        "path": "expected/raster-decor-b.png",
+        "sha256": "dc116aa482e630f059a9c99131ac2e6777d6f84cb125a6afa5cff5c6eb623fb9",
+        "inspection_tool": "River view_image at native pixels",
+        "scope": "Original actual rendered/cropped native-pixel evidence"
+      },
+      {
+        "path": "expected/raster-instruction-delivery.png",
+        "sha256": "791bf95d1e753fe327a2340fc5d9b0456a862879c064c917ebd8439fa8da29d1",
+        "inspection_tool": "River view_image at native pixels",
+        "scope": "Original actual rendered/cropped native-pixel evidence"
+      },
+      {
+        "path": "expected/raster-instruction-full.png",
+        "sha256": "42500ff1dc9424a6547f482b76d159c5a60f6b7ce297a27b61a7200442bc732f",
+        "inspection_tool": "River view_image at native pixels",
+        "scope": "Original actual rendered/cropped native-pixel evidence"
+      },
+      {
+        "path": "expected/raster-instruction-long-delivery.png",
+        "sha256": "d8d9e4e1f429ded3ee6625a6fba0fcdab37cddce6ae2bb044b9c8eb71c0bf644",
+        "inspection_tool": "River view_image at native pixels",
+        "scope": "Original actual rendered/cropped native-pixel evidence"
+      },
+      {
+        "path": "expected/raster-instruction-long-detail.png",
+        "sha256": "4124083bd3d42f8fd232f9c75c422197eb271c7075556cf01b12313e7ece8804",
+        "inspection_tool": "River view_image at native pixels",
+        "scope": "Original actual rendered/cropped native-pixel evidence"
+      },
+      {
+        "path": "expected/raster-instruction-long-full.png",
+        "sha256": "6ea510fc3f7801298980fff54479bdea7477e17b4bcfa1e1d43e81abad0298a0",
+        "inspection_tool": "River view_image at native pixels",
+        "scope": "Original actual rendered/cropped native-pixel evidence"
+      },
+      {
+        "path": "expected/raster-seal-full.png",
+        "sha256": "e89476b97def6300b08bc068dc59eb2649a696c6ed9b89caa3e13d777dde1644",
+        "inspection_tool": "River view_image at native pixels",
+        "scope": "Original actual rendered/cropped native-pixel evidence"
+      },
+      {
+        "path": "expected/raster-seal-long-full.png",
+        "sha256": "55de5a927eac28e46985f036b63c1c641d2c6eb42c7eadc6f68a97a2232b9a06",
+        "inspection_tool": "River view_image at native pixels",
+        "scope": "Original actual rendered/cropped native-pixel evidence"
+      }
+    ],
+    "transformations": [
+      "Published product-design principles became an explicit inferred hierarchy-reduction hypothesis; no source forms/typefaces/brands were copied.",
+      "Original English and deliberately long Spanish copy, fictional site and procedural seal replace real facility signs and third-party imagery.",
+      "Instruction-led removes duplicate emphasis, not information: fifteen why-not-remove role reasons remain in rationale.json.",
+      "Actual font overmeasure, seal overflow and detail-crop clipping were rejected; final exported pixels were regenerated and reinspected.",
+      "Bleed-only decor A/B proves visible entropy is not an information iteration and excluded it from both trim deliveries."
+    ],
+    "fixture_origin": {
+      "generator": "T306 authored bilingual JSON and helix-craft-restraint-proof-core",
+      "version": "1.0.0",
+      "seed": "decorative controls only: a=17, b=29; semantic content has no random input",
+      "source_inputs": [
+        "Original brief in demo/brief.txt",
+        "Authored English copy and separately authored longest Spanish translation in demo/fixture.json"
+      ],
+      "modifications": "Fifteen identical semantic roles drive both structures and their longest-copy variants; deterministic wrapping/trim/contrast/rejection logic and original procedural decoration.",
+      "omitted_assets": [
+        "Vitsœ/Braun forms, typeface files, logos and brand assets",
+        "real facility signs, procedures, measurements or users",
+        "web-translated/downloaded copy",
+        "third-party badges, screenshots and photography",
+        "PDF, VR and physical print material"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-rams-vitsoe-published",
+      "label": "published",
+      "claim": "Vitsœ publishes Rams principles including honest and long-lasting design and “as little design as possible”; applying that ethic to this static proof is a separate transfer hypothesis.",
+      "source_ids": [
+        "vitsoe-rams-good-design"
+      ],
+      "locator": "https://www.vitsoe.com/us/about/good-design",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Live inherited T200 citation with no identified document version; no Vitsœ/Braun forms, logos, assets, effectiveness evidence or new upstream observation."
+      ]
+    },
+    {
+      "evidence_id": "ev-restraint-rationale-observed",
+      "label": "observed",
+      "claim": "Four normalised layouts preserve fifteen source roles and document why each is retained; information-bearing changes move action/status/steps rather than relying on beige styling or deleting task content.",
+      "source_ids": [
+        "original-t306-restraint-proof"
+      ],
+      "locator": "expected/rationale.json",
+      "observation_scope": "export",
+      "artifact_sha256": "b3401f3f210d3fbe3424a7ffef3e315c765685f2bcec96cfee1f93a3fc328f39",
+      "observed_at": "2027-01-01T01:51:29Z",
+      "tool": "python -B verify; normalized JSON/XML geometry and semantic assertions",
+      "limitations": [
+        "Deterministic character factors and SVG bounds are not actual glyph metrics, rendered quality or user-performance evidence."
+      ]
+    },
+    {
+      "evidence_id": "ev-restraint-alternative-observed",
+      "label": "observed",
+      "claim": "Instruction-led and seal-led outputs use identical semantic hashes within each supplied language but different reading orders, positions, scale and measures; all roles remain once in documented order.",
+      "source_ids": [
+        "original-t306-restraint-proof"
+      ],
+      "locator": "expected/seal-led.normalized.xml",
+      "observation_scope": "export",
+      "artifact_sha256": "a819f4af09dbfc72a44909aa0b0f9df48f892f2e78f9b9107aeb072db1f7074c",
+      "observed_at": "2027-01-01T01:51:29Z",
+      "tool": "python -B verify; same-content topology and canonical coordinate assertions",
+      "limitations": [
+        "A genuine structural alternative is not declared universally superior or a Rams law."
+      ]
+    },
+    {
+      "evidence_id": "ev-restraint-font-raster-observed",
+      "label": "observed",
+      "claim": "Actual host Pillow/fontTools measurements passed every line/safe-area/collision check; the 72 px avatar unit contains 41.438 px advance with seven px guards, and the two decoration seeds changed 7117 real pixels.",
+      "source_ids": [
+        "original-t306-restraint-proof"
+      ],
+      "locator": "expected/raster-report.json",
+      "observation_scope": "runtime",
+      "artifact_sha256": "2612680d5104d460b6665012511ffecaf1753964aedc99757105cf5062094b32",
+      "observed_at": "2027-01-01T01:51:29Z",
+      "tool": "rsvg-convert 2.63.5; Pillow 13.0.0; fontTools 4.69.1; DejaVu 2.37; ImageMagick exact crops",
+      "limitations": [
+        "Host-specific renderer/font observations only; no PDF, physical output, other renderer or universal legibility conclusion."
+      ]
+    },
+    {
+      "evidence_id": "ev-restraint-direct-images-observed",
+      "label": "observed",
+      "claim": "All ten final native-pixel PNGs were directly opened: the corrected seal contains two status lines, longest translated roles fit, delivery crops contain full copy, the corrected detail contains complete body copy and bleed decorations visibly differ.",
+      "source_ids": [
+        "original-t306-restraint-proof"
+      ],
+      "locator": "expected/raster-inspection.json",
+      "observation_scope": "render",
+      "artifact_sha256": "ffe66671f298dc4a4a49e825dc7aed9249bd64db4c80ca8345fd8ca9647ec486",
+      "observed_at": "2027-01-01T01:51:29Z",
+      "tool": "River view_image at 1.0 native pixels; earlier overflowing/clipped candidates were rejected and replaced",
+      "limitations": [
+        "Worker inspection, not independent visual QA or physical-distance legibility approval."
+      ]
+    },
+    {
+      "evidence_id": "ev-restraint-contrast-observed",
+      "label": "observed",
+      "claim": "Named source sRGB pairs pass their deterministic minima, with observed ratios 5.715:1 through 11.438:1; status and steps retain text/number cues rather than relying on color alone.",
+      "source_ids": [
+        "original-t306-restraint-proof"
+      ],
+      "locator": "expected/rationale.json",
+      "observation_scope": "export",
+      "artifact_sha256": "b3401f3f210d3fbe3424a7ffef3e315c765685f2bcec96cfee1f93a3fc328f39",
+      "observed_at": "2027-01-01T01:51:29Z",
+      "tool": "python -B deterministic WCAG relative-luminance calculation and direct named-pair inspection",
+      "limitations": [
+        "sRGB calculation and PNG review are not display calibration, ink contrast or physical-environment testing."
+      ]
+    },
+    {
+      "evidence_id": "ev-restraint-negative-observed",
+      "label": "observed",
+      "claim": "Fourteen negative paths reject altered trim/crop/copy/role/canonical bounds/baselines, stale semantic hashes, nonstructural alternatives, missing roles, failing contrast, foreign decoration/objects, long tokens and malformed input.",
+      "source_ids": [
+        "original-t306-restraint-proof"
+      ],
+      "locator": "expected/negative-paths.json",
+      "observation_scope": "runtime",
+      "artifact_sha256": "a712d8611f646405cd63899bde0a34ba17c76b6b3419e0b5797af55004ec70fd",
+      "observed_at": "2027-01-01T01:51:29Z",
+      "tool": "python -B verify; direct mutation and fail-before-output CLI checks",
+      "limitations": [
+        "Focused mutations do not prove every malformed input class or renderer defect impossible."
+      ]
+    },
+    {
+      "evidence_id": "ev-restraint-transfer-inferred",
+      "label": "inferred",
+      "claim": "Direct instruction-led reduction, complete role preservation and proof-before-finish are an inferred cross-medium Rams/Vitsœ transfer, not copied forms or evidence of universal design effectiveness.",
+      "source_ids": [
+        "vitsoe-rams-good-design",
+        "original-t306-restraint-proof"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "This original sign validates mechanisms, not source product design, approved facility procedure or general sign performance."
+      ]
+    },
+    {
+      "evidence_id": "ev-restraint-physical-unresolved",
+      "label": "unresolved",
+      "claim": "PDF/font embedding/specific print standards, physical trim, stock, ink, environmental contrast, VR and physical viewing-distance readability remain unobserved.",
+      "source_ids": [
+        "original-t306-restraint-proof"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "No PDF, VR scene or physical print was generated; SVG/PNG evidence cannot be promoted to those outcomes."
+      ]
+    }
+  ],
+  "terminology": [
+    {
+      "term": "information-bearing-reduction",
+      "definition": "Reduction changes which role leads and removes duplicate emphasis, not required content or meaningful distinctions.",
+      "observable_implementation": "Direct-led demotes the same status to one chip and leads with action/gate/steps; rationale records why-not-remove for every role.",
+      "verification": "verify-craft-restraint-proof compares semantic inventory, reading order and structures; raster-inspection verifies real output.",
+      "evidence_ids": [
+        "ev-restraint-rationale-observed",
+        "ev-restraint-alternative-observed",
+        "ev-restraint-direct-images-observed"
+      ]
+    },
+    {
+      "term": "same-content-hierarchy",
+      "definition": "Compared structures derive every visible string from one canonical fixture while changing role order, positions, measures and typographic emphasis.",
+      "observable_implementation": "Instruction-led and seal-led share per-language semantic hashes and fifteen roles; status-first alternative preserves all action/step/contact/wayfinding/disclosure roles.",
+      "verification": "assert_same_content requires matching semantics and at least eight changed role geometries; stale hashes and color-only/nonstructural variants fail.",
+      "evidence_ids": [
+        "ev-restraint-alternative-observed",
+        "ev-restraint-negative-observed"
+      ]
+    },
+    {
+      "term": "documented-reading-order",
+      "definition": "Every role is available once in a named sequence even when its spatial emphasis changes between layouts.",
+      "observable_implementation": "SVG data-reading-order and desc contain all fifteen role strings; seal starts with status while direct starts with site/title/status/action.",
+      "verification": "Exact role list and visible normalized text are compared with source in core and negative mutations.",
+      "evidence_ids": [
+        "ev-restraint-rationale-observed",
+        "ev-restraint-alternative-observed"
+      ]
+    },
+    {
+      "term": "trim-safe-delivery",
+      "definition": "Meaningful text stays inside safe bounds while bleed and crop marks remain separate from the delivered trim.",
+      "observable_implementation": "Outer is 1728x1236; trim is 24,24/1680x1188 (420x297 mm), safe is 72..1656/72..1164; exact 1:1 delivery crops have no resampling.",
+      "verification": "Canonical trim/crop/bounds checks plus two direct delivery-PNG inspections.",
+      "evidence_ids": [
+        "ev-restraint-rationale-observed",
+        "ev-restraint-font-raster-observed",
+        "ev-restraint-direct-images-observed"
+      ]
+    },
+    {
+      "term": "actual-font-avatar-unit",
+      "definition": "The 72x72 AV unit is checked with host glyph advances/ink bounds, distinct from conservative deterministic layout estimates.",
+      "observable_implementation": "Pillow/FreeType DejaVu Sans Bold 28 px yields 41.438 px advance and ink bbox 1551.281..1593.281 by 1074..1094; seven px guard.",
+      "verification": "static-real-font-raster measures lines and avatar bounds and direct avatar crop confirms complete rendering.",
+      "evidence_ids": [
+        "ev-restraint-font-raster-observed",
+        "ev-restraint-direct-images-observed"
+      ]
+    },
+    {
+      "term": "decorative-entropy-control",
+      "definition": "Visible non-semantic pixel changes are explicitly excluded from information-bearing iteration claims.",
+      "observable_implementation": "64 bleed-only dots differ between seed 17/29 while stripped canonical XML and fifteen roles remain identical; delivery crops exclude them.",
+      "verification": "Required core compares stripped XML; actual raster report measures 7117 changed pixels versus 223454 structural comparison pixels.",
+      "evidence_ids": [
+        "ev-restraint-rationale-observed",
+        "ev-restraint-font-raster-observed",
+        "ev-restraint-direct-images-observed"
+      ]
+    }
+  ],
+  "observed_choices": [
+    {
+      "choice_id": "choice-action-led-not-beige",
+      "statement": "Direct-led makes the stop action primary and retains one status chip; seal-led makes the same status a two-line procedural seal and retains every instruction role.",
+      "source_locator": "expected/raster-inspection.json",
+      "evidence_ids": [
+        "ev-restraint-alternative-observed",
+        "ev-restraint-direct-images-observed"
+      ],
+      "measurement": {
+        "value": "15 / 223454",
+        "unit": "identical semantic roles / changed structural-comparison pixels",
+        "method": "Compare canonical semantic inventories and directly inspect same-language instruction/seal PNGs."
+      }
+    },
+    {
+      "choice_id": "choice-authored-long-copy",
+      "statement": "The supplied long Spanish fixture has 733 source characters, three dominant action lines and complete ordered steps/wayfinding at no less than 20 px.",
+      "source_locator": "expected/raster-instruction-long-delivery.png",
+      "evidence_ids": [
+        "ev-restraint-rationale-observed",
+        "ev-restraint-font-raster-observed",
+        "ev-restraint-direct-images-observed"
+      ],
+      "measurement": {
+        "value": "733 / 3 / 20",
+        "unit": "source chars / action lines / minimum font px",
+        "method": "Read normalized rationale and actual glyph measure, then inspect long full/detail/delivery images."
+      }
+    },
+    {
+      "choice_id": "choice-trim-bleed-safe",
+      "statement": "The SVG outer is 1728x1236 with a 1680x1188 trim at 24,24 representing 420x297 mm, 24 px bleed and safe bounds 72..1656 by 72..1164.",
+      "source_locator": "expected/rationale.json",
+      "evidence_ids": [
+        "ev-restraint-rationale-observed",
+        "ev-restraint-direct-images-observed"
+      ],
+      "measurement": {
+        "value": "1728x1236 / 1680x1188 / 24 / 8",
+        "unit": "outer px / trim px / bleed px / exact crop marks",
+        "method": "Parse exact root/crop/safe geometry and inspect two native-pixel delivery crops."
+      }
+    },
+    {
+      "choice_id": "choice-actual-avatar-font",
+      "statement": "The AV initials fit a 72x72 unit using real DejaVu Sans Bold 28 px metrics with seven px guard and no collision.",
+      "source_locator": "expected/raster-report.json",
+      "evidence_ids": [
+        "ev-restraint-font-raster-observed",
+        "ev-restraint-direct-images-observed"
+      ],
+      "measurement": {
+        "value": "72x72 / 41.438 / 7",
+        "unit": "avatar unit px / actual advance px / guard px",
+        "method": "Measure actual host ink/advance with Pillow and inspect avatar-unit PNG at native scale."
+      }
+    },
+    {
+      "choice_id": "choice-source-contrast",
+      "statement": "The five named sRGB foreground/background pairs meet their declared minima; no procedure meaning depends only on green, yellow or orange.",
+      "source_locator": "expected/rationale.json",
+      "evidence_ids": [
+        "ev-restraint-contrast-observed",
+        "ev-restraint-direct-images-observed"
+      ],
+      "measurement": {
+        "value": "5.715–11.438",
+        "unit": "deterministic contrast ratio range",
+        "method": "Compute relative luminance for named pairs and inspect native rendered text/step labels."
+      }
+    },
+    {
+      "choice_id": "choice-decoration-is-not-iteration",
+      "statement": "Two bleed-only seeds changed 7117 real pixels while semantic XML stayed identical; instruction/seal changed 223454 pixels and actual information hierarchy.",
+      "source_locator": "expected/raster-report.json",
+      "evidence_ids": [
+        "ev-restraint-rationale-observed",
+        "ev-restraint-font-raster-observed",
+        "ev-restraint-direct-images-observed"
+      ],
+      "measurement": {
+        "value": "7117 / 223454 / 31.3972",
+        "unit": "decor changed px / structural changed px / ratio",
+        "method": "Compare stripped canonical XML then count native RGB pixel differences, with direct A/B review."
+      }
+    }
+  ],
+  "transfer": {
+    "principle_id": "reduce-structure-not-meaning",
+    "statement": "Test restraint by giving the next required action a clear role and removing only duplicate emphasis; preserve every required information role, then prove longest copy, trim, actual font bounds and pixels before choosing the result.",
+    "design_problem_slugs": [
+      "hierarchy-reduction",
+      "long-lived-signage",
+      "proof-before-finish"
+    ],
+    "evidence_ids": [
+      "ev-rams-vitsoe-published",
+      "ev-restraint-transfer-inferred",
+      "ev-restraint-rationale-observed",
+      "ev-restraint-alternative-observed",
+      "ev-restraint-font-raster-observed",
+      "ev-restraint-direct-images-observed"
+    ],
+    "decisions": [
+      {
+        "decision_id": "decision-action-first",
+        "terminology_terms": [
+          "information-bearing-reduction",
+          "same-content-hierarchy",
+          "documented-reading-order"
+        ],
+        "implementation_instruction": "Compare direct instruction-led and seal/badge-led structures over the exact same fixture; retain all roles and explain each retained or duplicated emphasis in rationale JSON.",
+        "verification_ids": [
+          "verify-craft-restraint-proof",
+          "static-real-font-raster"
+        ]
+      },
+      {
+        "decision_id": "decision-long-copy-safe-roles",
+        "terminology_terms": [
+          "documented-reading-order",
+          "trim-safe-delivery"
+        ],
+        "implementation_instruction": "Bundle the longest authored translation, regenerate wrapping and baselines without dropping roles or shrinking below 20 px, enforce safe bounds/crop coordinates and inspect exact delivery crops.",
+        "verification_ids": [
+          "verify-craft-restraint-proof",
+          "static-real-font-raster"
+        ]
+      },
+      {
+        "decision_id": "decision-actual-font-trim",
+        "terminology_terms": [
+          "actual-font-avatar-unit",
+          "trim-safe-delivery"
+        ],
+        "implementation_instruction": "Measure actual host advances and ink bounds for every line and avatar unit separately from deterministic estimates; reject real seal/measure/safe-area overflow before direct PNG review.",
+        "verification_ids": [
+          "static-real-font-raster"
+        ]
+      },
+      {
+        "decision_id": "decision-no-decoration-iteration",
+        "terminology_terms": [
+          "decorative-entropy-control",
+          "information-bearing-reduction"
+        ],
+        "implementation_instruction": "Use non-semantic A/B bleed decorations only as an entropy negative control; never count palette, ornament or crop changes as structural reduction, and preserve semantic XML exactly.",
+        "verification_ids": [
+          "verify-craft-restraint-proof",
+          "static-real-font-raster"
+        ]
+      }
+    ],
+    "limits": [
+      "Rams/Vitsœ inspiration is an inferred transfer hypothesis, not universal law, copied forms or source approval.",
+      "The sign is a fictional training fixture, not an approved maintenance or isolation procedure.",
+      "Host rsvg/Pillow/fontTools/DejaVu evidence does not cover other renderers, PDF, VR, physical print/ink/stock or physical distance.",
+      "Direct image review is worker inspection; independent QA and user effectiveness testing remain separate."
+    ]
+  },
+  "exclusions": [
+    {
+      "do_not_copy": "Do not copy or reconstruct Rams/Vitsœ/Braun product shapes, typography, logos, packaging, layouts or source imagery.",
+      "reason": "Only a clearly labeled transfer hypothesis about reduction and justification is used; no reusable identity is asserted.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "Do not equate restraint with beige minimalism, faint hairlines, generic sans defaults or removal of instructions/conditions/roles.",
+      "reason": "Those substitutions erase the information structure being taught.",
+      "category": "aesthetic"
+    },
+    {
+      "do_not_copy": "Do not call a palette change, ornament seed, crop-only output or screenshot detail a new information-bearing fixture or structural alternative.",
+      "reason": "Meaningful comparison requires role order/geometry change with canonical content preserved.",
+      "category": "functional"
+    },
+    {
+      "do_not_copy": "Do not claim an approved real-facility isolation procedure, PDF compliance, physical print/ink, VR or physical-distance performance from this training SVG/PNG.",
+      "reason": "Each needs distinct source approval and output evidence that was not produced.",
+      "category": "ethical"
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "seal-led-hierarchy",
+      "entrypoint": "demo/seal-led.svg",
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "7f22e8c03725e1081bd8aa7b779c17f7edb4054b9716b82216120263c9b12079",
+      "structural_delta": "Lead with the same status as a two-line original procedural seal and put the identical action, condition and three ordered steps in the adjacent measured column; primary instead leads with direct action and one small status chip, without any semantic role or string change.",
+      "comparison_question": "Should recognition/status dominate the first read, or should the required stop action lead while status remains available once?",
+      "expected_artifact_ids": [
+        "expected-seal-led-xml",
+        "expected-raster-seal-full",
+        "expected-reduction-rationale",
+        "expected-raster-inspection"
+      ]
+    }
+  ],
+  "demo": {
+    "entrypoint": "demo/instruction-led.svg",
+    "fixture_path": "demo/fixture.json",
+    "content_fixture_sha256": "7f22e8c03725e1081bd8aa7b779c17f7edb4054b9716b82216120263c9b12079",
+    "core_runtime": "Python standard library; original SVG opens directly without build, server or non-system assets",
+    "runtime_version_floor": "3.10",
+    "dependencies": [],
+    "core_open_command": "python3 demo/core.py --fixture demo/fixture.json --language en --variant instruction-led --output /tmp/craft-restraint-proof.svg",
+    "network_required": false,
+    "writes": [
+      "instruction-led.normalized.xml",
+      "seal-led.normalized.xml",
+      "instruction-long.normalized.xml",
+      "seal-long.normalized.xml",
+      "decor-a.normalized.xml",
+      "decor-b.normalized.xml",
+      "rationale.json",
+      "negative-paths.json"
+    ]
+  },
+  "expected": [
+    {
+      "expected_id": "expected-instruction-led-xml",
+      "path": "expected/instruction-led.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original normalized geometry and role content for instruction-led.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "bbbc7f8ac34f9ba5648fb7d48ed94b6010da5e768d19729c9c6be04e40979486",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-seal-led-xml",
+      "path": "expected/seal-led.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original normalized geometry and role content for seal-led.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "a819f4af09dbfc72a44909aa0b0f9df48f892f2e78f9b9107aeb072db1f7074c",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-instruction-long-xml",
+      "path": "expected/instruction-long.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original normalized geometry and role content for instruction-long.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "b963c0525de96bef0601934065368a758f8bd4673e1228f657c2ad5ebcf70175",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-seal-long-xml",
+      "path": "expected/seal-long.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original normalized geometry and role content for seal-long.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "4a0498e4de338933020cccada4b7ffb7860c12b4be92b9bd70d1cd364a0bf6fd",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-decor-a-xml",
+      "path": "expected/decor-a.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original normalized geometry and role content for decor-a.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "77a6366681289bf7070180a4b9183c5f7fbd571d524f3ba670a721ef5d2c42b4",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-decor-b-xml",
+      "path": "expected/decor-b.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original normalized geometry and role content for decor-b.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "bebe369af38695ffd0c304dc6eb5f1408775a8e044aa35527a8751c623a09038",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-reduction-rationale",
+      "path": "expected/rationale.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Complete same-content geometry, fifteen why-not-remove reasons, four information iterations, contrast and ornament controls.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "b3401f3f210d3fbe3424a7ffef3e315c765685f2bcec96cfee1f93a3fc328f39",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-negative-paths",
+      "path": "expected/negative-paths.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Fourteen deterministic mutation/CLI rejection checks per run.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "a712d8611f646405cd63899bde0a34ba17c76b6b3419e0b5797af55004ec70fd",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-avatar-unit",
+      "path": "expected/raster-avatar-unit.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original rsvg-rendered/native-pixel proof or exact no-resample crop for avatar-unit.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": {
+        "pixel_size": [
+          240,
+          180
+        ],
+        "sha256": "0ed52a8aeca69a89cf92178e02dc21bf768dbb79b9f106480cd78b775199c5af",
+        "direct_review": "expected/raster-inspection.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-decor-a",
+      "path": "expected/raster-decor-a.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original rsvg-rendered/native-pixel proof or exact no-resample crop for decor-a.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": {
+        "pixel_size": [
+          1728,
+          1236
+        ],
+        "sha256": "4e160b71e57c7f41912629774fb9c131ea1c075cde9d475b66f89164b4ae6e9b",
+        "direct_review": "expected/raster-inspection.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-decor-b",
+      "path": "expected/raster-decor-b.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original rsvg-rendered/native-pixel proof or exact no-resample crop for decor-b.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": {
+        "pixel_size": [
+          1728,
+          1236
+        ],
+        "sha256": "dc116aa482e630f059a9c99131ac2e6777d6f84cb125a6afa5cff5c6eb623fb9",
+        "direct_review": "expected/raster-inspection.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-instruction-delivery",
+      "path": "expected/raster-instruction-delivery.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original rsvg-rendered/native-pixel proof or exact no-resample crop for instruction-delivery.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": {
+        "pixel_size": [
+          1680,
+          1188
+        ],
+        "sha256": "791bf95d1e753fe327a2340fc5d9b0456a862879c064c917ebd8439fa8da29d1",
+        "direct_review": "expected/raster-inspection.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-instruction-full",
+      "path": "expected/raster-instruction-full.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original rsvg-rendered/native-pixel proof or exact no-resample crop for instruction-full.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": {
+        "pixel_size": [
+          1728,
+          1236
+        ],
+        "sha256": "42500ff1dc9424a6547f482b76d159c5a60f6b7ce297a27b61a7200442bc732f",
+        "direct_review": "expected/raster-inspection.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-instruction-long-delivery",
+      "path": "expected/raster-instruction-long-delivery.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original rsvg-rendered/native-pixel proof or exact no-resample crop for instruction-long-delivery.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": {
+        "pixel_size": [
+          1680,
+          1188
+        ],
+        "sha256": "d8d9e4e1f429ded3ee6625a6fba0fcdab37cddce6ae2bb044b9c8eb71c0bf644",
+        "direct_review": "expected/raster-inspection.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-instruction-long-detail",
+      "path": "expected/raster-instruction-long-detail.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original rsvg-rendered/native-pixel proof or exact no-resample crop for instruction-long-detail.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": {
+        "pixel_size": [
+          1450,
+          735
+        ],
+        "sha256": "4124083bd3d42f8fd232f9c75c422197eb271c7075556cf01b12313e7ece8804",
+        "direct_review": "expected/raster-inspection.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-instruction-long-full",
+      "path": "expected/raster-instruction-long-full.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original rsvg-rendered/native-pixel proof or exact no-resample crop for instruction-long-full.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": {
+        "pixel_size": [
+          1728,
+          1236
+        ],
+        "sha256": "6ea510fc3f7801298980fff54479bdea7477e17b4bcfa1e1d43e81abad0298a0",
+        "direct_review": "expected/raster-inspection.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-seal-full",
+      "path": "expected/raster-seal-full.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original rsvg-rendered/native-pixel proof or exact no-resample crop for seal-full.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": {
+        "pixel_size": [
+          1728,
+          1236
+        ],
+        "sha256": "e89476b97def6300b08bc068dc59eb2649a696c6ed9b89caa3e13d777dde1644",
+        "direct_review": "expected/raster-inspection.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-seal-long-full",
+      "path": "expected/raster-seal-long-full.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original rsvg-rendered/native-pixel proof or exact no-resample crop for seal-long-full.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": {
+        "pixel_size": [
+          1728,
+          1236
+        ],
+        "sha256": "55de5a927eac28e46985f036b63c1c641d2c6eb42c7eadc6f68a97a2232b9a06",
+        "direct_review": "expected/raster-inspection.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-report",
+      "path": "expected/raster-report.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Actual host font metrics, Avatar font proof, native renderer runtime and pixel-entropy measurements.",
+      "comparison": "assertion-set",
+      "sha256_or_assertions": {
+        "pillow": "13.0.0",
+        "fonttools": "4.69.1",
+        "rsvg": "2.63.5",
+        "avatar_unit_px": [
+          72,
+          72
+        ],
+        "decorative_changed_pixels": 7117
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-inspection",
+      "path": "expected/raster-inspection.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Direct River view_image review of all ten final native-pixel static captures.",
+      "comparison": "assertion-set",
+      "sha256_or_assertions": {
+        "captures_inspected": 10,
+        "scale": "1.0",
+        "seal_overflow_corrected": true,
+        "clipped_detail_crop_replaced": true,
+        "independent_qa": false
+      },
+      "tolerance": null
+    }
+  ],
+  "verification": {
+    "check_id": "verify-craft-restraint-proof",
+    "entrypoint": "verify",
+    "command_argv": [
+      "python3",
+      "-B",
+      "{package}/verify",
+      "--output-root",
+      "{scratch}"
+    ],
+    "working_directory": ".",
+    "expected_artifact_ids": [
+      "expected-instruction-led-xml",
+      "expected-seal-led-xml",
+      "expected-instruction-long-xml",
+      "expected-seal-long-xml",
+      "expected-decor-a-xml",
+      "expected-decor-b-xml",
+      "expected-reduction-rationale",
+      "expected-negative-paths"
+    ],
+    "assertions": [
+      "Two required runs generate identical raw SVG, canonical XML and rationale/negative JSON hashes.",
+      "Both languages preserve fifteen roles while direct and seal hierarchy differ; safe bounds/crop/line fit and fifteen why-not-remove reasons hold.",
+      "Ornament-only stripped semantics stay identical and 14 negative classes per run fail closed."
+    ],
+    "timeout_seconds": 120,
+    "required": true,
+    "offline_safe": true,
+    "repeatability": {
+      "runs": 2,
+      "comparison": "raw-svg-sha256 normalized-xml same-content-reading-order trim safe bounds rationale negative-paths",
+      "deterministic": true
+    },
+    "temporary_output_root": "{scratch}"
+  },
+  "optional_checks": [
+    {
+      "check_id": "static-real-font-raster",
+      "runtime": "Host rsvg-convert 2.63.5, Pillow 13.0.0/fontTools 4.69.1 actual fonts and ImageMagick native crops; CPU only",
+      "probe_argv": [
+        "python3",
+        "-B",
+        "{package}/demo/raster.py",
+        "--probe"
+      ],
+      "command_argv": [
+        "python3",
+        "-B",
+        "{package}/demo/raster.py",
+        "--output-root",
+        "{scratch}"
+      ],
+      "expected_artifact_ids": [
+        "expected-raster-avatar-unit",
+        "expected-raster-decor-a",
+        "expected-raster-decor-b",
+        "expected-raster-instruction-delivery",
+        "expected-raster-instruction-full",
+        "expected-raster-instruction-long-delivery",
+        "expected-raster-instruction-long-detail",
+        "expected-raster-instruction-long-full",
+        "expected-raster-seal-full",
+        "expected-raster-seal-long-full",
+        "expected-raster-report"
+      ],
+      "fallback_check_id": "verify-craft-restraint-proof",
+      "unavailable_is_not_pass": true
+    }
+  ],
+  "license_reuse": {
+    "source_reuse_status": "reference-only",
+    "demo_reuse_status": "original",
+    "components": [
+      {
+        "path_glob": "demo/*",
+        "origin": "Original T306 bilingual fixture, Python models and procedural SVG geometry",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "demo/brief.txt",
+        "permission_note": "New project work; no new open-source license or third-party redistribution right is asserted. Host fonts are referenced/measured, not bundled.",
+        "modifications": "No upstream source or form component reused; original procedural seal and bleed controls only.",
+        "asset_scope": "Original Python/JSON/brief/SVG source; excludes installed DejaVu/rsvg/Pillow/fontTools/ImageMagick."
+      },
+      {
+        "path_glob": "expected/*",
+        "origin": "Original deterministic outputs, rsvg/native-pixel captures and direct-inspection records",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "demo/brief.txt",
+        "permission_note": "Expected outputs originate solely from the included original fixture/code and local rendering/measurement.",
+        "modifications": "Deterministic generation, actual CPU rendering, exact no-resample crop and measurement/review metadata.",
+        "asset_scope": "Deterministic XML/JSON and ten original PNGs plus raster reports."
+      }
+    ],
+    "notices": [
+      "Rams/Vitsœ material is reference-only; no Vitsœ/Braun brand asset or form is bundled.",
+      "English/Spanish fixture copy is original and fictional; it is not a real approved isolation procedure.",
+      "No downloaded fonts, third-party badges, screenshots or physical/PDF material is used."
+    ]
+  },
+  "unknowns": [
+    {
+      "question": "How do other renderers/PDF standards and physical output conditions affect this proof?",
+      "attempted_route": "Actual rsvg/Pillow/fontTools render and direct PNG inspection only",
+      "observed_at": "2027-01-01T01:51:29Z",
+      "resolution_required": "Generate the target PDF/profile and inspect physical trim/ink/stock/distance before promoting these bounded results.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Does direct-led improve maintenance task comprehension versus seal-led in real use?",
+      "attempted_route": "Same-content structural comparison and direct worker image inspection, no participant study",
+      "observed_at": "2027-01-01T01:51:29Z",
+      "resolution_required": "Task-based human evaluation with the actual facility/procedure and audience before any performance/safety winner.",
+      "blocks_ready": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "size": [
+    180,
+    120
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "backing.jpg"
+    },
+    {
+      "type": "image",
+      "path": "cutout.png",
+      "operations": [
+        {
+          "op": "exposure",
+          "version": 1,
+          "ev": 0.015
+        },
+        {
+          "op": "flagship.stylize.paint",
+          "version": 1,
+          "radius": 2,
+          "spatial_sigma": 1.4,
+          "range_sigma": 0.05,
+          "iterations": 2,
+          "levels": 4,
+          "quantize": 0.8,
+          "edge_amount": 0.4,
+          "edge_threshold": 0.08,
+          "edge_softness": 0.06,
+          "mask": {
+            "combine": "subtract",
+            "masks": [
+              {
+                "shape": "ellipse",
+                "bounds": [
+                  31,
+                  11,
+                  150,
+                  116
+                ],
+                "feather": 1.5
+              },
+              {
+                "shape": "rectangle",
+                "bounds": [
+                  57,
+                  32,
+                  80,
+                  57
+                ]
+              },
+              {
+                "shape": "rectangle",
+                "bounds": [
+                  97,
+                  32,
+                  120,
+                  57
+                ]
+              },
+              {
+                "shape": "ellipse",
+                "bounds": [
+                  68,
+                  46,
+                  110,
+                  74
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

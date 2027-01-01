@@ -1,0 +1,88 @@
+[
+  {
+    "schema_version": 1,
+    "id": "flagship.print.duotone",
+    "algorithm_version": 1,
+    "family": "print",
+    "module": "print.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "dark_color": {"type": "sRGB-color", "required": true},
+      "light_color": {"type": "sRGB-color", "required": true},
+      "gamma": {"type": "number", "default": 1, "min": 0.1, "max": 10},
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB; Rec.709/D65 luminance; Y**gamma interpolation between decoded straight-sRGB colors",
+    "alpha_behavior": "preserve",
+    "edge_behavior": "pointwise; clipped SDR luminance; exact alpha and fully transparent hidden RGB",
+    "determinism": "none",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.000002, "png_code_max": 1},
+    "limits": "same-shape finite float32 RGBA; pointwise O(HW); no source-color saturation beyond the two declared endpoints",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  },
+  {
+    "schema_version": 1,
+    "id": "flagship.print.riso",
+    "algorithm_version": 1,
+    "family": "print",
+    "module": "print.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "paper_color": {"type": "sRGB-color", "default": "#f4eedd", "nonzero_channels": true},
+      "inks": {
+        "type": "ordered-ink-list",
+        "required": true,
+        "min_items": 2,
+        "max_items": 2,
+        "item_type": "object",
+        "fields": {
+          "color": {"type": "sRGB-color", "required": true, "nonzero_luminance": true, "channel_max": "paper_color"},
+          "opacity": {"type": "number", "default": 0.85, "min": 0, "max": 1},
+          "density": {"type": "number", "default": 1, "min": 0, "max": 2},
+          "offset": {"type": "integer-vector", "default": [0, 0], "length": 2, "item_min": -16, "item_max": 16, "units": "native-layer pixels"},
+          "gamma": {"type": "number", "default": 1, "min": 0.1, "max": 10}
+        },
+        "constraint": "exactly two inks in print order"
+      },
+      "seed": {"type": "integer", "default": 0, "min": 0, "max": 4294967295},
+      "grain": {"type": "number", "default": 0.1, "min": 0, "max": 0.5},
+      "grain_scale": {"type": "number", "default": 3, "min": 0.5, "max": 32, "units": "native-layer pixels"},
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB; alpha-premultiplied Rec.709 tone; two ordered channelwise subtractive transmittances over one decoded paper denominator",
+    "alpha_behavior": "preserve",
+    "edge_behavior": "scalar bilinear sampling at pixel center minus integer offset; zero outside contributions; unbounded hash2 lattice at pixel centers/grain_scale",
+    "determinism": "hash2",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.00002, "png_code_max": 1},
+    "limits": "exactly two nonzero inks channelwise no greater than positive paper; O(HW) per ink in 128-row tiles; grain zero performs no noise calls; not a spectral or measured-press model",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  },
+  {
+    "schema_version": 1,
+    "id": "flagship.print.halftone",
+    "algorithm_version": 1,
+    "family": "print",
+    "module": "print.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "cell_size": {"type": "integer", "default": 8, "min": 2, "max": 64, "units": "native-layer pixels"},
+      "angle": {"type": "number", "default": 15, "min": 0, "max_exclusive": 90, "units": "degrees"},
+      "shape": {"type": "string", "default": "circle", "enum": ["circle", "square"]},
+      "ink_color": {"type": "sRGB-color", "default": "#172b35"},
+      "paper_color": {"type": "sRGB-color", "default": "#f4eedd"},
+      "dot_gain": {"type": "number", "default": 1, "min": 0.1, "max": 10},
+      "antialias": {"type": "number", "default": 1, "min": 0.25, "max": 2, "units": "native-layer pixels"},
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB; alpha-premultiplied Rec.709 tone sampled at inverse-rotated source-cell centers; linear paper-to-ink SDF coverage",
+    "alpha_behavior": "preserve",
+    "edge_behavior": "integer-center raster anchor (0,0); transparent-zero bilinear taps and paper for outside source-cell centers; fixed 128-row tiles",
+    "determinism": "none",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.00002, "png_code_max": 1},
+    "limits": "same-shape finite float32 RGBA; circle ideal area pi*cell_size^2*d/4 and square area cell_size^2*d; circle d=1 retains paper corners; native O(HW), preview moire is resize-dependent",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  }
+]

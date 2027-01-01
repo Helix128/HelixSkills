@@ -1,0 +1,79 @@
+<svg data-generator="helix-brutalist-diagnostic-core" data-variant="raw-flow" height="660" viewBox="0 0 1000 660" width="1000" xmlns="http://www.w3.org/2000/svg">
+  <title>BENCH 04 explicit state and focus proof</title>
+  <desc>Original deterministic export of the shared diagnostic model. Not a native window capture.</desc>
+  <rect fill="#f4f4f0" height="660" width="1000" x="0" y="0"/>
+  <rect fill="none" height="628" stroke="#161616" stroke-width="2" width="968" x="16" y="16"/>
+  <text fill="#161616" font-family="monospace" font-size="22" font-weight="700" x="32" y="52">BENCH 04 / AIR LOOP — OFFLINE SIMULATION</text>
+  <text fill="#161616" font-family="monospace" font-size="13" x="32" y="76">STRUCTURE: raw-flow / TEXT STATES / NO DEVICE CONNECTION</text>
+  <g data-event-id="air-feed" data-parent="root" data-selected="false" data-state="acknowledged">
+    <rect fill="#ffffff" height="58" stroke="#161616" stroke-width="1" width="452" x="24" y="104"/>
+    <text fill="#161616" font-family="monospace" font-size="14" font-weight="700" x="34" y="125">air-feed / ACKNOWLEDGED</text>
+    <text fill="#161616" font-family="monospace" font-size="12" x="34" y="149">18.2 kPa / floor 24.0 kPa</text>
+  </g>
+  <g data-event-id="return-sensor" data-parent="root" data-selected="true" data-state="resolved">
+    <rect fill="#ffffff" height="58" stroke="#161616" stroke-width="4" width="452" x="24" y="168"/>
+    <text fill="#161616" font-family="monospace" font-size="14" font-weight="700" x="34" y="189">return-sensor / RESOLVED</text>
+    <text fill="#161616" font-family="monospace" font-size="12" x="34" y="213">CRC MISMATCH / checksum valid</text>
+  </g>
+  <g data-event-id="filter-delta" data-parent="root" data-selected="false" data-state="open">
+    <rect fill="#ffffff" height="58" stroke="#161616" stroke-width="1" width="452" x="24" y="232"/>
+    <text fill="#161616" font-family="monospace" font-size="14" font-weight="700" x="34" y="253">filter-delta / OPEN</text>
+    <text fill="#161616" font-family="monospace" font-size="12" x="34" y="277">4.8 kPa / review at 4.5 kPa</text>
+  </g>
+  <g data-event-id="fan-belt" data-parent="root" data-selected="false" data-state="resolved">
+    <rect fill="#ffffff" height="58" stroke="#161616" stroke-width="1" width="452" x="24" y="296"/>
+    <text fill="#161616" font-family="monospace" font-size="14" font-weight="700" x="34" y="317">fan-belt / RESOLVED</text>
+    <text fill="#161616" font-family="monospace" font-size="12" x="34" y="341">PASS / 15:42 / visual check complete</text>
+  </g>
+  <g data-event-id="self-test" data-parent="root" data-selected="false" data-state="resolved">
+    <rect fill="#ffffff" height="58" stroke="#161616" stroke-width="1" width="452" x="24" y="360"/>
+    <text fill="#161616" font-family="monospace" font-size="14" font-weight="700" x="34" y="381">self-test / RESOLVED</text>
+    <text fill="#161616" font-family="monospace" font-size="12" x="34" y="405">12 / 12 PASS / all checks present</text>
+  </g>
+  <g data-region="event-detail">
+    <rect fill="#ffffff" height="224" stroke="#161616" stroke-width="2" width="472" x="496" y="104"/>
+    <text fill="#161616" font-family="monospace" font-size="16" font-weight="700" x="512" y="130">SELECTED: return-sensor / RESOLVED</text>
+    <text fill="#161616" font-family="monospace" font-size="12" x="512" y="154">Return packet failed checksum</text>
+    <text fill="#161616" font-family="monospace" font-size="12" x="512" y="177">One captured return packet is invalid. The substitute packet</text>
+    <text fill="#161616" font-family="monospace" font-size="12" x="512" y="194">in this fixture is valid and exercises the recovery</text>
+    <text fill="#161616" font-family="monospace" font-size="12" x="512" y="211">transition.</text>
+    <text fill="#161616" font-family="monospace" font-size="12" x="512" y="234">Acknowledge the packet fault, then recheck the substitute</text>
+    <text fill="#161616" font-family="monospace" font-size="12" x="512" y="251">packet.</text>
+  </g>
+  <g data-region="announce">
+    <rect fill="#ffffff" height="126" stroke="#161616" stroke-width="2" width="472" x="496" y="344"/>
+    <text fill="#161616" font-family="monospace" font-size="12" x="512" y="370">Focus is announce. Read the latest result and collision text</text>
+  </g>
+  <g data-region="focus-order">
+    <text fill="#161616" font-family="monospace" font-size="13" font-weight="700" x="496" y="500">TAB / F6 ACTION ORDER</text>
+    <g data-focus-step="1" data-focus-target="event-tree">
+      <rect fill="none" height="30" stroke="#161616" width="148" x="496" y="516"/>
+      <text fill="#161616" font-family="monospace" font-size="11" x="502" y="536">1 event-tree</text>
+    </g>
+    <g data-focus-step="2" data-focus-target="event-detail">
+      <rect fill="none" height="30" stroke="#161616" width="148" x="654" y="516"/>
+      <text fill="#161616" font-family="monospace" font-size="11" x="660" y="536">2 event-detail</text>
+    </g>
+    <g data-focus-step="3" data-focus-target="acknowledge">
+      <rect fill="none" height="30" stroke="#161616" width="148" x="812" y="516"/>
+      <text fill="#161616" font-family="monospace" font-size="11" x="818" y="536">3 acknowledge</text>
+    </g>
+    <g data-focus-step="4" data-focus-target="recheck">
+      <rect fill="none" height="30" stroke="#161616" width="148" x="496" y="554"/>
+      <text fill="#161616" font-family="monospace" font-size="11" x="502" y="574">4 recheck</text>
+    </g>
+    <g data-focus-step="5" data-focus-target="next-open">
+      <rect fill="none" height="30" stroke="#161616" width="148" x="654" y="554"/>
+      <text fill="#161616" font-family="monospace" font-size="11" x="660" y="574">5 next-open</text>
+    </g>
+    <g data-focus-step="6" data-focus-target="toggle-layout">
+      <rect fill="none" height="30" stroke="#161616" width="148" x="812" y="554"/>
+      <text fill="#161616" font-family="monospace" font-size="11" x="818" y="574">6 toggle-layout</text>
+    </g>
+    <g data-focus-step="7" data-focus-target="announce">
+      <rect fill="none" height="30" stroke="#161616" width="148" x="496" y="592"/>
+      <text fill="#161616" font-family="monospace" font-size="11" x="502" y="612">7 announce</text>
+    </g>
+  </g>
+  <text fill="#161616" font-family="monospace" font-size="11" x="32" y="626">MODEL EXPORT / NOT A GUI CAPTURE / FAILING PROBE REMAINS ACKNOWLEDGED</text>
+</svg>

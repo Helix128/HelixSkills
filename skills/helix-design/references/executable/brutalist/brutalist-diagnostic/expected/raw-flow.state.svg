@@ -1,0 +1,53 @@
+<svg xmlns="http&#x3A;//www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" data-generator="helix-brutalist-diagnostic-core" data-variant="raw-flow">
+<title>BENCH 04 explicit state and focus proof</title>
+<desc>Original deterministic export of the shared diagnostic model. Not a native window capture.</desc>
+<rect x="0" y="0" width="1000" height="660" fill="#f4f4f0"/>
+<rect x="16" y="16" width="968" height="628" fill="none" stroke="#161616" stroke-width="2"/>
+<text x="32" y="52" font-family="monospace" font-size="22" font-weight="700" fill="#161616">BENCH 04 / AIR LOOP — OFFLINE SIMULATION</text>
+<text x="32" y="76" font-family="monospace" font-size="13" fill="#161616">STRUCTURE: raw-flow / TEXT STATES / NO DEVICE CONNECTION</text>
+<g data-event-id="air-feed" data-state="acknowledged" data-parent="root" data-selected="false">
+<rect x="24" y="104" width="452" height="58" fill="#ffffff" stroke="#161616" stroke-width="1"/>
+<text x="34" y="125" font-family="monospace" font-size="14" font-weight="700" fill="#161616">air-feed / ACKNOWLEDGED</text>
+<text x="34" y="149" font-family="monospace" font-size="12" fill="#161616">18.2 kPa / floor 24.0 kPa</text></g>
+<g data-event-id="return-sensor" data-state="resolved" data-parent="root" data-selected="true">
+<rect x="24" y="168" width="452" height="58" fill="#ffffff" stroke="#161616" stroke-width="4"/>
+<text x="34" y="189" font-family="monospace" font-size="14" font-weight="700" fill="#161616">return-sensor / RESOLVED</text>
+<text x="34" y="213" font-family="monospace" font-size="12" fill="#161616">CRC MISMATCH / checksum valid</text></g>
+<g data-event-id="filter-delta" data-state="open" data-parent="root" data-selected="false">
+<rect x="24" y="232" width="452" height="58" fill="#ffffff" stroke="#161616" stroke-width="1"/>
+<text x="34" y="253" font-family="monospace" font-size="14" font-weight="700" fill="#161616">filter-delta / OPEN</text>
+<text x="34" y="277" font-family="monospace" font-size="12" fill="#161616">4.8 kPa / review at 4.5 kPa</text></g>
+<g data-event-id="fan-belt" data-state="resolved" data-parent="root" data-selected="false">
+<rect x="24" y="296" width="452" height="58" fill="#ffffff" stroke="#161616" stroke-width="1"/>
+<text x="34" y="317" font-family="monospace" font-size="14" font-weight="700" fill="#161616">fan-belt / RESOLVED</text>
+<text x="34" y="341" font-family="monospace" font-size="12" fill="#161616">PASS / 15:42 / visual check complete</text></g>
+<g data-event-id="self-test" data-state="resolved" data-parent="root" data-selected="false">
+<rect x="24" y="360" width="452" height="58" fill="#ffffff" stroke="#161616" stroke-width="1"/>
+<text x="34" y="381" font-family="monospace" font-size="14" font-weight="700" fill="#161616">self-test / RESOLVED</text>
+<text x="34" y="405" font-family="monospace" font-size="12" fill="#161616">12 / 12 PASS / all checks present</text></g>
+<g data-region="event-detail">
+<rect x="496" y="104" width="472" height="224" fill="#ffffff" stroke="#161616" stroke-width="2"/>
+<text x="512" y="130" font-family="monospace" font-size="16" font-weight="700" fill="#161616">SELECTED: return-sensor / RESOLVED</text>
+<text x="512" y="154" font-family="monospace" font-size="12" fill="#161616">Return packet failed checksum</text>
+<text x="512" y="177" font-family="monospace" font-size="12" fill="#161616">One captured return packet is invalid. The substitute packet</text>
+<text x="512" y="194" font-family="monospace" font-size="12" fill="#161616">in this fixture is valid and exercises the recovery</text>
+<text x="512" y="211" font-family="monospace" font-size="12" fill="#161616">transition.</text>
+<text x="512" y="234" font-family="monospace" font-size="12" fill="#161616">Acknowledge the packet fault, then recheck the substitute</text>
+<text x="512" y="251" font-family="monospace" font-size="12" fill="#161616">packet.</text>
+</g>
+<g data-region="announce">
+<rect x="496" y="344" width="472" height="126" fill="#ffffff" stroke="#161616" stroke-width="2"/>
+<text x="512" y="370" font-family="monospace" font-size="12" fill="#161616">Focus is announce. Read the latest result and collision text</text>
+</g>
+<g data-region="focus-order">
+<text x="496" y="500" font-family="monospace" font-size="13" font-weight="700" fill="#161616">TAB / F6 ACTION ORDER</text>
+<g data-focus-step="1" data-focus-target="event-tree"><rect x="496" y="516" width="148" height="30" fill="none" stroke="#161616"/><text x="502" y="536" font-family="monospace" font-size="11" fill="#161616">1 event-tree</text></g>
+<g data-focus-step="2" data-focus-target="event-detail"><rect x="654" y="516" width="148" height="30" fill="none" stroke="#161616"/><text x="660" y="536" font-family="monospace" font-size="11" fill="#161616">2 event-detail</text></g>
+<g data-focus-step="3" data-focus-target="acknowledge"><rect x="812" y="516" width="148" height="30" fill="none" stroke="#161616"/><text x="818" y="536" font-family="monospace" font-size="11" fill="#161616">3 acknowledge</text></g>
+<g data-focus-step="4" data-focus-target="recheck"><rect x="496" y="554" width="148" height="30" fill="none" stroke="#161616"/><text x="502" y="574" font-family="monospace" font-size="11" fill="#161616">4 recheck</text></g>
+<g data-focus-step="5" data-focus-target="next-open"><rect x="654" y="554" width="148" height="30" fill="none" stroke="#161616"/><text x="660" y="574" font-family="monospace" font-size="11" fill="#161616">5 next-open</text></g>
+<g data-focus-step="6" data-focus-target="toggle-layout"><rect x="812" y="554" width="148" height="30" fill="none" stroke="#161616"/><text x="818" y="574" font-family="monospace" font-size="11" fill="#161616">6 toggle-layout</text></g>
+<g data-focus-step="7" data-focus-target="announce"><rect x="496" y="592" width="148" height="30" fill="none" stroke="#161616"/><text x="502" y="612" font-family="monospace" font-size="11" fill="#161616">7 announce</text></g>
+</g>
+<text x="32" y="626" font-family="monospace" font-size="11" fill="#161616">MODEL EXPORT / NOT A GUI CAPTURE / FAILING PROBE REMAINS ACKNOWLEDGED</text>
+</svg>

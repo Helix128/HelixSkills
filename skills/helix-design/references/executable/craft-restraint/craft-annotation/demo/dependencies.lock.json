@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "adapter": "tkinter",
+  "adapter_version": "8.6.16",
+  "runtime_observation": {
+    "python": "3.14.10",
+    "tcl_tk_patchlevel": "8.6.16",
+    "observed_at": "2027-01-01T01:26:58Z",
+    "source": "Direct host probe of platform.python_version(), tkinter and a Tcl interpreter; real widget behavior is tested separately and is not implied by this lock."
+  },
+  "dependencies": [
+    {
+      "name": "python-stdlib-tkinter",
+      "version": "3.14.10",
+      "source": "Host Python standard library used for the packaged native observation; no downloaded package or bundled binary",
+      "integrity_or_local_evidence": "demo/dependencies.lock.json"
+    },
+    {
+      "name": "tcl-tk",
+      "version": "8.6.16",
+      "source": "Host Tk interpreter used by the original native shell; no downloaded package or bundled binary",
+      "integrity_or_local_evidence": "demo/dependencies.lock.json"
+    }
+  ],
+  "non_runtime_dependencies": [
+    {
+      "name": "Xvfb",
+      "source": "Host X virtual framebuffer for an actual X11 Tk window, not a mocked widget or GPU claim",
+      "availability": "optional; native --probe-tools reports absence instead of passing"
+    },
+    {
+      "name": "ImageMagick-import",
+      "version": "7.1.2-39 Q16-HDRI",
+      "source": "Host own-window capture executable; not imported by the model or native shell",
+      "availability": "optional native interaction/capture probe prerequisite"
+    }
+  ],
+  "scope_note": "Exactly pinned runtime entries describe the tested host and adapter. The dependency-free shared model is not limited to this host. Xvfb and ImageMagick are separate optional observation tools, never silent substitutes for runtime evidence."
+}

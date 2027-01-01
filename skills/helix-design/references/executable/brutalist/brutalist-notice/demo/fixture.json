@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "fixture_version": "1.0.0",
+  "document": {
+    "trim_width": 240,
+    "trim_height": 340,
+    "unit": "mm",
+    "safe_left": 16,
+    "safe_top": 16,
+    "safe_right": 224,
+    "safe_bottom": 324,
+    "cropping": "Trim marks are exposed inside the 240 by 340 mm cut boundary; there is no external bleed or hidden oversized artboard."
+  },
+  "palette": {
+    "stock": "#f4efe5",
+    "carbon_ink": "#171717",
+    "signal_ink": "#78232b"
+  },
+  "notice_state": "confirmed",
+  "content": [
+    {"id": "series", "role": "series", "text": "OPEN PRINT TABLE / SESSION 03"},
+    {"id": "title", "role": "title", "text": "MAKE A MARK. LEAVE A PAGE."},
+    {"id": "status", "role": "state", "text": "CONFIRMED / 48 PLACES / COME ANY TIME"},
+    {"id": "date", "role": "date", "text": "FRIDAY 06 NOVEMBER 2026"},
+    {"id": "time", "role": "time", "text": "18:00—22:00"},
+    {"id": "location", "role": "location", "text": "North Annexe, Civic Bindery / 14 Proof Lane"},
+    {"id": "admission", "role": "admission", "text": "FREE / DROP-IN / ALL MATERIALS PROVIDED"},
+    {"id": "instruction", "role": "instruction", "text": "Set one line, print one sheet, trade one page. Beginners and experienced printers share the same open table; no portfolio or booking is needed. Come as you are."},
+    {"id": "access", "role": "access", "text": "Step-free entrance. Quiet table from 18:00. Large-print guide on site. A plain-text programme is available at the door."},
+    {"id": "contact", "role": "practical-note", "text": "Bring a blank A5 notebook if you have one. Aprons optional. Water-based ink only."}
+  ],
+  "stress_case": {
+    "title_id": "title",
+    "paragraph_id": "instruction",
+    "minimum_title_lines": 2,
+    "minimum_paragraph_lines": 3,
+    "minimum_paragraph_characters": 150
+  }
+}
