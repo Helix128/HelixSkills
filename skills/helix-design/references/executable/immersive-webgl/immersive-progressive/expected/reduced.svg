@@ -1,0 +1,22 @@
+<svg viewBox="0 0 800 480" role="img" aria-labelledby="poster-title-flow poster-desc-flow" data-view="flow" data-renderer="inline-svg">
+<title id="poster-title-flow">Mix before the six-port split</title>
+<desc id="poster-desc-flow">The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change.</desc>
+<rect width="800" height="480" fill="#0b2029"/>
+<g fill="none" stroke="#31505a" stroke-width="1" opacity=".65"><path d="M0 440H800 M80 0V480 M240 0V480 M400 0V480 M560 0V480 M720 0V480"/></g>
+<text x="48" y="58" class="eyebrow">CALDER C3 / 02</text>
+<text x="48" y="95" class="poster-heading">Mix before the six-port split</text>
+<g stroke-linejoin="round">
+<path d="M180 186 L510 132 L700 198 L370 262 Z" fill="#163844" fill-opacity="0.46" stroke="#7ca5ad"/>
+<path d="M180 186 V315 L370 390 V262 M370 390 L700 318 V198 M510 132 V256" fill="#163844" fill-opacity="0.46" stroke="#7ca5ad"/>
+<path d="M95 230 L177 205 L250 234 L168 261 Z M95 230 V278 L168 310 V261 M168 310 L250 282 V234" fill="#244f59" stroke="#9fc0c5"/>
+<text x="112" y="340" class="label">120 mm inlet</text>
+<path d="M278 210 L470 171 L570 213 L378 258 Z M278 210 V297 L378 347 V258 M378 347 L570 300 V213" fill="#24505b" fill-opacity="0.38" stroke="#a1c3c6"/>
+<text x="329" y="375" class="label">480 mm mix</text>
+<g stroke="#b9d5d6" fill="#d7e7dc"><path d="M605 195 L585 248" stroke="#89afb3"/><circle cx="605" cy="184" r="10"/><text x="605" y="188" class="port" text-anchor="middle">P1</text><path d="M627 195 L607 248" stroke="#89afb3"/><circle cx="627" cy="184" r="10"/><text x="627" y="188" class="port" text-anchor="middle">P2</text><path d="M649 195 L629 248" stroke="#89afb3"/><circle cx="649" cy="184" r="10"/><text x="649" y="188" class="port" text-anchor="middle">P3</text><path d="M671 195 L651 248" stroke="#89afb3"/><circle cx="671" cy="184" r="10"/><text x="671" y="188" class="port" text-anchor="middle">P4</text><path d="M693 195 L673 248" stroke="#89afb3"/><circle cx="693" cy="184" r="10"/><text x="693" y="188" class="port" text-anchor="middle">P5</text><path d="M715 195 L695 248" stroke="#89afb3"/><circle cx="715" cy="184" r="10"/><text x="715" y="188" class="port" text-anchor="middle">P6</text></g>
+<path d="M125 252 C225 190 310 310 420 234 S570 192 625 225" fill="none" stroke="#f3bd62" stroke-width="8" stroke-linecap="round"/><path d="M625 225 L635 145 M625 225 L655 145 M625 225 L675 145 M625 225 L695 145 M625 225 L715 145 M625 225 L735 145" fill="none" stroke="#f3bd62" stroke-width="3"/>
+<path d="M512 296 L583 275" class="dimension-line"/><text x="546" y="322" class="dimension" text-anchor="middle">180 mm offset</text>
+</g>
+<text x="48" y="455" class="callout">6 ports / equal downstream order</text>
+<style>
+text{font-family:system-ui,sans-serif;fill:#d7e7dc}.eyebrow{font-size:15px;letter-spacing:2px;fill:#88b6bd}.poster-heading{font-size:22px;font-weight:650}.label{font-size:17px}.port{font-size:10px;fill:#0b2029;font-weight:700}.dimension{font-size:15px;fill:#e2ab9d}.dimension-line{stroke:#e2ab9d;stroke-width:2}.callout{font-size:18px;fill:#f3bd62;font-weight:650}
+</style></svg>

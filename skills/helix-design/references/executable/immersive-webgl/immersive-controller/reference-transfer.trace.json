@@ -1,0 +1,195 @@
+{
+  "trace_id": "trace-t305-immersive-controller-inspection",
+  "run_id": "run-t305-immersive-controller-local-inspection",
+  "brief_sha256": "b78faef8a5ae088c1eb906e08da92d6ba43fce38627ff50b00cee88539c78964",
+  "created_at": "2027-01-01T01:10:20Z",
+  "reference_id": "immersive-controller",
+  "reference_schema_version": 1,
+  "reference_package_sha256": "c082cd8e91a5e0b08a1e787b8665fa544dfc0208fe3119cf90977a3cbee3a27c",
+  "route": {
+    "design_problem": "scene-inspection",
+    "medium": "native-gui",
+    "when_match": "A tool user must inspect genuine scene states while persistent view/quality widgets and keyboard/pointer/command inputs remain operable through one deterministic model.",
+    "not_when_check": "Original brief and exclusions checked; no copied brand, false runtime pass, substitute shell or aggregate corpus claim.",
+    "selected_reference_ids": [
+      "immersive-controller"
+    ],
+    "rejected_reference_ids": [],
+    "reason": "Problem first and medium second selected this original package; external cases supplied bounded evidence, not templates."
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-bruno-inputs-published",
+      "label": "published",
+      "source_id": "bruno-simon-portfolio-published",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2027-01-01T00:59:44Z",
+      "inspection_tool": "Read exact published/inferred claim boundary; no upgraded source observation"
+    },
+    {
+      "evidence_id": "ev-controller-core-observed",
+      "label": "observed",
+      "source_id": "original-calder-controller",
+      "package_locator": "expected/primary.json",
+      "artifact_sha256": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+      "inspection_scope": "runtime",
+      "opened_at": "2027-01-01T00:59:44Z",
+      "inspection_tool": "python -B verify, exact expected bytes and deliberate invalid/stale inputs"
+    },
+    {
+      "evidence_id": "ev-command-alternative-observed",
+      "label": "observed",
+      "source_id": "original-calder-controller",
+      "package_locator": "expected/alternative.json",
+      "artifact_sha256": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+      "inspection_scope": "export",
+      "opened_at": "2027-01-01T00:59:44Z",
+      "inspection_tool": "python -B demo/command.py and core byte comparison"
+    },
+    {
+      "evidence_id": "ev-native-interaction-observed",
+      "label": "observed",
+      "source_id": "original-calder-controller",
+      "package_locator": "expected/native-runtime.json",
+      "artifact_sha256": "23832e666b63a7652d53df7f01ae9d6a3c1ea0873fdbaa776aeb4948ecc11bf2",
+      "inspection_scope": "interaction",
+      "opened_at": "2027-01-01T00:59:44Z",
+      "inspection_tool": "Tk invoke/event_generate/update on actual Canvas/controls; independent per-step core comparison; isolated Xvfb"
+    },
+    {
+      "evidence_id": "ev-native-render-observed",
+      "label": "observed",
+      "source_id": "original-calder-controller",
+      "package_locator": "expected/native-runtime.json",
+      "artifact_sha256": "23832e666b63a7652d53df7f01ae9d6a3c1ea0873fdbaa776aeb4948ecc11bf2",
+      "inspection_scope": "render",
+      "opened_at": "2027-01-01T00:59:44Z",
+      "inspection_tool": "ImageMagick import -window <own Tk ID>; River view_image on final captures; python -B source/capture freshness checks"
+    },
+    {
+      "evidence_id": "ev-controller-transfer-inferred",
+      "label": "inferred",
+      "source_id": "bruno-simon-portfolio-published",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2027-01-01T00:59:44Z",
+      "inspection_tool": "Read exact published/inferred claim boundary; no upgraded source observation"
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "observed-controller-shared-inputs",
+      "evidence_ids": [
+        "ev-controller-core-observed",
+        "ev-command-alternative-observed",
+        "ev-native-interaction-observed"
+      ],
+      "statement": "The command inspector and actual native route preserve the same sixteen-event input array and every normalized state; quality cancellation prevents further pointer motion and the release is a no-op.",
+      "locator": "expected/native-runtime.json",
+      "measured_value": "16 identical inputs / 17 actual bound actions",
+      "measured_unit": "trace inputs and actual widget actions"
+    },
+    {
+      "observation_id": "observed-controller-captures",
+      "evidence_ids": [
+        "ev-native-render-observed",
+        "ev-native-interaction-observed"
+      ],
+      "statement": "Three actual Xvfb/Tk windows contain the separated 2x3 rack, persistent view/quality controls, command dock and visible flow/service state.",
+      "locator": "expected/native-service.png",
+      "measured_value": "3 native windows / 6 separated ports",
+      "measured_unit": "directly inspected real native captures"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-real-native-widgets",
+      "observation_ids": [
+        "observed-controller-captures"
+      ],
+      "terminology_terms": [
+        "persistent-native-controller",
+        "headless-plus-shell"
+      ],
+      "output_locator": "demo/native.py",
+      "implementation_change": "Include actual Tk Canvas and persistent controls; move the command dock into visible layout and arrange rack ports as a 2x3 front grid after capture review.",
+      "rationale": "The controller must remain operable and inspectable as a real native window rather than a state-only claim.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-shared-input-model",
+      "observation_ids": [
+        "observed-controller-shared-inputs"
+      ],
+      "terminology_terms": [
+        "shared-transition-law",
+        "quality-as-tessellation",
+        "gesture-interrupt-boundary"
+      ],
+      "output_locator": "demo/core.py",
+      "implementation_change": "Route native callbacks and command inspection through core.apply_event with the same sixteen inputs and deterministic interruption semantics.",
+      "rationale": "Equivalent inputs require equivalent states; headless verification adds confidence without replacing the shell.",
+      "hypothesis_label": "inferred"
+    }
+  ],
+  "same_content_alternatives": [
+    {
+      "alternative_id": "command-driven-inspection",
+      "decision_ids": [
+        "decision-shared-input-model",
+        "decision-real-native-widgets"
+      ],
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "65cddc2bfd2ec476869c180166134eaebed71cc4e25020c0507d02e0231451ac",
+      "output_locator": "expected/alternative.json",
+      "structural_delta": "Replace persistent Tk view/quality/keyboard/pointer widgets with a command-driven inspector that applies the same sixteen-event input fixture through the same core model and exports normalized JSON/SVG, without constructing widgets.",
+      "comparison_result": "Two-run command/core output is byte-identical; actual native widgets independently reproduce the same inputs/states before one extra command check. Neither route is declared a usability winner."
+    }
+  ],
+  "render_critiques": [
+    {
+      "critique_id": "critique-controller-final-captures",
+      "decision_ids": [
+        "decision-real-native-widgets",
+        "decision-shared-input-model"
+      ],
+      "alternative_ids": [
+        "command-driven-inspection"
+      ],
+      "capture_manifest_id": "calder-native-runtime-v1",
+      "observed_result": "Inspected all three final native PNGs. Corrected clipped persistent controls, missing button labels and stacked ports; final windows show viewport, quality/view controls, command entry/run/reset and final states.",
+      "source_observation_comparison": "Published quality/multi-input material and root code-license record are evidence only. No upstream portfolio visual, car, world, sound or code was copied or rerun.",
+      "defect_ids": [
+        "clipped-controls-at-first-capture",
+        "port-label-collision",
+        "invisible-button-labels",
+        "main-display-iconic-windows"
+      ],
+      "revision_decision_ids": [
+        "decision-real-native-widgets",
+        "decision-shared-input-model"
+      ],
+      "status": "inspected"
+    }
+  ],
+  "verification": {
+    "core_check_id": "verify-immersive-controller",
+    "core_state": "pass",
+    "offline_check_id": "os-isolated-scoped-validation",
+    "offline_state": "pass",
+    "network_mode": "os-isolated",
+    "render_status": "inspected",
+    "unavailable": [
+      "Main DISPLAY repeated iconic windows; isolated Xvfb was used successfully",
+      "Scoped unshare -Urn proof with external namespace FD and negative sentinel passed; Chromium unavailable in isolated probe, not promoted to pass.",
+      "Final scoped unshare -Urn proof with external namespace FD and negative sentinel passed; Chromium unavailable in isolated probe, not promoted to pass."
+    ],
+    "residual_unknowns": [
+      "Other native platforms, accessibility APIs, physical devices and performance; unaudited external per-asset rights omitted"
+    ],
+    "trace_validator_version": "1.0.0"
+  }
+}

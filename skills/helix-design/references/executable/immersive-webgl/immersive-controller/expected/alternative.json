@@ -1,0 +1,733 @@
+{
+  "alternative_structure": {
+    "command": "demo/command.py: identical fixture and input events produce deterministic JSON/SVG without constructing widgets",
+    "persistent": "demo/native.py: actual Tk Canvas, radio buttons and bound key/pointer/command widgets"
+  },
+  "content": {
+    "dimensions": {
+      "inlet_mm": 120,
+      "mixing_mm": 480,
+      "rack_offset_mm": 180,
+      "service_clearance_mm": 900
+    },
+    "ports": [
+      {
+        "id": "p1",
+        "label": "P1",
+        "position": 0
+      },
+      {
+        "id": "p2",
+        "label": "P2",
+        "position": 1
+      },
+      {
+        "id": "p3",
+        "label": "P3",
+        "position": 2
+      },
+      {
+        "id": "p4",
+        "label": "P4",
+        "position": 3
+      },
+      {
+        "id": "p5",
+        "label": "P5",
+        "position": 4
+      },
+      {
+        "id": "p6",
+        "label": "P6",
+        "position": 5
+      }
+    ],
+    "summary": "A cutaway teaching model for aligning an inlet, a mixing volume and a six-port sensor rack before a field calibration session.",
+    "title": "Calder C3 / air corridor",
+    "views": [
+      {
+        "body": "The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side.",
+        "callout": "120 → 480 → 180 mm",
+        "id": "overview",
+        "label": "Establish the corridor",
+        "step": "01",
+        "title": "Keep the three volumes on one axis"
+      },
+      {
+        "body": "The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change.",
+        "callout": "6 ports / equal downstream order",
+        "id": "flow",
+        "label": "Trace the sample",
+        "step": "02",
+        "title": "Mix before the six-port split"
+      },
+      {
+        "body": "The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet.",
+        "callout": "900 mm clear service zone",
+        "id": "service",
+        "label": "Protect service access",
+        "step": "03",
+        "title": "Leave 900 mm beside the rack"
+      }
+    ]
+  },
+  "fixture_id": "calder-c3-air-corridor",
+  "generator": "helix-immersive-controller-core",
+  "generator_version": "1.0.0",
+  "quality_geometry": {
+    "balanced": {
+      "port_ticks": 12,
+      "route_samples": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0625,
+          0.19509
+        ],
+        [
+          0.125,
+          0.382683
+        ],
+        [
+          0.1875,
+          0.55557
+        ],
+        [
+          0.25,
+          0.707107
+        ],
+        [
+          0.3125,
+          0.83147
+        ],
+        [
+          0.375,
+          0.92388
+        ],
+        [
+          0.4375,
+          0.980785
+        ],
+        [
+          0.5,
+          1.0
+        ],
+        [
+          0.5625,
+          0.980785
+        ],
+        [
+          0.625,
+          0.92388
+        ],
+        [
+          0.6875,
+          0.83147
+        ],
+        [
+          0.75,
+          0.707107
+        ],
+        [
+          0.8125,
+          0.55557
+        ],
+        [
+          0.875,
+          0.382683
+        ],
+        [
+          0.9375,
+          0.19509
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "route_segments": 16
+    },
+    "detail": {
+      "port_ticks": 24,
+      "route_samples": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.03125,
+          0.098017
+        ],
+        [
+          0.0625,
+          0.19509
+        ],
+        [
+          0.09375,
+          0.290285
+        ],
+        [
+          0.125,
+          0.382683
+        ],
+        [
+          0.15625,
+          0.471397
+        ],
+        [
+          0.1875,
+          0.55557
+        ],
+        [
+          0.21875,
+          0.634393
+        ],
+        [
+          0.25,
+          0.707107
+        ],
+        [
+          0.28125,
+          0.77301
+        ],
+        [
+          0.3125,
+          0.83147
+        ],
+        [
+          0.34375,
+          0.881921
+        ],
+        [
+          0.375,
+          0.92388
+        ],
+        [
+          0.40625,
+          0.95694
+        ],
+        [
+          0.4375,
+          0.980785
+        ],
+        [
+          0.46875,
+          0.995185
+        ],
+        [
+          0.5,
+          1.0
+        ],
+        [
+          0.53125,
+          0.995185
+        ],
+        [
+          0.5625,
+          0.980785
+        ],
+        [
+          0.59375,
+          0.95694
+        ],
+        [
+          0.625,
+          0.92388
+        ],
+        [
+          0.65625,
+          0.881921
+        ],
+        [
+          0.6875,
+          0.83147
+        ],
+        [
+          0.71875,
+          0.77301
+        ],
+        [
+          0.75,
+          0.707107
+        ],
+        [
+          0.78125,
+          0.634393
+        ],
+        [
+          0.8125,
+          0.55557
+        ],
+        [
+          0.84375,
+          0.471397
+        ],
+        [
+          0.875,
+          0.382683
+        ],
+        [
+          0.90625,
+          0.290285
+        ],
+        [
+          0.9375,
+          0.19509
+        ],
+        [
+          0.96875,
+          0.098017
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "route_segments": 32
+    },
+    "draft": {
+      "port_ticks": 6,
+      "route_samples": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.125,
+          0.382683
+        ],
+        [
+          0.25,
+          0.707107
+        ],
+        [
+          0.375,
+          0.92388
+        ],
+        [
+          0.5,
+          1.0
+        ],
+        [
+          0.625,
+          0.92388
+        ],
+        [
+          0.75,
+          0.707107
+        ],
+        [
+          0.875,
+          0.382683
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "route_segments": 8
+    }
+  },
+  "same_input_routes": {
+    "command_dispatch": "command.py calls the same apply_event with each recorded event",
+    "identical_normalized_states": true,
+    "native_execution_claim": "not established by headless comparison",
+    "persistent_widget_dispatch": "native callbacks call apply_event with each recorded event"
+  },
+  "schema": "calder-controller-report/v1",
+  "trace": [
+    {
+      "event": {
+        "type": "reset"
+      },
+      "index": 0,
+      "state": {
+        "camera": {
+          "pitch": 20.0,
+          "yaw": -24.0,
+          "zoom": 1.0
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "reset",
+        "quality": "balanced",
+        "revision": 0,
+        "schema": "calder-controller-state/v1",
+        "view": "overview"
+      }
+    },
+    {
+      "event": {
+        "type": "select_view",
+        "view": "flow"
+      },
+      "index": 1,
+      "state": {
+        "camera": {
+          "pitch": 14.0,
+          "yaw": 4.0,
+          "zoom": 1.1
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "select_view",
+        "quality": "balanced",
+        "revision": 1,
+        "schema": "calder-controller-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "key": "Right",
+        "type": "key_orbit"
+      },
+      "index": 2,
+      "state": {
+        "camera": {
+          "pitch": 14.0,
+          "yaw": 10.0,
+          "zoom": 1.1
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "key_orbit",
+        "quality": "balanced",
+        "revision": 2,
+        "schema": "calder-controller-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "key": "Up",
+        "type": "key_orbit"
+      },
+      "index": 3,
+      "state": {
+        "camera": {
+          "pitch": 10.0,
+          "yaw": 10.0,
+          "zoom": 1.1
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "key_orbit",
+        "quality": "balanced",
+        "revision": 3,
+        "schema": "calder-controller-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "steps": 1,
+        "type": "zoom"
+      },
+      "index": 4,
+      "state": {
+        "camera": {
+          "pitch": 10.0,
+          "yaw": 10.0,
+          "zoom": 1.2
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "zoom",
+        "quality": "balanced",
+        "revision": 4,
+        "schema": "calder-controller-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "quality": "detail",
+        "type": "select_quality"
+      },
+      "index": 5,
+      "state": {
+        "camera": {
+          "pitch": 10.0,
+          "yaw": 10.0,
+          "zoom": 1.2
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "select_quality",
+        "quality": "detail",
+        "revision": 5,
+        "schema": "calder-controller-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "type": "pointer_begin",
+        "x": 300,
+        "y": 180
+      },
+      "index": 6,
+      "state": {
+        "camera": {
+          "pitch": 10.0,
+          "yaw": 10.0,
+          "zoom": 1.2
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": {
+          "samples": 0,
+          "x": 300,
+          "y": 180
+        },
+        "interruption": null,
+        "last_action": "pointer_begin",
+        "quality": "detail",
+        "revision": 6,
+        "schema": "calder-controller-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "dx": 4,
+        "dy": 2,
+        "type": "pointer_drag"
+      },
+      "index": 7,
+      "state": {
+        "camera": {
+          "pitch": 12.0,
+          "yaw": 14.0,
+          "zoom": 1.2
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": {
+          "samples": 1,
+          "x": 300,
+          "y": 180
+        },
+        "interruption": null,
+        "last_action": "pointer_drag",
+        "quality": "detail",
+        "revision": 7,
+        "schema": "calder-controller-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "quality": "draft",
+        "type": "select_quality"
+      },
+      "index": 8,
+      "state": {
+        "camera": {
+          "pitch": 12.0,
+          "yaw": 14.0,
+          "zoom": 1.2
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": "quality-change-cancelled-pointer",
+        "last_action": "select_quality",
+        "quality": "draft",
+        "revision": 8,
+        "schema": "calder-controller-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "type": "pointer_end"
+      },
+      "index": 9,
+      "state": {
+        "camera": {
+          "pitch": 12.0,
+          "yaw": 14.0,
+          "zoom": 1.2
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": "quality-change-cancelled-pointer",
+        "last_action": "select_quality",
+        "quality": "draft",
+        "revision": 8,
+        "schema": "calder-controller-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "key": "Left",
+        "type": "key_orbit"
+      },
+      "index": 10,
+      "state": {
+        "camera": {
+          "pitch": 12.0,
+          "yaw": 8.0,
+          "zoom": 1.2
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "key_orbit",
+        "quality": "draft",
+        "revision": 9,
+        "schema": "calder-controller-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "steps": -1,
+        "type": "zoom"
+      },
+      "index": 11,
+      "state": {
+        "camera": {
+          "pitch": 12.0,
+          "yaw": 8.0,
+          "zoom": 1.1
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "zoom",
+        "quality": "draft",
+        "revision": 10,
+        "schema": "calder-controller-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "type": "select_view",
+        "view": "service"
+      },
+      "index": 12,
+      "state": {
+        "camera": {
+          "pitch": 26.0,
+          "yaw": 34.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "select_view",
+        "quality": "draft",
+        "revision": 11,
+        "schema": "calder-controller-state/v1",
+        "view": "service"
+      }
+    },
+    {
+      "event": {
+        "type": "pointer_begin",
+        "x": 310,
+        "y": 185
+      },
+      "index": 13,
+      "state": {
+        "camera": {
+          "pitch": 26.0,
+          "yaw": 34.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": {
+          "samples": 0,
+          "x": 310,
+          "y": 185
+        },
+        "interruption": null,
+        "last_action": "pointer_begin",
+        "quality": "draft",
+        "revision": 12,
+        "schema": "calder-controller-state/v1",
+        "view": "service"
+      }
+    },
+    {
+      "event": {
+        "dx": 6,
+        "dy": 2,
+        "type": "pointer_drag"
+      },
+      "index": 14,
+      "state": {
+        "camera": {
+          "pitch": 28.0,
+          "yaw": 40.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": {
+          "samples": 1,
+          "x": 310,
+          "y": 185
+        },
+        "interruption": null,
+        "last_action": "pointer_drag",
+        "quality": "draft",
+        "revision": 13,
+        "schema": "calder-controller-state/v1",
+        "view": "service"
+      }
+    },
+    {
+      "event": {
+        "type": "pointer_end"
+      },
+      "index": 15,
+      "state": {
+        "camera": {
+          "pitch": 28.0,
+          "yaw": 40.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "pointer_end",
+        "quality": "draft",
+        "revision": 14,
+        "schema": "calder-controller-state/v1",
+        "view": "service"
+      }
+    },
+    {
+      "event": {
+        "quality": "balanced",
+        "type": "select_quality"
+      },
+      "index": 16,
+      "state": {
+        "camera": {
+          "pitch": 28.0,
+          "yaw": 40.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "select_quality",
+        "quality": "balanced",
+        "revision": 15,
+        "schema": "calder-controller-state/v1",
+        "view": "service"
+      }
+    }
+  ]
+}

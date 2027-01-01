@@ -1,0 +1,170 @@
+{
+  "run_id": "run-t305-offline-isolation-20270101t012320z",
+  "utc_time": "2027-01-01T01:23:20Z",
+  "repository_commit": "8e3aab2689b4c86f0e77c9b165baccafe6469eab",
+  "repository_state": "Uncommitted T305 working tree based on the recorded base commit; package fingerprint identifies exact executed inputs and no later commit is asserted retroactively.",
+  "package": "immersive-controller",
+  "package_fingerprint": "c082cd8e91a5e0b08a1e787b8665fa544dfc0208fe3119cf90977a3cbee3a27c",
+  "isolation_mechanism": "Linux user/network namespaces (unshare -Urn) with inherited pre-isolation OS namespace descriptor",
+  "isolation_command": "exec 3</proc/self/ns/net; unshare -Urn -- python -B skills/helix-design/scripts/validate_references.py --root skills/helix-design/references/executable/immersive-webgl --schema skills/helix-design/references/executable/schema.json --network-sentinel --network-reference-fd 3 --report /tmp/river-pilot-7f4ea463/62b0bdd3-f341/tmp.TghC9aZNvE/offline.json",
+  "namespace_monitor": {
+    "current": "net:[4026532669]",
+    "current_device_inode": [
+      7,
+      4026532669
+    ],
+    "distinct_from_reference": true,
+    "external_reference": "net:[4026531833]",
+    "kind": "linux-network-namespace",
+    "monitor": "os.stat/fstat and os.readlink on current namespace and inherited external namespace descriptor",
+    "reference_device_inode": [
+      7,
+      4026531833
+    ],
+    "status": "verified",
+    "verified": true
+  },
+  "os_runtime": {
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44",
+    "python": "3.14.10",
+    "unshare": "/usr/bin/unshare from util-linux 2.42.4"
+  },
+  "required_core_runs": [
+    {
+      "run": 1,
+      "argv": [
+        "/usr/bin/python",
+        "-B",
+        "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-4bwkeyrf/work-1/immersive-controller/verify",
+        "--output-root",
+        "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-4bwkeyrf/output-1"
+      ],
+      "working_directory": "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-4bwkeyrf/work-1/immersive-controller",
+      "exit_code": 0,
+      "state": "pass",
+      "output_hashes": {
+        "report.json": "938d09232650dbc27245ad27cbe54b76e7c4d9580d5f32dbdf77a5d5afb95e11",
+        "run-1/command/alternative.json": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+        "run-1/command/reduced.svg": "42f4899c2b1efe3627832f69e2e7596bcf1b6673c2c0ae5c6fd135a06472ae50",
+        "run-1/headless/reduced.svg": "42f4899c2b1efe3627832f69e2e7596bcf1b6673c2c0ae5c6fd135a06472ae50",
+        "run-1/headless/trace.json": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+        "run-1/validation.json": "0f7b9deb9875ac80ec12cb3b2853b99c09581b4e57fabc6d3a46aef075edafeb",
+        "run-2/command/alternative.json": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+        "run-2/command/reduced.svg": "42f4899c2b1efe3627832f69e2e7596bcf1b6673c2c0ae5c6fd135a06472ae50",
+        "run-2/headless/reduced.svg": "42f4899c2b1efe3627832f69e2e7596bcf1b6673c2c0ae5c6fd135a06472ae50",
+        "run-2/headless/trace.json": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+        "run-2/validation.json": "0f7b9deb9875ac80ec12cb3b2853b99c09581b4e57fabc6d3a46aef075edafeb"
+      }
+    },
+    {
+      "run": 2,
+      "argv": [
+        "/usr/bin/python",
+        "-B",
+        "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-4bwkeyrf/work-2/immersive-controller/verify",
+        "--output-root",
+        "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-4bwkeyrf/output-2"
+      ],
+      "working_directory": "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-4bwkeyrf/work-2/immersive-controller",
+      "exit_code": 0,
+      "state": "pass",
+      "output_hashes": {
+        "report.json": "938d09232650dbc27245ad27cbe54b76e7c4d9580d5f32dbdf77a5d5afb95e11",
+        "run-1/command/alternative.json": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+        "run-1/command/reduced.svg": "42f4899c2b1efe3627832f69e2e7596bcf1b6673c2c0ae5c6fd135a06472ae50",
+        "run-1/headless/reduced.svg": "42f4899c2b1efe3627832f69e2e7596bcf1b6673c2c0ae5c6fd135a06472ae50",
+        "run-1/headless/trace.json": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+        "run-1/validation.json": "0f7b9deb9875ac80ec12cb3b2853b99c09581b4e57fabc6d3a46aef075edafeb",
+        "run-2/command/alternative.json": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+        "run-2/command/reduced.svg": "42f4899c2b1efe3627832f69e2e7596bcf1b6673c2c0ae5c6fd135a06472ae50",
+        "run-2/headless/reduced.svg": "42f4899c2b1efe3627832f69e2e7596bcf1b6673c2c0ae5c6fd135a06472ae50",
+        "run-2/headless/trace.json": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+        "run-2/validation.json": "0f7b9deb9875ac80ec12cb3b2853b99c09581b4e57fabc6d3a46aef075edafeb"
+      }
+    }
+  ],
+  "per_package_check_states": [
+    {
+      "check_id": "verify-immersive-controller",
+      "run": 1,
+      "state": "pass"
+    },
+    {
+      "check_id": "verify-immersive-controller",
+      "run": 2,
+      "state": "pass"
+    }
+  ],
+  "network_attempt_probe": "Default helix-network-sentinel/v1 direct numeric-IP HTTP negative denial sentinel; no DNS, proxy variables or success-text classification.",
+  "sentinel_results": [
+    {
+      "argv": [
+        "/usr/bin/python",
+        "-c",
+        "import errno, http.client, ipaddress, json, socket, sys\nfrom urllib.parse import urlsplit\nTARGET = 'http://192.0.2.1/'\nPROTOCOL = \"helix-network-sentinel/v1\"\n\ndef emit(outcome, code, network):\n    print(json.dumps({\"protocol\": PROTOCOL, \"network\": network, \"outcome\": outcome}, sort_keys=True))\n    raise SystemExit(code)\n\ntry:\n    parsed = urlsplit(TARGET)\n    host = parsed.hostname\n    address = ipaddress.ip_address(host)\n    if parsed.scheme != \"http\" or parsed.username or parsed.password:\n        raise ValueError(\"only direct numeric HTTP is permitted\")\n    port = parsed.port or 80\n    network = {\"kind\": \"ipv\" + str(address.version), \"transport\": \"http-over-tcp\", \"host\": str(address), \"port\": port, \"dns_used\": False, \"url\": TARGET}\nexcept (ValueError, TypeError) as exc:\n    emit({\"type\": \"invalid_target\", \"exception_type\": type(exc).__name__}, 43, {\"dns_used\": False, \"url\": TARGET})\n\ntry:\n    connection = http.client.HTTPConnection(str(address), port, timeout=3)\n    connection.request(\"GET\", parsed.path or \"/\", headers={\"Connection\": \"close\"})\n    response = connection.getresponse()\n    body = response.read(64)\n    emit({\"type\": \"http_response\", \"http_status\": response.status, \"bytes_read\": len(body)}, 0, network)\nexcept socket.timeout as exc:\n    emit({\"type\": \"timeout\", \"exception_type\": type(exc).__name__}, 44, network)\nexcept OSError as exc:\n    outcome = {\"type\": \"network_denied\" if exc.errno in {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.EACCES, errno.EPERM} else \"os_error\", \"exception_type\": type(exc).__name__, \"errno\": exc.errno}\n    emit(outcome, 41 if outcome[\"type\"] == \"network_denied\" else 42, network)\nexcept Exception as exc:\n    emit({\"type\": \"unexpected_error\", \"exception_type\": type(exc).__name__}, 42, network)\n"
+      ],
+      "check_id": "network-sentinel-expected-failure",
+      "denial_verified": true,
+      "exit_status": 41,
+      "expect_network_failure": true,
+      "isolation_monitor_evidence": {
+        "current": "net:[4026532669]",
+        "current_device_inode": [
+          7,
+          4026532669
+        ],
+        "distinct_from_reference": true,
+        "external_reference": "net:[4026531833]",
+        "kind": "linux-network-namespace",
+        "monitor": "os.stat/fstat and os.readlink on current namespace and inherited external namespace descriptor",
+        "reference_device_inode": [
+          7,
+          4026531833
+        ],
+        "status": "verified",
+        "verified": true
+      },
+      "network": {
+        "dns_used": false,
+        "host": "192.0.2.1",
+        "kind": "ipv4",
+        "port": 80,
+        "transport": "http-over-tcp",
+        "url": "http://192.0.2.1/"
+      },
+      "outcome": {
+        "errno": 101,
+        "exception_type": "OSError",
+        "type": "network_denied"
+      },
+      "result": "pass",
+      "stderr": "",
+      "target": "http://192.0.2.1/"
+    }
+  ],
+  "temporary_output_root": "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/tmp.TghC9aZNvE",
+  "expected_hashes": {
+    "expected/primary.json": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+    "expected/alternative.json": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+    "expected/reduced.svg": "42f4899c2b1efe3627832f69e2e7596bcf1b6673c2c0ae5c6fd135a06472ae50",
+    "expected/native-runtime.json": "23832e666b63a7652d53df7f01ae9d6a3c1ea0873fdbaa776aeb4948ecc11bf2",
+    "expected/native-overview.png": "98e8771c8205ff3704f3e14fc2d759a79c5d4ce439dbd219383994cce5f521bc",
+    "expected/native-flow-detail.png": "423a04342bdff73345e674c3220abba1a77a09e16a929a36fe479d88ccc6f8cf",
+    "expected/native-service.png": "d535272626352bd27ed2cf849d75f732d0a1f45a27fbd44dfff227ec380eddaa"
+  },
+  "optional_checks": [
+    {
+      "check_id": "native-tk-interaction",
+      "state": "pass",
+      "exit_code": 0,
+      "probe_output": "{\"native_probe\": \"available\", \"python\": \"3.14.10\", \"tk\": 8.6, \"errors\": []}\n",
+      "fallback_check_id": "verify-immersive-controller",
+      "unavailable_is_not_pass": true
+    }
+  ],
+  "unavailable_checks": [
+    "Other engines/devices, assistive technology and physical performance remain outside this scoped offline proof."
+  ],
+  "offline_proof": "proven",
+  "scope_note": "OS-isolated required core checks and direct-IP-negative sentinel. Ordinary non-isolated Chromium WebGL proof passed separately; its ChromeDriver status probe was unavailable inside this namespace and was not promoted to pass. Native Tk/Xvfb real widget execution also passed inside. No T350 evaluation, independent QA or corpus-completeness claim. Final repeat also covers reduced-motion static-SVG selection via HTML hidden attributes."
+}

@@ -1,0 +1,732 @@
+{
+  "absent_renderer": {
+    "backend": null,
+    "hidden": true,
+    "state": {
+      "camera": {
+        "pitch": 20,
+        "yaw": -24,
+        "zoom": 1
+      },
+      "fixture_id": "calder-c3-air-corridor",
+      "motion": "still",
+      "quality": "balanced",
+      "renderer_request": "auto",
+      "revision": 0,
+      "schema": "calder-scene-state/v1",
+      "view": "overview"
+    },
+    "status": "Inline SVG / WebGL2 and Canvas2D unavailable; reading preserved"
+  },
+  "browser_logs": [
+    {
+      "level": "WARNING",
+      "message": "file:///home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T305/skills/helix-design/references/executable/immersive-webgl/immersive-progressive/demo/index.html - [.WebGL-0x3dc00351c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "source": "rendering",
+      "timestamp": 1798766309651
+    },
+    {
+      "level": "WARNING",
+      "message": "file:///home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T305/skills/helix-design/references/executable/immersive-webgl/immersive-progressive/demo/index.html - [.WebGL-0x3dc00351c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "source": "rendering",
+      "timestamp": 1798766309876
+    },
+    {
+      "level": "WARNING",
+      "message": "file:///home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T305/skills/helix-design/references/executable/immersive-webgl/immersive-progressive/demo/index.html - [.WebGL-0x3dc00351c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "source": "rendering",
+      "timestamp": 1798766310023
+    },
+    {
+      "level": "WARNING",
+      "message": "file:///home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T305/skills/helix-design/references/executable/immersive-webgl/immersive-progressive/demo/index.html - [.WebGL-0x3dc00351c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+      "source": "rendering",
+      "timestamp": 1798766310023
+    }
+  ],
+  "captures": [
+    {
+      "bytes": 119732,
+      "direct_visual_review": true,
+      "path": "desktop-overview.png",
+      "sha256": "27011cd455696aae9e946b72cdcb0dde58337e52a3d406254a83597100351114"
+    },
+    {
+      "bytes": 15928,
+      "direct_visual_review": true,
+      "origin": "WebGL readPixels/toDataURL actual canvas",
+      "path": "canvas-flow.png",
+      "sha256": "92f10ab1aeb43e70862ff7d35eef77e54ae5069ac460a1439d88c66b83e3b3ee"
+    },
+    {
+      "bytes": 118722,
+      "direct_visual_review": true,
+      "path": "desktop-flow.png",
+      "sha256": "61f2ec583bee2f73727f555f27477ff4bbb558322de6c4c76f2729f41babc877"
+    },
+    {
+      "bytes": 21609,
+      "direct_visual_review": true,
+      "origin": "WebGL readPixels/toDataURL actual canvas",
+      "path": "canvas-service.png",
+      "sha256": "40593777c250640fd1da8a90806082b2310ac5da518b27825f6af90c5c0218a0"
+    },
+    {
+      "bytes": 122614,
+      "direct_visual_review": true,
+      "path": "desktop-service.png",
+      "sha256": "8c71aa42ca676d5b15308dcb776a6694a6a2be471bab78caaa25c6c9a2476f88"
+    },
+    {
+      "bytes": 139674,
+      "direct_visual_review": true,
+      "path": "canvas2d-downshift.png",
+      "sha256": "48071b7c3d5dd920996a041c06cea72451737704c43c9810156651a5be2f2c60"
+    },
+    {
+      "bytes": 59668,
+      "direct_visual_review": true,
+      "path": "reduced-motion-mobile.png",
+      "sha256": "0441ab0e94c62adde5926d684cd63267da649c990277ea8fb58d04fda70a0460"
+    },
+    {
+      "bytes": 40069,
+      "direct_visual_review": true,
+      "path": "mobile-layered.png",
+      "sha256": "5b36bf0e26b4b2ad57e4d89560b7a9fc265feacc084c9a1681d05f388ef526dc"
+    },
+    {
+      "bytes": 60235,
+      "direct_visual_review": true,
+      "path": "zoom-200-equivalent.png",
+      "sha256": "2f0fdc211f3fac35b3dfa4a658f50b33c4ea3a900fffdc45700429968900e0d8"
+    },
+    {
+      "bytes": 31035,
+      "direct_visual_review": true,
+      "path": "narrow-layered.png",
+      "sha256": "deb3304904a97edbfffa0bfc25b49ae8067efcd35516425bf7f6a043c006649f"
+    },
+    {
+      "bytes": 394945,
+      "direct_visual_review": true,
+      "path": "desktop-flat-sequence.png",
+      "sha256": "c6d94dee3d85311e91a54ea8955fe8d8069ed4d2114c1da967edd0a693e42a4c"
+    },
+    {
+      "bytes": 60200,
+      "direct_visual_review": true,
+      "path": "mobile-flat-sequence.png",
+      "sha256": "0489fa5452bea3430f4c03e15e3f82e778b57a65140c71af47faa9747dc5bd43"
+    }
+  ],
+  "claim_boundary": "Headless Chromium on local X11 build with real WebGL2 and forced no-WebGL Canvas2D/SVG paths. Not Firefox/Safari, physical-device, assistive-technology, FPS or independent-QA evidence.",
+  "gpu": {
+    "renderer": "WebKit WebGL",
+    "shading_language": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "timer_extension": false,
+    "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "unmasked_vendor": "Google Inc. (Google)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "inventory": [
+    {
+      "body_width": 1425,
+      "canonical": [
+        {
+          "id": "view-overview",
+          "text": "01 / ESTABLISH THE CORRIDOR Keep the three volumes on one axis The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side. 120 → 480 → 180 mm"
+        },
+        {
+          "id": "view-flow",
+          "text": "02 / TRACE THE SAMPLE Mix before the six-port split The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change. 6 ports / equal downstream order"
+        },
+        {
+          "id": "view-service",
+          "text": "03 / PROTECT SERVICE ACCESS Leave 900 mm beside the rack The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet. 900 mm clear service zone"
+        }
+      ],
+      "canvas_hidden": false,
+      "label": "desktop-overview",
+      "minimum_text_px": 12,
+      "motion": "still",
+      "overlap_count": 0,
+      "page_width": 1425,
+      "render_status": "WebGL2 / ready / overview / balanced",
+      "renderer": "webgl2",
+      "resource_schemes": [],
+      "viewport": [
+        1440,
+        857
+      ]
+    },
+    {
+      "body_width": 1425,
+      "canonical": [
+        {
+          "id": "view-overview",
+          "text": "01 / ESTABLISH THE CORRIDOR Keep the three volumes on one axis The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side. 120 → 480 → 180 mm"
+        },
+        {
+          "id": "view-flow",
+          "text": "02 / TRACE THE SAMPLE Mix before the six-port split The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change. 6 ports / equal downstream order"
+        },
+        {
+          "id": "view-service",
+          "text": "03 / PROTECT SERVICE ACCESS Leave 900 mm beside the rack The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet. 900 mm clear service zone"
+        }
+      ],
+      "canvas_hidden": false,
+      "label": "desktop-flow",
+      "minimum_text_px": 12,
+      "motion": "still",
+      "overlap_count": 0,
+      "page_width": 1425,
+      "render_status": "webgl2 / ready / flow / balanced",
+      "renderer": "webgl2",
+      "resource_schemes": [],
+      "viewport": [
+        1440,
+        857
+      ]
+    },
+    {
+      "body_width": 1425,
+      "canonical": [
+        {
+          "id": "view-overview",
+          "text": "01 / ESTABLISH THE CORRIDOR Keep the three volumes on one axis The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side. 120 → 480 → 180 mm"
+        },
+        {
+          "id": "view-flow",
+          "text": "02 / TRACE THE SAMPLE Mix before the six-port split The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change. 6 ports / equal downstream order"
+        },
+        {
+          "id": "view-service",
+          "text": "03 / PROTECT SERVICE ACCESS Leave 900 mm beside the rack The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet. 900 mm clear service zone"
+        }
+      ],
+      "canvas_hidden": false,
+      "label": "desktop-service",
+      "minimum_text_px": 12,
+      "motion": "still",
+      "overlap_count": 0,
+      "page_width": 1425,
+      "render_status": "webgl2 / ready / service / balanced",
+      "renderer": "webgl2",
+      "resource_schemes": [],
+      "viewport": [
+        1440,
+        857
+      ]
+    },
+    {
+      "body_width": 1425,
+      "canonical": [
+        {
+          "id": "view-overview",
+          "text": "01 / ESTABLISH THE CORRIDOR Keep the three volumes on one axis The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side. 120 → 480 → 180 mm"
+        },
+        {
+          "id": "view-flow",
+          "text": "02 / TRACE THE SAMPLE Mix before the six-port split The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change. 6 ports / equal downstream order"
+        },
+        {
+          "id": "view-service",
+          "text": "03 / PROTECT SERVICE ACCESS Leave 900 mm beside the rack The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet. 900 mm clear service zone"
+        }
+      ],
+      "canvas_hidden": false,
+      "label": "forced-no-webgl-canvas",
+      "minimum_text_px": 12,
+      "motion": "still",
+      "overlap_count": 0,
+      "page_width": 1425,
+      "render_status": "Canvas2D / WebGL2 unavailable",
+      "renderer": "canvas2d",
+      "resource_schemes": [],
+      "viewport": [
+        1440,
+        857
+      ]
+    },
+    {
+      "body_width": 375,
+      "canonical": [
+        {
+          "id": "view-overview",
+          "text": "01 / ESTABLISH THE CORRIDOR Keep the three volumes on one axis The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side. 120 → 480 → 180 mm"
+        },
+        {
+          "id": "view-flow",
+          "text": "02 / TRACE THE SAMPLE Mix before the six-port split The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change. 6 ports / equal downstream order"
+        },
+        {
+          "id": "view-service",
+          "text": "03 / PROTECT SERVICE ACCESS Leave 900 mm beside the rack The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet. 900 mm clear service zone"
+        }
+      ],
+      "canvas_hidden": true,
+      "label": "reduced-motion-390-before-first-frame",
+      "minimum_text_px": 12,
+      "motion": "reduced",
+      "overlap_count": 0,
+      "page_width": 375,
+      "render_status": "Static SVG / reduced motion selected before enhancement",
+      "renderer": "inline-svg",
+      "resource_schemes": [],
+      "viewport": [
+        390,
+        701
+      ]
+    },
+    {
+      "body_width": 375,
+      "canonical": [
+        {
+          "id": "view-overview",
+          "text": "01 / ESTABLISH THE CORRIDOR Keep the three volumes on one axis The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side. 120 → 480 → 180 mm"
+        },
+        {
+          "id": "view-flow",
+          "text": "02 / TRACE THE SAMPLE Mix before the six-port split The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change. 6 ports / equal downstream order"
+        },
+        {
+          "id": "view-service",
+          "text": "03 / PROTECT SERVICE ACCESS Leave 900 mm beside the rack The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet. 900 mm clear service zone"
+        }
+      ],
+      "canvas_hidden": false,
+      "label": "mobile-layered",
+      "minimum_text_px": 12,
+      "motion": "still",
+      "overlap_count": 0,
+      "page_width": 375,
+      "render_status": "WebGL2 / ready / overview / balanced",
+      "renderer": "webgl2",
+      "resource_schemes": [],
+      "viewport": [
+        390,
+        701
+      ]
+    },
+    {
+      "body_width": 705,
+      "canonical": [
+        {
+          "id": "view-overview",
+          "text": "01 / ESTABLISH THE CORRIDOR Keep the three volumes on one axis The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side. 120 → 480 → 180 mm"
+        },
+        {
+          "id": "view-flow",
+          "text": "02 / TRACE THE SAMPLE Mix before the six-port split The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change. 6 ports / equal downstream order"
+        },
+        {
+          "id": "view-service",
+          "text": "03 / PROTECT SERVICE ACCESS Leave 900 mm beside the rack The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet. 900 mm clear service zone"
+        }
+      ],
+      "canvas_hidden": false,
+      "label": "zoom-200-equivalent",
+      "minimum_text_px": 12,
+      "motion": "still",
+      "overlap_count": 0,
+      "page_width": 705,
+      "render_status": "WebGL2 / ready / overview / balanced",
+      "renderer": "webgl2",
+      "resource_schemes": [],
+      "viewport": [
+        720,
+        957
+      ]
+    },
+    {
+      "body_width": 305,
+      "canonical": [
+        {
+          "id": "view-overview",
+          "text": "01 / ESTABLISH THE CORRIDOR Keep the three volumes on one axis The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side. 120 → 480 → 180 mm"
+        },
+        {
+          "id": "view-flow",
+          "text": "02 / TRACE THE SAMPLE Mix before the six-port split The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change. 6 ports / equal downstream order"
+        },
+        {
+          "id": "view-service",
+          "text": "03 / PROTECT SERVICE ACCESS Leave 900 mm beside the rack The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet. 900 mm clear service zone"
+        }
+      ],
+      "canvas_hidden": false,
+      "label": "narrow-layered",
+      "minimum_text_px": 12,
+      "motion": "still",
+      "overlap_count": 0,
+      "page_width": 305,
+      "render_status": "WebGL2 / ready / overview / balanced",
+      "renderer": "webgl2",
+      "resource_schemes": [],
+      "viewport": [
+        320,
+        657
+      ]
+    },
+    {
+      "body_width": 1425,
+      "canonical": [
+        {
+          "id": "view-overview",
+          "text": "01 / ESTABLISH THE CORRIDOR Keep the three volumes on one axis The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side. 120 → 480 → 180 mm"
+        },
+        {
+          "id": "view-flow",
+          "text": "02 / TRACE THE SAMPLE Mix before the six-port split The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change. 6 ports / equal downstream order"
+        },
+        {
+          "id": "view-service",
+          "text": "03 / PROTECT SERVICE ACCESS Leave 900 mm beside the rack The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet. 900 mm clear service zone"
+        }
+      ],
+      "canvas_hidden": null,
+      "label": "desktop-flat-sequence",
+      "minimum_text_px": 12,
+      "motion": "still",
+      "overlap_count": 0,
+      "page_width": 1425,
+      "render_status": null,
+      "renderer": "inline-svg",
+      "resource_schemes": [],
+      "viewport": [
+        1440,
+        857
+      ]
+    },
+    {
+      "body_width": 375,
+      "canonical": [
+        {
+          "id": "view-overview",
+          "text": "01 / ESTABLISH THE CORRIDOR Keep the three volumes on one axis The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side. 120 → 480 → 180 mm"
+        },
+        {
+          "id": "view-flow",
+          "text": "02 / TRACE THE SAMPLE Mix before the six-port split The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change. 6 ports / equal downstream order"
+        },
+        {
+          "id": "view-service",
+          "text": "03 / PROTECT SERVICE ACCESS Leave 900 mm beside the rack The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet. 900 mm clear service zone"
+        }
+      ],
+      "canvas_hidden": null,
+      "label": "mobile-flat-sequence",
+      "minimum_text_px": 14,
+      "motion": "still",
+      "overlap_count": 0,
+      "page_width": 375,
+      "render_status": null,
+      "renderer": "inline-svg",
+      "resource_schemes": [],
+      "viewport": [
+        390,
+        701
+      ]
+    }
+  ],
+  "negative_checks": [
+    {
+      "check_id": "renderer-downshift-state-identity",
+      "state": "pass"
+    },
+    {
+      "check_id": "queued-view-interruption",
+      "events": [
+        "initial_frame",
+        "select_view/committed",
+        "select_view/committed",
+        "select_quality",
+        "select_view/committed",
+        "select_quality",
+        "interrupted_view",
+        "select_view/committed"
+      ],
+      "state": "pass"
+    }
+  ],
+  "no_webgl": {
+    "actual_backend": {
+      "info": {
+        "reason": "WebGL2 unavailable"
+      },
+      "kind": "canvas2d"
+    },
+    "forced_probe": "getContext('webgl2') returns null",
+    "state": {
+      "camera": {
+        "pitch": 20,
+        "yaw": -24,
+        "zoom": 1
+      },
+      "fixture_id": "calder-c3-air-corridor",
+      "motion": "still",
+      "quality": "balanced",
+      "renderer_request": "auto",
+      "revision": 0,
+      "schema": "calder-scene-state/v1",
+      "view": "overview"
+    },
+    "status": "Canvas2D / WebGL2 unavailable"
+  },
+  "quality_pixel_check": {
+    "camera_before": {
+      "pitch": 26,
+      "yaw": 34,
+      "zoom": 1.15
+    },
+    "detail_frame": {
+      "draw_calls": 1,
+      "height": 531,
+      "primitive_vertices": 1512,
+      "quality": "detail",
+      "view": "flow",
+      "width": 885
+    },
+    "detail_sha256": "faf41ecaf75000cc2923c2dfd46b370321b909e759bc1027c98f0b0a62310d0e",
+    "detail_state": {
+      "camera": {
+        "pitch": 14,
+        "yaw": 4,
+        "zoom": 1.1
+      },
+      "fixture_id": "calder-c3-air-corridor",
+      "motion": "still",
+      "quality": "detail",
+      "renderer_request": "auto",
+      "revision": 4,
+      "schema": "calder-scene-state/v1",
+      "view": "flow"
+    },
+    "different_pixels": true,
+    "draft_frame": {
+      "draw_calls": 1,
+      "height": 531,
+      "primitive_vertices": 936,
+      "quality": "balanced",
+      "view": "flow",
+      "width": 885
+    },
+    "draft_sha256": "92f10ab1aeb43e70862ff7d35eef77e54ae5069ac460a1439d88c66b83e3b3ee",
+    "draft_state": {
+      "camera": {
+        "pitch": 14,
+        "yaw": 4,
+        "zoom": 1.1
+      },
+      "fixture_id": "calder-c3-air-corridor",
+      "motion": "still",
+      "quality": "balanced",
+      "renderer_request": "auto",
+      "revision": 3,
+      "schema": "calder-scene-state/v1",
+      "view": "flow"
+    }
+  },
+  "reduced_motion": {
+    "animated_frames": 0,
+    "first": {
+      "canvas": true,
+      "events": "reduced",
+      "report": {
+        "backend": null,
+        "events": [
+          {
+            "event": "reduced_motion",
+            "renderer": "inline-svg",
+            "state": {
+              "camera": {
+                "pitch": 20,
+                "yaw": -24,
+                "zoom": 1
+              },
+              "fixture_id": "calder-c3-air-corridor",
+              "motion": "reduced",
+              "quality": "balanced",
+              "renderer_request": "auto",
+              "revision": 0,
+              "schema": "calder-scene-state/v1",
+              "view": "overview"
+            }
+          }
+        ],
+        "last_frame": null,
+        "reduced_motion": true,
+        "state": {
+          "camera": {
+            "pitch": 20,
+            "yaw": -24,
+            "zoom": 1
+          },
+          "fixture_id": "calder-c3-air-corridor",
+          "motion": "reduced",
+          "quality": "balanced",
+          "renderer_request": "auto",
+          "revision": 0,
+          "schema": "calder-scene-state/v1",
+          "view": "overview"
+        }
+      },
+      "state": {
+        "camera": {
+          "pitch": 20,
+          "yaw": -24,
+          "zoom": 1
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "reduced",
+        "quality": "balanced",
+        "renderer_request": "auto",
+        "revision": 0,
+        "schema": "calder-scene-state/v1",
+        "view": "overview"
+      },
+      "status": "Static SVG / reduced motion selected before enhancement"
+    },
+    "flow_immediate": {
+      "camera": {
+        "pitch": 14,
+        "yaw": 4,
+        "zoom": 1.1
+      },
+      "fixture_id": "calder-c3-air-corridor",
+      "motion": "reduced",
+      "quality": "balanced",
+      "renderer_request": "auto",
+      "revision": 1,
+      "schema": "calder-scene-state/v1",
+      "view": "flow"
+    },
+    "skip_target": "explanation",
+    "static_selected_view": "flow"
+  },
+  "responsive_runtime": {
+    "chromium": "Chromium 159.0.8154.112 Arch Linux"
+  },
+  "result": "pass",
+  "runtime": {
+    "chromedriver": "ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434})",
+    "chromium": "Chromium 159.0.8154.112 Arch Linux",
+    "network_url_required": false,
+    "webdriver_session_id": "6a553221e2b79618454e72f7f494346f"
+  },
+  "schema": "calder-browser-runtime/v1",
+  "source_hashes": {
+    "browser.js": "f8b8bd0452ef20f51548c4a9071f82c05674404b4714cfaca65e2048ffd4bd48",
+    "fixture.json": "65cddc2bfd2ec476869c180166134eaebed71cc4e25020c0507d02e0231451ac",
+    "index.html": "57548872f55427e49bc468f4b47731ceb2a49d96601ee2bf3b916b6e3564f1f3",
+    "scene-core.js": "cd893343aa0c469dfb6b9508edffd50bfe1733ae9c34008d5e565b468851e238",
+    "sequence.html": "33112ba645ab16685be49dafd1c6dde2dddd8b07ef7630d10f51822964b7f900",
+    "style.css": "a27c25d07454fc3053ddde18465799b805f9e4427886f47eab396890afa44b3a"
+  },
+  "views": [
+    {
+      "frame": {
+        "draw_calls": 1,
+        "height": 531,
+        "primitive_vertices": 936,
+        "quality": "balanced",
+        "view": "flow",
+        "width": 885
+      },
+      "gpu_timing": null,
+      "pixels": {
+        "gl_error": 0,
+        "height": 531,
+        "png_sha256": "92f10ab1aeb43e70862ff7d35eef77e54ae5069ac460a1439d88c66b83e3b3ee",
+        "sampled_non_background": 2438,
+        "sampled_pixels": 29371,
+        "sampled_rgb_sum": 1823608,
+        "sampled_unique_colors": 107,
+        "width": 885
+      },
+      "state": {
+        "camera": {
+          "pitch": 14,
+          "yaw": 4,
+          "zoom": 1.1
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "still",
+        "quality": "balanced",
+        "renderer_request": "auto",
+        "revision": 1,
+        "schema": "calder-scene-state/v1",
+        "view": "flow"
+      },
+      "view": "flow"
+    },
+    {
+      "frame": {
+        "draw_calls": 1,
+        "height": 531,
+        "primitive_vertices": 396,
+        "quality": "balanced",
+        "view": "service",
+        "width": 885
+      },
+      "gpu_timing": null,
+      "pixels": {
+        "gl_error": 0,
+        "height": 531,
+        "png_sha256": "40593777c250640fd1da8a90806082b2310ac5da518b27825f6af90c5c0218a0",
+        "sampled_non_background": 3358,
+        "sampled_pixels": 29371,
+        "sampled_rgb_sum": 1873564,
+        "sampled_unique_colors": 99,
+        "width": 885
+      },
+      "state": {
+        "camera": {
+          "pitch": 26,
+          "yaw": 34,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "still",
+        "quality": "balanced",
+        "renderer_request": "auto",
+        "revision": 2,
+        "schema": "calder-scene-state/v1",
+        "view": "service"
+      },
+      "view": "service"
+    }
+  ],
+  "visual_review": {
+    "capture_ids": [
+      "desktop-overview.png",
+      "canvas-flow.png",
+      "desktop-flow.png",
+      "canvas-service.png",
+      "desktop-service.png",
+      "canvas2d-downshift.png",
+      "reduced-motion-mobile.png",
+      "mobile-layered.png",
+      "zoom-200-equivalent.png",
+      "narrow-layered.png",
+      "desktop-flat-sequence.png",
+      "mobile-flat-sequence.png"
+    ],
+    "inspector": "T305 implementation agent using River view_image on full-size WebGL/Canvas/native states and responsive contact sheets",
+    "limitations": [
+      "Implementation-agent review; no independent QA, physical-GPU timing or cross-engine certification."
+    ],
+    "observations": [
+      "Final flow/service and six-port matrix pixels were directly inspected after the projection correction.",
+      "All twelve responsive/fallback/flat capture types were visually reviewed; final regeneration differs only in namespace-compatible source bytes.",
+      "Reduced SVG is retained before frames; mobile and 200%-equivalent reflow remain readable.",
+      "Reduced-motion selection swaps from overview to the flow original SVG with no canvas frame; static_selected_view=flow is recorded.",
+      "Final visual review confirms selected flow replaces overview in the actual inline SVG when reduced motion is active; SVG hidden attributes, not JS-only properties, are asserted."
+    ],
+    "observed_at": "2027-01-01T01:18:58Z",
+    "state": "inspected"
+  }
+}

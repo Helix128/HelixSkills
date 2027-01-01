@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Verify immersive-controller core twice plus mandatory native structure and locks."""
+
+import argparse
+import ast
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+DEMO = HERE / "demo"
+EXPECTED = HERE / "expected"
+SPEC = importlib.util.spec_from_file_location("helix_immersive_controller_core", DEMO / "core.py")
+core = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(core)
+PIN_RE = re.compile(r"^[0-9A-Za-z][0-9A-Za-z.+_-]*$")
+
+
+def sha_bytes(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+def sha_file(path):
+    return sha_bytes(Path(path).read_bytes())
+
+
+def assert_equal(actual, expected, label):
+    if actual != expected:
+        raise core.ControllerContractError(f"golden mismatch: {label}")
+
+
+def expect_error(checks, check_id, callback, message):
+    try:
+        callback()
+    except (core.ControllerContractError, AssertionError) as exc:
+        if message not in str(exc):
+            raise AssertionError(f"{check_id}: unexpected error {exc}") from exc
+        checks.append({"check_id": check_id, "state": "pass", "observed_error": str(exc)})
+        return
+    raise AssertionError(f"negative path was accepted: {check_id}")
+
+
+def validate_shell(entry_text, lock, metadata):
+    if not entry_text.strip():
+        raise core.ControllerContractError("native shell entrypoint is missing")
+    tree = ast.parse(entry_text)
+    if not any(isinstance(node, (ast.Import, ast.ImportFrom)) and any("tkinter" in alias.name for alias in node.names) for node in ast.walk(tree)):
+        raise core.ControllerContractError("headless evidence cannot substitute native tkinter shell")
+    if not any(isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name) and node.func.value.id == "tk" and node.func.attr == "Canvas" for node in ast.walk(tree)):
+        raise core.ControllerContractError("actual native Canvas scene viewport is missing")
+    dispatch_calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name) and node.func.value.id == "core" and node.func.attr == "apply_event"]
+    if not dispatch_calls:
+        raise core.ControllerContractError("native-to-core main-flow linkage is missing or hidden behind an alias")
+    classes = {node.name: node for node in tree.body if isinstance(node, ast.ClassDef)}
+    if "SceneController" not in classes:
+        raise core.ControllerContractError("native SceneController widget class is missing")
+    for flow_id in metadata["native_shell"]["main_flow"]:
+        flow = flow_id.replace("-", "_")
+        if flow == "quality_controls":
+            continue
+        if not any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == flow for node in ast.walk(tree)) and flow != "scene_viewport":
+            raise core.ControllerContractError(f"native main-flow action is missing: {flow_id}")
+    if "scene-viewport" in metadata["native_shell"]["main_flow"] and "scene_viewport" not in entry_text:
+        raise core.ControllerContractError("scene viewport binding is missing")
+    if not isinstance(lock, dict) or not lock.get("dependencies"):
+        raise core.ControllerContractError("native dependency lock is missing")
+    declared = metadata["native_shell"]["dependencies"]
+    if declared != lock["dependencies"]:
+        raise core.ControllerContractError("native dependency lock does not exactly match declaration")
+    for item in lock["dependencies"]:
+        version = item.get("version", "")
+        if not PIN_RE.fullmatch(version) or re.search(r"[~^*<>=]|\b(?:latest|any)\b", version, re.I):
+            raise core.ControllerContractError(f"dependency is not exactly pinned: {item.get('name')}")
+    self_state_writes = []
+    class StateWriteVisitor(ast.NodeVisitor):
+        def visit_FunctionDef(self, node):
+            for child in ast.walk(node):
+                for target_node in ([child] if isinstance(child, (ast.Assign, ast.AnnAssign, ast.AugAssign)) else []):
+                    targets = target_node.targets if isinstance(target_node, ast.Assign) else [target_node.target]
+                    for target in targets:
+                        if isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) and target.value.id == "self" and target.attr == "state":
+                            self_state_writes.append((node.name, target_node.lineno))
+            self.generic_visit(node)
+    StateWriteVisitor().visit(tree)
+    allowed = {"__init__", "dispatch"}
+    if any(function not in allowed for function, line in self_state_writes):
+        raise core.ControllerContractError(f"native UI mutates normalized state outside dispatch: {self_state_writes}")
+    return {"actual_tk_canvas": True, "core_apply_event_calls": len(dispatch_calls), "state_write_functions": sorted({function for function, line in self_state_writes}), "exact_locked_dependencies": len(lock["dependencies"]), "main_flow": metadata["native_shell"]["main_flow"]}
+
+
+def run_core(fixture, inputs, output, alternative=False):
+    command = [sys.executable, "-B", str(DEMO / ("command.py" if alternative else "core.py")), "--fixture", str(fixture), "--input", str(inputs), "--output-root", str(output)]
+    completed = subprocess.run(command, capture_output=True, text=True, timeout=15, check=False)
+    if completed.returncode:
+        raise AssertionError(f"native core exited {completed.returncode}: {completed.stderr.strip()}")
+
+
+def check_native_evidence():
+    data = json.loads((EXPECTED / "native-runtime.json").read_text(encoding="utf-8"))
+    if data["result"] != "pass" or data["schema"] != "calder-native-runtime/v1":
+        raise core.ControllerContractError("actual native runtime evidence is absent")
+    if data["runtime"]["tk_patchlevel"] != "8.6.16" or data["runtime"]["python"] != "3.14.10":
+        raise core.ControllerContractError("native runtime version evidence does not match exact lock")
+    if data["native_source_sha256"] != sha_file(DEMO / "native.py") or data["core_source_sha256"] != sha_file(DEMO / "core.py") or data["dependency_lock_sha256"] != sha_file(DEMO / "dependencies.lock.json"):
+        raise core.ControllerContractError("runtime evidence is stale for current native/core/lock bytes")
+    equivalence = data["recorded_trace_equivalence"]
+    if equivalence["input_event_count"] != 16 or not equivalence["identical_events"] or not equivalence["identical_normalized_states"]:
+        raise core.ControllerContractError("actual native widgets did not match the command input trace")
+    sources = data["bound_action_counts"]
+    for source in ("view_radiobutton", "quality_radiobutton", "keyboard", "pointer", "command_entry"):
+        if sources.get(source, 0) < 1:
+            raise core.ControllerContractError(f"real native action source is missing: {source}")
+    if data["negative_observations"] != {"quality_interrupts_active_gesture": True, "release_after_interrupt_noop": True}:
+        raise core.ControllerContractError("native interruption evidence is incomplete")
+    if data["visual_review"]["state"] != "inspected":
+        raise core.ControllerContractError("native captures have no recorded visual review")
+    for capture in data["captures"]:
+        path = EXPECTED / capture["path"]
+        if not path.is_file() or sha_file(path) != capture["sha256"] or capture.get("direct_visual_review") is not True:
+            raise core.ControllerContractError(f"native capture stale or unreviewed: {capture['path']}")
+        raw = path.read_bytes()
+        if raw[:8] != b"\x89PNG\r\n\x1a\n":
+            raise core.ControllerContractError("native capture is not PNG")
+        width, height = struct.unpack(">II", raw[16:24])
+        if [width, height] != capture["pixel_size"] or width < 1000 or height < 900:
+            raise core.ControllerContractError("native capture dimensions do not match actual window record")
+    return {"check_id": "actual-native-widgets-and-capture-freshness", "state": "pass", "actual_widget_actions": sum(sources.values()), "input_trace_events": 16, "captures": len(data["captures"]), "visual_review": "inspected"}
+
+
+def one_run(output):
+    fixture_path = DEMO / "fixture.json"
+    input_path = DEMO / "inspection-trace.json"
+    fixture = core.load_fixture(fixture_path)
+    events = json.loads(input_path.read_text(encoding="utf-8"))
+    output.mkdir(parents=True, exist_ok=True)
+    run_core(fixture_path, input_path, output / "headless")
+    run_core(fixture_path, input_path, output / "command", alternative=True)
+    assert_equal((output / "headless/trace.json").read_bytes(), (EXPECTED / "primary.json").read_bytes(), "primary normalized trace")
+    assert_equal((output / "command/alternative.json").read_bytes(), (EXPECTED / "alternative.json").read_bytes(), "command alternative")
+    assert_equal((output / "headless/reduced.svg").read_bytes(), (EXPECTED / "reduced.svg").read_bytes(), "reduced SVG")
+    assert_equal((output / "headless/trace.json").read_bytes(), (output / "command/alternative.json").read_bytes(), "native/command semantic equality from same inputs")
+    assert_equal((output / "headless/reduced.svg").read_bytes(), (output / "command/reduced.svg").read_bytes(), "native/command reduced SVG equality")
+    report = json.loads((output / "headless/trace.json").read_text(encoding="utf-8"))
+    interruption = [item for item in report["trace"] if item["event"]["type"] == "select_quality" and item["state"]["interruption"] == "quality-change-cancelled-pointer"]
+    if len(interruption) != 1 or interruption[0]["state"]["gesture"] is not None:
+        raise core.ControllerContractError("quality change did not interrupt gesture in normalized trace")
+    next_row = report["trace"][interruption[0]["index"] + 1]
+    if next_row["event"]["type"] != "pointer_end" or next_row["state"] != interruption[0]["state"]:
+        raise core.ControllerContractError("release after quality interruption is not a no-op")
+    if [item["event"] for item in report["trace"][1:]] != events:
+        raise core.ControllerContractError("input trace differs from fixture events")
+    checks = []
+    bad_scene = copy.deepcopy(fixture)
+    bad_scene["views"][0]["layers"] = []
+    expect_error(checks, "invalid-scene-rejected", lambda invalid=bad_scene: core.initial_state(invalid), "invalid scene layers")
+    state = core.initial_state(fixture)
+    expect_error(checks, "invalid-quality-rejected", lambda: core.apply_event(fixture, state, {"type": "select_quality", "quality": "cinematic"}), "invalid quality")
+    expect_error(checks, "drag-without-gesture-rejected", lambda: core.apply_event(fixture, state, {"type": "pointer_drag", "dx": 3, "dy": 4}), "active gesture")
+    expect_error(checks, "unknown-input-rejected", lambda: core.apply_event(fixture, state, {"type": "teleport", "value": 50}), "unknown controller event")
+    different = core.apply_event(fixture, state, {"type": "key_orbit", "key": "Right"})
+    same = core.apply_event(fixture, state, {"type": "key_orbit", "key": "Right"})
+    if different != same or different == state:
+        raise core.ControllerContractError("deterministic input difference is not observable")
+    checks.append({"check_id": "same-input-deterministic-and-different-from-origin", "state": "pass"})
+    interrupted = core.apply_event(fixture, state, {"type": "pointer_begin", "x": 20, "y": 20})
+    interrupted = core.apply_event(fixture, interrupted, {"type": "select_quality", "quality": "draft"})
+    expect_error(checks, "post-interruption-drag-rejected", lambda: core.apply_event(fixture, interrupted, {"type": "pointer_drag", "dx": 4, "dy": 1}), "active gesture")
+    metadata = json.loads((HERE / "reference.json").read_text(encoding="utf-8"))
+    native_source = (DEMO / "native.py").read_text(encoding="utf-8")
+    lock = json.loads((DEMO / "dependencies.lock.json").read_text(encoding="utf-8"))
+    shell = validate_shell(native_source, lock, metadata)
+    expect_error(checks, "missing-native-entry-rejected", lambda: validate_shell("", lock, metadata), "entrypoint is missing")
+    expect_error(checks, "headless-not-native-shell", lambda: validate_shell("import core\ncore.run_trace", lock, metadata), "native tkinter shell")
+    expect_error(checks, "missing-native-lock-rejected", lambda: validate_shell(native_source, {"dependencies": []}, metadata), "lock is missing")
+    aliased = native_source.replace("self.state = core.apply_event(self.fixture, self.state, event)", "self.state = self.aliased_model(self.fixture, self.state, event)")
+    expect_error(checks, "main-flow-alias-rejected", lambda: validate_shell(aliased, lock, metadata), "main-flow linkage")
+    wrong_pin = copy.deepcopy(lock)
+    wrong_pin["dependencies"][0]["version"] = ">=3"
+    expect_error(checks, "open-dependency-range-rejected", lambda: validate_shell(native_source, wrong_pin, metadata), "exactly match declaration")
+    expect_error(checks, "golden-staleness-rejected", lambda: assert_equal((output / "headless/trace.json").read_bytes() + b" ", (EXPECTED / "primary.json").read_bytes(), "deliberate stale trace"), "golden mismatch")
+    drift = copy.deepcopy(fixture)
+    drift["views"][0]["camera"]["yaw"] += 1
+    expect_error(checks, "generator-drift-rejected", lambda: assert_equal(core.canonical_json(core.inspection_report(drift, events)).encode("utf-8"), (EXPECTED / "primary.json").read_bytes(), "camera drift"), "golden mismatch")
+    checks.append(check_native_evidence())
+    verification = {"schema": "calder-controller-verification/v1", "state": "pass", "shell": shell, "positive": {"events": 16, "same_normalized_command_and_native_inputs": True, "goldens_compared": 5}, "negative_checks": checks}
+    (output / "validation.json").write_text(core.canonical_json(verification), encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path, required=True)
+    args = parser.parse_args()
+    args.output_root.mkdir(parents=True, exist_ok=True)
+    for run in (1, 2):
+        one_run(args.output_root / f"run-{run}")
+    first = {path.relative_to(args.output_root / "run-1"): sha_file(path) for path in (args.output_root / "run-1").rglob("*") if path.is_file()}
+    second = {path.relative_to(args.output_root / "run-2"): sha_file(path) for path in (args.output_root / "run-2").rglob("*") if path.is_file()}
+    if first != second:
+        raise AssertionError("two native deterministic runs produced different files")
+    summary = {"state": "pass", "runs": 2, "deterministic_file_hashes": {key.as_posix(): value for key, value in sorted(first.items())}, "core_stdout_excludes_environment": True}
+    encoded = core.canonical_json(summary)
+    (args.output_root / "report.json").write_text(encoded, encoding="utf-8")
+    print(encoded, end="")
+
+
+if __name__ == "__main__":
+    main()

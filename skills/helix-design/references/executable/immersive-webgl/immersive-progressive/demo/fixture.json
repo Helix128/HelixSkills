@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "fixture_id": "calder-c3-air-corridor",
+  "title": "Calder C3 / air corridor",
+  "subtitle": "Three spaces. One continuous sample path.",
+  "summary": "A cutaway teaching model for aligning an inlet, a mixing volume and a six-port sensor rack before a field calibration session.",
+  "units": "millimetres",
+  "views": [
+    {
+      "id": "overview",
+      "step": "01",
+      "label": "Establish the corridor",
+      "title": "Keep the three volumes on one axis",
+      "body": "The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side.",
+      "callout": "120 → 480 → 180 mm",
+      "camera": {"yaw": -24, "pitch": 20, "zoom": 1.0},
+      "layers": ["shell", "inlet", "mixing-volume", "sensor-rack", "dimensions"]
+    },
+    {
+      "id": "flow",
+      "step": "02",
+      "label": "Trace the sample",
+      "title": "Mix before the six-port split",
+      "body": "The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change.",
+      "callout": "6 ports / equal downstream order",
+      "camera": {"yaw": 4, "pitch": 14, "zoom": 1.1},
+      "layers": ["shell", "inlet", "mixing-volume", "sensor-rack", "tracer-route", "dimensions"]
+    },
+    {
+      "id": "service",
+      "step": "03",
+      "label": "Protect service access",
+      "title": "Leave 900 mm beside the rack",
+      "body": "The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet.",
+      "callout": "900 mm clear service zone",
+      "camera": {"yaw": 34, "pitch": 26, "zoom": 1.15},
+      "layers": ["shell-ghost", "inlet", "mixing-volume", "sensor-rack", "service-zone", "dimensions"]
+    }
+  ],
+  "ports": [
+    {"id": "p1", "label": "P1", "position": 0},
+    {"id": "p2", "label": "P2", "position": 1},
+    {"id": "p3", "label": "P3", "position": 2},
+    {"id": "p4", "label": "P4", "position": 3},
+    {"id": "p5", "label": "P5", "position": 4},
+    {"id": "p6", "label": "P6", "position": 5}
+  ],
+  "dimensions": {"inlet_mm": 120, "mixing_mm": 480, "rack_offset_mm": 180, "service_clearance_mm": 900},
+  "quality_tiers": {
+    "draft": {"route_segments": 8, "port_ticks": 6, "pixel_ratio_cap": 1},
+    "balanced": {"route_segments": 16, "port_ticks": 12, "pixel_ratio_cap": 1.5},
+    "detail": {"route_segments": 32, "port_ticks": 24, "pixel_ratio_cap": 2}
+  },
+  "notes": [
+    "Fictional dimensions and geometry; not an engineering specification.",
+    "The route is explanatory geometry, not a fluid simulation.",
+    "All text and three views remain available in the flat sequence."
+  ]
+}

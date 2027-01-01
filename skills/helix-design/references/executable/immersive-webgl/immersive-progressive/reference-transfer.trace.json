@@ -1,0 +1,195 @@
+{
+  "trace_id": "trace-t305-immersive-progressive-inspection",
+  "run_id": "run-t305-immersive-progressive-local-inspection",
+  "brief_sha256": "27c040067d9e8ebccafde8e8832bf3a5017dd7cbd6b982a33757ac265c226ba9",
+  "created_at": "2027-01-01T01:10:20Z",
+  "reference_id": "immersive-progressive",
+  "reference_schema_version": 1,
+  "reference_package_sha256": "3c5a19b6da7531e1bf2633e6e19dcdde887c89d3a6de4e0d1fd59d722f2c8334",
+  "route": {
+    "design_problem": "spatial-explanation",
+    "medium": "web",
+    "when_match": "Depth or a camera change explains a real spatial relationship, while the complete explanation and ordinary reading must remain available without a GPU, JavaScript or animation.",
+    "not_when_check": "Original brief and exclusions checked; no copied brand, false runtime pass, substitute shell or aggregate corpus claim.",
+    "selected_reference_ids": [
+      "immersive-progressive"
+    ],
+    "rejected_reference_ids": [],
+    "reason": "Problem first and medium second selected this original package; external cases supplied bounded evidence, not templates."
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-abeto-previs-published",
+      "label": "published",
+      "source_id": "abeto-igloo-previs-account",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2027-01-01T01:00:06Z",
+      "inspection_tool": "Read exact published/inferred claim boundary; no upgraded source observation"
+    },
+    {
+      "evidence_id": "ev-progressive-core-observed",
+      "label": "observed",
+      "source_id": "original-calder-progressive",
+      "package_locator": "expected/primary.json",
+      "artifact_sha256": "314b1413cbec5b0d3f2bf9ca888fc40ed91aced792f4dcddc7cc9922c178dc8d",
+      "inspection_scope": "runtime",
+      "opened_at": "2027-01-01T01:00:06Z",
+      "inspection_tool": "python -B verify; exact golden bytes and mutation guards"
+    },
+    {
+      "evidence_id": "ev-flat-alternative-observed",
+      "label": "observed",
+      "source_id": "original-calder-progressive",
+      "package_locator": "expected/alternative.json",
+      "artifact_sha256": "c17a8f05754f4938e4d807d080b989b11a956ec452453e9cf983bdf0bd3495d2",
+      "inspection_scope": "export",
+      "opened_at": "2027-01-01T01:00:06Z",
+      "inspection_tool": "python -B normalized same-content/structure assertions and HTML parser"
+    },
+    {
+      "evidence_id": "ev-browser-render-observed",
+      "label": "observed",
+      "source_id": "original-calder-progressive",
+      "package_locator": "expected/browser-runtime.json",
+      "artifact_sha256": "2d7e6163c30b4b2289ee1308b2adb5ea9756a93f8a44e5d9ce3a7147f760fd7c",
+      "inspection_scope": "render",
+      "opened_at": "2027-01-01T00:59:44Z",
+      "inspection_tool": "Chromium WebDriver/readPixels; River view_image including final twelve-capture contact sheet"
+    },
+    {
+      "evidence_id": "ev-browser-dom-observed",
+      "label": "observed",
+      "source_id": "original-calder-progressive",
+      "package_locator": "expected/browser-runtime.json",
+      "artifact_sha256": "2d7e6163c30b4b2289ee1308b2adb5ea9756a93f8a44e5d9ce3a7147f760fd7c",
+      "inspection_scope": "DOM",
+      "opened_at": "2027-01-01T00:59:44Z",
+      "inspection_tool": "Chromium DOM geometry/computed styles and direct mobile/zoom capture review"
+    },
+    {
+      "evidence_id": "ev-progressive-transfer-inferred",
+      "label": "inferred",
+      "source_id": "abeto-igloo-previs-account",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2027-01-01T01:00:06Z",
+      "inspection_tool": "Read exact published/inferred claim boundary; no upgraded source observation"
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "observed-progressive-scene-parity",
+      "evidence_ids": [
+        "ev-progressive-core-observed",
+        "ev-flat-alternative-observed"
+      ],
+      "statement": "One layered stage and three flat panels preserve the same three canonical views, six ordered ports, dimensions and normalized cameras while changing real composition.",
+      "locator": "expected/alternative.json",
+      "measured_value": "1 scene/3 controls vs 3 panels/0 controls",
+      "measured_unit": "structural counts"
+    },
+    {
+      "observation_id": "observed-progressive-runtime",
+      "evidence_ids": [
+        "ev-browser-render-observed",
+        "ev-browser-dom-observed"
+      ],
+      "statement": "Actual SwiftShader WebGL2 flow/service pixels differ; forced Canvas2D and absent-renderer paths preserve reading, reduced motion starts with zero frames and 1440/720/390/320 inventories report no overlap.",
+      "locator": "expected/browser-runtime.json",
+      "measured_value": "2 WebGL views / 3 capability paths / 12 PNGs / 0 overlaps",
+      "measured_unit": "observed browser states and direct-review records"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-reading-before-gpu",
+      "observation_ids": [
+        "observed-progressive-runtime"
+      ],
+      "terminology_terms": [
+        "reading-first-enhancement",
+        "reduced-before-first-frame"
+      ],
+      "output_locator": "demo/index.html",
+      "implementation_change": "Generate complete semantic copy and inline SVG before enhancement; probe reduced motion/capabilities separately and keep DOM controls outside canvas.",
+      "rationale": "Depth is optional explanatory enhancement, never a prerequisite for reading.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-compare-depth-structure",
+      "observation_ids": [
+        "observed-progressive-scene-parity",
+        "observed-progressive-runtime"
+      ],
+      "terminology_terms": [
+        "same-content-structural-depth",
+        "illustrative-previs"
+      ],
+      "output_locator": "demo/sequence.html",
+      "implementation_change": "Generate three independent flat posters from the same fixture and inspect them beside the original layered runtime.",
+      "rationale": "The structural question is whether depth helps, not whether a different skin looks immersive.",
+      "hypothesis_label": "inferred"
+    }
+  ],
+  "same_content_alternatives": [
+    {
+      "alternative_id": "flat-explanatory-sequence",
+      "decision_ids": [
+        "decision-compare-depth-structure",
+        "decision-reading-before-gpu"
+      ],
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "65cddc2bfd2ec476869c180166134eaebed71cc4e25020c0507d02e0231451ac",
+      "output_locator": "expected/alternative.json",
+      "structural_delta": "Replace the single layered WebGL/Canvas/SVG stage and three live view controls with three independent flat explanatory SVG-plus-copy panels in canonical order; no canvas or view controller.",
+      "comparison_result": "Required two-run model comparison and same-copy Chromium inspection confirm genuine structural change and canonical parity; no usability winner is declared."
+    }
+  ],
+  "render_critiques": [
+    {
+      "critique_id": "critique-progressive-final-captures",
+      "decision_ids": [
+        "decision-reading-before-gpu",
+        "decision-compare-depth-structure"
+      ],
+      "alternative_ids": [
+        "flat-explanatory-sequence"
+      ],
+      "capture_manifest_id": "calder-browser-runtime-v1",
+      "observed_result": "Reviewed all twelve final browser capture types, including flow/service WebGL pixels, reduced SVG, forced Canvas2D, responsive/zoom layouts and flat sequence. Corrected depth/route occlusion, camera capture framing, rack separation and Canvas scaling.",
+      "source_observation_comparison": "Only the published abeto previs rationale informs the hypothesis; no upstream visual was observed or copied. Local pixels evidence only this original demo.",
+      "defect_ids": [
+        "incorrect-webgl-depth-sign",
+        "occluded-flow-route",
+        "stacked-rack-ports",
+        "canvas-projection-mismatch",
+        "offscreen-stage-captures"
+      ],
+      "revision_decision_ids": [
+        "decision-reading-before-gpu",
+        "decision-compare-depth-structure"
+      ],
+      "status": "inspected"
+    }
+  ],
+  "verification": {
+    "core_check_id": "verify-immersive-progressive",
+    "core_state": "pass",
+    "offline_check_id": "os-isolated-scoped-validation",
+    "offline_state": "pass",
+    "network_mode": "os-isolated",
+    "render_status": "inspected",
+    "unavailable": [
+      "GPU timer extension",
+      "Scoped unshare -Urn proof with external namespace FD and negative sentinel passed; Chromium unavailable in isolated probe, not promoted to pass.",
+      "Final scoped unshare -Urn proof with external namespace FD and negative sentinel passed; Chromium unavailable in isolated probe, not promoted to pass."
+    ],
+    "residual_unknowns": [
+      "Other engines, assistive technology, physical devices and physical-GPU performance"
+    ],
+    "trace_validator_version": "1.0.0"
+  }
+}
