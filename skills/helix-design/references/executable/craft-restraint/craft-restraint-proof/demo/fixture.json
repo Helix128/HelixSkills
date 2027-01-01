@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "fixture_version": "1.0.0",
+  "document": {
+    "id": "fictional-pump-service-route",
+    "origin": "New fictional HelixSkills maintenance/wayfinding training fixture; both English copy and the deliberately long authored Spanish translation are supplied here. No web translation, downloaded wording, real facility, approved isolation procedure or physical measurement.",
+    "trim_px": [24, 24, 1680, 1188],
+    "trim_mm": [420, 297],
+    "bleed_px": 24,
+    "safe_inset_px": 48
+  },
+  "languages": {
+    "en": {
+      "label": "English source authored for this fixture",
+      "copy": {
+        "site": "NORTH WORKSHOP / BAY 04",
+        "title": "PUMP P-3 / SAFE SERVICE ROUTE",
+        "status": "SERVICE HOLD",
+        "action": "STOP PUMP P-3 BEFORE OPENING THE FILTER",
+        "steps": [
+          {"number": "01", "text": "Isolate power at breaker B-17 and confirm that the green signal is off."},
+          {"number": "02", "text": "Close blue valve V-08 without forcing the wheel; keep the exit path clear."},
+          {"number": "03", "text": "Wait until the dial reads 0 bar, then record the check before removing a guard."}
+        ],
+        "condition": "OPEN ONLY AT 0 BAR",
+        "contact": "DUTY TECHNICIAN / A. VELA / CHANNEL 6",
+        "avatar": "AV",
+        "wayfinding": "Exit through the east door and follow green marks to the muster point beside shelf M-2.",
+        "disclosure": "TRAINING FIXTURE / fictional site / not an approved isolation procedure"
+      }
+    },
+    "long": {
+      "label": "Longest-copy stress translation authored specifically for this fixture; not machine or web translated",
+      "copy": {
+        "site": "TALLER NORTE / NAVE 04",
+        "title": "MANTENIMIENTO / RUTA SEGURA DE LA BOMBA P-3",
+        "status": "EQUIPO DETENIDO",
+        "action": "DETENGA LA BOMBA P-3 Y CONFIRME EL AISLAMIENTO ANTES DE ABRIR LA TAPA DEL FILTRO PRINCIPAL",
+        "steps": [
+          {"number": "01", "text": "Desconecte la alimentación en el interruptor B-17 y compruebe que la señal verde está apagada."},
+          {"number": "02", "text": "Cierre la válvula azul V-08 sin forzar el volante y deje siempre accesible el paso de evacuación."},
+          {"number": "03", "text": "Espere hasta que el manómetro indique 0 bar; registre la revisión antes de retirar cualquier protección."}
+        ],
+        "condition": "ABRA SOLO CUANDO EL MANÓMETRO INDIQUE 0 BAR",
+        "contact": "TÉCNICA DE GUARDIA / A. VELA / CANAL 6",
+        "avatar": "AV",
+        "wayfinding": "Salga por la puerta este y siga las marcas verdes hasta el punto de reunión junto al estante M-2.",
+        "disclosure": "MODELO FORMATIVO / sitio ficticio / no es un procedimiento aprobado de aislamiento"
+      }
+    }
+  },
+  "palette": {
+    "paper": "#F7F9F6",
+    "ink": "#173C35",
+    "muted": "#526760",
+    "signal": "#F0C94A",
+    "action": "#A94126",
+    "white": "#FFFFFF"
+  },
+  "decor_seeds": {"a": 17, "b": 29}
+}

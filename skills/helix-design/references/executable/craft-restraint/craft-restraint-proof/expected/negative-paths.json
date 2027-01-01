@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "check_id": "trim-mutation-rejected",
+      "observed_error": "trim rectangle changed",
+      "state": "pass"
+    },
+    {
+      "check_id": "crop-geometry-mutation-rejected",
+      "observed_error": "crop-mark geometry changed",
+      "state": "pass"
+    },
+    {
+      "check_id": "visible-copy-mutation-rejected",
+      "observed_error": "action: visible wrapped text or role fidelity changed",
+      "state": "pass"
+    },
+    {
+      "check_id": "role-fidelity-mutation-rejected",
+      "observed_error": "status: visible wrapped text or role fidelity changed",
+      "state": "pass"
+    },
+    {
+      "check_id": "canonical-bounds-mutation-rejected",
+      "observed_error": "action: canonical geometry differs from the generated layout",
+      "state": "pass"
+    },
+    {
+      "check_id": "canonical-baseline-mutation-rejected",
+      "observed_error": "action: baseline geometry changed",
+      "state": "pass"
+    },
+    {
+      "check_id": "stale-expected-semantic-hash-rejected",
+      "observed_error": "alternative changed source semantic content",
+      "state": "pass"
+    },
+    {
+      "check_id": "nonstructural-alternative-rejected",
+      "observed_error": "non-structural alternative: reading order did not change",
+      "state": "pass"
+    },
+    {
+      "check_id": "role-removal-from-source-rejected",
+      "observed_error": "en: semantic role inventory is incomplete",
+      "state": "pass"
+    },
+    {
+      "check_id": "contrast-failure-rejected",
+      "observed_error": "contrast pair primary-ink-on-paper fails 7.0: 1.0",
+      "state": "pass"
+    },
+    {
+      "check_id": "unexpected-semantic-decoration-rejected",
+      "observed_error": "decorative entropy leaked into a semantic variant or changed count",
+      "state": "pass"
+    },
+    {
+      "check_id": "foreign-object-rejected",
+      "observed_error": "external screenshot/foreign content is not original procedural geometry",
+      "state": "pass"
+    },
+    {
+      "check_id": "unbreakable-long-copy-cli-rejection",
+      "exit_code": 2,
+      "state": "pass"
+    },
+    {
+      "check_id": "malformed-json-cli-rejection",
+      "exit_code": 2,
+      "state": "pass"
+    }
+  ],
+  "schema_version": 1,
+  "state": "pass"
+}

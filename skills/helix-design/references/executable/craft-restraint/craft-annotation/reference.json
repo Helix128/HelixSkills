@@ -1,0 +1,939 @@
+{
+  "schema_version": 1,
+  "id": "craft-annotation",
+  "title": "Exact annotation context, retained drafts and whole-session undo",
+  "atlas_base": "craft-restraint",
+  "medium": "native-gui",
+  "status": "ready",
+  "design_problems": [
+    "detail-and-context",
+    "annotation-editing",
+    "undo-focus-continuity"
+  ],
+  "route": {
+    "when": "Repeated annotation editing must preserve a selected event and exact timestamp while navigating, comparing details, retaining uncommitted drafts and undoing complete edit contexts.",
+    "prefer_with": [
+      "waveform-annotation",
+      "persistent-inspectors",
+      "keyboard-first-repeated-editing",
+      "native-focus-and-command-history"
+    ],
+    "not_when": [
+      "Do not use when an adequate short modal edit requires no repeated comparison of prior details or surrounding timeline.",
+      "Do not treat a headless JSON/SVG model, foreign drawing objects or generated proxy widgets as the required native shell.",
+      "Do not claim real-recording, physical-measurement, assistive-technology or cross-platform approval from the synthetic fixture and Xvfb observation."
+    ],
+    "complements": [
+      "craft-restraint-proof"
+    ],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "krita-overview-5-3",
+      "title": "Krita 5.3 Manual — Overview docker",
+      "creators": [
+        "Krita contributors"
+      ],
+      "publisher": "Krita",
+      "kind": "primary-account",
+      "locators": [
+        "https://docs.krita.org/en/reference_manual/dockers/overview.html"
+      ],
+      "publication_date": null,
+      "version": "5.3.0",
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "T200 inherited primary documentation. Full-image navigation/zoom/view-rectangle behavior is not rerun here; no Krita application code, layout or asset is bundled."
+    },
+    {
+      "source_id": "apple-keyboard-hig",
+      "title": "Apple Human Interface Guidelines — Keyboards",
+      "creators": [
+        "Apple"
+      ],
+      "publisher": "Apple",
+      "kind": "primary-account",
+      "locators": [
+        "https://developer.apple.com/design/human-interface-guidelines/keyboards/"
+      ],
+      "publication_date": null,
+      "version": null,
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "Inherited live-page guidance with no identifiable version and no newly tested behavior. Used only to justify explicit keyboard paths, not macOS-only conventions on other platforms."
+    },
+    {
+      "source_id": "original-t306-annotation",
+      "title": "Original T306 synthetic annotation fixture, Tk shell, command model and direct evidence",
+      "creators": [
+        "HelixSkills project contributors"
+      ],
+      "publisher": "HelixSkills",
+      "kind": "repository-artifact",
+      "locators": [
+        "demo/brief.txt",
+        "demo/fixture.json",
+        "demo/native.py",
+        "demo/core.py",
+        "expected/capture-review.json"
+      ],
+      "publication_date": "2027-01-01",
+      "version": "1.0.0",
+      "revision_or_commit": null,
+      "accessed_at": "2027-01-01T03:30:50.378821Z",
+      "version_note": "P1 corrective working-tree contribution after be7d3d2; original synthetic fixture and headless hashes are unchanged unless behavior/evidence actually changed. Commit identity is assigned after push."
+    }
+  ],
+  "provenance": {
+    "research_chain": [
+      ".hypercoop/artifacts/T200.md lines 194–206 plus §§3.3/4 and §7 handoff line 350",
+      "Krita 5.3 Overview [P] for detail/navigation; inherited Apple Keyboard HIG [P] for keyboard access; no complete source application transfer",
+      "T300 native conditional validator and actual native_shell_missing structural gate",
+      "T306 original command model → actual Tk widgets/keys → two-run headless validation → corrected native captures and direct inspection",
+      "Independent QA P1 real-X11 Entry/Text reproduction → native optional command-frame identity/INSERT/SEL/xview and guarded callback finalization",
+      "Reviewer P2 real Entry layout-undo viewport symptom → guarded Configure/width settle and actual Entry.bbox visibility assertions"
+    ],
+    "inspected_at": "2027-01-01T03:30:50.378821Z",
+    "inspector": "T306 implementation worker; independent QA not claimed",
+    "local_evidence": [
+      {
+        "path": "demo/brief.txt",
+        "sha256": "5765148689a87399860b75dc45153f320d2e416339bf7715cc3fbe1d06498fc5",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model and expected evidence"
+      },
+      {
+        "path": "demo/fixture.json",
+        "sha256": "625c31843d7c2036fb566f5c9ef4396dd31aca6df2d8b3db698a0bd88109cbae",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Owned synthetic waveform and authored annotation copy"
+      },
+      {
+        "path": "demo/core.py",
+        "sha256": "1fe54a27a8e32175c59052ccd24215f3c4a94c80e9fdbbf67c322fefc982f041",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model and expected evidence"
+      },
+      {
+        "path": "demo/native.py",
+        "sha256": "a72a93a68c76e8fe9052ad2b6aa145b4171b061d34a80ffc26d3f85211204d29",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original real native widgets and main-flow bindings"
+      },
+      {
+        "path": "demo/dependencies.lock.json",
+        "sha256": "cb65382adf0bb680614e676acb60b92e4a446a9520b7297089ab8ebdb5909369",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model and expected evidence"
+      },
+      {
+        "path": "expected/persistent-inspector.json",
+        "sha256": "55721ce5a25534a841ecbf3cbca3f526941591019a8b8e53711866dc652d48f9",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model and expected evidence"
+      },
+      {
+        "path": "expected/shell-structure.json",
+        "sha256": "c53a26a771feb647ec224bae1d89115efeffb6c5e3ae672e342ad010455bb65a",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model and expected evidence"
+      },
+      {
+        "path": "expected/negative-paths.json",
+        "sha256": "ff7193f099331c69c6a91252185c5e96698b1c00438a8875150a91707e764eb1",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model and expected evidence"
+      },
+      {
+        "path": "expected/native-smoke.json",
+        "sha256": "9ca99f70242c81fa6fda84fccbeb801b3a71b8cd58ca7c184e6591841de7fedd",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Original deterministic model and expected evidence"
+      },
+      {
+        "path": "expected/native-persistent.png",
+        "sha256": "ec0bb7d519477b4d167a257af011a552b9b4e49018e325b85d768afb214a00de",
+        "inspection_tool": "River view_image at native pixels",
+        "scope": "Original deterministic model and expected evidence"
+      },
+      {
+        "path": "expected/native-anchored.png",
+        "sha256": "c574aaa6894ab5c9d04a5be25700a2e3db0bbf09b1691201b8afbd4d5f0967c1",
+        "inspection_tool": "River view_image at native pixels",
+        "scope": "Original deterministic model and expected evidence"
+      },
+      {
+        "path": "expected/capture-review.json",
+        "sha256": "e732293ebd6602b5a4187ce0c0a8fd13e3b0c11d9fc2eb56c55f912ef440cd27",
+        "inspection_tool": "python -B plus direct source/runtime inspection",
+        "scope": "Actual Tk interaction/capture/review evidence, separately scoped"
+      }
+    ],
+    "transformations": [
+      "Published overview and keyboard guidance became an explicit inferred context/focus transfer, never a copied complete application.",
+      "Original synthetic sample array and six marker records replace all real audio, recordings, sensors, screenshots and brand assets.",
+      "Complete model snapshots retain drafts/saved content, selected marker/timestamp, viewport, layout and focus in one actual undo/redo stack.",
+      "Clipped native candidates were rejected; later geometry checks require mapped parent-bounded controls, all six visible marker rows and final visible text characters.",
+      "Actual Tk/X11 capture and direct inspection remain distinct from mandatory deterministic JSON/SVG and AST evidence.",
+      "After QA P1, actual Entry/Text identities, caret/selection/xview and per-marker caches are captured before native frame mutations and restored after content/layout callbacks without changing synthetic fixture data.",
+      "Native optional invocation and probe use the QA-required xvfb-run -d screen to avoid the observed -a/:99 startup race without weakening real X11 execution evidence.",
+      "Follow-up P2 ensures Entry caret visibility after restoring/regridding layout: wait for Configure inside callback guard, preserve current index, and only request the tail when INSERT is actually the label end; middle uses its own position."
+    ],
+    "fixture_origin": {
+      "generator": "T306 authored JSON and helix-craft-annotation-core",
+      "version": "1.0.0",
+      "seed": "authored deterministic trigonometric sample calculation frozen as 256 integer values in fixture.json",
+      "source_inputs": [
+        "Original synthetic brief in demo/brief.txt"
+      ],
+      "modifications": "Authored six markers and annotation text; action script exercises unsaved draft navigation, explicit save, three undo/redo snapshots and focus continuity. No upstream media or code imported.",
+      "omitted_assets": [
+        "real audio recordings",
+        "sensor or physical measurements",
+        "Krita or Apple source UI code",
+        "source screenshots, icons, imagery and application layouts",
+        "third-party fonts and network dependencies"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-krita-overview-published",
+      "label": "published",
+      "claim": "Krita 5.3 Overview describes full-image navigation/zoom and a draggable view rectangle; this package transfers only detail-and-context preservation plus a native non-drag path.",
+      "source_ids": [
+        "krita-overview-5-3"
+      ],
+      "locator": "https://docs.krita.org/en/reference_manual/dockers/overview.html",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Published navigation guidance was inherited from T200, not rerun or visually compared here; it does not prescribe this editor or prove usability."
+      ]
+    },
+    {
+      "evidence_id": "ev-apple-keyboard-published",
+      "label": "published",
+      "claim": "Apple Keyboard HIG is an inherited platform-convention pointer for explicit keyboard access; no live behavior or page version was reobserved.",
+      "source_ids": [
+        "apple-keyboard-hig"
+      ],
+      "locator": "https://developer.apple.com/design/human-interface-guidelines/keyboards/",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "No VoiceOver or Apple-platform behavior was tested; the Tk bindings are cross-platform implementation choices, not copied macOS conventions."
+      ]
+    },
+    {
+      "evidence_id": "ev-native-shell-structure-observed",
+      "label": "observed",
+      "claim": "The real AnnotationShell(tk.Frame) contains Canvas/Treeview/Entry/Text/Button widgets, an anchored native entrypoint, shared core calls, complete key bindings and exact tested Python/Tk lock; five structural mutation classes fail.",
+      "source_ids": [
+        "original-t306-annotation"
+      ],
+      "locator": "expected/shell-structure.json",
+      "observation_scope": "source",
+      "artifact_sha256": "c53a26a771feb647ec224bae1d89115efeffb6c5e3ae672e342ad010455bb65a",
+      "observed_at": "2027-01-01T03:30:50.378821Z",
+      "tool": "python -B verify; direct source/AST inspection",
+      "limitations": [
+        "Structural source evidence does not prove execution, visual quality or accessibility."
+      ]
+    },
+    {
+      "evidence_id": "ev-annotation-command-model-observed",
+      "label": "observed",
+      "claim": "The deterministic trace preserves the latch draft across marker switches, restores saved/original content plus selection/viewport/focus through three undo operations, reapplies them through redo and retains eight undo commands after navigation.",
+      "source_ids": [
+        "original-t306-annotation"
+      ],
+      "locator": "expected/persistent-inspector.json",
+      "observation_scope": "runtime",
+      "artifact_sha256": "55721ce5a25534a841ecbf3cbca3f526941591019a8b8e53711866dc652d48f9",
+      "observed_at": "2027-01-01T03:30:50.378821Z",
+      "tool": "python -B verify; two-run normalized runtime/model assertions",
+      "limitations": [
+        "The headless model is not a real Tk window, audio recording or device measurement."
+      ]
+    },
+    {
+      "evidence_id": "ev-annotation-alternative-observed",
+      "label": "observed",
+      "claim": "Persistent and anchored headless reports share the same fixture hash, final semantic hash, m-latch selection at 6750 ms, viewport, focus, drafts/saved content and command history while layout differs.",
+      "source_ids": [
+        "original-t306-annotation"
+      ],
+      "locator": "expected/anchored-editor.normalized.xml",
+      "observation_scope": "export",
+      "artifact_sha256": "ac49cf4df29c43841156a5565520b15b7ca8b9186eb13fb9c0436e6fcf823141",
+      "observed_at": "2027-01-01T03:30:50.378821Z",
+      "tool": "python -B verify; same-content normalized XML/JSON comparison",
+      "limitations": [
+        "Deterministic state drawings are not screenshots and do not establish which arrangement users prefer."
+      ]
+    },
+    {
+      "evidence_id": "ev-annotation-native-interaction-observed",
+      "label": "observed",
+      "claim": "Twenty-one main-flow Tk steps plus six focused cases/33 actual event records cover real editing, Entry/Text undo/redo/selection, marker-local cache, long Entry Home/End and layout/undo/redo visibility: actual Entry.bbox shows the final glyph after undo and a middle caret without forcing End.",
+      "source_ids": [
+        "original-t306-annotation"
+      ],
+      "locator": "expected/native-smoke.json",
+      "observation_scope": "interaction",
+      "artifact_sha256": "9ca99f70242c81fa6fda84fccbeb801b3a71b8cd58ca7c184e6591841de7fedd",
+      "observed_at": "2027-01-01T03:30:50.378821Z",
+      "tool": "Real Python 3.14.10 / Tcl-Tk 8.6.16 using xvfb-run -d plus Entry.bbox/INSERT/selection/xview and Text LINE.COL/tag SEL; Configure settles under callback guard before scroll restoration",
+      "limitations": [
+        "One virtual X11 display and one 1560x1100 size; no screen reader, VoiceOver, physical input or cross-platform coverage."
+      ]
+    },
+    {
+      "evidence_id": "ev-annotation-capture-observed",
+      "label": "observed",
+      "claim": "Direct native-pixel inspection of both corrected 1560x1100 own-window PNGs found all six markers, complete selected context/draft/save controls/hints and the same current state, without final clipping.",
+      "source_ids": [
+        "original-t306-annotation"
+      ],
+      "locator": "expected/capture-review.json",
+      "observation_scope": "render",
+      "artifact_sha256": "e732293ebd6602b5a4187ce0c0a8fd13e3b0c11d9fc2eb56c55f912ef440cd27",
+      "observed_at": "2027-01-01T03:30:50.378821Z",
+      "tool": "River view_image at 1.0 native pixels; earlier clipped candidates were rejected and not packaged",
+      "limitations": [
+        "Worker inspection only, not independent visual QA or assistive-technology review."
+      ]
+    },
+    {
+      "evidence_id": "ev-annotation-negative-observed",
+      "label": "observed",
+      "claim": "Seventeen negative paths per run reject missing targets, invalid zoom, empty saves, pointer/wrong-marker native contexts, incorrect native frame hash/caret/selection restoration, stale operation/semantic hashes, timestamp/focus/foreign SVG mutations, duplicate markers and malformed JSON.",
+      "source_ids": [
+        "original-t306-annotation"
+      ],
+      "locator": "expected/negative-paths.json",
+      "observation_scope": "runtime",
+      "artifact_sha256": "ff7193f099331c69c6a91252185c5e96698b1c00438a8875150a91707e764eb1",
+      "observed_at": "2027-01-01T03:30:50.378821Z",
+      "tool": "python -B verify; direct CLI and mutation assertions",
+      "limitations": [
+        "Focused failures are not exhaustive fuzzing or security certification."
+      ]
+    },
+    {
+      "evidence_id": "ev-annotation-transfer-inferred",
+      "label": "inferred",
+      "claim": "Preserving exact selection/time, persistent context, explicit saved/draft separation and full-context command history is a HelixSkills transfer hypothesis for repeated annotation work, informed by overview and keyboard sources.",
+      "source_ids": [
+        "krita-overview-5-3",
+        "apple-keyboard-hig",
+        "original-t306-annotation"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "No user-performance or universal cross-platform result follows from this original implementation."
+      ]
+    },
+    {
+      "evidence_id": "ev-annotation-accessibility-unresolved",
+      "label": "unresolved",
+      "claim": "Assistive announcements, alternate display scaling/themes, repeated physical input, broader resize behavior and user preference between arrangements remain unobserved.",
+      "source_ids": [
+        "original-t306-annotation"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Actual scripted Tk interactions and captures cannot substitute for these distinct checks."
+      ]
+    }
+  ],
+  "terminology": [
+    {
+      "term": "context-anchored-selection",
+      "definition": "The selected marker identity and immutable timestamp remain inspectable through selection, pan, zoom, layout and undo/redo.",
+      "observable_implementation": "The Canvas, Treeview, persistent context, editor and both reports repeat m-latch at 6750 ms/00:06.750; selection reveal changes viewport only when needed.",
+      "verification": "verify-craft-annotation checks timestamps at every navigation and compares complete final semantic state; native-real-tk-interaction-capture repeats it on real widgets.",
+      "evidence_ids": [
+        "ev-annotation-command-model-observed",
+        "ev-annotation-native-interaction-observed"
+      ]
+    },
+    {
+      "term": "draft-saved-separation",
+      "definition": "Edited copy stays in a per-marker draft and never becomes saved source merely because another marker is selected.",
+      "observable_implementation": "draft_markers and saved_markers differ until commit; native Text/Entry content round-trips through relay and back before explicit save.",
+      "verification": "Model/native traces check latch dirty state, relay saved state and empty-save rejection.",
+      "evidence_ids": [
+        "ev-annotation-command-model-observed",
+        "ev-annotation-native-interaction-observed"
+      ]
+    },
+    {
+      "term": "complete-context-command-stack",
+      "definition": "One command stores saved content, drafts, selection, viewport, arrangement and optional JSON-native actual widget identity/caret/ranges/scroll; undo/redo restores the whole frame without pointer references.",
+      "observable_implementation": "AnnotationSession accepts native_edit_context only as copied JSON; native finalization updates the after frame/hash after actual widget callbacks, while headless JSON omits it.",
+      "verification": "Three undo and three redo steps assert named commands and full snapshots; negative hashes reject stale canonical evidence.",
+      "evidence_ids": [
+        "ev-annotation-command-model-observed",
+        "ev-annotation-negative-observed"
+      ]
+    },
+    {
+      "term": "actual-focus-continuity",
+      "definition": "Model focus follows real Tk FocusIn/focus_get and is restored alongside the command context rather than inferred from a sidebar.",
+      "observable_implementation": "Stable annotation-label/annotation-editor IDs plus button targets are captured after X11 callbacks; Entry selection_range/icursor/xview_moveto and Text tag SEL/INSERT are restored after reinsert/regrid, including empty selection and per-marker caches. After Configure, Entry visibility is checked with actual glyph bbox at the restored widget width; End-only tail movement never relocates a middle caret or model text.",
+      "verification": "All 21 real-Tk records require matching native/model focus; capture metrics repeat it before each PNG.",
+      "evidence_ids": [
+        "ev-annotation-native-interaction-observed",
+        "ev-annotation-capture-observed"
+      ]
+    },
+    {
+      "term": "native-headless-proof-boundary",
+      "definition": "Source structure, deterministic state, real native interaction and inspected pixels are separate evidence layers.",
+      "observable_implementation": "shell-structure and JSON/SVG are required; native Tk execution/capture is separately probed optional evidence and capture-review records direct inspection.",
+      "verification": "The shared native_shell gate rejects missing shell/entry/lock/linkage even with valid JSON/SVG; optional unavailability is never a pass.",
+      "evidence_ids": [
+        "ev-native-shell-structure-observed",
+        "ev-annotation-command-model-observed",
+        "ev-annotation-native-interaction-observed",
+        "ev-annotation-capture-observed"
+      ]
+    }
+  ],
+  "observed_choices": [
+    {
+      "choice_id": "choice-same-exact-event",
+      "statement": "Both arrangements preserve m-latch, immutable 6750 ms and 00:06.750 plus a 3750–9750 ms viewport after the same edit/navigation sequence.",
+      "source_locator": "expected/capture-review.json",
+      "evidence_ids": [
+        "ev-annotation-alternative-observed",
+        "ev-annotation-native-interaction-observed",
+        "ev-annotation-capture-observed"
+      ],
+      "measurement": {
+        "value": "m-latch / 6750 / 3750–9750",
+        "unit": "marker / selected timestamp ms / viewport ms",
+        "method": "Compare complete semantic snapshots and inspect both real native captures."
+      }
+    },
+    {
+      "choice_id": "choice-per-marker-drafts",
+      "statement": "The latch remains dirty while relay content is saved; selecting markers neither commits nor loses either draft.",
+      "source_locator": "expected/persistent-inspector.json",
+      "evidence_ids": [
+        "ev-annotation-command-model-observed",
+        "ev-annotation-native-interaction-observed"
+      ],
+      "measurement": {
+        "value": 1,
+        "unit": "unsaved dirty marker after final redo",
+        "method": "Compare per-marker saved/draft dictionaries and native Text content before/after selection."
+      }
+    },
+    {
+      "choice_id": "choice-whole-context-history",
+      "statement": "Three main undo/redo steps still restore model state; native after-frames additionally restore the real annotation-label or annotation-editor, caret, selected ranges and scroll without generating new history.",
+      "source_locator": "expected/negative-paths.json",
+      "evidence_ids": [
+        "ev-annotation-command-model-observed",
+        "ev-annotation-negative-observed"
+      ],
+      "measurement": {
+        "value": "3 / 3 / 8",
+        "unit": "undo / redo / retained undo commands",
+        "method": "Read normalized model snapshots plus actual Tk focus_get/Entry INSERT/selection/xview and Text LINE.COL/tag SEL after generated events."
+      }
+    },
+    {
+      "choice_id": "choice-six-visible-markers",
+      "statement": "Both final arrangements display all six markers and mapped bounded save/editor/context/hint controls without clipped final characters.",
+      "source_locator": "expected/capture-review.json",
+      "evidence_ids": [
+        "ev-annotation-native-interaction-observed",
+        "ev-annotation-capture-observed"
+      ],
+      "measurement": {
+        "value": "6 / 1560x1100 / 2",
+        "unit": "markers / native capture pixels / arrangements",
+        "method": "Real Treeview item bbox and parent bounds plus direct view_image review."
+      }
+    },
+    {
+      "choice_id": "choice-explicit-keyboard-path",
+      "statement": "Actual editing regressions restore Entry/Text focus, caret and selection through undo/redo/branching/layout. A 91-character Entry exposes index 91 and its final glyph on layout undo/redo; middle caret 45 remains visible without End forcing, using actual Entry.bbox.",
+      "source_locator": "expected/native-smoke.json",
+      "evidence_ids": [
+        "ev-native-shell-structure-observed",
+        "ev-annotation-native-interaction-observed"
+      ],
+      "measurement": {
+        "value": "21 + 6 / 33",
+        "unit": "main-flow + focused cases / focused event records",
+        "method": "Generate real X11 events and read actual widget identity/caret/selection plus Entry.bbox at current widget width after layout undo/redo; no exact universal xview fraction assertions."
+      }
+    }
+  ],
+  "transfer": {
+    "principle_id": "retain-context-through-repeated-detail",
+    "statement": "Reduce repeated-detail failures by keeping selection, exact timestamp and current editing state visible while using explicit draft/save and whole-context commands; adapt keyboard behavior to the actual native adapter.",
+    "design_problem_slugs": [
+      "detail-and-context",
+      "annotation-editing",
+      "undo-focus-continuity"
+    ],
+    "evidence_ids": [
+      "ev-krita-overview-published",
+      "ev-apple-keyboard-published",
+      "ev-annotation-transfer-inferred",
+      "ev-annotation-command-model-observed",
+      "ev-annotation-native-interaction-observed",
+      "ev-annotation-capture-observed"
+    ],
+    "decisions": [
+      {
+        "decision_id": "decision-shared-complete-snapshots",
+        "terminology_terms": [
+          "complete-context-command-stack",
+          "context-anchored-selection"
+        ],
+        "implementation_instruction": "Store model state with optional copied JSON-native actual widget ID, Entry INSERT/selection/xview and Text INSERT/tag SEL per command frame; finalize the after-frame only after actual content/layout/X11 callbacks, never retaining Tk pointers or duplicating focus commands.",
+        "verification_ids": [
+          "verify-craft-annotation",
+          "native-real-tk-interaction-capture"
+        ]
+      },
+      {
+        "decision_id": "decision-explicit-draft-save",
+        "terminology_terms": [
+          "draft-saved-separation"
+        ],
+        "implementation_instruction": "Keep drafts per marker through selection and layout; allow empty intermediate editor states but reject empty explicit saves without discarding the draft.",
+        "verification_ids": [
+          "verify-craft-annotation",
+          "native-real-tk-interaction-capture"
+        ]
+      },
+      {
+        "decision_id": "decision-native-detail-layout",
+        "terminology_terms": [
+          "context-anchored-selection",
+          "actual-focus-continuity"
+        ],
+        "implementation_instruction": "Reuse one live session for persistent-inspector and anchored-editor arrangements; synchronize FocusIn/focus_get and give every documented operation an actual non-drag key binding. After regrid/context restoration, settle Configure under guard then preserve caret visibility with current-index xview; only actual text-end explicitly requests its scroll tail.",
+        "verification_ids": [
+          "verify-craft-annotation",
+          "native-real-tk-interaction-capture"
+        ]
+      },
+      {
+        "decision_id": "decision-visible-native-evidence",
+        "terminology_terms": [
+          "native-headless-proof-boundary"
+        ],
+        "implementation_instruction": "Keep native AST/lock checks mandatory and separate from actual X11 interaction/capture; reject clipped controls/rows before native PNG inspection and record unavailable optional runtimes with probes.",
+        "verification_ids": [
+          "verify-craft-annotation",
+          "native-real-tk-interaction-capture"
+        ]
+      }
+    ],
+    "limits": [
+      "Krita and Apple sources do not prescribe this exact application or prove user performance.",
+      "Synthetic samples are arbitrary units and all marker copy is fictitious; no real recording, audio analysis or calibrated state exists.",
+      "The observed runtime is one Python/Tk/X11 host and exact window size; screen readers, other platforms/themes and broader physical input remain open.",
+      "The native optional check must be unavailable with a reason/probe when its tools cannot run; no GPU/display success is inferred from headless output."
+    ]
+  },
+  "exclusions": [
+    {
+      "do_not_copy": "Do not copy Krita application layout, overview bitmap interactions, icons, imagery or source code, or Apple/macOS controls and platform-specific shortcut assumptions.",
+      "reason": "Only detail/context navigation and explicit-keyboard mechanisms transfer into an original Tk implementation.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "Do not present synthetic waveform values or fictional marker names as a recording, sensor observation, calibrated amplitude or safety/device state.",
+      "reason": "The fixture is authored solely to exercise editing mechanics.",
+      "category": "ethical"
+    },
+    {
+      "do_not_copy": "Do not replace the shell with SVG/JSON/foreign widgets, silently discard drafts on selection, clear history on zoom/layout, or implement undo only as text reversal.",
+      "reason": "Those approaches break native structure, information continuity and the acceptance mechanism.",
+      "category": "functional"
+    },
+    {
+      "do_not_copy": "Do not infer assistive announcements, physical display quality, GPU behavior or independent QA from scripted Tk success.",
+      "reason": "Those observations require separate tools, platforms and reviewers.",
+      "category": "functional"
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "anchored-live-editor",
+      "entrypoint": "demo/anchored.py",
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "625c31843d7c2036fb566f5c9ef4396dd31aca6df2d8b3db698a0bd88109cbae",
+      "structural_delta": "Move the same live editor from the right-hand persistent-inspector stack to an anchored lower region beside persistent context while the timeline spans the top; preserve identical recording fixture, selected marker/timestamp, viewport, focus, saved/draft state and command history.",
+      "comparison_question": "Can two native arrangements support different workspace shapes without losing the current event, uncommitted annotation, command stack or actual keyboard focus?",
+      "expected_artifact_ids": [
+        "expected-anchored-json",
+        "expected-anchored-state-svg",
+        "expected-anchored-xml",
+        "expected-native-anchored-png",
+        "expected-capture-review"
+      ]
+    }
+  ],
+  "demo": {
+    "entrypoint": "demo/native.py",
+    "fixture_path": "demo/fixture.json",
+    "content_fixture_sha256": "625c31843d7c2036fb566f5c9ef4396dd31aca6df2d8b3db698a0bd88109cbae",
+    "core_runtime": "Python standard library with original real Tkinter/Tcl-Tk shell and separate deterministic model",
+    "runtime_version_floor": "3.14.10",
+    "dependencies": [],
+    "core_open_command": "python3 demo/core.py --fixture demo/fixture.json --variant persistent-inspector --format json --output /tmp/craft-annotation.json",
+    "network_required": false,
+    "writes": [
+      "persistent-inspector.json",
+      "anchored-editor.json",
+      "persistent-inspector.state.svg",
+      "anchored-editor.state.svg",
+      "persistent-inspector.normalized.xml",
+      "anchored-editor.normalized.xml",
+      "shell-structure.json",
+      "negative-paths.json"
+    ]
+  },
+  "native_shell": {
+    "implementation": "original",
+    "shell_kind": "desktop",
+    "adapter": "tkinter",
+    "adapter_version": "8.6.16",
+    "entrypoint": "demo/native.py",
+    "runtime": "Python standard-library Tkinter on the actual host Tcl/Tk interpreter",
+    "runtime_version_floor": "3.14.10",
+    "dependencies": [
+      {
+        "name": "python-stdlib-tkinter",
+        "version": "3.14.10",
+        "source": "Host Python standard library used for the packaged native observation; no downloaded package or bundled binary",
+        "integrity_or_local_evidence": "demo/dependencies.lock.json"
+      },
+      {
+        "name": "tcl-tk",
+        "version": "8.6.16",
+        "source": "Host Tk interpreter used by the original native shell; no downloaded package or bundled binary",
+        "integrity_or_local_evidence": "demo/dependencies.lock.json"
+      }
+    ],
+    "dependency_lock": "demo/dependencies.lock.json",
+    "core_model_entrypoint": "demo/core.py",
+    "main_flow": [
+      "waveform-timeline",
+      "marker-list",
+      "persistent-inspector",
+      "anchored-editor",
+      "edit-annotation",
+      "save-annotation",
+      "undo",
+      "redo",
+      "pan",
+      "zoom",
+      "cycle-focus"
+    ],
+    "shell_check_id": "verify-craft-annotation"
+  },
+  "headless_core": {
+    "entrypoint": "demo/core.py",
+    "expected_artifact_ids": [
+      "expected-persistent-json",
+      "expected-anchored-json",
+      "expected-persistent-state-svg",
+      "expected-anchored-state-svg",
+      "expected-persistent-xml",
+      "expected-anchored-xml",
+      "expected-negative-paths"
+    ],
+    "verification_check_id": "verify-craft-annotation"
+  },
+  "expected": [
+    {
+      "expected_id": "expected-persistent-json",
+      "path": "expected/persistent-inspector.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original complete persistent command/input/focus/undo trace.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "55721ce5a25534a841ecbf3cbca3f526941591019a8b8e53711866dc652d48f9",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-anchored-json",
+      "path": "expected/anchored-editor.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original same-recording anchored trace for semantic comparison.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "3bd62d52ca696eda65af4083233e78181e784457aedf9684c37221e69957a994",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-persistent-state-svg",
+      "path": "expected/persistent-inspector.state.svg",
+      "kind": "deterministic",
+      "media_type": "image/svg+xml",
+      "origin": "Original deterministic headless state drawing, explicitly not a native capture.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "80125d8e87c978da88e08c1a91a33c8b5c07df9e3e3a8ace78c79c12c94d60fe",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-anchored-state-svg",
+      "path": "expected/anchored-editor.state.svg",
+      "kind": "deterministic",
+      "media_type": "image/svg+xml",
+      "origin": "Original anchored headless state drawing, explicitly not a native capture.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "40e6d10060a4aa8642d9a3ffb855387cbbbe3a5d7d6728fa9152bca0825eebbd",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-persistent-xml",
+      "path": "expected/persistent-inspector.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Canonical XML for persistent headless state.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "4ea11a97dbcfb7bc90965f37d162ab1b84acf42bf47388c6be6a598924f1491c",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-anchored-xml",
+      "path": "expected/anchored-editor.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Canonical XML for anchored headless state.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "ac49cf4df29c43841156a5565520b15b7ca8b9186eb13fb9c0436e6fcf823141",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-shell-structure",
+      "path": "expected/shell-structure.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Mandatory real-widget/core-linkage/dependency structural assertions, not display execution.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "c53a26a771feb647ec224bae1d89115efeffb6c5e3ae672e342ad010455bb65a",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-negative-paths",
+      "path": "expected/negative-paths.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Seventeen deterministic rejection checks per required run, including native JSON-neutral context and frame caret/selection/hash integrity.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "ff7193f099331c69c6a91252185c5e96698b1c00438a8875150a91707e764eb1",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-native-smoke",
+      "path": "expected/native-smoke.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Actual original Tk/X11 interaction trace with same-state measurements and two capture hashes.",
+      "comparison": "assertion-set",
+      "sha256_or_assertions": {
+        "required_steps": 21,
+        "input_context_cases": 6,
+        "input_context_event_records": 33,
+        "same_semantic_state": true,
+        "entry_focus_caret": "annotation-label / 4→5",
+        "empty_and_restored_sel": true,
+        "review": "expected/capture-review.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-native-persistent-png",
+      "path": "expected/native-persistent.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original own-window capture of the real persistent Tk editor.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": {
+        "pixel_size": [
+          1560,
+          1100
+        ],
+        "all_six_rows_visible": true,
+        "direct_review": "expected/capture-review.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-native-anchored-png",
+      "path": "expected/native-anchored.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original own-window capture after Ctrl+L on the same live session.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": {
+        "pixel_size": [
+          1560,
+          1100
+        ],
+        "same_selected_timestamp_ms": 6750,
+        "direct_review": "expected/capture-review.json"
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-review",
+      "path": "expected/capture-review.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Direct native-pixel inspection of both corrected original Tk captures.",
+      "comparison": "assertion-set",
+      "sha256_or_assertions": {
+        "captures_inspected": 2,
+        "scale": "1.0",
+        "independent_qa": false,
+        "input_context_cases": 6,
+        "input_context_event_records": 33,
+        "png_bytes_unchanged": true,
+        "layout_undo_last_glyph_bbox_verified": true,
+        "middle_caret_no_forced_end": true
+      },
+      "tolerance": null
+    }
+  ],
+  "verification": {
+    "check_id": "verify-craft-annotation",
+    "entrypoint": "verify",
+    "command_argv": [
+      "python3",
+      "-B",
+      "{package}/verify",
+      "--output-root",
+      "{scratch}"
+    ],
+    "working_directory": ".",
+    "expected_artifact_ids": [
+      "expected-persistent-json",
+      "expected-anchored-json",
+      "expected-persistent-state-svg",
+      "expected-anchored-state-svg",
+      "expected-persistent-xml",
+      "expected-anchored-xml",
+      "expected-shell-structure",
+      "expected-negative-paths"
+    ],
+    "assertions": [
+      "Two independent required runs produce identical hashes for all eight deterministic artifacts.",
+      "Persistent/anchored share fixture and full semantic context while actual layout differs.",
+      "Three undo/redo steps restore full model state; real shell/lock linkage and 17 negative classes per run hold, including native neutral-context and actual caret/selection/hash behavior."
+    ],
+    "timeout_seconds": 120,
+    "required": true,
+    "offline_safe": true,
+    "repeatability": {
+      "runs": 2,
+      "comparison": "normalized-json raw-svg-sha256 normalized-xml model-semantics native-source-structure negative-paths",
+      "deterministic": true
+    },
+    "temporary_output_root": "{scratch}"
+  },
+  "optional_checks": [
+    {
+      "check_id": "native-real-tk-interaction-capture",
+      "runtime": "Actual Python 3.14.10/Tcl-Tk 8.6.16 widgets on Xvfb X11 plus ImageMagick import; not GPU or a physical display",
+      "probe_argv": [
+        "python3",
+        "-B",
+        "{package}/demo/native.py",
+        "--probe-tools"
+      ],
+      "command_argv": [
+        "xvfb-run",
+        "-d",
+        "-s",
+        "-screen 0 1600x1200x24",
+        "python3",
+        "-B",
+        "{package}/demo/native.py",
+        "--smoke",
+        "--output-root",
+        "{scratch}"
+      ],
+      "expected_artifact_ids": [
+        "expected-native-smoke",
+        "expected-native-persistent-png",
+        "expected-native-anchored-png"
+      ],
+      "fallback_check_id": "verify-craft-annotation",
+      "unavailable_is_not_pass": true
+    }
+  ],
+  "license_reuse": {
+    "source_reuse_status": "reference-only",
+    "demo_reuse_status": "original",
+    "components": [
+      {
+        "path_glob": "demo/*",
+        "origin": "Original T306 implementation and synthetic authored content",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "demo/brief.txt",
+        "permission_note": "New project work; no new open-source license or third-party redistribution right is asserted. External sources remain reference-only.",
+        "modifications": "No reused source component; real host Tk is linked as a runtime, not copied.",
+        "asset_scope": "Original Python/JSON/brief/native geometry only; excludes host runtime and capture tools."
+      },
+      {
+        "path_glob": "expected/*",
+        "origin": "Original generated deterministic artifacts, actual own-window captures and worker inspection records",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "demo/brief.txt",
+        "permission_note": "All expected artifacts come from the included original fixture/code and original Tk execution, not third-party screenshots.",
+        "modifications": "Only deterministic generation, actual runtime capture and direct-inspection metadata.",
+        "asset_scope": "Deterministic JSON/SVG/XML plus two native PNGs and manifests."
+      }
+    ],
+    "notices": [
+      "Krita/Apple material is reference-only and is not bundled as an app asset.",
+      "No real audio, recording, physical measurement, downloaded font or third-party screenshot is used."
+    ]
+  },
+  "unknowns": [
+    {
+      "question": "How do assistive technologies and other platform themes/scales announce and present this Tk flow?",
+      "attempted_route": "Actual FocusIn/focus_get and generated-key observation under one Xvfb Tk 8.6.16 host",
+      "observed_at": "2027-01-01T01:51:29Z",
+      "resolution_required": "Separate platform/screen-reader/resize testing before any accessibility or universal-platform claim; not needed for this scoped executable mechanism.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Do users prefer persistent or anchored editing for particular repeated tasks?",
+      "attempted_route": "Same-state structural and actual-runtime comparison; no user study",
+      "observed_at": "2027-01-01T01:51:29Z",
+      "resolution_required": "A task-based user study is required before claiming a usability winner.",
+      "blocks_ready": false
+    }
+  ]
+}

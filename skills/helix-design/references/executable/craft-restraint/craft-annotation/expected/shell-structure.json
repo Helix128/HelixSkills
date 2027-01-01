@@ -1,0 +1,64 @@
+{
+  "alternative_entrypoint": "demo/anchored.py",
+  "alternative_entrypoint_sha256": "86f6a56554be8c0e5a1532870cd6a2b8258644b8aab7c4c0a1f9b707c9be83de",
+  "check_id": "native-shell-structural",
+  "class": "AnnotationShell(tk.Frame)",
+  "dependencies": [
+    {
+      "integrity_or_local_evidence": "demo/dependencies.lock.json",
+      "name": "python-stdlib-tkinter",
+      "source": "Host Python standard library used for the packaged native observation; no downloaded package or bundled binary",
+      "version": "3.14.10"
+    },
+    {
+      "integrity_or_local_evidence": "demo/dependencies.lock.json",
+      "name": "tcl-tk",
+      "source": "Host Tk interpreter used by the original native shell; no downloaded package or bundled binary",
+      "version": "8.6.16"
+    }
+  ],
+  "dependency_lock": "demo/dependencies.lock.json",
+  "dependency_lock_sha256": "cb65382adf0bb680614e676acb60b92e4a446a9520b7297089ab8ebdb5909369",
+  "entrypoint": "demo/native.py",
+  "entrypoint_sha256": "a72a93a68c76e8fe9052ad2b6aa145b4171b061d34a80ffc26d3f85211204d29",
+  "execution_status": "not_run_by_required_headless_check; actual optional Tk execution and capture are separate observations",
+  "installed_copy_import_safety": "Both native entrypoints disable bytecode before importing package modules; required runs also compare copied package bytes.",
+  "keyboard_evidence_in_source": [
+    "21 main-flow records plus six focused real-Tk cases with 33 event records including actual last-glyph Entry.bbox proof",
+    "FocusIn/focus_get and stable annotation-label versus annotation-editor identities",
+    "actual INSERT/SEL/xview captured per command frame and restored after content/layout callbacks",
+    "Entry last glyph fully visible after layout undo/redo and contextual middle-caret xview",
+    "no Text widget private undo stack, unsupported Entry.see, callback-generated duplicate history or forced middle End"
+  ],
+  "main_flow": [
+    "waveform-timeline",
+    "marker-list",
+    "persistent-inspector",
+    "anchored-editor",
+    "edit-annotation",
+    "save-annotation",
+    "undo",
+    "redo",
+    "pan",
+    "zoom",
+    "cycle-focus"
+  ],
+  "negative_structure_paths": [
+    "native_shell_missing",
+    "native_core_linkage_missing",
+    "generated_foreign_object_rejected",
+    "native_main_flow_missing",
+    "dependency_not_exact"
+  ],
+  "real_widgets": [
+    "tk.Canvas[waveform-timeline]",
+    "ttk.Treeview[marker-list]",
+    "ttk.Entry[annotation-label]",
+    "tk.Text[annotation-editor]",
+    "tk.Text[selected-context]",
+    "ttk.Button[save-annotation/undo/redo/layout]"
+  ],
+  "schema_version": 1,
+  "shared_core": "demo/core.py / core.AnnotationSession / session.apply",
+  "state": "pass"
+}

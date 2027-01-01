@@ -1,0 +1,18 @@
+Craft restraint proof / original implementation brief
+
+Create a deterministic static maintenance/wayfinding sign for an entirely fictional training site. Use real instruction copy, three ordered steps, a visible opening condition, wayfinding, contact identity/avatar and a disclosure. The longest-copy Spanish translation is authored and bundled alongside the English source; neither text came from a website or translation service.
+
+Compare two structures over identical content and dimensions:
+1. seal-led: a large original procedural SERVICE HOLD / EQUIPO DETENIDO badge dominates; instructions occupy the adjacent reading column;
+2. instruction-led: the stop/confirmation action dominates; the same status remains once as a smaller explicit chip and the procedure follows in reading order.
+
+Keep or remove structural elements only for stated information reasons. No brown/beige minimalism, borrowed product form, logotype, generic seal image, copied Rams/Vitsoe form or typography, or decorative hairline preset. Palette and procedural geometry are original.
+
+Proof boundary:
+- deterministic normalized XML and geometry/rationale JSON are required;
+- native-pixel SVG-rendered PNGs, trim delivery crop and detail crop are separately observed;
+- actual host font metrics, avatar-unit fit, contrast pairs, protected trim/copy and ornament entropy are inspectable;
+- deterministic estimates are not actual glyph metrics or raster inspection;
+- no PDF, physical print, stock/ink/color or viewing-distance approval is claimed.
+
+Two decoration-seed variants are a negative control only: their visible non-semantic pixels must differ while every source role/string and structural reading order remains identical. Decoration entropy is not an information-bearing iteration.
