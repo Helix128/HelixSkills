@@ -1,0 +1,9 @@
+ORIGINAL BRIEF — OPEN PRINT TABLE / SESSION 03
+
+Construct an independent, fictional cultural notice from blunt, readable information hierarchy rather than a borrowed poster. The document has a 240 by 340 mm trim, a 16 mm safe boundary, exposed crop marks, two specified inks and one unprinted paper color. Typography must identify every information role and retain the confirmed event state as visible text.
+
+The primary raw-stack composition is a direct column with blunt bands, large words and clearly separated practical details. The neo-grid alternative partitions the identical copy into task cells and uses a single displaced keyline around the date/time cell to expose that cell's grouping. This is a structural alternative, not a palette-only swap and not evidence that neo decoration is historical raw brutalism.
+
+Preserve all ten source records, strings, roles, the confirmed state, access information and place/time information in both forms. Recompute line wrapping and inspect both full-size and thumbnail raster output. Do not conceal overflow, avoid unbreakable long-token rejection, or introduce made-up branding. No physical print or PDF is commissioned by this brief.
+
+The fixture, SVG generator, crop geometry, expected proofs and raster captures are original T303 work. The event, venue and address are fictitious. No prior poster, logo, photograph, icon, font file, directory image or other third-party visual asset is included.

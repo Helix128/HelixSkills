@@ -1,0 +1,419 @@
+{
+  "collisions": [
+    "already-acknowledged",
+    "invalid-transition"
+  ],
+  "content_fixture_sha256": "015c2315122f67f4ba85d37234e181009ea0891f0a25f92d5d790d8beb96a719",
+  "events": [
+    {
+      "detail": "The stored sample is six kilopascals below the bench rule. Treat this as an open inspection item, not a live control command.",
+      "expected": "floor 24.0 kPa",
+      "group": "attention",
+      "id": "air-feed",
+      "next_action": "Inspect valve V-2, then acknowledge before rechecking the stored probe.",
+      "reading": "18.2 kPa",
+      "state": "acknowledged",
+      "title": "Feed pressure below test floor"
+    },
+    {
+      "detail": "One captured return packet is invalid. The substitute packet in this fixture is valid and exercises the recovery transition.",
+      "expected": "checksum valid",
+      "group": "attention",
+      "id": "return-sensor",
+      "next_action": "Acknowledge the packet fault, then recheck the substitute packet.",
+      "reading": "CRC MISMATCH",
+      "state": "resolved",
+      "title": "Return packet failed checksum"
+    },
+    {
+      "detail": "The recorded differential crosses the review line. This open item tests next-open traversal and remains open in the completed script.",
+      "expected": "review at 4.5 kPa",
+      "group": "attention",
+      "id": "filter-delta",
+      "next_action": "Inspect the filter record before acknowledging or rechecking.",
+      "reading": "4.8 kPa",
+      "state": "open",
+      "title": "Filter differential needs review"
+    },
+    {
+      "detail": "A prior inspection is retained as history. Acknowledge is deliberately unavailable for this resolved record.",
+      "expected": "visual check complete",
+      "group": "ledger",
+      "id": "fan-belt",
+      "next_action": "Read the record; no further scripted action is required.",
+      "reading": "PASS / 15:42",
+      "state": "resolved",
+      "title": "Fan belt inspection recorded"
+    },
+    {
+      "detail": "The completed startup ledger is preserved so grouping changes cannot accidentally delete history.",
+      "expected": "all checks present",
+      "group": "ledger",
+      "id": "self-test",
+      "next_action": "Read the record; no further scripted action is required.",
+      "reading": "12 / 12 PASS",
+      "state": "resolved",
+      "title": "Power-on self-test recorded"
+    }
+  ],
+  "evidence_limit": "Deterministic model/export evidence only; this document is not a native widget execution, rendered window, screen-reader or real-device observation.",
+  "final_announcement": "Focus is announce. Read the latest result and collision text",
+  "final_state": {
+    "events": [
+      {
+        "detail": "The stored sample is six kilopascals below the bench rule. Treat this as an open inspection item, not a live control command.",
+        "expected": "floor 24.0 kPa",
+        "group": "attention",
+        "id": "air-feed",
+        "next_action": "Inspect valve V-2, then acknowledge before rechecking the stored probe.",
+        "probe_result": "fail",
+        "reading": "18.2 kPa",
+        "state": "acknowledged",
+        "title": "Feed pressure below test floor"
+      },
+      {
+        "detail": "One captured return packet is invalid. The substitute packet in this fixture is valid and exercises the recovery transition.",
+        "expected": "checksum valid",
+        "group": "attention",
+        "id": "return-sensor",
+        "next_action": "Acknowledge the packet fault, then recheck the substitute packet.",
+        "probe_result": "pass",
+        "reading": "CRC MISMATCH",
+        "state": "resolved",
+        "title": "Return packet failed checksum"
+      },
+      {
+        "detail": "The recorded differential crosses the review line. This open item tests next-open traversal and remains open in the completed script.",
+        "expected": "review at 4.5 kPa",
+        "group": "attention",
+        "id": "filter-delta",
+        "next_action": "Inspect the filter record before acknowledging or rechecking.",
+        "probe_result": "pass",
+        "reading": "4.8 kPa",
+        "state": "open",
+        "title": "Filter differential needs review"
+      },
+      {
+        "detail": "A prior inspection is retained as history. Acknowledge is deliberately unavailable for this resolved record.",
+        "expected": "visual check complete",
+        "group": "ledger",
+        "id": "fan-belt",
+        "next_action": "Read the record; no further scripted action is required.",
+        "probe_result": "pass",
+        "reading": "PASS / 15:42",
+        "state": "resolved",
+        "title": "Fan belt inspection recorded"
+      },
+      {
+        "detail": "The completed startup ledger is preserved so grouping changes cannot accidentally delete history.",
+        "expected": "all checks present",
+        "group": "ledger",
+        "id": "self-test",
+        "next_action": "Read the record; no further scripted action is required.",
+        "probe_result": "pass",
+        "reading": "12 / 12 PASS",
+        "state": "resolved",
+        "title": "Power-on self-test recorded"
+      }
+    ],
+    "focus": "announce",
+    "revision": 6,
+    "selected_event_id": "return-sensor"
+  },
+  "focus_help": {
+    "acknowledge": "Alt+A marks an open item seen",
+    "announce": "Read the latest result and collision text",
+    "event-detail": "Read the full condition and action",
+    "event-tree": "Up/Down select; Left/Right disclose",
+    "next-open": "Alt+N selects the next open event",
+    "recheck": "Alt+R evaluates the stored probe",
+    "toggle-layout": "Alt+G changes hierarchy, not content"
+  },
+  "focus_order": [
+    "event-tree",
+    "event-detail",
+    "acknowledge",
+    "recheck",
+    "next-open",
+    "toggle-layout",
+    "announce"
+  ],
+  "generator": "helix-brutalist-diagnostic-core",
+  "generator_version": "1.0.0",
+  "initial_state": {
+    "events": [
+      {
+        "detail": "The stored sample is six kilopascals below the bench rule. Treat this as an open inspection item, not a live control command.",
+        "expected": "floor 24.0 kPa",
+        "group": "attention",
+        "id": "air-feed",
+        "next_action": "Inspect valve V-2, then acknowledge before rechecking the stored probe.",
+        "probe_result": "fail",
+        "reading": "18.2 kPa",
+        "state": "open",
+        "title": "Feed pressure below test floor"
+      },
+      {
+        "detail": "One captured return packet is invalid. The substitute packet in this fixture is valid and exercises the recovery transition.",
+        "expected": "checksum valid",
+        "group": "attention",
+        "id": "return-sensor",
+        "next_action": "Acknowledge the packet fault, then recheck the substitute packet.",
+        "probe_result": "pass",
+        "reading": "CRC MISMATCH",
+        "state": "open",
+        "title": "Return packet failed checksum"
+      },
+      {
+        "detail": "The recorded differential crosses the review line. This open item tests next-open traversal and remains open in the completed script.",
+        "expected": "review at 4.5 kPa",
+        "group": "attention",
+        "id": "filter-delta",
+        "next_action": "Inspect the filter record before acknowledging or rechecking.",
+        "probe_result": "pass",
+        "reading": "4.8 kPa",
+        "state": "open",
+        "title": "Filter differential needs review"
+      },
+      {
+        "detail": "A prior inspection is retained as history. Acknowledge is deliberately unavailable for this resolved record.",
+        "expected": "visual check complete",
+        "group": "ledger",
+        "id": "fan-belt",
+        "next_action": "Read the record; no further scripted action is required.",
+        "probe_result": "pass",
+        "reading": "PASS / 15:42",
+        "state": "resolved",
+        "title": "Fan belt inspection recorded"
+      },
+      {
+        "detail": "The completed startup ledger is preserved so grouping changes cannot accidentally delete history.",
+        "expected": "all checks present",
+        "group": "ledger",
+        "id": "self-test",
+        "next_action": "Read the record; no further scripted action is required.",
+        "probe_result": "pass",
+        "reading": "12 / 12 PASS",
+        "state": "resolved",
+        "title": "Power-on self-test recorded"
+      }
+    ],
+    "focus": "event-tree",
+    "revision": 0,
+    "selected_event_id": null
+  },
+  "keyboard": {
+    "shortcuts": {
+      "Alt+A": "acknowledge",
+      "Alt+G": "toggle-layout",
+      "Alt+N": "next-open",
+      "Alt+R": "recheck",
+      "F6": "cycle-focus"
+    },
+    "tree": "Up/Down/Home/End; Left/Right collapse/expand"
+  },
+  "operations": [
+    {
+      "accepted": true,
+      "announcement": "Selected air-feed: open. Inspect valve V-2, then acknowledge before rechecking the stored probe.",
+      "collision": null,
+      "event_id": "air-feed",
+      "focus": "event-tree",
+      "focus_instruction": "Up/Down select; Left/Right disclose",
+      "operation": "select",
+      "selected_event_id": "air-feed",
+      "state_revision": 1,
+      "state_sha256_after": "ade4c2f84aeb5a10308874baabbda2afb1c0507fceff63a6abbfc12f9bfb6510",
+      "state_sha256_before": "766422538ea1c7ee8e42bbf03d4981b9d783c30bf9adc6a9bf29cad604e914b8",
+      "transition": null
+    },
+    {
+      "accepted": true,
+      "announcement": "air-feed acknowledged. The condition is not resolved; Recheck now has focus.",
+      "collision": null,
+      "event_id": "air-feed",
+      "focus": "recheck",
+      "focus_instruction": "Alt+R evaluates the stored probe",
+      "operation": "acknowledge",
+      "selected_event_id": "air-feed",
+      "state_revision": 2,
+      "state_sha256_after": "714d1289ed53aacccf4bcfec20cbf8844dbe1f11e80bf11609c083a7515767f0",
+      "state_sha256_before": "ade4c2f84aeb5a10308874baabbda2afb1c0507fceff63a6abbfc12f9bfb6510",
+      "transition": "open -> acknowledged"
+    },
+    {
+      "accepted": false,
+      "announcement": "Acknowledge collision: air-feed is acknowledged, not open. No event state or focus changed.",
+      "collision": "already-acknowledged",
+      "event_id": "air-feed",
+      "focus": "recheck",
+      "focus_instruction": "Alt+R evaluates the stored probe",
+      "operation": "acknowledge",
+      "selected_event_id": "air-feed",
+      "state_revision": 2,
+      "state_sha256_after": "714d1289ed53aacccf4bcfec20cbf8844dbe1f11e80bf11609c083a7515767f0",
+      "state_sha256_before": "714d1289ed53aacccf4bcfec20cbf8844dbe1f11e80bf11609c083a7515767f0",
+      "transition": null
+    },
+    {
+      "accepted": true,
+      "announcement": "air-feed: probe failed; remains acknowledged. Alt+R evaluates the stored probe",
+      "collision": null,
+      "event_id": "air-feed",
+      "focus": "recheck",
+      "focus_instruction": "Alt+R evaluates the stored probe",
+      "operation": "recheck",
+      "selected_event_id": "air-feed",
+      "state_revision": 3,
+      "state_sha256_after": "4da4695b93fab3d98d5241e8623e827f322476c03cf1587697104ddcba2a50e1",
+      "state_sha256_before": "714d1289ed53aacccf4bcfec20cbf8844dbe1f11e80bf11609c083a7515767f0",
+      "transition": "acknowledged -> acknowledged"
+    },
+    {
+      "accepted": true,
+      "announcement": "Next open condition: return-sensor. Acknowledge the packet fault, then recheck the substitute packet.",
+      "collision": null,
+      "event_id": "return-sensor",
+      "focus": "event-tree",
+      "focus_instruction": "Up/Down select; Left/Right disclose",
+      "operation": "next-open",
+      "selected_event_id": "return-sensor",
+      "state_revision": 4,
+      "state_sha256_after": "44dfd9c9f77a3f2211fd6bdc4df94f1077500ac3b368361b6a99dc0bf540bd69",
+      "state_sha256_before": "4da4695b93fab3d98d5241e8623e827f322476c03cf1587697104ddcba2a50e1",
+      "transition": null
+    },
+    {
+      "accepted": true,
+      "announcement": "return-sensor acknowledged. The condition is not resolved; Recheck now has focus.",
+      "collision": null,
+      "event_id": "return-sensor",
+      "focus": "recheck",
+      "focus_instruction": "Alt+R evaluates the stored probe",
+      "operation": "acknowledge",
+      "selected_event_id": "return-sensor",
+      "state_revision": 5,
+      "state_sha256_after": "1447712ce575d4bf636b9681d074428cc6933bfd5447b510246b4209c59c06be",
+      "state_sha256_before": "44dfd9c9f77a3f2211fd6bdc4df94f1077500ac3b368361b6a99dc0bf540bd69",
+      "transition": "open -> acknowledged"
+    },
+    {
+      "accepted": true,
+      "announcement": "return-sensor: probe passed; resolved. Alt+N selects the next open event",
+      "collision": null,
+      "event_id": "return-sensor",
+      "focus": "next-open",
+      "focus_instruction": "Alt+N selects the next open event",
+      "operation": "recheck",
+      "selected_event_id": "return-sensor",
+      "state_revision": 6,
+      "state_sha256_after": "b500b65aef30b3a4a480df7abe03691a8c222d67f3cb4f5286900a93a3e95c73",
+      "state_sha256_before": "1447712ce575d4bf636b9681d074428cc6933bfd5447b510246b4209c59c06be",
+      "transition": "acknowledged -> resolved"
+    },
+    {
+      "accepted": false,
+      "announcement": "Acknowledge collision: return-sensor is resolved, not open. No event state or focus changed.",
+      "collision": "invalid-transition",
+      "event_id": "return-sensor",
+      "focus": "next-open",
+      "focus_instruction": "Alt+N selects the next open event",
+      "operation": "acknowledge",
+      "selected_event_id": "return-sensor",
+      "state_revision": 6,
+      "state_sha256_after": "b500b65aef30b3a4a480df7abe03691a8c222d67f3cb4f5286900a93a3e95c73",
+      "state_sha256_before": "b500b65aef30b3a4a480df7abe03691a8c222d67f3cb4f5286900a93a3e95c73",
+      "transition": null
+    },
+    {
+      "accepted": true,
+      "announcement": "Focus is announce. Read the latest result and collision text",
+      "collision": null,
+      "event_id": null,
+      "focus": "announce",
+      "focus_instruction": "Read the latest result and collision text",
+      "operation": "focus",
+      "selected_event_id": "return-sensor",
+      "state_revision": 6,
+      "state_sha256_after": "a8341e479d1f8140eff5207aa88d4c265d5c97fa5d7676ea54f49c8ec3d3ed0d",
+      "state_sha256_before": "b500b65aef30b3a4a480df7abe03691a8c222d67f3cb4f5286900a93a3e95c73",
+      "transition": null
+    }
+  ],
+  "schema_version": 1,
+  "semantic_event_sha256": "f3ef6af7c628fa43f941a2bc2d471a95dddfd1b4e9fc46bb0d0eb88a1aa2c4da",
+  "system": {
+    "mode": "offline-simulation",
+    "name": "BENCH 04 / AIR LOOP",
+    "notice": "Stored readings only. No actuator or external device is connected."
+  },
+  "topology": [
+    {
+      "depth": 0,
+      "event_id": null,
+      "id": "group-attention",
+      "kind": "group",
+      "label": "ATTENTION / OPEN / 3",
+      "parent": null
+    },
+    {
+      "depth": 1,
+      "event_id": "air-feed",
+      "id": "event-air-feed",
+      "kind": "event",
+      "label": "air-feed / acknowledged / 18.2 kPa",
+      "parent": "group-attention",
+      "selected": false,
+      "state": "acknowledged"
+    },
+    {
+      "depth": 1,
+      "event_id": "return-sensor",
+      "id": "event-return-sensor",
+      "kind": "event",
+      "label": "return-sensor / resolved / CRC MISMATCH",
+      "parent": "group-attention",
+      "selected": true,
+      "state": "resolved"
+    },
+    {
+      "depth": 1,
+      "event_id": "filter-delta",
+      "id": "event-filter-delta",
+      "kind": "event",
+      "label": "filter-delta / open / 4.8 kPa",
+      "parent": "group-attention",
+      "selected": false,
+      "state": "open"
+    },
+    {
+      "depth": 0,
+      "event_id": null,
+      "id": "group-ledger",
+      "kind": "group",
+      "label": "LEDGER / RESOLVED / 2",
+      "parent": null
+    },
+    {
+      "depth": 1,
+      "event_id": "fan-belt",
+      "id": "event-fan-belt",
+      "kind": "event",
+      "label": "fan-belt / resolved / PASS / 15:42",
+      "parent": "group-ledger",
+      "selected": false,
+      "state": "resolved"
+    },
+    {
+      "depth": 1,
+      "event_id": "self-test",
+      "id": "event-self-test",
+      "kind": "event",
+      "label": "self-test / resolved / 12 / 12 PASS",
+      "parent": "group-ledger",
+      "selected": false,
+      "state": "resolved"
+    }
+  ],
+  "variant": "grouped-disclosure"
+}

@@ -1,0 +1,168 @@
+{
+  "capture": {
+    "path": "native-smoke.png",
+    "pixel_size": [
+      1560,
+      940
+    ],
+    "scope": "Only the original Tk application window, addressed by its native window ID.",
+    "sha256": "8f73594e91b97d012ef6cb6db02911bdfe773df93922133269bfa8ad268c0f21",
+    "status": "captured",
+    "tool": "ImageMagick 7.1.2-39 Q16-HDRI"
+  },
+  "check_id": "native-real-display-interaction",
+  "final_variant": "grouped-disclosure",
+  "focus_order": [
+    "event-tree",
+    "event-detail",
+    "acknowledge",
+    "recheck",
+    "next-open",
+    "toggle-layout",
+    "announce"
+  ],
+  "grouped_event_ids": [
+    "air-feed",
+    "return-sensor",
+    "filter-delta",
+    "fan-belt",
+    "self-test"
+  ],
+  "initial_variant": "raw-flow",
+  "layout_observation": {
+    "scope": "Tk font measurements and Text dlineinfo at the explicitly sized real window, not general responsive or assistive-technology evidence.",
+    "selected_detail_source_fully_visible": true,
+    "tree_columns": {
+      "#0": {
+        "column_px": 264,
+        "padding_guard_px": 10,
+        "widest_source_px": 119
+      },
+      "expected": {
+        "column_px": 208,
+        "padding_guard_px": 10,
+        "widest_source_px": 188
+      },
+      "reading": {
+        "column_px": 160,
+        "padding_guard_px": 10,
+        "widest_source_px": 134
+      },
+      "state": {
+        "column_px": 150,
+        "padding_guard_px": 10,
+        "widest_source_px": 89
+      }
+    }
+  },
+  "runtime": {
+    "python": "3.14.10",
+    "tcl_tk_patchlevel": "8.6.16",
+    "windowing_system": "x11"
+  },
+  "schema_version": 1,
+  "scope": "Real Tk widget construction and generated keyboard events, plus optional own-window PNG capture; not assistive-technology, device-control, universal visual-quality or independent-QA evidence.",
+  "state": "pass",
+  "steps": [
+    {
+      "actual_focus": "recheck",
+      "actual_widget": ".!diagnosticshell.!labelframe2.!button2",
+      "event_id": "air-feed",
+      "event_state": "acknowledged",
+      "last_collision": null,
+      "model_focus": "recheck",
+      "selected_event_id": "air-feed",
+      "step": "Alt+A acknowledges selected open event"
+    },
+    {
+      "actual_focus": "recheck",
+      "actual_widget": ".!diagnosticshell.!labelframe2.!button2",
+      "event_id": "air-feed",
+      "event_state": "acknowledged",
+      "last_collision": "already-acknowledged",
+      "model_focus": "recheck",
+      "selected_event_id": "air-feed",
+      "step": "repeated Alt+A is a no-op collision"
+    },
+    {
+      "actual_focus": "recheck",
+      "actual_widget": ".!diagnosticshell.!labelframe2.!button2",
+      "event_id": "air-feed",
+      "event_state": "acknowledged",
+      "last_collision": null,
+      "model_focus": "recheck",
+      "selected_event_id": "air-feed",
+      "step": "Alt+R evaluates failing stored probe"
+    },
+    {
+      "actual_focus": "event-tree",
+      "actual_widget": ".!diagnosticshell.!treeview",
+      "event_id": "return-sensor",
+      "event_state": "open",
+      "last_collision": null,
+      "model_focus": "event-tree",
+      "selected_event_id": "return-sensor",
+      "step": "Alt+N selects next open event without dragging"
+    },
+    {
+      "actual_focus": "recheck",
+      "actual_widget": ".!diagnosticshell.!labelframe2.!button2",
+      "event_id": "return-sensor",
+      "event_state": "acknowledged",
+      "last_collision": null,
+      "model_focus": "recheck",
+      "selected_event_id": "return-sensor",
+      "step": "Alt+A prepares second recovery"
+    },
+    {
+      "actual_focus": "next-open",
+      "actual_widget": ".!diagnosticshell.!labelframe2.!button3",
+      "event_id": "return-sensor",
+      "event_state": "resolved",
+      "last_collision": null,
+      "model_focus": "next-open",
+      "selected_event_id": "return-sensor",
+      "step": "Alt+R resolves passing stored probe"
+    },
+    {
+      "actual_focus": "next-open",
+      "actual_widget": ".!diagnosticshell.!labelframe2.!button3",
+      "event_id": "return-sensor",
+      "event_state": "resolved",
+      "last_collision": "invalid-transition",
+      "model_focus": "next-open",
+      "selected_event_id": "return-sensor",
+      "step": "Alt+A on resolved record is rejected"
+    },
+    {
+      "actual_focus": "toggle-layout",
+      "actual_widget": ".!diagnosticshell.!labelframe2.!button4",
+      "event_id": "return-sensor",
+      "event_state": "resolved",
+      "last_collision": null,
+      "model_focus": "toggle-layout",
+      "selected_event_id": "return-sensor",
+      "step": "F6 advances to toggle hierarchy"
+    },
+    {
+      "actual_focus": "toggle-layout",
+      "actual_widget": ".!diagnosticshell.!labelframe2.!button4",
+      "event_id": "return-sensor",
+      "event_state": "resolved",
+      "last_collision": null,
+      "model_focus": "toggle-layout",
+      "selected_event_id": "return-sensor",
+      "step": "Alt+G builds grouped disclosure with same events"
+    },
+    {
+      "actual_focus": "announce",
+      "actual_widget": ".!diagnosticshell.!labelframe3.!text",
+      "event_id": "return-sensor",
+      "event_state": "resolved",
+      "last_collision": null,
+      "model_focus": "announce",
+      "selected_event_id": "return-sensor",
+      "step": "F6 reaches readable announcement"
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "content_fixture_sha256": "aae11c45685e36d0244db0137ac22825483b3316463f4e13667d2199f71d31ee",
+  "document": {
+    "cropping": "Trim marks are exposed inside the 240 by 340 mm cut boundary; there is no external bleed or hidden oversized artboard.",
+    "safe_bottom": 324,
+    "safe_left": 16,
+    "safe_right": 224,
+    "safe_top": 16,
+    "trim_height": 340,
+    "trim_width": 240,
+    "unit": "mm"
+  },
+  "generator": "helix-brutalist-notice-core",
+  "generator_version": "1.0.0",
+  "notice_state": "confirmed",
+  "palette": {
+    "carbon_ink": "#171717",
+    "carbon_on_stock_contrast": 15.6439,
+    "ink_count": 2,
+    "scope": "Deterministic sRGB contrast calculations for declared pairs; not a complete accessibility or viewing-condition result.",
+    "signal_ink": "#78232b",
+    "signal_on_stock_contrast": 8.8358,
+    "stock": "#f4efe5",
+    "stock_on_signal_contrast": 8.8358
+  },
+  "raster_note": "Raster captures and direct visual inspection are separate from this normalized geometry report. Physical print and PDF remain uncommissioned.",
+  "same_content": true,
+  "schema_version": 1,
+  "semantic_content_sha256": "08157b947179386144d73baca56655b4bc01e303914ede451973cb3dfb07b3d6",
+  "variants": {
+    "neo-grid": {
+      "bounds": {
+        "access": [
+          "16",
+          "197.025",
+          "133.585",
+          "214.65"
+        ],
+        "admission": [
+          "158",
+          "127",
+          "212.5",
+          "139.75"
+        ],
+        "contact": [
+          "158",
+          "197.025",
+          "219.92",
+          "220.65"
+        ],
+        "date": [
+          "158",
+          "56",
+          "206.3",
+          "71"
+        ],
+        "instruction": [
+          "16",
+          "158.25",
+          "221.095",
+          "179.525"
+        ],
+        "location": [
+          "16",
+          "126.8",
+          "127.8",
+          "133.3"
+        ],
+        "series": [
+          "16",
+          "25",
+          "96.2",
+          "31.25"
+        ],
+        "status": [
+          "16",
+          "237.15",
+          "130.785",
+          "244.025"
+        ],
+        "time": [
+          "158",
+          "82",
+          "210.29",
+          "93.25"
+        ],
+        "title": [
+          "16",
+          "49",
+          "138.74",
+          "102.25"
+        ]
+      },
+      "line_width_estimates": {
+        "access": [
+          "98.685",
+          "117.585",
+          "47.025"
+        ],
+        "admission": [
+          "52.8",
+          "54.5"
+        ],
+        "contact": [
+          "61.92",
+          "45.765",
+          "56.88",
+          "10.215"
+        ],
+        "date": [
+          "30.24",
+          "48.3"
+        ],
+        "instruction": [
+          "194.425",
+          "205.095",
+          "29.425"
+        ],
+        "location": [
+          "111.8"
+        ],
+        "series": [
+          "80.2"
+        ],
+        "status": [
+          "114.785"
+        ],
+        "time": [
+          "52.29"
+        ],
+        "title": [
+          "122.74",
+          "71.74",
+          "49.47"
+        ]
+      },
+      "lines": {
+        "access": [
+          "Step-free entrance. Quiet table from 18:00.",
+          "Large-print guide on site. A plain-text programme is",
+          "available at the door."
+        ],
+        "admission": [
+          "FREE / DROP-IN / ALL",
+          "MATERIALS PROVIDED"
+        ],
+        "contact": [
+          "Bring a blank A5 notebook if",
+          "you have one. Aprons",
+          "optional. Water-based ink",
+          "only."
+        ],
+        "date": [
+          "FRIDAY 06",
+          "NOVEMBER 2026"
+        ],
+        "instruction": [
+          "Set one line, print one sheet, trade one page. Beginners and experienced",
+          "printers share the same open table; no portfolio or booking is needed. Come",
+          "as you are."
+        ],
+        "location": [
+          "North Annexe, Civic Bindery / 14 Proof Lane"
+        ],
+        "series": [
+          "OPEN PRINT TABLE / SESSION 03"
+        ],
+        "status": [
+          "CONFIRMED / 48 PLACES / COME ANY TIME"
+        ],
+        "time": [
+          "18:00—22:00"
+        ],
+        "title": [
+          "MAKE A MARK.",
+          "LEAVE A",
+          "PAGE."
+        ]
+      },
+      "measures": {
+        "access": "126",
+        "admission": "66",
+        "contact": "66",
+        "date": "62",
+        "instruction": "208",
+        "location": "126",
+        "series": "208",
+        "status": "208",
+        "time": "66",
+        "title": "126"
+      },
+      "regions": {
+        "access": "access",
+        "admission": "admission",
+        "contact": "practical",
+        "date": "date-time",
+        "instruction": "instruction",
+        "location": "place",
+        "series": "masthead",
+        "status": "state",
+        "time": "date-time",
+        "title": "statement"
+      },
+      "roles": {
+        "access": "access",
+        "admission": "admission",
+        "contact": "practical-note",
+        "date": "date",
+        "instruction": "instruction",
+        "location": "location",
+        "series": "series",
+        "status": "state",
+        "time": "time",
+        "title": "title"
+      }
+    },
+    "raw-stack": {
+      "bounds": {
+        "access": [
+          "164",
+          "182.925",
+          "221.624",
+          "211.375"
+        ],
+        "admission": [
+          "16",
+          "155.625",
+          "146.68",
+          "163.125"
+        ],
+        "contact": [
+          "16",
+          "229.625",
+          "215",
+          "235.875"
+        ],
+        "date": [
+          "16",
+          "111",
+          "109.87",
+          "119.75"
+        ],
+        "instruction": [
+          "16",
+          "181.125",
+          "148.72",
+          "212.625"
+        ],
+        "location": [
+          "16",
+          "136.75",
+          "134.25",
+          "143.625"
+        ],
+        "series": [
+          "16",
+          "25",
+          "96.2",
+          "31.25"
+        ],
+        "status": [
+          "16",
+          "250.375",
+          "130.785",
+          "257.25"
+        ],
+        "time": [
+          "152",
+          "109",
+          "204.29",
+          "120.25"
+        ],
+        "title": [
+          "16",
+          "42",
+          "194.8",
+          "94"
+        ]
+      },
+      "line_width_estimates": {
+        "access": [
+          "54.642",
+          "36.12",
+          "57.624",
+          "50.778",
+          "43.89"
+        ],
+        "admission": [
+          "130.68"
+        ],
+        "contact": [
+          "199"
+        ],
+        "date": [
+          "93.87"
+        ],
+        "instruction": [
+          "132.72",
+          "122.76",
+          "130.2",
+          "80.34"
+        ],
+        "location": [
+          "118.25"
+        ],
+        "series": [
+          "80.2"
+        ],
+        "status": [
+          "114.785"
+        ],
+        "time": [
+          "52.29"
+        ],
+        "title": [
+          "173.28",
+          "178.8"
+        ]
+      },
+      "lines": {
+        "access": [
+          "Step-free entrance. Quiet",
+          "table from 18:00.",
+          "Large-print guide on site. A",
+          "plain-text programme is",
+          "available at the door."
+        ],
+        "admission": [
+          "FREE / DROP-IN / ALL MATERIALS PROVIDED"
+        ],
+        "contact": [
+          "Bring a blank A5 notebook if you have one. Aprons optional. Water-based ink only."
+        ],
+        "date": [
+          "FRIDAY 06 NOVEMBER 2026"
+        ],
+        "instruction": [
+          "Set one line, print one sheet, trade one page.",
+          "Beginners and experienced printers share",
+          "the same open table; no portfolio or booking",
+          "is needed. Come as you are."
+        ],
+        "location": [
+          "North Annexe, Civic Bindery / 14 Proof Lane"
+        ],
+        "series": [
+          "OPEN PRINT TABLE / SESSION 03"
+        ],
+        "status": [
+          "CONFIRMED / 48 PLACES / COME ANY TIME"
+        ],
+        "time": [
+          "18:00—22:00"
+        ],
+        "title": [
+          "MAKE A MARK.",
+          "LEAVE A PAGE."
+        ]
+      },
+      "measures": {
+        "access": "60",
+        "admission": "208",
+        "contact": "208",
+        "date": "126",
+        "instruction": "134",
+        "location": "208",
+        "series": "208",
+        "status": "208",
+        "time": "72",
+        "title": "208"
+      },
+      "regions": {
+        "access": "access",
+        "admission": "admission",
+        "contact": "practical",
+        "date": "date-time",
+        "instruction": "instruction",
+        "location": "place",
+        "series": "masthead",
+        "status": "state",
+        "time": "date-time",
+        "title": "statement"
+      },
+      "roles": {
+        "access": "access",
+        "admission": "admission",
+        "contact": "practical-note",
+        "date": "date",
+        "instruction": "instruction",
+        "location": "location",
+        "series": "series",
+        "status": "state",
+        "time": "time",
+        "title": "title"
+      }
+    }
+  }
+}

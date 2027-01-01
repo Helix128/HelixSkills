@@ -1,0 +1,9 @@
+ORIGINAL BRIEF — BENCH 04 / AIR LOOP
+
+Build an expert-facing, offline native diagnostic inspector for five stored readings on a fictitious bench. It must expose what each state means, which actions are legal, why an attempted action collides with the current state, and where keyboard focus goes next. It does not control machinery and must never imply a connection to a device.
+
+The fixture is new original content authored for T303. Names, measurements, groups, recovery outcomes and every instruction are fictitious test inputs, not operating guidance for real equipment. The deterministic script intentionally acknowledges twice, attempts a failing and a passing recheck, moves to the next open item, tries to acknowledge a resolved event, and names an explicit final focus target.
+
+The raw-flow presentation keeps every event at one hierarchy level beside its inspector and action ledger. The grouped-disclosure presentation places the identical events beneath attention and ledger parents. The comparison asks whether hierarchy aids recovery without erasing history; it does not ask which skin looks more brutal.
+
+The native shell is original Tkinter/Tcl-Tk code, separate from the dependency-free shared model. The model and SVG exports must run without a display. A real-display smoke is separate evidence and is never simulated by JSON. No source widgets, trademarks, screenshots, fonts, logs or external assets are imported.
