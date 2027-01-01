@@ -86,7 +86,7 @@ class DiagnosticShell(tk.Frame):
         self.event_tree.heading("reading", text="READING")
         self.event_tree.heading("expected", text="EXPECTED")
         self.event_tree.column("#0", width=240, minwidth=210, stretch=True)
-        self.event_tree.column("state", width=150, minwidth=142, stretch=False)
+        self.event_tree.column("state", width=170, minwidth=158, stretch=False)
         self.event_tree.column("reading", width=160, minwidth=150, stretch=False)
         self.event_tree.column("expected", width=184, minwidth=170, stretch=True)
         self.event_tree.grid(row=2, column=0, rowspan=3, sticky="nsew", padx=(0, 10))
@@ -137,7 +137,7 @@ class DiagnosticShell(tk.Frame):
         self.announce.pack(fill="both", expand=True)
         ttk.Label(
             self,
-            text="KEYS: Up/Down select · Left/Right disclose · Enter activates · F6 moves through tree, detail, actions and announcement · detail scrolls with keyboard · no drag path",
+            text="KEYS: Up/Down select · Home/End first/last · Left/Right disclose · Enter activates actions · F6 follows actual focus through tree, detail, actions and announcement · Tab moves independently · detail scrolls with keyboard · no drag path",
             style="State.TLabel", wraplength=1360,
         ).grid(row=6, column=0, columnspan=2, sticky="w", pady=(10, 0))
         self.columnconfigure(0, weight=3)
@@ -155,10 +155,35 @@ class DiagnosticShell(tk.Frame):
         self.master.bind_all("<Alt-g>", lambda event: self._keyboard(self.toggle_layout))
         self.master.bind_all("<Alt-G>", lambda event: self._keyboard(self.toggle_layout))
         self.master.bind_all("<F6>", lambda event: self._keyboard(self.cycle_focus))
+        self.event_tree.bind("<Home>", lambda event: self._keyboard(self._first_event))
+        self.event_tree.bind("<End>", lambda event: self._keyboard(self._last_event))
+        for target, action in (
+            ("acknowledge", self.acknowledge), ("recheck", self.recheck),
+            ("next-open", self.next_open), ("toggle-layout", self.toggle_layout),
+        ):
+            # Native Tk activates buttons with Space by default; Return needs an
+            # explicit equivalent when the skill documents it as an action key.
+            self._focus_widgets()[target].bind("<Return>", lambda event, callback=action: self._keyboard(callback))
+        for target, widget in self._focus_widgets().items():
+            widget.bind("<FocusIn>", lambda event, current=target: self._on_focus_in(current), add="+")
 
     def _keyboard(self, action):
         action()
         return "break"
+
+    def _first_event(self):
+        return self.select_event(self.fixture["events"][0]["id"])
+
+    def _last_event(self):
+        return self.select_event(self.fixture["events"][-1]["id"])
+
+    def _on_focus_in(self, target):
+        """Synchronize independent Tab/mouse/programmatic focus with the model."""
+        if self.session.focus == target:
+            return
+        self.session.focus = target
+        self.session.announcement = f"Focus is {target}. {core.FOCUS_HELP[target]}"
+        self._set_readonly(self.announce, self.session.announcement)
 
     def _populate_tree(self):
         self.event_tree.delete(*self.event_tree.get_children())
@@ -245,8 +270,8 @@ class DiagnosticShell(tk.Frame):
         self._set_focus(result["focus"])
         return result
 
-    def _set_focus(self, target):
-        widgets = {
+    def _focus_widgets(self):
+        return {
             "event-tree": self.event_tree,
             "event-detail": self.event_detail,
             "acknowledge": self.acknowledge_button,
@@ -255,7 +280,9 @@ class DiagnosticShell(tk.Frame):
             "toggle-layout": self.toggle_layout_button,
             "announce": self.announce,
         }
-        widgets[target].focus_set()
+
+    def _set_focus(self, target):
+        self._focus_widgets()[target].focus_set()
 
     def acknowledge(self):
         if self.session.selected is None:
@@ -285,7 +312,11 @@ class DiagnosticShell(tk.Frame):
 
     def cycle_focus(self):
         order = self.fixture["focus_order"]
-        current = self.session.focus
+        current, _widget = self.focused_target()
+        if current is not None:
+            self._on_focus_in(current)
+        else:
+            current = self.session.focus
         target = order[(order.index(current) + 1) % len(order)] if current in order else order[0]
         result = self.session.apply({"op": "focus", "target": target})
         self.last_result = result
@@ -295,33 +326,60 @@ class DiagnosticShell(tk.Frame):
 
     def focused_target(self):
         focused = self.master.focus_get()
-        mapping = {
-            str(self.event_tree): "event-tree",
-            str(self.event_detail): "event-detail",
-            str(self.acknowledge_button): "acknowledge",
-            str(self.recheck_button): "recheck",
-            str(self.next_open_button): "next-open",
-            str(self.toggle_layout_button): "toggle-layout",
-            str(self.announce): "announce",
-        }
+        mapping = {str(widget): target for target, widget in self._focus_widgets().items()}
         return mapping.get(str(focused)), str(focused)
+
+
+def _focus_independent(shell, target):
+    """Move native focus directly, independently of session.apply, to exercise FocusIn."""
+    shell.master.focus_force()
+    shell._focus_widgets()[target].focus_set()
+    shell.master.update_idletasks()
+    shell.master.update()
 
 
 def _key(shell, target, sequence):
     """Generate a native Tk key event and let the real event dispatcher run it."""
-    widget = {
-        "event-tree": shell.event_tree,
-        "recheck": shell.recheck_button,
-        "next-open": shell.next_open_button,
-        "toggle-layout": shell.toggle_layout_button,
-        "announce": shell.announce,
-    }[target]
-    widget.focus_set()
+    _focus_independent(shell, target)
+    shell._focus_widgets()[target].event_generate(sequence)
     shell.master.update_idletasks()
     shell.master.update()
-    widget.event_generate(sequence)
-    shell.master.update_idletasks()
-    shell.master.update()
+
+
+def measure_layout(shell):
+    """Measure after dynamic states and focus routes, immediately before capture."""
+    tree_font = tkfont.Font(root=shell.master, font=ttk.Style(shell).lookup("Treeview", "font"))
+    column_measurements = {}
+    state_text_widths = {state.upper(): tree_font.measure(state.upper()) for state in core.STATES}
+    for column in ("#0", "state", "reading", "expected"):
+        values = [
+            shell.event_tree.set(item, column) if column != "#0" else shell.event_tree.item(item, "text")
+            for item in shell.node_to_event
+        ]
+        measured = max(tree_font.measure(value) for value in values)
+        allotted = int(shell.event_tree.column(column, "width"))
+        if measured + 10 > allotted:
+            raise AssertionError(f"native {column} cells cannot contain source text after transitions: measured {measured}, padding 10, allotted {allotted}")
+        column_measurements[column] = {"widest_source_px": measured, "column_px": allotted, "padding_guard_px": 10, "required_with_margin_px": measured + 10}
+    if state_text_widths["ACKNOWLEDGED"] != 148 or column_measurements["state"]["widest_source_px"] != 148:
+        raise AssertionError(f"dynamic ACKNOWLEDGED regression width not exercised: {state_text_widths}; {column_measurements['state']}")
+    if state_text_widths["ACKNOWLEDGED"] + 10 != column_measurements["state"]["required_with_margin_px"]:
+        raise AssertionError("the state margin was not calculated from the dynamic maximum")
+    selected = shell.session.events[shell.session.selected]
+    detail_text = shell.event_detail.get("1.0", "end-1c")
+    for field in ("title", "reading", "expected", "detail", "next_action"):
+        if selected[field] not in detail_text:
+            raise AssertionError(f"native inspector dropped source field {field}")
+    if shell.event_detail.dlineinfo("end-2c") is None:
+        raise AssertionError("native inspector's final source character is not visible at the capture size")
+    return {
+        "measurement_point": "after all scripted state transitions and independent keyboard/focus routes, before capture",
+        "actual_states": sorted({event["state"].upper() for event in shell.session.events.values()}),
+        "state_text_widths_px": state_text_widths,
+        "tree_columns": column_measurements,
+        "selected_detail_source_fully_visible": True,
+        "scope": "Tk font measurements after dynamic state transitions and Text dlineinfo at the explicitly sized real window, not general responsive or assistive-technology evidence.",
+    }
 
 
 def _png_size(path):
@@ -337,30 +395,7 @@ def run_smoke(root, variant, output_root):
     root.update_idletasks()
     root.update()
     records = []
-    tree_font = tkfont.Font(root=root, font=ttk.Style(shell).lookup("Treeview", "font"))
-    column_measurements = {}
-    for column in ("#0", "state", "reading", "expected"):
-        values = [
-            shell.event_tree.set(item, column) if column != "#0" else shell.event_tree.item(item, "text")
-            for item in shell.node_to_event
-        ]
-        measured = max(tree_font.measure(value) for value in values)
-        allotted = int(shell.event_tree.column(column, "width"))
-        if measured + 10 > allotted:
-            raise AssertionError(f"native {column} cells cannot contain source text: measured {measured}, allotted {allotted}")
-        column_measurements[column] = {"widest_source_px": measured, "column_px": allotted, "padding_guard_px": 10}
-    selected = shell.session.events[shell.session.selected]
-    detail_text = shell.event_detail.get("1.0", "end-1c")
-    for field in ("title", "reading", "expected", "detail", "next_action"):
-        if selected[field] not in detail_text:
-            raise AssertionError(f"native inspector dropped source field {field}")
-    if shell.event_detail.dlineinfo("end-2c") is None:
-        raise AssertionError("native inspector's final source character is not visible at the capture size")
-    layout_observation = {
-        "tree_columns": column_measurements,
-        "selected_detail_source_fully_visible": True,
-        "scope": "Tk font measurements and Text dlineinfo at the explicitly sized real window, not general responsive or assistive-technology evidence.",
-    }
+    expected_variant = "grouped-disclosure" if variant == "raw-flow" else "raw-flow"
 
     def record(label, expected_event, expected_state, expected_focus):
         focus, widget = shell.focused_target()
@@ -379,8 +414,8 @@ def run_smoke(root, variant, output_root):
             raise AssertionError(f"native interaction mismatch: {record_value}; expected {expected_state}/{expected_focus}")
         records.append(record_value)
 
-    _key(shell, "event-tree", "<Alt-a>")
-    record("Alt+A acknowledges selected open event", "air-feed", "acknowledged", "recheck")
+    _key(shell, "acknowledge", "<Return>")
+    record("Return activates the independently focused Acknowledge button", "air-feed", "acknowledged", "recheck")
     before = shell.session.state_digest()
     _key(shell, "recheck", "<Alt-a>")
     if before != shell.session.state_digest() or shell.last_result["collision"] != "already-acknowledged":
@@ -402,12 +437,44 @@ def run_smoke(root, variant, output_root):
     _key(shell, "next-open", "<F6>")
     record("F6 advances to toggle hierarchy", "return-sensor", "resolved", "toggle-layout")
     _key(shell, "toggle-layout", "<Alt-g>")
-    if shell.variant != "grouped-disclosure" or len(shell.node_to_event) != 5:
-        raise AssertionError("native hierarchy toggle changed content or failed to build grouped widgets")
-    record("Alt+G builds grouped disclosure with same events", "return-sensor", "resolved", "toggle-layout")
+    if shell.variant != expected_variant or len(shell.node_to_event) != 5:
+        raise AssertionError(f"native hierarchy toggle did not reach {expected_variant} from {variant} while retaining five events")
+    record(f"Alt+G switches initial {variant} to {expected_variant}", "return-sensor", "resolved", "toggle-layout")
     _key(shell, "toggle-layout", "<F6>")
-    record("F6 reaches readable announcement", "return-sensor", "resolved", "announce")
+    record("F6 reaches readable announcement from the new hierarchy", "return-sensor", "resolved", "announce")
 
+    # FocusIn must override the stale model target created by earlier actions.
+    _focus_independent(shell, "next-open")
+    _key(shell, "next-open", "<F6>")
+    record("F6 after independent next-open focus reaches toggle-layout, not a stale target", "return-sensor", "resolved", "toggle-layout")
+
+    # X11 Treeview Home/End require explicit selection bindings; test actual keys.
+    _focus_independent(shell, "event-tree")
+    _key(shell, "event-tree", "<Home>")
+    record("Home selects the first event after independent focus", "air-feed", "acknowledged", "event-tree")
+    _key(shell, "event-tree", "<End>")
+    record("End selects the last event after independent focus", "self-test", "resolved", "event-tree")
+    _key(shell, "event-tree", "<Home>")
+    record("Home restores the first event", "air-feed", "acknowledged", "event-tree")
+    shell.select_event("return-sensor")
+    root.update_idletasks()
+    root.update()
+    _key(shell, "event-tree", "<Tab>")
+    record("Tab moves independently from event-tree to event-detail and FocusIn synchronizes", "return-sensor", "resolved", "event-detail")
+    _key(shell, "event-detail", "<F6>")
+    record("F6 follows independent detail focus to acknowledge", "return-sensor", "resolved", "acknowledge")
+
+    # Leave session.focus deliberately one step behind actual widget focus through
+    # Tab. FocusIn plus cycle_focus's focus_get must reach the documented neighbor.
+    _focus_independent(shell, "next-open")
+    _key(shell, "next-open", "<F6>")
+    record("F6 follows the actual next-open widget to toggle-layout", "return-sensor", "resolved", "toggle-layout")
+    _key(shell, "next-open", "<Tab>")
+    record("Tab moves next-open to toggle-layout without stale model focus", "return-sensor", "resolved", "toggle-layout")
+    _key(shell, "toggle-layout", "<F6>")
+    record("F6 reaches announce after independent Tab navigation", "return-sensor", "resolved", "announce")
+
+    layout_observation = measure_layout(shell)
     capture_tool = shutil.which("import")
     capture_path = output_root / "native-smoke.png"
     if capture_tool:
@@ -428,14 +495,14 @@ def run_smoke(root, variant, output_root):
     patchlevel = root.tk.call("info", "patchlevel")
     report = {
         "schema_version": 1,
-        "check_id": "native-real-display-interaction",
+        "check_id": "native-grouped-real-display-interaction" if variant == "grouped-disclosure" else "native-real-display-interaction",
         "state": "pass",
         "scope": "Real Tk widget construction and generated keyboard events, plus optional own-window PNG capture; not assistive-technology, device-control, universal visual-quality or independent-QA evidence.",
         "runtime": {"python": ".".join(map(str, sys.version_info[:3])), "tcl_tk_patchlevel": patchlevel, "windowing_system": root.tk.call("tk", "windowingsystem")},
         "initial_variant": variant,
         "final_variant": shell.variant,
         "steps": records,
-        "grouped_event_ids": list(shell.node_to_event.values()),
+        "final_event_ids": list(shell.node_to_event.values()),
         "layout_observation": layout_observation,
         "focus_order": shell.fixture["focus_order"],
         "capture": capture,

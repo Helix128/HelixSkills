@@ -2,10 +2,10 @@
   "trace_id": "trace-t303-brutalist-notice",
   "run_id": "run-t303-brutalist-notice-inspection",
   "brief_sha256": "ca68f3b2ad818a6e6d6fd6ac1d980f7d6808f1457934f475b0ccc318e59f401f",
-  "created_at": "2026-12-31T23:59:20Z",
+  "created_at": "2027-01-01T00:19:03Z",
   "reference_id": "brutalist-notice",
   "reference_schema_version": 1,
-  "reference_package_sha256": "98b2d73b2aa10e96a7e0ba8aabb7577b123fac5d6978d21f27de2d2e9f23fc13",
+  "reference_package_sha256": "e7a43f800e35be44d782d5e2adc3c6c4e2ff2d71c39e5a6f01565d1ac5a92f96",
   "route": {
     "design_problem": "high-impact-notice",
     "medium": "static",
@@ -83,7 +83,7 @@
       "label": "observed",
       "source_id": "original-t303-work",
       "package_locator": "expected/raster-run.json",
-      "artifact_sha256": "a633c7f4bec9ceddbf8e95c5c9242c0f5378cf2248ec758676e694a155ef9f5b",
+      "artifact_sha256": "f9cbdd14a51f80fca362a451c4ab75e74a1a7f2a57023c349802206c03b5ad79",
       "inspection_scope": "render",
       "opened_at": "2026-12-31T23:53:06Z",
       "inspection_tool": "Direct view_image inspection of the packaged original capture"

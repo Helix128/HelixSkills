@@ -43,8 +43,17 @@ def probe():
     return 0
 
 
+def trace_review_locator():
+    trace_path = HERE.parent / "reference-transfer.trace.json"
+    trace = json.loads(trace_path.read_text(encoding="utf-8"))
+    if not any(item.get("critique_id") == "critique-notice-raster" and item.get("status") == "inspected" for item in trace.get("render_critiques", [])):
+        raise AssertionError("the raster manifest requires an actual inspected critique-notice-raster record")
+    return "reference-transfer.trace.json#critique-notice-raster; actual direct inspection record in that package trace, not an automatic aesthetic judgment"
+
+
 def capture(output_root, compare_expected=True):
     executable = shutil.which("rsvg-convert")
+    visual_review = trace_review_locator()
     output_root.mkdir(parents=True, exist_ok=True)
     records = []
     for filename, (variant, width, height) in CAPTURES.items():
@@ -80,7 +89,7 @@ def capture(output_root, compare_expected=True):
         "runtime": {"renderer": TOOL_VERSION, "resolved_font_families": {"sans-serif": "Noto Sans", "monospace": "Noto Sans Mono"}},
         "captures": records,
         "scope": "Original SVG captures at 960 by 1360 and 240 by 340 pixels, compared to original packaged capture hashes. No physical print, PDF, screen-reader, human-performance, independent-QA or universal visual-quality claim.",
-        "visual_review": "separate expected/visual-inspection.json; this command does not assert its own aesthetic judgment",
+        "visual_review": visual_review,
     }
     serialized = json.dumps(report, indent=2, sort_keys=True) + "\n"
     if compare_expected and serialized != (EXPECTED / "raster-run.json").read_text(encoding="utf-8"):

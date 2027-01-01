@@ -74,12 +74,13 @@ event-tree → event-detail → acknowledge → recheck
 → next-open → toggle-layout → announce
 ```
 
-- Tree Up/Down/Home/End navigates events; Left/Right discloses groups.
-- Alt+A acknowledges; Alt+R rechecks; Alt+N selects next open; Alt+G changes hierarchy.
-- F6 advances the documented focus route; Enter activates the focused native control.
+- Tree Up/Down navigates events; explicit Home/End bindings select the first/last event on X11; Left/Right discloses groups.
+- Alt+A acknowledges; Alt+R rechecks; Alt+N selects next open; Alt+G changes hierarchy. **Alt+N remains the explicit next-open action, not Home/End navigation.**
+- Each action button has an explicit Return binding activating that action; native Space behavior is unchanged.
+- F6 advances from the **actual focused widget**, using `focus_get()` and synchronized `FocusIn`, not stale model state. Tab moves native focus independently and the same FocusIn synchronization updates the model.
 - The detail Text widget accepts focus and can be scrolled by keyboard. No drag path is required.
 
-The real smoke compares `root.focus_get()` with the model's focus after each generated key event.
+The real smoke compares `root.focus_get()` with the model's focus after each generated key event, including independent focus changes, Tab, F6, Return and Home/End.
 
 ## Same-content structural alternative
 
@@ -91,9 +92,9 @@ The real smoke compares `root.focus_get()` with the model's focus after each gen
 | Focus | Seven named targets | Same seven named targets |
 | Comparison question | Is flat machine order clearest? | Does parented attention/history disclosure aid recovery without erasure? |
 
-The comparison changes hierarchy and indentation, not palette. The native Alt+G smoke actually constructs the grouped widget hierarchy and checks all five event IDs. Neither hierarchy is declared a usability winner.
+The comparison changes hierarchy and indentation, not palette. The native Alt+G smoke checks all five event IDs in either hierarchy and expects the **opposite** of the initial variant. Neither hierarchy is declared a usability winner.
 
-The primary native capture shows the **grouped** end state after the scripted raw-to-grouped interaction. Headless primary evidence remains `raw-flow`; this distinction is intentional and labeled.
+The [primary native capture](expected/native-smoke.png) shows the **grouped** end state after scripted `raw-flow → grouped-disclosure`. The [grouped-start capture](expected/native-grouped-smoke.png) shows the **raw** end state after `grouped-disclosure → raw-flow`, proving both directions rather than assuming grouped is always final. Headless primary evidence remains `raw-flow`; these runtime directions are separately labeled.
 
 ## Required verification and expected artifacts
 
@@ -132,19 +133,25 @@ The inspected host provided `DISPLAY=:0` and real Tk 8.6.16, so this entrypoint 
 ```sh
 python3 -B demo/native.py --probe
 python3 -B demo/native.py --smoke --output-root /tmp/brutalist-native-smoke
+python3 -B demo/native.py --variant grouped-disclosure --smoke --output-root /tmp/brutalist-native-grouped-smoke
+python3 -B demo/grouped.py --smoke --output-root /tmp/brutalist-grouped-entrypoint-smoke
 ```
 
 The optional probe may return unavailable when a real display is absent. It can never turn missing GUI execution into a pass. A nonzero smoke assertion is a failure, not a headless fallback pass.
 
 The retained [native interaction JSON](expected/native-smoke.json) and [own-window PNG](expected/native-smoke.png) record:
 
-- ten checked keyboard/state/focus steps, using real generated Tk events;
-- both repeated/resolved no-op collisions, failing/passing recovery and non-drag next-open behavior;
-- actual construction of all five events under grouped disclosure;
-- measured source cell widths and a visible final selected-inspector character at **1560×940**;
-- an original ImageMagick capture of only this application's native window.
+- **19 checked keyboard/state/focus steps per initial variant**, using real generated Tk events;
+- Return on independently focused Acknowledge, Alt actions, both no-op collisions and failing/passing recovery;
+- actual Home/End first/last selection and Tab plus F6 after independent focus changes;
+- both hierarchy directions with all five event IDs preserved;
+- an original ImageMagick capture of only this application's native window at **1560×940** for each direction.
 
-Direct image inspection initially exposed recursive selection, clipped columns and clipped detail. Those defects were corrected before this retained image. The final smoke includes font/column and `Text.dlineinfo` checks so those particular content regressions fail. This is one focused X11 run, not screen-reader validation, another platform/theme, a complete resize suite, rapid physical-input testing, device safety or independent QA.
+The analogous [grouped-start interaction JSON](expected/native-grouped-smoke.json) records `grouped-disclosure → raw-flow` through `demo/grouped.py`; `demo/native.py --variant grouped-disclosure --smoke` was separately executed with exit 0.
+
+**Late dynamic measurements:** after all state transitions and focus routes, the smoke measures `OPEN=49`, `ACKNOWLEDGED=148`, `RESOLVED=89` pixels. It requires 148 + 10 = **158 px** for the state column, which is **170 px** on the captured window. Earlier initial-only measurement saw OPEN/RESOLVED at 89 and concealed the last acknowledged letter at 150 px. The regression now runs immediately before capture and fails if any dynamic source width plus margin exceeds its actual column.
+
+Direct image inspection confirmed complete `ACKNOWLEDGED` text in both retained directions and the visible selected full condition/action. `Text.dlineinfo` still guards final source-character visibility. These focused X11 runs do not establish screen-reader behavior, another platform/theme, comprehensive resizing, rapid physical input, device safety or independent QA.
 
 ## Transfer and exclusions
 

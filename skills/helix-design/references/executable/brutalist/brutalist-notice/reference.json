@@ -133,7 +133,7 @@
       },
       {
         "path": "expected/raster-run.json",
-        "sha256": "a633c7f4bec9ceddbf8e95c5c9242c0f5378cf2248ec758676e694a155ef9f5b",
+        "sha256": "f9cbdd14a51f80fca362a451c4ab75e74a1a7f2a57023c349802206c03b5ad79",
         "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
         "scope": "Pinned Rsvg/font-family runtime and four capture hashes; not physical/PDF proof"
       }
@@ -267,7 +267,7 @@
       ],
       "locator": "expected/raster-run.json",
       "observation_scope": "render",
-      "artifact_sha256": "a633c7f4bec9ceddbf8e95c5c9242c0f5378cf2248ec758676e694a155ef9f5b",
+      "artifact_sha256": "f9cbdd14a51f80fca362a451c4ab75e74a1a7f2a57023c349802206c03b5ad79",
       "observed_at": "2026-12-31T23:53:06Z",
       "tool": "Direct view_image inspection of the packaged original capture",
       "limitations": [
@@ -668,7 +668,7 @@
       "media_type": "application/json",
       "origin": "Original capture from this package's deterministic SVG using Rsvg 2.63.5, Cairo 1.18.6, Pango 1.59.0, HarfBuzz 15.2.0, fontconfig 2.19.0 and resolved Noto Sans/Noto Sans Mono; inspected directly and not universal-quality evidence.",
       "comparison": "sha256",
-      "sha256_or_assertions": "a633c7f4bec9ceddbf8e95c5c9242c0f5378cf2248ec758676e694a155ef9f5b",
+      "sha256_or_assertions": "f9cbdd14a51f80fca362a451c4ab75e74a1a7f2a57023c349802206c03b5ad79",
       "tolerance": null
     }
   ],

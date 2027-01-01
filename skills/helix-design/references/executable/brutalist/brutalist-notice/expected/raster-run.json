@@ -52,5 +52,5 @@
   "schema_version": 1,
   "scope": "Original SVG captures at 960 by 1360 and 240 by 340 pixels, compared to original packaged capture hashes. No physical print, PDF, screen-reader, human-performance, independent-QA or universal visual-quality claim.",
   "state": "pass",
-  "visual_review": "separate expected/visual-inspection.json; this command does not assert its own aesthetic judgment"
+  "visual_review": "reference-transfer.trace.json#critique-notice-raster; actual direct inspection record in that package trace, not an automatic aesthetic judgment"
 }

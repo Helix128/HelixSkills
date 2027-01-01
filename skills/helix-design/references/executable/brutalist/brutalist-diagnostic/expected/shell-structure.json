@@ -28,8 +28,9 @@
   ],
   "dependency_lock": "demo/dependencies.lock.json",
   "dependency_lock_sha256": "2a29d305384fa78b5ba9268ab16389d4651360f6055da3b3dcc32dbcdb5c7534",
+  "dynamic_measurement_guard": "Required real-display smoke measures OPEN/RESOLVED and the 148px ACKNOWLEDGED string after all transitions, with measured width + 10px <= actual column width before capture.",
   "entrypoint": "demo/native.py",
-  "entrypoint_sha256": "f2c148e7ca4f56b51b51273a4c854c782babbc467f5bf063a6e9a7cfa5a531df",
+  "entrypoint_sha256": "63db9b4ce92ff3e63379c218fd0626392a479b85e47c8ddf2ab4a7a46d5d082b",
   "execution_status": "not_run_by_required_headless_check; optional real-display evidence is separate",
   "installed_copy_import_safety": "Both native entrypoints disable bytecode before importing package modules; the separate installed-copy check compares package bytes around optional and required runs.",
   "keyboard_routes": [
@@ -37,8 +38,11 @@
     "Alt+R",
     "Alt+N",
     "Alt+G",
-    "F6",
-    "Treeview Up/Down/Left/Right"
+    "F6 from focus_get/FocusIn",
+    "Return on focused button",
+    "Treeview Up/Down/Left/Right",
+    "Home/End explicit selection",
+    "Tab with synchronized FocusIn"
   ],
   "negative_structure_paths": [
     "missing-core-linkage",

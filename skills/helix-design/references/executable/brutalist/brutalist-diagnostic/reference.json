@@ -78,7 +78,7 @@
     "local_evidence": [
       {
         "path": "demo/native.py",
-        "sha256": "f2c148e7ca4f56b51b51273a4c854c782babbc467f5bf063a6e9a7cfa5a531df",
+        "sha256": "63db9b4ce92ff3e63379c218fd0626392a479b85e47c8ddf2ab4a7a46d5d082b",
         "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
         "scope": "Original real Tk shell, adapter and keyboard/measurement behavior"
       },
@@ -108,27 +108,40 @@
       },
       {
         "path": "expected/shell-structure.json",
-        "sha256": "d1fa3043590a145d4f86ac9fcf3e2738c6e6ff9885bc37d56eb55a1659c9cce4",
+        "sha256": "3786c8d5924bd26d811dd66e927610acdc79d4a2602f7ab4effef051dd71e6dd",
         "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
         "scope": "Mandatory shell/adapter/core/dependency structural assertions"
       },
       {
         "path": "expected/native-smoke.json",
-        "sha256": "bc07d1f472400cedf5d0eb5aaaa7b6af26cbccbe68d44fd4669f3b8048e502ed",
+        "sha256": "ead53d46d0d0f2f587f870e19fb29c9febb9776dfe9b764b97b9cb42f950ff1e",
         "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
         "scope": "Actual X11 Tk keyboard, focus, fitted-cell and full-detail observations"
       },
       {
         "path": "expected/native-smoke.png",
-        "sha256": "8f73594e91b97d012ef6cb6db02911bdfe773df93922133269bfa8ad268c0f21",
+        "sha256": "bf6c0c634d34432cce44a9a426e5f80fab1b8a33a2cd1765b6a2428ce6aeb9ae",
         "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
         "scope": "Directly inspected original own-window capture; not a third-party image"
+      },
+      {
+        "path": "expected/native-grouped-smoke.json",
+        "sha256": "f081ef1684252c0403e9d4809b87fe6f3e79088166f280595c578fdf2d0d01d8",
+        "inspection_tool": "Real X11 Tk grouped.py --smoke and native.py --variant grouped-disclosure --smoke, both exit 0; direct JSON/focus/width inspection",
+        "scope": "Nineteen interaction/focus paths, reverse hierarchy and dynamic ACKNOWLEDGED measurement after all states"
+      },
+      {
+        "path": "expected/native-grouped-smoke.png",
+        "sha256": "73a8d2f6b89df8feef68fae7bd837aacd0ffe2f33c0deea7f9f534d9d1f25fb3",
+        "inspection_tool": "Direct view_image inspection of original grouped-start own-window capture",
+        "scope": "Raw end state, full acknowledged text and complete selected detail/keyboard instructions"
       }
     ],
     "transformations": [
       "Published design analysis was re-expressed as an explicit inferred transfer; no source code, article copy, screenshot or composition was imported.",
       "Original fixture, text, state/actions, generator geometry and expected artifacts replace all external identities and imagery.",
-      "Demonstrated capture/runtime observations are recorded separately from deterministic model or XML geometry and do not upgrade unresolved PDF, physical, screen-reader or general-quality claims."
+      "Demonstrated capture/runtime observations are recorded separately from deterministic model or XML geometry and do not upgrade unresolved PDF, physical, screen-reader or general-quality claims.",
+      "Following independent QA corrections, measured dynamic state widths after transitions, added explicit native Return/Home/End and FocusIn/focus_get routes, exercised both initial hierarchy variants and replaced the absent raster-review path with the inspected package transfer trace."
     ],
     "fixture_origin": {
       "generator": "T303 authored fixture and helix-brutalist-diagnostic-core",
@@ -174,7 +187,7 @@
       ],
       "locator": "expected/shell-structure.json",
       "observation_scope": "source",
-      "artifact_sha256": "d1fa3043590a145d4f86ac9fcf3e2738c6e6ff9885bc37d56eb55a1659c9cce4",
+      "artifact_sha256": "3786c8d5924bd26d811dd66e927610acdc79d4a2602f7ab4effef051dd71e6dd",
       "observed_at": "2026-12-31T23:53:06Z",
       "tool": "Direct source/AST inspection and packaged structural assertion runner",
       "limitations": [
@@ -216,30 +229,30 @@
     {
       "evidence_id": "ev-native-keyboard-observed",
       "label": "observed",
-      "claim": "Real native generated Alt+A, Alt+R, Alt+N, Alt+G and F6 events exercised acknowledgement, no-op collision, failing/passing rechecks, non-drag selection, hierarchy and focus continuity; actual Tk measure/dlineinfo checks retained fitted columns and a fully visible selected inspector.",
+      "claim": "Nineteen real native interaction steps per initial variant exercised Alt actions, explicit button Return, Home/End selection, independent Tab and F6 synchronization, no-op collisions, failed/passing recovery and both hierarchy directions; post-transition font measurements include ACKNOWLEDGED at 148px before capture.",
       "source_ids": [
         "original-t303-work"
       ],
       "locator": "expected/native-smoke.json",
       "observation_scope": "interaction",
-      "artifact_sha256": "bc07d1f472400cedf5d0eb5aaaa7b6af26cbccbe68d44fd4669f3b8048e502ed",
-      "observed_at": "2026-12-31T23:53:06Z",
+      "artifact_sha256": "ead53d46d0d0f2f587f870e19fb29c9febb9776dfe9b764b97b9cb42f950ff1e",
+      "observed_at": "2027-01-01T00:18:31Z",
       "tool": "Real Tk 8.6.16 widget smoke with generated native keyboard events",
       "limitations": [
-        "One 1560x940 X11/Tk run on one host; no screen reader, other platform, complete resize matrix, rapid-input or human-performance result."
+        "A focused X11/Tk 8.6.16 host run per direction plus a separate wrapper invocation; no screen reader, alternate platform/theme, comprehensive resize matrix or rapid physical-input coverage."
       ]
     },
     {
       "evidence_id": "ev-native-render-observed",
       "label": "observed",
-      "claim": "Direct inspection of the packaged own-window PNG showed readable event IDs, text states, four columns, selected full condition/action and explicit enabled/disabled actions; earlier clipped-view revisions were not retained.",
+      "claim": "Direct inspection of the corrected own-window PNG showed full ACKNOWLEDGED text, readable event IDs, four fitted columns, selected complete condition/action, explicit enabled/disabled actions and updated keyboard instructions after raw-to-grouped traversal.",
       "source_ids": [
         "original-t303-work"
       ],
       "locator": "expected/native-smoke.png",
       "observation_scope": "render",
-      "artifact_sha256": "8f73594e91b97d012ef6cb6db02911bdfe773df93922133269bfa8ad268c0f21",
-      "observed_at": "2026-12-31T23:53:06Z",
+      "artifact_sha256": "bf6c0c634d34432cce44a9a426e5f80fab1b8a33a2cd1765b6a2428ce6aeb9ae",
+      "observed_at": "2027-01-01T00:18:31Z",
       "tool": "Direct view_image inspection of the packaged original capture",
       "limitations": [
         "The capture shows grouped disclosure after scripted raw-to-grouped interaction at one size; it is not a general responsive, theme, print or screen-reader claim."
@@ -277,6 +290,38 @@
       "limitations": [
         "A single scripted real-display run and focused capture cannot justify safety, universal accessibility or native-quality approval."
       ]
+    },
+    {
+      "evidence_id": "ev-native-grouped-keyboard-observed",
+      "label": "observed",
+      "claim": "The grouped-disclosure-start native wrapper also passed all 19 keyboard/focus routes, toggled to raw-flow, preserved five event IDs and measured ACKNOWLEDGED at 148px plus a 10px margin inside a 170px state column before capture.",
+      "source_ids": [
+        "original-t303-work"
+      ],
+      "locator": "expected/native-grouped-smoke.json",
+      "observation_scope": "interaction",
+      "artifact_sha256": "f081ef1684252c0403e9d4809b87fe6f3e79088166f280595c578fdf2d0d01d8",
+      "observed_at": "2027-01-01T00:18:31Z",
+      "tool": "Real Tk 8.6.16 widget smoke with generated native keyboard events",
+      "limitations": [
+        "A focused X11/Tk 8.6.16 host run per direction plus a separate wrapper invocation; no screen reader, alternate platform/theme, comprehensive resize matrix or rapid physical-input coverage."
+      ]
+    },
+    {
+      "evidence_id": "ev-native-grouped-render-observed",
+      "label": "observed",
+      "claim": "Direct inspection of the grouped-start own-window PNG showed the intact raw-flow end state after the reverse hierarchy toggle, including fully visible ACKNOWLEDGED and complete selected-source detail and keyboard instructions.",
+      "source_ids": [
+        "original-t303-work"
+      ],
+      "locator": "expected/native-grouped-smoke.png",
+      "observation_scope": "render",
+      "artifact_sha256": "73a8d2f6b89df8feef68fae7bd837aacd0ffe2f33c0deea7f9f534d9d1f25fb3",
+      "observed_at": "2027-01-01T00:18:31Z",
+      "tool": "Direct view_image inspection of the packaged original capture",
+      "limitations": [
+        "The capture shows grouped disclosure after scripted raw-to-grouped interaction at one size; it is not a general responsive, theme, print or screen-reader claim."
+      ]
     }
   ],
   "terminology": [
@@ -303,11 +348,12 @@
     {
       "term": "accessible-focus-route",
       "definition": "Seven textual focus targets and keyboard shortcuts expose selection, detail, legal actions, next-open traversal, structure and announcements without dragging.",
-      "observable_implementation": "Fixture focus_order is event-tree → event-detail → acknowledge → recheck → next-open → toggle-layout → announce; native F6 and Alt routes call shared actions and actual focus widgets.",
-      "verification": "Headless focus/state assertions and real focus_get checks compare model and actual Tk focus after every scripted key.",
+      "observable_implementation": "Seven focus targets remain explicit; FocusIn and focus_get() synchronize independent Tab/mouse/programmatic focus before F6, explicit Home/End select boundaries on X11, and each action button binds Return directly to its action.",
+      "verification": "verify-brutalist-diagnostic requires the actual binding/source structure; native-real-display-interaction and native-grouped-real-display-interaction each execute 19 routes and compare model focus with the actual native widget after independent focus moves.",
       "evidence_ids": [
-        "ev-native-shell-structure-observed",
-        "ev-native-keyboard-observed"
+        "ev-native-grouped-keyboard-observed",
+        "ev-native-keyboard-observed",
+        "ev-native-shell-structure-observed"
       ]
     },
     {
@@ -363,16 +409,17 @@
     },
     {
       "choice_id": "choice-seven-stop-focus",
-      "statement": "Both layouts preserve seven named keyboard/focus targets and real generated key events reach the expected native widgets.",
+      "statement": "Both initial variants preserve seven named focus targets while each completed 19 real steps exercises Return, Home/End, independent Tab and F6/FocusIn synchronization without stale focus jumps.",
       "source_locator": "expected/native-smoke.json",
       "evidence_ids": [
-        "ev-native-keyboard-observed",
-        "ev-diagnostic-alternative-observed"
+        "ev-diagnostic-alternative-observed",
+        "ev-native-grouped-keyboard-observed",
+        "ev-native-keyboard-observed"
       ],
       "measurement": {
-        "value": "7 targets / 10 checked steps",
-        "unit": "focus targets / real interaction observations",
-        "method": "Compare fixture sequence, model focus and root.focus_get mapping at every recorded native step."
+        "value": "7 targets / 19 steps per direction / 2 directions",
+        "unit": "focus targets / actual native routes / initial structures",
+        "method": "Compare fixture sequence, FocusIn-synchronized model focus and focus_get after each generated Tk key event in both native smoke JSON records."
       }
     },
     {
@@ -390,16 +437,18 @@
     },
     {
       "choice_id": "choice-visible-native-content",
-      "statement": "The inspected 1560x940 native window retains fitted source cells and selected full inspector copy following capture-led corrections.",
+      "statement": "After all dynamic states and focus routes, both inspected 1560x940 captures retain the 148px ACKNOWLEDGED text plus a 10px margin inside a 170px state column and a fully visible selected inspector.",
       "source_locator": "expected/native-smoke.png",
       "evidence_ids": [
-        "ev-native-render-observed",
-        "ev-native-keyboard-observed"
+        "ev-native-grouped-keyboard-observed",
+        "ev-native-grouped-render-observed",
+        "ev-native-keyboard-observed",
+        "ev-native-render-observed"
       ],
       "measurement": {
-        "value": "1560x940; 134px reading text in 160px column",
-        "unit": "window pixels / native font measurement",
-        "method": "Inspect packaged PNG and actual Tk font/column measurements plus detail dlineinfo in native-smoke.json."
+        "value": "1560x940; ACKNOWLEDGED 148 + 10 = 158 <= 170",
+        "unit": "window pixels / measured font pixels and column pixels",
+        "method": "Measure after all scripted transitions, immediately before each capture, and inspect the packaged PNGs directly; the earlier initial-only 89px measurement cannot mask the acknowledged state."
       }
     }
   ],
@@ -512,7 +561,9 @@
         "expected-grouped-state-svg",
         "expected-grouped-state-xml",
         "expected-native-smoke",
-        "expected-native-png"
+        "expected-native-png",
+        "expected-native-grouped-smoke",
+        "expected-native-grouped-png"
       ]
     }
   ],
@@ -654,7 +705,7 @@
       "media_type": "application/json",
       "origin": "Original normalized structural AST/source/dependency assertions from demo/native.py, demo/grouped.py and demo/dependencies.lock.json; not a native execution claim.",
       "comparison": "assertion-set",
-      "sha256_or_assertions": "d1fa3043590a145d4f86ac9fcf3e2738c6e6ff9885bc37d56eb55a1659c9cce4",
+      "sha256_or_assertions": "3786c8d5924bd26d811dd66e927610acdc79d4a2602f7ab4effef051dd71e6dd",
       "tolerance": null
     },
     {
@@ -664,7 +715,7 @@
       "media_type": "application/json",
       "origin": "Original real-display Tk 8.6.16 interaction/measurement record from this package; it is not a universal accessibility or quality result.",
       "comparison": "sha256",
-      "sha256_or_assertions": "bc07d1f472400cedf5d0eb5aaaa7b6af26cbccbe68d44fd4669f3b8048e502ed",
+      "sha256_or_assertions": "ead53d46d0d0f2f587f870e19fb29c9febb9776dfe9b764b97b9cb42f950ff1e",
       "tolerance": null
     },
     {
@@ -674,7 +725,27 @@
       "media_type": "image/png",
       "origin": "Original 1560x940 own-window capture produced by ImageMagick 7.1.2-39 Q16-HDRI after real native keyboard interaction and direct inspection.",
       "comparison": "sha256",
-      "sha256_or_assertions": "8f73594e91b97d012ef6cb6db02911bdfe773df93922133269bfa8ad268c0f21",
+      "sha256_or_assertions": "bf6c0c634d34432cce44a9a426e5f80fab1b8a33a2cd1765b6a2428ce6aeb9ae",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-native-grouped-smoke",
+      "path": "expected/native-grouped-smoke.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Original grouped.py real-display interaction/measurement report; native.py --variant grouped-disclosure separately produced the identical final-state report and exit 0. Not universal accessibility or QA evidence.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "f081ef1684252c0403e9d4809b87fe6f3e79088166f280595c578fdf2d0d01d8",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-native-grouped-png",
+      "path": "expected/native-grouped-smoke.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original 1560x940 own-window capture from grouped.py after grouped-to-raw traversal, with ImageMagick 7.1.2-39 Q16-HDRI; directly inspected after corrections.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "73a8d2f6b89df8feef68fae7bd837aacd0ffe2f33c0deea7f9f534d9d1f25fb3",
       "tolerance": null
     }
   ],
@@ -704,7 +775,9 @@
       "acknowledgement, failed/passed rechecks, next-open traversal, repeat/invalid collisions and final focus meet the explicit state policy",
       "missing selection/focus, illegal transition, unknown action, no-open, duplicate-ID and unknown-variant paths fail without state drift or unexpected output",
       "state/focus proof mutations and non-structural or content-mutated alternatives fail closed",
-      "required verification never claims the separate actual native execution/capture and writes only to its output root"
+      "required verification never claims the separate actual native execution/capture and writes only to its output root",
+      "real optional smoke binds explicit Return/Home/End, synchronizes FocusIn and tests 19 key/focus routes from each initial hierarchy to its opposite with exit 0",
+      "post-transition measurement checks ACKNOWLEDGED=148px and width + 10px margin =158px against the actual 170px state column before capture, not only initial OPEN/RESOLVED widths"
     ],
     "timeout_seconds": 45,
     "required": true,
@@ -735,6 +808,28 @@
       "expected_artifact_ids": [
         "expected-native-smoke",
         "expected-native-png"
+      ],
+      "fallback_check_id": "verify-brutalist-diagnostic",
+      "unavailable_is_not_pass": true
+    },
+    {
+      "check_id": "native-grouped-real-display-interaction",
+      "runtime": "Python 3.14.10 with Tcl-Tk 8.6.16, real DISPLAY, ImageMagick 7.1.2-39 Q16-HDRI; grouped-disclosure start through original grouped.py, with absent display/runtime unavailable rather than passed",
+      "probe_argv": [
+        "python3",
+        "demo/native.py",
+        "--probe"
+      ],
+      "command_argv": [
+        "python3",
+        "demo/grouped.py",
+        "--smoke",
+        "--output-root",
+        "{scratch}"
+      ],
+      "expected_artifact_ids": [
+        "expected-native-grouped-smoke",
+        "expected-native-grouped-png"
       ],
       "fallback_check_id": "verify-brutalist-diagnostic",
       "unavailable_is_not_pass": true
@@ -783,8 +878,8 @@
   "unknowns": [
     {
       "question": "Do a screen reader, other themes/platforms and a complete range of physical keyboard/window sizes preserve announcements and visible source content?",
-      "attempted_route": "One real X11 Tk 8.6.16 run with generated keyboard events, direct 1560x940 own-window capture, actual font widths and full-selected-detail visibility was performed. No screen reader, physical repeated-input session, alternate platform/theme or broad resize suite was run; these checks remain not_run, not passes.",
-      "observed_at": "2026-12-31T23:53:06Z",
+      "attempted_route": "Corrected X11/Tk smoke was run from raw-flow to grouped-disclosure, from grouped-disclosure to raw-flow via native.py --variant grouped-disclosure, and via grouped.py; both grouped invocations exited 0. Each direction recorded 19 actual key/focus routes, post-transition widths and direct PNG inspection. Screen reader, alternate platforms/themes, broad resizing and rapid physical input remain not_run.",
+      "observed_at": "2027-01-01T00:18:31Z",
       "resolution_required": "Pin each additional runtime and capture exact keyboard/assistive-technology and resized-window behavior, including long text and focus visibility, before expanding the claim.",
       "blocks_ready": false
     },

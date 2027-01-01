@@ -61,14 +61,14 @@ def shell_violations(source, grouped_source, lock):
     if shell is None or not any(ast.unparse(base) == "tk.Frame" for base in shell.bases):
         errors.append("native-widget-shell")
     methods = {node.name for node in shell.body if isinstance(node, ast.FunctionDef)} if shell else set()
-    required_methods = {"_build_widgets", "_populate_tree", "_on_tree_select", "select_event", "acknowledge", "recheck", "next_open", "toggle_layout", "cycle_focus", "_set_focus", "focused_target"}
+    required_methods = {"_build_widgets", "_populate_tree", "_on_tree_select", "select_event", "acknowledge", "recheck", "next_open", "toggle_layout", "cycle_focus", "_set_focus", "focused_target", "_on_focus_in", "_first_event", "_last_event"}
     for method in sorted(required_methods - methods):
         errors.append(f"native-action:{method}")
     required_source = [
         "import tkinter as tk", "from tkinter import ttk", "import core", "ttk.Treeview", "tk.Text",
         "ttk.Button", "takefocus=1", "bind_all", "selection_set", "focus_set", "core.DiagnosticSession",
         '"event-tree"', '"event-detail"', '"acknowledge"', '"recheck"', '"next-open"', '"toggle-layout"', '"cycle-focus"', '"announce"',
-        'sys.dont_write_bytecode = True',
+        'sys.dont_write_bytecode = True', '"<Return>"', '"<Home>"', '"<End>"', '"<FocusIn>"', "self.focused_target()", "measure_layout(shell)",
     ]
     for token in required_source:
         if token not in source:
@@ -125,7 +125,8 @@ def structural_shell_record():
         "dependencies": lock["dependencies"],
         "class": "DiagnosticShell(tk.Frame)",
         "actual_widgets": ["ttk.Treeview", "tk.Text[event-detail]", "ttk.Button[acknowledge]", "ttk.Button[recheck]", "ttk.Button[next-open]", "ttk.Button[toggle-layout]", "tk.Text[announce]"],
-        "keyboard_routes": ["Alt+A", "Alt+R", "Alt+N", "Alt+G", "F6", "Treeview Up/Down/Left/Right"],
+        "keyboard_routes": ["Alt+A", "Alt+R", "Alt+N", "Alt+G", "F6 from focus_get/FocusIn", "Return on focused button", "Treeview Up/Down/Left/Right", "Home/End explicit selection", "Tab with synchronized FocusIn"],
+        "dynamic_measurement_guard": "Required real-display smoke measures OPEN/RESOLVED and the 148px ACKNOWLEDGED string after all transitions, with measured width + 10px <= actual column width before capture.",
         "negative_structure_paths": ["missing-core-linkage", "missing-tree-widget", "nonexact-dependency-pin"],
         "execution_status": "not_run_by_required_headless_check; optional real-display evidence is separate",
         "installed_copy_import_safety": "Both native entrypoints disable bytecode before importing package modules; the separate installed-copy check compares package bytes around optional and required runs.",
