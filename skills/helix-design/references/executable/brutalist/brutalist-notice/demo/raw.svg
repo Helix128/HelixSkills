@@ -1,0 +1,82 @@
+<svg xmlns="http&#x3A;//www.w3.org/2000/svg" width="240mm" height="340mm" viewBox="0 0 240 340" data-generator="helix-brutalist-notice-core" data-generator-version="1.0.0" data-variant="raw-stack" data-notice-state="confirmed" data-ink-count="2">
+<title>Open Print Table / Session 03 — Make a mark. Leave a page.</title>
+<desc>series: OPEN PRINT TABLE / SESSION 03 | title: MAKE A MARK. LEAVE A PAGE. | state: CONFIRMED / 48 PLACES / COME ANY TIME | date: FRIDAY 06 NOVEMBER 2026 | time: 18:00—22:00 | location: North Annexe, Civic Bindery / 14 Proof Lane | admission: FREE / DROP-IN / ALL MATERIALS PROVIDED | instruction: Set one line, print one sheet, trade one page. Beginners and experienced printers share the same open table; no portfolio or booking is needed. Come as you are. | access: Step-free entrance. Quiet table from 18:00. Large-print guide on site. A plain-text programme is available at the door. | practical-note: Bring a blank A5 notebook if you have one. Aprons optional. Water-based ink only.</desc>
+<rect id="trim" data-trim="240x340mm" x="0" y="0" width="240" height="340" fill="#f4efe5"/>
+<rect id="safe-area" data-safe-area="16,16,224,324" x="16" y="16" width="208" height="308" fill="none" stroke="#171717" stroke-width="0.25"/>
+<g id="crop-marks" data-trim-state="exposed-inside-cut-boundary" fill="none" stroke="#171717" stroke-width="0.45">
+<line x1="4" y1="4" x2="12" y2="12"/><line x1="4" y1="12" x2="12" y2="4"/>
+<line x1="228" y1="4" x2="236" y2="12"/><line x1="228" y1="12" x2="236" y2="4"/>
+<line x1="4" y1="328" x2="12" y2="336"/><line x1="4" y1="336" x2="12" y2="328"/>
+<line x1="228" y1="328" x2="236" y2="336"/><line x1="228" y1="336" x2="236" y2="328"/>
+</g>
+<g id="direct-construction" data-structure="raw-stack" data-palette="carbon-signal-on-unprinted-stock">
+<rect data-band-for="masthead" x="16" y="16" width="208" height="24" fill="#78232b"/>
+<rect data-band-for="date-time" x="16" y="102" width="208" height="2" fill="#171717"/>
+<rect data-band-for="admission" x="16" y="164" width="208" height="2" fill="#78232b"/>
+<rect data-band-for="state" x="12" y="242.375" width="216" height="22.875" fill="#78232b"/>
+<rect data-band-for="state-edge" x="12" y="242.375" width="4" height="22.875" fill="#171717"/>
+<g data-region="masthead" data-content-id="series">
+<text x="16" y="30" data-role="series" data-content-id="series" data-max-width="208" data-leading="6.5" data-region="masthead" font-family="monospace" font-size="5" font-weight="700" fill="#f4efe5" aria-label="OPEN PRINT TABLE / SESSION 03">
+<tspan data-line="1" x="16" y="30">OPEN PRINT TABLE / SESSION 03</tspan>
+</text>
+</g>
+<g data-region="statement" data-content-id="title">
+<text x="16" y="66" data-role="title" data-content-id="title" data-max-width="208" data-leading="22" data-region="statement" font-family="sans-serif" font-size="24" font-weight="900" fill="#171717" aria-label="MAKE A MARK. LEAVE A PAGE.">
+<tspan data-line="1" x="16" y="66">MAKE A MARK.</tspan>
+<tspan data-line="2" x="16" y="88">LEAVE A PAGE.</tspan>
+</text>
+</g>
+<g data-region="date-time" data-content-id="date">
+<text x="16" y="118" data-role="date" data-content-id="date" data-max-width="126" data-leading="8.5" data-region="date-time" font-family="monospace" font-size="7" font-weight="700" fill="#171717" aria-label="FRIDAY 06 NOVEMBER 2026">
+<tspan data-line="1" x="16" y="118">FRIDAY 06 NOVEMBER 2026</tspan>
+</text>
+</g>
+<g data-region="date-time" data-content-id="time">
+<text x="152" y="118" data-role="time" data-content-id="time" data-max-width="72" data-leading="10" data-region="date-time" font-family="monospace" font-size="9" font-weight="700" fill="#78232b" aria-label="18:00—22:00">
+<tspan data-line="1" x="152" y="118">18:00—22:00</tspan>
+</text>
+</g>
+<g data-region="place" data-content-id="location">
+<text x="16" y="142.25" data-role="location" data-content-id="location" data-max-width="208" data-leading="7" data-region="place" font-family="sans-serif" font-size="5.5" font-weight="400" fill="#171717" aria-label="North Annexe, Civic Bindery / 14 Proof Lane">
+<tspan data-line="1" x="16" y="142.25">North Annexe, Civic Bindery / 14 Proof Lane</tspan>
+</text>
+</g>
+<g data-region="admission" data-content-id="admission">
+<text x="16" y="161.625" data-role="admission" data-content-id="admission" data-max-width="208" data-leading="7.5" data-region="admission" font-family="monospace" font-size="6" font-weight="700" fill="#171717" aria-label="FREE / DROP-IN / ALL MATERIALS PROVIDED">
+<tspan data-line="1" x="16" y="161.625">FREE / DROP-IN / ALL MATERIALS PROVIDED</tspan>
+</text>
+</g>
+<g data-region="instruction" data-content-id="instruction">
+<text x="16" y="187.125" data-role="instruction" data-content-id="instruction" data-max-width="134" data-leading="8" data-region="instruction" font-family="sans-serif" font-size="6" font-weight="400" fill="#171717" aria-label="Set one line, print one sheet, trade one page. Beginners and experienced printers share the same open table; no portfolio or booking is needed. Come as you are.">
+<tspan data-line="1" x="16" y="187.125">Set one line, print one sheet, trade one page.</tspan>
+<tspan data-line="2" x="16" y="195.125">Beginners and experienced printers share</tspan>
+<tspan data-line="3" x="16" y="203.125">the same open table; no portfolio or booking</tspan>
+<tspan data-line="4" x="16" y="211.125">is needed. Come as you are.</tspan>
+</text>
+</g>
+<g data-region="access" data-content-id="access">
+<text x="164" y="187.125" data-role="access" data-content-id="access" data-max-width="60" data-leading="5.8" data-region="access" font-family="sans-serif" font-size="4.2" font-weight="400" fill="#171717" aria-label="Step-free entrance. Quiet table from 18:00. Large-print guide on site. A plain-text programme is available at the door.">
+<tspan data-line="1" x="164" y="187.125">Step-free entrance. Quiet</tspan>
+<tspan data-line="2" x="164" y="192.925">table from 18:00.</tspan>
+<tspan data-line="3" x="164" y="198.725">Large-print guide on site. A</tspan>
+<tspan data-line="4" x="164" y="204.525">plain-text programme is</tspan>
+<tspan data-line="5" x="164" y="210.325">available at the door.</tspan>
+</text>
+</g>
+<g data-region="practical" data-content-id="contact">
+<text x="16" y="234.625" data-role="practical-note" data-content-id="contact" data-max-width="208" data-leading="6.5" data-region="practical" font-family="sans-serif" font-size="5" font-weight="400" fill="#171717" aria-label="Bring a blank A5 notebook if you have one. Aprons optional. Water-based ink only.">
+<tspan data-line="1" x="16" y="234.625">Bring a blank A5 notebook if you have one. Aprons optional. Water-based ink only.</tspan>
+</text>
+</g>
+<g data-region="state" data-content-id="status">
+<text x="16" y="255.875" data-role="state" data-content-id="status" data-max-width="208" data-leading="7" data-region="state" font-family="monospace" font-size="5.5" font-weight="700" fill="#f4efe5" aria-label="CONFIRMED / 48 PLACES / COME ANY TIME">
+<tspan data-line="1" x="16" y="255.875">CONFIRMED / 48 PLACES / COME ANY TIME</tspan>
+</text>
+</g>
+</g>
+<g id="production-labels" data-purpose="expose-physical-state" font-family="monospace" font-size="2.8" fill="#171717">
+<text x="16" y="11">TRIM 240×340 / SAFE 16 / ORIGINAL CONSTRUCTION</text>
+<text x="224" y="11" text-anchor="end">TWO INKS / CARBON + SIGNAL / NO IMAGE</text>
+<text x="16" y="332">OPEN PRINT TABLE / 03 / CONFIRMED / SOURCE COPY PRESERVED IN BOTH STRUCTURES</text>
+</g>
+</svg>

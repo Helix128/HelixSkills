@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "adapter": "tkinter",
+  "adapter_version": "8.6.16",
+  "runtime_observation": {
+    "python": "3.14.10",
+    "tcl_tk_patchlevel": "8.6.16",
+    "source": "Direct host probe of platform.python_version() and a real Tk interpreter's info patchlevel on 2026-12-31; no GUI behavior is implied by dependency inspection alone."
+  },
+  "dependencies": [
+    {
+      "name": "python-stdlib-tkinter",
+      "version": "3.14.10",
+      "source": "Host Python standard library; no downloaded package or bundled binary",
+      "integrity_or_local_evidence": "demo/dependencies.lock.json"
+    },
+    {
+      "name": "tcl-tk",
+      "version": "8.6.16",
+      "source": "Host Tk interpreter used by the original native shell; no downloaded package or bundled binary",
+      "integrity_or_local_evidence": "demo/dependencies.lock.json"
+    }
+  ],
+  "non_runtime_dependencies": [],
+  "scope_note": "Exact pins describe the native runtime used for the packaged interaction evidence. The dependency-free model is not limited to this Tk build. ImageMagick 7.1.2-39 Q16-HDRI is an optional window-capture tool, not a shell dependency."
+}

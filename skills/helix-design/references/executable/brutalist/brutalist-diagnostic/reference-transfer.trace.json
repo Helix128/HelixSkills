@@ -1,0 +1,284 @@
+{
+  "trace_id": "trace-t303-brutalist-diagnostic",
+  "run_id": "run-t303-brutalist-diagnostic-inspection",
+  "brief_sha256": "c973336cb16ab74d62b169b02e1ed4d3e9ecdf5a1ef5fe1d9b0aa892a5ca289e",
+  "created_at": "2027-01-01T00:19:03Z",
+  "reference_id": "brutalist-diagnostic",
+  "reference_schema_version": 1,
+  "reference_package_sha256": "8c08185baa8655ea060bac23500a313a4676fd57d0f0f6b2fb36d95f731dc6d8",
+  "route": {
+    "design_problem": "diagnostic-inspection",
+    "medium": "native-gui",
+    "when_match": "The original task needs an original offline native shell with concrete state, collisions and accessible focus order, plus deterministic shared model evidence and two same-content hierarchies.",
+    "not_when_check": "The original brief does not authorize blind style copying or upgrade a limited deterministic/render observation into a safety, accessibility, PDF, physical or universal-quality result.",
+    "selected_reference_ids": [
+      "brutalist-diagnostic"
+    ],
+    "rejected_reference_ids": [],
+    "reason": "Task problem and medium led selection; exposed structure and same-content comparison led the implementation, not an external brand or visual skin."
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-brutalism-antidesign-published",
+      "label": "published",
+      "source_id": "kate-moran-brutalism-antidesign",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2026-12-31T23:53:06Z",
+      "inspection_tool": "Read exact T200-inherited published/inferred claim boundary from reference.json; no new upstream observation is asserted"
+    },
+    {
+      "evidence_id": "ev-native-shell-structure-observed",
+      "label": "observed",
+      "source_id": "original-t303-work",
+      "package_locator": "expected/shell-structure.json",
+      "artifact_sha256": "3786c8d5924bd26d811dd66e927610acdc79d4a2602f7ab4effef051dd71e6dd",
+      "inspection_scope": "source",
+      "opened_at": "2027-01-01T00:19:03Z",
+      "inspection_tool": "Direct source/AST inspection and packaged structural assertion runner"
+    },
+    {
+      "evidence_id": "ev-diagnostic-model-observed",
+      "label": "observed",
+      "source_id": "original-t303-work",
+      "package_locator": "expected/raw-flow.json",
+      "artifact_sha256": "83124f320aedf7e5210091456abd108695366fd583714cb65df054a323395021",
+      "inspection_scope": "runtime",
+      "opened_at": "2027-01-01T00:19:03Z",
+      "inspection_tool": "python -B verify; normalized runtime/model assertions"
+    },
+    {
+      "evidence_id": "ev-diagnostic-alternative-observed",
+      "label": "observed",
+      "source_id": "original-t303-work",
+      "package_locator": "expected/grouped-disclosure.json",
+      "artifact_sha256": "2cac76841eba44a0f8dee74c6594642689ec4cf1859a2134f2b4fbc93fbd7c93",
+      "inspection_scope": "export",
+      "opened_at": "2027-01-01T00:19:03Z",
+      "inspection_tool": "python -B verify; normalized XML/JSON parsing and direct geometry assertions"
+    },
+    {
+      "evidence_id": "ev-native-keyboard-observed",
+      "label": "observed",
+      "source_id": "original-t303-work",
+      "package_locator": "expected/native-smoke.json",
+      "artifact_sha256": "ead53d46d0d0f2f587f870e19fb29c9febb9776dfe9b764b97b9cb42f950ff1e",
+      "inspection_scope": "interaction",
+      "opened_at": "2027-01-01T00:19:03Z",
+      "inspection_tool": "Real Tk 8.6.16 widget smoke with generated native keyboard events"
+    },
+    {
+      "evidence_id": "ev-native-render-observed",
+      "label": "observed",
+      "source_id": "original-t303-work",
+      "package_locator": "expected/native-smoke.png",
+      "artifact_sha256": "bf6c0c634d34432cce44a9a426e5f80fab1b8a33a2cd1765b6a2428ce6aeb9ae",
+      "inspection_scope": "render",
+      "opened_at": "2027-01-01T00:19:03Z",
+      "inspection_tool": "Direct view_image inspection of the packaged original capture"
+    },
+    {
+      "evidence_id": "ev-native-transfer-inferred",
+      "label": "inferred",
+      "source_id": "kate-moran-brutalism-antidesign",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2026-12-31T23:53:06Z",
+      "inspection_tool": "Read exact T200-inherited published/inferred claim boundary from reference.json; no new upstream observation is asserted"
+    },
+    {
+      "evidence_id": "ev-native-grouped-keyboard-observed",
+      "label": "observed",
+      "source_id": "original-t303-work",
+      "package_locator": "expected/native-grouped-smoke.json",
+      "artifact_sha256": "f081ef1684252c0403e9d4809b87fe6f3e79088166f280595c578fdf2d0d01d8",
+      "inspection_scope": "interaction",
+      "opened_at": "2027-01-01T00:19:03Z",
+      "inspection_tool": "Real Tk 8.6.16 widget smoke with generated native keyboard events"
+    },
+    {
+      "evidence_id": "ev-native-grouped-render-observed",
+      "label": "observed",
+      "source_id": "original-t303-work",
+      "package_locator": "expected/native-grouped-smoke.png",
+      "artifact_sha256": "73a8d2f6b89df8feef68fae7bd837aacd0ffe2f33c0deea7f9f534d9d1f25fb3",
+      "inspection_scope": "render",
+      "opened_at": "2027-01-01T00:19:03Z",
+      "inspection_tool": "Direct view_image inspection of the packaged original capture"
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "observed-native-structure",
+      "evidence_ids": [
+        "ev-native-shell-structure-observed",
+        "ev-diagnostic-alternative-observed"
+      ],
+      "statement": "A real original Tk shell, exact dependency lock and shared-model import coexist with five flat versus two-parent/five-child structural exports; neither is substituted by JSON.",
+      "locator": "expected/shell-structure.json",
+      "measured_value": "5 flat / 7 nodes",
+      "measured_unit": "raw versus grouped topology"
+    },
+    {
+      "observation_id": "observed-native-recovery-focus",
+      "evidence_ids": [
+        "ev-diagnostic-model-observed",
+        "ev-native-grouped-keyboard-observed",
+        "ev-native-keyboard-observed"
+      ],
+      "statement": "Both initial variants now traverse to the opposite structure and execute 19 real key/focus routes: Return on Acknowledge, Alt actions, no-op collision/recovery, actual Home/End, Tab and F6 following independent FocusIn/focus_get observations.",
+      "locator": "expected/native-smoke.json",
+      "measured_value": "2 collisions / 19 steps per direction / 7 targets",
+      "measured_unit": "model plus real Tk observations in both directions"
+    },
+    {
+      "observation_id": "observed-native-visible-content",
+      "evidence_ids": [
+        "ev-native-grouped-keyboard-observed",
+        "ev-native-grouped-render-observed",
+        "ev-native-keyboard-observed",
+        "ev-native-render-observed"
+      ],
+      "statement": "Both corrected own-window captures are inspected after every state transition: ACKNOWLEDGED is 148px, the required margin is 10px, and the resulting 158px fits the actual 170px state column. Selected full source detail remains visible.",
+      "locator": "expected/native-smoke.png",
+      "measured_value": "1560x940; 148 + 10 = 158 <= 170",
+      "measured_unit": "two directly inspected directions / dynamic pixel widths"
+    },
+    {
+      "observation_id": "observed-native-reverse-hierarchy",
+      "evidence_ids": [
+        "ev-native-grouped-keyboard-observed",
+        "ev-native-grouped-render-observed"
+      ],
+      "statement": "The grouped.py entrypoint begins grouped-disclosure and exits 0 after Alt+G reaches raw-flow, while native.py --variant grouped-disclosure produces the same successful result and post-transition width assertion.",
+      "locator": "expected/native-grouped-smoke.json",
+      "measured_value": "grouped-disclosure -> raw-flow",
+      "measured_unit": "actual alternate entrypoint and native option directions"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-explicit-state",
+      "observation_ids": [
+        "observed-native-structure",
+        "observed-native-recovery-focus"
+      ],
+      "terminology_terms": [
+        "exposed-machine-state",
+        "raw-not-antidesign"
+      ],
+      "output_locator": "demo/core.py",
+      "implementation_change": "Model and native widgets expose readings, expected values, textual states and legal actions, avoiding opaque or color-only states.",
+      "rationale": "Diagnostic recovery requires honest state, not a skin; the concept transfer remains inferred.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-safe-collisions",
+      "observation_ids": [
+        "observed-native-recovery-focus"
+      ],
+      "terminology_terms": [
+        "action-collision-continuity"
+      ],
+      "output_locator": "expected/raw-flow.json",
+      "implementation_change": "Reject illegal transitions with collision names and semantic-state hashes while preserving selection and focus.",
+      "rationale": "No-op recovery is a functional mechanism that can be exercised deterministically and in actual native widgets.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-keyboard-route",
+      "observation_ids": [
+        "observed-native-recovery-focus",
+        "observed-native-reverse-hierarchy",
+        "observed-native-visible-content"
+      ],
+      "terminology_terms": [
+        "accessible-focus-route"
+      ],
+      "output_locator": "expected/native-smoke.json",
+      "implementation_change": "Implement explicit native button Return and Treeview Home/End, synchronize FocusIn/focus_get before F6, test Tab and independent focus in both directions, and measure dynamic acknowledged width + 10px after all states before capture.",
+      "rationale": "Raw native functionality needs keyboard/focus proof and capture-led content correction, not assumptions from source.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-hierarchy-not-erasure",
+      "observation_ids": [
+        "observed-native-reverse-hierarchy",
+        "observed-native-structure"
+      ],
+      "terminology_terms": [
+        "structural-disclosure"
+      ],
+      "output_locator": "demo/grouped.py",
+      "implementation_change": "Open grouped parents around the same five children, preserving all text, state/action outcomes and focus semantics and retaining actual Alt+G interaction.",
+      "rationale": "Compare hierarchy for recoverability without deleting historical state or changing content.",
+      "hypothesis_label": "inferred"
+    }
+  ],
+  "same_content_alternatives": [
+    {
+      "alternative_id": "grouped-disclosure",
+      "decision_ids": [
+        "decision-explicit-state",
+        "decision-keyboard-route",
+        "decision-hierarchy-not-erasure"
+      ],
+      "output_locator": "expected/grouped-disclosure.json",
+      "structural_delta": "Add attention and ledger disclosure parents around the same five native event children and one level of indentation instead of five flat raw-flow rows; the full event text, states, transitions, collisions, selection and seven-stop focus route remain identical.",
+      "comparison_result": "Both native hierarchy directions execute successfully with the same five event IDs and 19 measured routes each. Raw-flow reaches grouped-disclosure; grouped-disclosure reaches raw-flow through grouped.py and native.py --variant grouped-disclosure with exit 0. No usability-winner claim follows.",
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "015c2315122f67f4ba85d37234e181009ea0891f0a25f92d5d790d8beb96a719"
+    }
+  ],
+  "render_critiques": [
+    {
+      "critique_id": "critique-native-capture",
+      "decision_ids": [
+        "decision-explicit-state",
+        "decision-safe-collisions",
+        "decision-keyboard-route",
+        "decision-hierarchy-not-erasure"
+      ],
+      "alternative_ids": [
+        "grouped-disclosure"
+      ],
+      "capture_manifest_id": "expected/native-smoke.json + expected/native-grouped-smoke.json",
+      "observed_result": "Directly inspected both 1560x940 corrected own-window PNGs after 19 real key/focus routes per direction. Full ACKNOWLEDGED is visible: post-transition measurement reports 148px + 10px margin =158px within 170px. Both grouped-start invocations exited 0 and reached raw-flow; primary reached grouped-disclosure. Return/Home/End/Tab/F6 behavior is recorded in the interaction JSON.",
+      "source_observation_comparison": "NN/g supplies no runtime observation. The corrections directly address independent QA-identified width, native key and alternate-start defects, without establishing assistive technology, every platform or general safety.",
+      "defect_ids": [
+        "broad-resize-not-run",
+        "cell-and-detail-clipping-corrected",
+        "grouped-start-direction-corrected",
+        "initial-only-width-corrected",
+        "return-home-end-focus-routes-corrected",
+        "screen-reader-not-run",
+        "selection-reentry-corrected"
+      ],
+      "revision_decision_ids": [
+        "decision-keyboard-route"
+      ],
+      "status": "inspected"
+    }
+  ],
+  "verification": {
+    "core_check_id": "verify-brutalist-diagnostic",
+    "core_state": "pass",
+    "offline_check_id": null,
+    "offline_state": "not_run",
+    "network_mode": "unavailable",
+    "render_status": "inspected",
+    "unavailable": [
+      "Screen reader and broader platform/theme/resize/physical-input checks: not_run",
+      "Live-device or safety-critical behavior: not implemented or tested; original simulation only",
+      "OS-level isolated network proof: not_run for this T303 package; required execution uses package-local files only"
+    ],
+    "residual_unknowns": [
+      "Do a screen reader, other themes/platforms and a complete range of physical keyboard/window sizes preserve announcements and visible source content?",
+      "Is this mechanism suitable for live-device or safety-critical diagnosis and control?",
+      "Can this package be called OS-namespace offline-proofed on a fresh installed copy?"
+    ],
+    "trace_validator_version": "1.0.0"
+  }
+}

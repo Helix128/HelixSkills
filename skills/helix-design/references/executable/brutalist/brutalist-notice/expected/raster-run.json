@@ -1,0 +1,56 @@
+{
+  "captures": [
+    {
+      "comparison": "sha256",
+      "path": "raw-full.png",
+      "pixel_size": [
+        960,
+        1360
+      ],
+      "sha256": "e8fb5857a05601b2845d718f3fe3b5042a2fabd7c98c921cdcaa3c709437796c",
+      "variant": "raw-stack"
+    },
+    {
+      "comparison": "sha256",
+      "path": "neo-full.png",
+      "pixel_size": [
+        960,
+        1360
+      ],
+      "sha256": "77117a9498ab301a0daf26f189fa5915c44b8dac3785881df65cd8bfe5cd1803",
+      "variant": "neo-grid"
+    },
+    {
+      "comparison": "sha256",
+      "path": "raw-thumbnail.png",
+      "pixel_size": [
+        240,
+        340
+      ],
+      "sha256": "59593083eb94921e2ec1d0b105446c8cb14e8a5407a0985bd35c9ef8547342a8",
+      "variant": "raw-stack"
+    },
+    {
+      "comparison": "sha256",
+      "path": "neo-thumbnail.png",
+      "pixel_size": [
+        240,
+        340
+      ],
+      "sha256": "74f4471acf4a3fe0a07cc0fb6a7d8f1e221330dd1a35263617d78d0c2953fe2c",
+      "variant": "neo-grid"
+    }
+  ],
+  "check_id": "notice-raster-capture",
+  "runtime": {
+    "renderer": "rsvg-convert version 2.63.5",
+    "resolved_font_families": {
+      "monospace": "Noto Sans Mono",
+      "sans-serif": "Noto Sans"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Original SVG captures at 960 by 1360 and 240 by 340 pixels, compared to original packaged capture hashes. No physical print, PDF, screen-reader, human-performance, independent-QA or universal visual-quality claim.",
+  "state": "pass",
+  "visual_review": "reference-transfer.trace.json#critique-notice-raster; actual direct inspection record in that package trace, not an automatic aesthetic judgment"
+}

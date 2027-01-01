@@ -1,0 +1,802 @@
+{
+  "schema_version": 1,
+  "id": "brutalist-notice",
+  "title": "Direct two-ink notice construction with exposed trim and structural hierarchy",
+  "atlas_base": "brutalist",
+  "medium": "static",
+  "status": "ready",
+  "design_problems": [
+    "high-impact-notice",
+    "direct-two-ink-construction",
+    "content-role-hierarchy"
+  ],
+  "route": {
+    "when": "An independent cultural/static notice needs blunt but readable hierarchy, explicitly constructed geometry, two-ink constraints, exposed trim/state and genuine same-content structural comparison.",
+    "prefer_with": [
+      "independent-cultural-notices",
+      "two-ink-posters",
+      "direct-svg-construction",
+      "thumbnail-and-full-size-critique"
+    ],
+    "not_when": [
+      "Do not apply to conversion-critical or accessibility-sensitive communication without a normal alternate presentation and its own proof.",
+      "Do not use as a borrowed poster identity, yellow/black neo recipe, anti-design excuse or substitute for copy-specific fitting.",
+      "Do not treat normalized SVG geometry or captured PNG bytes as PDF output, physical print or general small-text accessibility evidence."
+    ],
+    "complements": [
+      "brutalist-diagnostic"
+    ],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "nn-neobrutalism",
+      "title": "Neobrutalism: Definition and Best Practices",
+      "creators": [
+        "Nielsen Norman Group"
+      ],
+      "publisher": "Nielsen Norman Group",
+      "kind": "secondary-account",
+      "locators": [
+        "https://www.nngroup.com/articles/neobrutalism/"
+      ],
+      "publication_date": "2025-04-11",
+      "version": null,
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "Live unversioned analysis inspected in T200 and carried as published secondary guidance, not a new visual observation or an asset/template license. No author beyond the named research organization is invented."
+    },
+    {
+      "source_id": "original-t303-work",
+      "title": "Original T303 fixture, code, expected evidence and direct inspection",
+      "creators": [
+        "HelixSkills project contributors"
+      ],
+      "publisher": "HelixSkills",
+      "kind": "repository-artifact",
+      "locators": [
+        "demo/brief.txt",
+        "demo/fixture.json",
+        "demo/core.py",
+        "demo/raw.svg",
+        "demo/neo.svg"
+      ],
+      "publication_date": "2026-12-31",
+      "version": "1.0.0",
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T23:53:06Z",
+      "version_note": "Original working-tree contribution pinned by independent file, artifact and package hashes; its revision is assigned only after commit. No external poster, widget shell, logging content, font file or screenshot is reused."
+    }
+  ],
+  "provenance": {
+    "research_chain": [
+      ".hypercoop/artifacts/T200.md at d5b9036 sections 1–4 and Brutalist notice candidate",
+      "NN/g neo/raw distinction retained as published evidence; all visual identity and event content here is original",
+      "T303 direct two-ink geometry, identical-content raw/neo alternatives, pinned Rsvg captures and direct full/thumbnail inspection"
+    ],
+    "inspected_at": "2026-12-31T23:53:06Z",
+    "inspector": "T303 implementation worker",
+    "local_evidence": [
+      {
+        "path": "demo/core.py",
+        "sha256": "0bb8abcad52e5d64a7337b57705dbe7d8ac2e1504055682b8986f5f7ebe291e2",
+        "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
+        "scope": "Original direct construction, wrapping, contrast, trim, ink-pair and collision checks"
+      },
+      {
+        "path": "demo/fixture.json",
+        "sha256": "aae11c45685e36d0244db0137ac22825483b3316463f4e13667d2199f71d31ee",
+        "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
+        "scope": "Original fictitious cultural notice with ten content roles and visible confirmed state"
+      },
+      {
+        "path": "expected/raw-stack.normalized.xml",
+        "sha256": "d2d4e0872343938cc8de31246f75528a60c85ca4ba5d48bc8b3b2ed0b60707fc",
+        "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
+        "scope": "Primary raw-column geometry, wrapping and safe-trim evidence"
+      },
+      {
+        "path": "expected/neo-grid.normalized.xml",
+        "sha256": "04b8c7e740c1d6162fbb9309abc9ad4a64b50e66d1af2a90d07b1125e4cafdcd",
+        "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
+        "scope": "Same-content partitioned geometry and computed band/frame evidence"
+      },
+      {
+        "path": "expected/geometry.json",
+        "sha256": "9682e2564dacb7c0f7195d1535c119230064141dbfee496e69ce205b71c5e1c7",
+        "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
+        "scope": "Normalized roles, source lines, estimated bounds and two palette-pair contrast results"
+      },
+      {
+        "path": "expected/raw-full.png",
+        "sha256": "e8fb5857a05601b2845d718f3fe3b5042a2fabd7c98c921cdcaa3c709437796c",
+        "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
+        "scope": "Original directly inspected raw full-size capture"
+      },
+      {
+        "path": "expected/neo-full.png",
+        "sha256": "77117a9498ab301a0daf26f189fa5915c44b8dac3785881df65cd8bfe5cd1803",
+        "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
+        "scope": "Original directly inspected neo full-size capture after visible-defect corrections"
+      },
+      {
+        "path": "expected/raw-thumbnail.png",
+        "sha256": "59593083eb94921e2ec1d0b105446c8cb14e8a5407a0985bd35c9ef8547342a8",
+        "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
+        "scope": "Original 240x340 raw thumbnail inspected for hierarchy and visibly small copy"
+      },
+      {
+        "path": "expected/neo-thumbnail.png",
+        "sha256": "74f4471acf4a3fe0a07cc0fb6a7d8f1e221330dd1a35263617d78d0c2953fe2c",
+        "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
+        "scope": "Original 240x340 neo thumbnail inspected for hierarchy and visibly small copy"
+      },
+      {
+        "path": "expected/raster-run.json",
+        "sha256": "f9cbdd14a51f80fca362a451c4ab75e74a1a7f2a57023c349802206c03b5ad79",
+        "inspection_tool": "python -B, direct source/AST inspection, normalized artifact comparison; optional real-display/raster inspection is separately scoped in evidence",
+        "scope": "Pinned Rsvg/font-family runtime and four capture hashes; not physical/PDF proof"
+      }
+    ],
+    "transformations": [
+      "Published design analysis was re-expressed as an explicit inferred transfer; no source code, article copy, screenshot or composition was imported.",
+      "Original fixture, text, state/actions, generator geometry and expected artifacts replace all external identities and imagery.",
+      "Demonstrated capture/runtime observations are recorded separately from deterministic model or XML geometry and do not upgrade unresolved PDF, physical, screen-reader or general-quality claims."
+    ],
+    "fixture_origin": {
+      "generator": "T303 authored fixture and helix-brutalist-notice-core; optional Rsvg capture 2.63.5",
+      "version": "1.0.0",
+      "seed": null,
+      "source_inputs": [
+        "Original Open Print Table brief in demo/brief.txt"
+      ],
+      "modifications": "Authored original source JSON and stdlib code, then deterministically generated and directly inspected packaged outputs. Hash-pinned captures come only from this new code.",
+      "omitted_assets": [
+        "third-party posters",
+        "logos or directory imagery",
+        "photographs and icons",
+        "custom or downloaded font files",
+        "yellow/black template",
+        "PDF or physical-print material"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-neobrutalism-published",
+      "label": "published",
+      "claim": "NN/g's 2025 account describes high contrast, blocky layouts, bold color, thick borders and unpolished elements as neobrutalism and distinguishes that style from raw brutalism.",
+      "source_ids": [
+        "nn-neobrutalism"
+      ],
+      "locator": "https://www.nngroup.com/articles/neobrutalism/",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "The published style analysis does not prescribe this event, its palette, its original geometry or a reusable poster template and is not a legibility result."
+      ]
+    },
+    {
+      "evidence_id": "ev-direct-notice-geometry-observed",
+      "label": "observed",
+      "claim": "The primary raw-stack SVG exposes 240x340 mm trim, 16 mm safe area, two ink roles, confirmed state, ten content roles, full-title 208 mm measure and 134 mm instruction measure; wrapping and text collisions are guarded deterministically.",
+      "source_ids": [
+        "original-t303-work"
+      ],
+      "locator": "expected/raw-stack.normalized.xml",
+      "observation_scope": "export",
+      "artifact_sha256": "d2d4e0872343938cc8de31246f75528a60c85ca4ba5d48bc8b3b2ed0b60707fc",
+      "observed_at": "2026-12-31T23:53:06Z",
+      "tool": "python -B verify; normalized XML/JSON parsing and direct geometry assertions",
+      "limitations": [
+        "Conservative character estimates and XML bounds are not actual-font pixels or physical print proof."
+      ]
+    },
+    {
+      "evidence_id": "ev-neo-notice-geometry-observed",
+      "label": "observed",
+      "claim": "The neo-grid alternative retains the identical ten source records, source strings and roles but changes title width to 126 mm, puts date/time/admission into computed cells and gives instruction the full 208 mm measure; status/time backgrounds follow text bounds and frame crossing is rejected.",
+      "source_ids": [
+        "original-t303-work"
+      ],
+      "locator": "expected/neo-grid.normalized.xml",
+      "observation_scope": "export",
+      "artifact_sha256": "04b8c7e740c1d6162fbb9309abc9ad4a64b50e66d1af2a90d07b1125e4cafdcd",
+      "observed_at": "2026-12-31T23:53:06Z",
+      "tool": "python -B verify; normalized XML/JSON parsing and direct geometry assertions",
+      "limitations": [
+        "Geometry distinguishes a structural alternative but does not establish visual or task superiority."
+      ]
+    },
+    {
+      "evidence_id": "ev-notice-contrast-observed",
+      "label": "observed",
+      "claim": "The normalized geometry report calculates sRGB contrast 15.6439:1 for carbon on stock and 8.8358:1 for signal on stock, exposes both trims and role-specific wraps, and pins the same original fixture and semantic content hashes.",
+      "source_ids": [
+        "original-t303-work"
+      ],
+      "locator": "expected/geometry.json",
+      "observation_scope": "export",
+      "artifact_sha256": "9682e2564dacb7c0f7195d1535c119230064141dbfee496e69ce205b71c5e1c7",
+      "observed_at": "2026-12-31T23:53:06Z",
+      "tool": "python -B verify; normalized XML/JSON parsing and direct geometry assertions",
+      "limitations": [
+        "Two computed palette pairs are not a complete accessibility evaluation for all type sizes, focus states, screen conditions or paper/ink variation."
+      ]
+    },
+    {
+      "evidence_id": "ev-raw-notice-render-observed",
+      "label": "observed",
+      "claim": "Direct inspection of the original 960x1360 PNG found the raw composition's large two-line statement, date/time, location, instruction, practical copy and confirmed band visibly separated and readable at that inspection size, with crop marks and no external identity.",
+      "source_ids": [
+        "original-t303-work"
+      ],
+      "locator": "expected/raw-full.png",
+      "observation_scope": "render",
+      "artifact_sha256": "e8fb5857a05601b2845d718f3fe3b5042a2fabd7c98c921cdcaa3c709437796c",
+      "observed_at": "2026-12-31T23:53:06Z",
+      "tool": "Direct view_image inspection of the packaged original capture",
+      "limitations": [
+        "One rasterizer/host/viewing size only; this is not print, PDF, physical-distance, full accessibility or independent-quality evidence."
+      ]
+    },
+    {
+      "evidence_id": "ev-neo-notice-render-observed",
+      "label": "observed",
+      "claim": "Direct inspection of the revised original 960x1360 PNG confirmed visible 18:00—22:00 stock-on-signal text and intact instruction/admission/contact copy; the earlier invisible-time and frame-crossing defects were corrected before retaining this capture.",
+      "source_ids": [
+        "original-t303-work"
+      ],
+      "locator": "expected/neo-full.png",
+      "observation_scope": "render",
+      "artifact_sha256": "77117a9498ab301a0daf26f189fa5915c44b8dac3785881df65cd8bfe5cd1803",
+      "observed_at": "2026-12-31T23:53:06Z",
+      "tool": "Direct view_image inspection of the packaged original capture",
+      "limitations": [
+        "This focused review checks these captured states only and does not make the neo template inherently readable or desirable elsewhere."
+      ]
+    },
+    {
+      "evidence_id": "ev-notice-thumbnails-observed",
+      "label": "observed",
+      "claim": "The direct 240x340 thumbnail review showed large title/date/time/state hierarchy surviving, while small instruction/access/practical copy became visibly too small for dependable reading at that scale; no thumbnail-legibility pass is claimed.",
+      "source_ids": [
+        "original-t303-work"
+      ],
+      "locator": "expected/raster-run.json",
+      "observation_scope": "render",
+      "artifact_sha256": "f9cbdd14a51f80fca362a451c4ab75e74a1a7f2a57023c349802206c03b5ad79",
+      "observed_at": "2026-12-31T23:53:06Z",
+      "tool": "Direct view_image inspection of the packaged original capture",
+      "limitations": [
+        "The report pins both full-size and both thumbnail PNG hashes; direct view_image inspection covered all four. Actual reading distance, screen zoom and user testing remain outside this observation."
+      ]
+    },
+    {
+      "evidence_id": "ev-static-transfer-inferred",
+      "label": "inferred",
+      "claim": "A reasoned two-ink hierarchy, explicit trim/state and one same-content shift from raw stack to partitioned cells are a HelixSkills transfer hypothesis; they are not a yellow/black neo template or an external poster identity.",
+      "source_ids": [
+        "nn-neobrutalism",
+        "original-t303-work"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "The source distinction informed the separation, but it did not instruct these exact type sizes, borders, placement or event and does not prove their quality."
+      ]
+    },
+    {
+      "evidence_id": "ev-notice-pdf-physical-unresolved",
+      "label": "unresolved",
+      "claim": "PDF output and physical-print reading at distance remain unperformed; complete small-text accessibility and other viewing conditions are unresolved.",
+      "source_ids": [
+        "original-t303-work"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Original SVG/PNG captures do not establish PDF correctness, physical ink coverage, paper behavior or user accessibility."
+      ]
+    }
+  ],
+  "terminology": [
+    {
+      "term": "direct-construction",
+      "definition": "Visible form derives from explicit text roles, measures and geometric primitives rather than a raster poster background or imported identity.",
+      "observable_implementation": "core.compose computes each text block; core.render_svg emits local SVG text, tspans, rectangles, lines, exposed trim/crop state and ten source-content groups.",
+      "verification": "verify-brutalist-notice rejects external assets, role/copy drift, altered trim and text/frame/band mismatches; packaged PNGs are directly inspected separately.",
+      "evidence_ids": [
+        "ev-direct-notice-geometry-observed",
+        "ev-raw-notice-render-observed"
+      ]
+    },
+    {
+      "term": "raw-hierarchy",
+      "definition": "A blunt raw stack makes action, title, date/time, practical instruction and state distinct through order, scale and textual roles rather than decoration alone.",
+      "observable_implementation": "The raw 208 mm title measure, split 134/60 mm instruction/access columns and restrained functional bands sit above all original source text.",
+      "verification": "Raw XML plus direct 960x1360 capture identifies the two-line title, meaningful state band and copy regions; small thumbnail copy remains an explicit limitation.",
+      "evidence_ids": [
+        "ev-direct-notice-geometry-observed",
+        "ev-raw-notice-render-observed",
+        "ev-notice-thumbnails-observed"
+      ]
+    },
+    {
+      "term": "neo-structural-partition",
+      "definition": "Neo treatment is a separately named cell structure, not a synonym for raw brutalism or permission for decorative anti-usability.",
+      "observable_implementation": "Neo-grid computed cells group date/time and admission and add one displaced date/time keyline; same ten records change real measures, wrapping and grouping rather than color alone.",
+      "verification": "assert_structural_alternatives rejects same-layout variants; visible-time/admission-frame guards plus direct neo PNG inspection detect its earlier defects.",
+      "evidence_ids": [
+        "ev-neobrutalism-published",
+        "ev-neo-notice-geometry-observed",
+        "ev-neo-notice-render-observed"
+      ]
+    },
+    {
+      "term": "two-ink-trim-state",
+      "definition": "Only carbon and signal inks are declared on an unprinted stock, with visible confirmed state and explicit physical trim/safe area; no hidden full-color image supplies hierarchy.",
+      "observable_implementation": "Root data-ink-count=2, data-notice-state=confirmed and 240mm x 340mm / 0 0 240 340 geometry expose output state; ink contrast and status/time band containment are checks.",
+      "verification": "Palette parsing rejects extra colors; contrast values exceed the package guards; status/time light text must be contained by its declared signal band.",
+      "evidence_ids": [
+        "ev-notice-contrast-observed",
+        "ev-direct-notice-geometry-observed",
+        "ev-neo-notice-render-observed"
+      ]
+    },
+    {
+      "term": "roughness-with-reason",
+      "definition": "Blunt scale, dense weights and exposed crop/keylines communicate production and hierarchy; a rough effect cannot conceal overflow or collisions.",
+      "observable_implementation": "Separate raw stack and one-cell neo shift are explained in fixture/brief/source roles; all text remains whole in accessible labels and wrapped tspans.",
+      "verification": "Both positive geometry checks and negative time/status/frame/collision paths separate actual mechanism from surface cliché, followed by direct raster critique.",
+      "evidence_ids": [
+        "ev-static-transfer-inferred",
+        "ev-neo-notice-render-observed",
+        "ev-raw-notice-render-observed"
+      ]
+    }
+  ],
+  "observed_choices": [
+    {
+      "choice_id": "choice-original-two-ink-trim",
+      "statement": "The deterministic notice uses only carbon/signal inks on named stock at 240x340 mm trim with a 16 mm safe area and a visible confirmed state.",
+      "source_locator": "expected/geometry.json",
+      "evidence_ids": [
+        "ev-direct-notice-geometry-observed",
+        "ev-notice-contrast-observed"
+      ],
+      "measurement": {
+        "value": "240x340; 15.6439 / 8.8358",
+        "unit": "trim mm / carbon-stock and signal-stock contrast ratios",
+        "method": "Inspect normalized document/palette fields, SVG fills and independent sRGB computation."
+      }
+    },
+    {
+      "choice_id": "choice-raw-column",
+      "statement": "The raw primary uses a 208 mm title measure and 134 mm instruction measure with a separate 60 mm access column, preserving all ten content records.",
+      "source_locator": "expected/raw-stack.normalized.xml",
+      "evidence_ids": [
+        "ev-direct-notice-geometry-observed",
+        "ev-raw-notice-render-observed"
+      ],
+      "measurement": {
+        "value": "208 / 134 / 60; 10 roles",
+        "unit": "measure mm / content roles",
+        "method": "Parse data-max-width, role and text nodes and inspect original full-size pixels."
+      }
+    },
+    {
+      "choice_id": "choice-neo-cells",
+      "statement": "The neo alternative narrows title to 126 mm and computes cells/keyline for date/time/admission while expanding instruction to 208 mm; no source string changes.",
+      "source_locator": "expected/neo-grid.normalized.xml",
+      "evidence_ids": [
+        "ev-neo-notice-geometry-observed",
+        "ev-neo-notice-render-observed"
+      ],
+      "measurement": {
+        "value": "126 title / 208 instruction; 1 displaced keyline",
+        "unit": "measure mm / structural neo detail",
+        "method": "Compare role maps, lines, cells and primary signature; reject frame/copy collisions and inspect visible time."
+      }
+    },
+    {
+      "choice_id": "choice-copy-guards",
+      "statement": "Long title and 160-character instruction wrap in both variants while unbreakable overflow, altered role/copy and trim mutations are rejected.",
+      "source_locator": "expected/geometry.json",
+      "evidence_ids": [
+        "ev-direct-notice-geometry-observed",
+        "ev-neo-notice-geometry-observed"
+      ],
+      "measurement": {
+        "value": "160 characters; 2 raw / 3 neo title lines; 4 raw / 3 neo instruction lines",
+        "unit": "stress copy and deterministic wrapping",
+        "method": "Count original source characters and compare generated tspans normalized back to source; exercise negative fixtures."
+      }
+    },
+    {
+      "choice_id": "choice-thumbnail-limit",
+      "statement": "Full-size output is readable at the inspected captures, but fine practical copy is visibly too small for dependable thumbnail reading at 240x340 pixels.",
+      "source_locator": "expected/raw-thumbnail.png",
+      "evidence_ids": [
+        "ev-notice-thumbnails-observed"
+      ],
+      "measurement": {
+        "value": "960x1360 and 240x340",
+        "unit": "four inspected capture pixel sizes",
+        "method": "Direct view_image inspection of both original variants at both sizes; no extrapolation to physical or user-tested legibility."
+      }
+    }
+  ],
+  "transfer": {
+    "principle_id": "reasoned-direct-hierarchy",
+    "statement": "Build a high-impact static notice from owned content roles, explicit trim/ink/state, readable type and one reasoned structural change at a time; use render evidence to reject actual overlap and contrast defects rather than spraying a neo skin on content.",
+    "design_problem_slugs": [
+      "high-impact-notice",
+      "direct-two-ink-construction",
+      "content-role-hierarchy"
+    ],
+    "evidence_ids": [
+      "ev-neobrutalism-published",
+      "ev-static-transfer-inferred",
+      "ev-direct-notice-geometry-observed",
+      "ev-neo-notice-geometry-observed",
+      "ev-neo-notice-render-observed"
+    ],
+    "decisions": [
+      {
+        "decision_id": "decision-construct-from-roles",
+        "terminology_terms": [
+          "direct-construction",
+          "raw-hierarchy"
+        ],
+        "implementation_instruction": "Enumerate the actual notice roles, choose measures for those roles, generate local geometry and preserve exact accessible/source strings across structural forms.",
+        "verification_ids": [
+          "verify-brutalist-notice",
+          "notice-raster-capture"
+        ]
+      },
+      {
+        "decision_id": "decision-constrain-ink-trim-state",
+        "terminology_terms": [
+          "two-ink-trim-state"
+        ],
+        "implementation_instruction": "Name physical trim, safe area and ink pairs before composition; keep status as text and validate both palette-pair math and the band that physically supplies text contrast.",
+        "verification_ids": [
+          "verify-brutalist-notice",
+          "notice-raster-capture"
+        ]
+      },
+      {
+        "decision_id": "decision-compare-real-structures",
+        "terminology_terms": [
+          "neo-structural-partition"
+        ],
+        "implementation_instruction": "Change grouping, measures and information order for a task-led alternative and call raw versus neo by their actual mechanism; reject color-only substitutions.",
+        "verification_ids": [
+          "verify-brutalist-notice",
+          "notice-raster-capture"
+        ]
+      },
+      {
+        "decision_id": "decision-critique-roughness",
+        "terminology_terms": [
+          "roughness-with-reason"
+        ],
+        "implementation_instruction": "Rasterize and inspect full-size and thumbnail states; correct missing copy, collisions and hidden contrast before keeping an effect, and retain small-copy limits explicitly.",
+        "verification_ids": [
+          "verify-brutalist-notice",
+          "notice-raster-capture"
+        ]
+      }
+    ],
+    "limits": [
+      "NN/g does not prescribe this original event composition, specific palette or its single displaced keyline.",
+      "Conservative width estimates protect source geometry but cannot replace actual font-capability checks in another rasterizer.",
+      "Direct PNG inspection is limited to these two forms/two sizes on this host; 240x340 fine copy is not declared reliably readable.",
+      "No PDF, physical print, paper/ink measurement, viewing-distance, screen-reader or complete accessibility result exists."
+    ]
+  },
+  "exclusions": [
+    {
+      "do_not_copy": "Do not copy NN/g writing, imagery, examples, logos, branding or trade dress.",
+      "reason": "The published distinction is reference-only and grants no template or asset-reuse permission.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "Do not substitute a yellow/black template, generic bold sans/mono pairing, unanchored oversized type, hard offset shadows on every block or unrelated antidesign for content choices.",
+      "reason": "Those cosmetic shortcuts do not solve source-wrap, trim, instruction, state or comparison problems and obscure the design lesson.",
+      "category": "aesthetic"
+    },
+    {
+      "do_not_copy": "Do not merge raw brutalism and neo decoration terminologically, nor make deliberate overlap, hidden time copy or broken reading into antidesign features.",
+      "reason": "The transfer is explanatory construction; observed collisions and lost copy are defects to reject, not a style to preserve.",
+      "category": "functional"
+    },
+    {
+      "do_not_copy": "Do not impose these notice measures/palette on checkout, emergency, consent or other accessibility-sensitive communication without a conventional alternate presentation and direct proof.",
+      "reason": "High-impact cultural noticing is the stated task, not a universal usability or accessibility recommendation.",
+      "category": "ethical"
+    },
+    {
+      "do_not_copy": "Do not claim PDF, physical print, small-text or viewing-distance quality from generated SVG, contrast ratios, hash-matched PNGs or this focused visual inspection.",
+      "reason": "Those media/conditions require separately executed and inspected evidence, which remains unavailable here.",
+      "category": "functional"
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "neo-grid",
+      "entrypoint": "demo/neo.svg",
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "aae11c45685e36d0244db0137ac22825483b3316463f4e13667d2199f71d31ee",
+      "structural_delta": "Partition the same ten original content roles into a 126 mm framed title/date-time/admission cell structure with one displaced date/time keyline, narrower right-column practical note and full 208 mm instruction measure; replace the raw 208 mm title/full-admission bands and 134/60 mm body columns, recalculate every line and keep content/state unchanged.",
+      "comparison_question": "Does a partitioned date-and-admission route serve a different scan task while retaining the raw notice's full instruction, access information and readable status/time hierarchy?",
+      "expected_artifact_ids": [
+        "expected-neo-svg",
+        "expected-neo-xml",
+        "expected-geometry",
+        "expected-neo-full-png",
+        "expected-neo-thumbnail-png"
+      ]
+    }
+  ],
+  "demo": {
+    "entrypoint": "demo/raw.svg",
+    "fixture_path": "demo/fixture.json",
+    "content_fixture_sha256": "aae11c45685e36d0244db0137ac22825483b3316463f4e13667d2199f71d31ee",
+    "core_runtime": "Python standard library; directly openable local SVG; optional capture separately pinned to Rsvg 2.63.5",
+    "runtime_version_floor": "3.10",
+    "dependencies": [],
+    "core_open_command": "python3 demo/core.py --fixture demo/fixture.json --variant raw-stack; open demo/raw.svg directly; alternative: demo/neo.svg",
+    "network_required": false,
+    "writes": [
+      "raw-stack.svg",
+      "neo-grid.svg",
+      "raw-stack.normalized.xml",
+      "neo-grid.normalized.xml",
+      "geometry.json",
+      "raw-full.png",
+      "neo-full.png",
+      "raw-thumbnail.png",
+      "neo-thumbnail.png",
+      "raster-run.json"
+    ]
+  },
+  "expected": [
+    {
+      "expected_id": "expected-raw-svg",
+      "path": "expected/raw-stack.svg",
+      "kind": "deterministic",
+      "media_type": "image/svg+xml",
+      "origin": "Original deterministic output of helix-brutalist-notice-core 1.0.0 from demo/fixture.json; no source poster, external raster identity or third-party asset.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "f847fd841c03648acd84156b374a78439f151f2c57c3c03e7db12d5c2f06886c",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-neo-svg",
+      "path": "expected/neo-grid.svg",
+      "kind": "deterministic",
+      "media_type": "image/svg+xml",
+      "origin": "Original deterministic output of helix-brutalist-notice-core 1.0.0 from demo/fixture.json; no source poster, external raster identity or third-party asset.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "d9248d7bdec5e5ba96c8870770aad4811d9c94db6fd47c39339b9d2da86490a0",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raw-xml",
+      "path": "expected/raw-stack.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original deterministic output of helix-brutalist-notice-core 1.0.0 from demo/fixture.json; no source poster, external raster identity or third-party asset.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "d2d4e0872343938cc8de31246f75528a60c85ca4ba5d48bc8b3b2ed0b60707fc",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-neo-xml",
+      "path": "expected/neo-grid.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Original deterministic output of helix-brutalist-notice-core 1.0.0 from demo/fixture.json; no source poster, external raster identity or third-party asset.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "04b8c7e740c1d6162fbb9309abc9ad4a64b50e66d1af2a90d07b1125e4cafdcd",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-geometry",
+      "path": "expected/geometry.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original deterministic output of helix-brutalist-notice-core 1.0.0 from demo/fixture.json; no source poster, external raster identity or third-party asset.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "9682e2564dacb7c0f7195d1535c119230064141dbfee496e69ce205b71c5e1c7",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raw-full-png",
+      "path": "expected/raw-full.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original capture from this package's deterministic SVG using Rsvg 2.63.5, Cairo 1.18.6, Pango 1.59.0, HarfBuzz 15.2.0, fontconfig 2.19.0 and resolved Noto Sans/Noto Sans Mono; inspected directly and not universal-quality evidence.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "e8fb5857a05601b2845d718f3fe3b5042a2fabd7c98c921cdcaa3c709437796c",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-neo-full-png",
+      "path": "expected/neo-full.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original capture from this package's deterministic SVG using Rsvg 2.63.5, Cairo 1.18.6, Pango 1.59.0, HarfBuzz 15.2.0, fontconfig 2.19.0 and resolved Noto Sans/Noto Sans Mono; inspected directly and not universal-quality evidence.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "77117a9498ab301a0daf26f189fa5915c44b8dac3785881df65cd8bfe5cd1803",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raw-thumbnail-png",
+      "path": "expected/raw-thumbnail.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original capture from this package's deterministic SVG using Rsvg 2.63.5, Cairo 1.18.6, Pango 1.59.0, HarfBuzz 15.2.0, fontconfig 2.19.0 and resolved Noto Sans/Noto Sans Mono; inspected directly and not universal-quality evidence.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "59593083eb94921e2ec1d0b105446c8cb14e8a5407a0985bd35c9ef8547342a8",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-neo-thumbnail-png",
+      "path": "expected/neo-thumbnail.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original capture from this package's deterministic SVG using Rsvg 2.63.5, Cairo 1.18.6, Pango 1.59.0, HarfBuzz 15.2.0, fontconfig 2.19.0 and resolved Noto Sans/Noto Sans Mono; inspected directly and not universal-quality evidence.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "74f4471acf4a3fe0a07cc0fb6a7d8f1e221330dd1a35263617d78d0c2953fe2c",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-raster-run",
+      "path": "expected/raster-run.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Original capture from this package's deterministic SVG using Rsvg 2.63.5, Cairo 1.18.6, Pango 1.59.0, HarfBuzz 15.2.0, fontconfig 2.19.0 and resolved Noto Sans/Noto Sans Mono; inspected directly and not universal-quality evidence.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "f9cbdd14a51f80fca362a451c4ab75e74a1a7f2a57023c349802206c03b5ad79",
+      "tolerance": null
+    }
+  ],
+  "verification": {
+    "check_id": "verify-brutalist-notice",
+    "entrypoint": "verify",
+    "command_argv": [
+      "python3",
+      "verify",
+      "--output-root",
+      "{scratch}"
+    ],
+    "working_directory": ".",
+    "expected_artifact_ids": [
+      "expected-raw-svg",
+      "expected-neo-svg",
+      "expected-raw-xml",
+      "expected-neo-xml",
+      "expected-geometry"
+    ],
+    "assertions": [
+      "generate two raw SVGs, two normalized XMLs and one normalized geometry report twice and match expected hashes",
+      "240 by 340 mm trim, 16 mm safe area, two named inks and confirmed state stay present in both original alternatives",
+      "all ten source content IDs, exact source/accessibility strings and information roles survive structural grouping and wrapping",
+      "208/134 mm raw and 126/208 mm neo measures genuinely alter title/instruction structure; recolored or same-signature alternatives are rejected",
+      "calculated carbon-stock contrast is at least 7:1 and signal-stock at least 4.5:1; stock text stays inside computed signal time/status bands",
+      "text copy remains within conservative measures/safe bounds and frame/admission collisions or text-hidden-by-band mutations fail",
+      "long-token, role, copy, trim, palette/fixture and unknown-variant negative paths fail closed without generating invalid output",
+      "demo raw.svg and neo.svg equal freshly regenerated outputs; verification never overwrites expected or queues optional raster as a required dependency"
+    ],
+    "timeout_seconds": 30,
+    "required": true,
+    "offline_safe": true,
+    "repeatability": {
+      "runs": 2,
+      "comparison": "raw-svg-sha256 normalized-xml normalized-json source-copy-role-palette-frame-and-negative-assertions",
+      "deterministic": true
+    },
+    "temporary_output_root": "{scratch}"
+  },
+  "optional_checks": [
+    {
+      "check_id": "notice-raster-capture",
+      "runtime": "Rsvg 2.63.5, Cairo 1.18.6, Pango 1.59.0, HarfBuzz 15.2.0, fontconfig 2.19.0 with host-resolved Noto Sans and Noto Sans Mono; different/absent renderer is unavailable rather than silently passed",
+      "probe_argv": [
+        "python3",
+        "demo/capture.py",
+        "--probe"
+      ],
+      "command_argv": [
+        "python3",
+        "demo/capture.py",
+        "--output-root",
+        "{scratch}"
+      ],
+      "expected_artifact_ids": [
+        "expected-raw-full-png",
+        "expected-neo-full-png",
+        "expected-raw-thumbnail-png",
+        "expected-neo-thumbnail-png",
+        "expected-raster-run"
+      ],
+      "fallback_check_id": "verify-brutalist-notice",
+      "unavailable_is_not_pass": true
+    }
+  ],
+  "license_reuse": {
+    "source_reuse_status": "reference-only",
+    "demo_reuse_status": "original",
+    "components": [
+      {
+        "path_glob": "demo/**",
+        "origin": "Original T303 direct SVG generator, capture runner, fixture, brief and generated SVG entrypoints",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution. No separate open-source license is invented or asserted by this package; source articles and runtime tools remain reference-only and unbundled.",
+        "modifications": "No third-party code, copy, typeface file, trade dress, screenshot or visual asset is bundled or transformed.",
+        "asset_scope": "Original code, copy, procedural geometry and own output only; generic host fonts/render tools are used but never bundled"
+      },
+      {
+        "path_glob": "expected/**",
+        "origin": "Original deterministic T303 SVG/XML/JSON and original Rsvg PNG captures/inspection manifest",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution. No separate open-source license is invented or asserted by this package; source articles and runtime tools remain reference-only and unbundled.",
+        "modifications": "No third-party code, copy, typeface file, trade dress, screenshot or visual asset is bundled or transformed.",
+        "asset_scope": "Only artifacts generated from the bundled original fixture and code; no upstream poster or third-party screenshot"
+      },
+      {
+        "path_glob": "verify",
+        "origin": "Original T303 standard-library static geometry verification runner",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution. No separate open-source license is invented or asserted by this package; source articles and runtime tools remain reference-only and unbundled.",
+        "modifications": "No third-party code, copy, typeface file, trade dress, screenshot or visual asset is bundled or transformed.",
+        "asset_scope": "Two-repeat deterministic and negative geometry verification separate from optional captures"
+      }
+    ],
+    "notices": [
+      "Nielsen Norman Group is credited for its reference-only source analysis and is not claimed as reviewing or endorsing this original event or artwork.",
+      "Open Print Table, Civic Bindery and its date/address/attendance are fictitious fixture content, not a real event announcement or external identity.",
+      "Rsvg and fontconfig-resolved Noto Sans/Mono are runtime tools/families, not bundled typography or third-party poster assets; no separate open-source license is asserted for original work."
+    ]
+  },
+  "unknowns": [
+    {
+      "question": "Do other renderers, physical print/PDF and physical reading distances preserve text fit, ink contrast and hierarchy?",
+      "attempted_route": "Rsvg SVG-to-PNG at 960x1360 and 240x340 plus direct view_image inspection was actually run for both variants. PDF was not_run: no exporter/file was produced. Physical proof was not_run: no printer, paper, trimmed sheet or viewing-distance setup was used. PNGs provide no substitute.",
+      "observed_at": "2026-12-31T23:53:06Z",
+      "resolution_required": "Pin and inspect actual PDF export and at least one physical print with device, stock, scale and viewing conditions, recording discrepancies rather than deriving them from PNG bytes.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Is fine instruction/access/practical copy reliably accessible and thumbnail-readable for intended audiences?",
+      "attempted_route": "Direct 240x340 review found large hierarchy surviving but visibly small fine copy, and this limit is retained. No human reading test, screen reader, text zoom, device-distance protocol or accessibility-standard audit was performed.",
+      "observed_at": "2026-12-31T23:53:06Z",
+      "resolution_required": "Provide/verify a normal accessible presentation and test relevant text size/zoom/assistive routes in the target context before making broad accessibility or thumbnail-legibility claims.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Can this reference be called OS-namespace offline-proofed?",
+      "attempted_route": "The deterministic core needs only package files and is separately exercised from a copied installed skill; no T303 unshare/network sentinel was performed. offline_state=not_run and network_mode=unavailable in the transfer trace.",
+      "observed_at": "2026-12-31T23:53:06Z",
+      "resolution_required": "Use a monitored OS-isolated network namespace and the accepted sentinel if such proof is explicitly required; do not infer it from no remote URLs or local execution.",
+      "blocks_ready": false
+    }
+  ]
+}
