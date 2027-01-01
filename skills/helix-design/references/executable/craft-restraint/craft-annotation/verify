@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""Regenerate annotation JSON/SVG twice and enforce real native-shell structure."""
+
+import argparse
+import ast
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+DEMO = HERE / "demo"
+EXPECTED = HERE / "expected"
+SPEC = importlib.util.spec_from_file_location("helix_craft_annotation_core", DEMO / "core.py")
+core = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = core
+SPEC.loader.exec_module(core)
+
+EXPECTED_FILES = {
+    "persistent-inspector.json": "persistent-inspector.json",
+    "anchored-editor.json": "anchored-editor.json",
+    "persistent-inspector.state.svg": "persistent-inspector.state.svg",
+    "anchored-editor.state.svg": "anchored-editor.state.svg",
+    "persistent-inspector.normalized.xml": "persistent-inspector.normalized.xml",
+    "anchored-editor.normalized.xml": "anchored-editor.normalized.xml",
+    "shell-structure.json": "shell-structure.json",
+    "negative-paths.json": "negative-paths.json",
+}
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run_core(fixture, variant, output, fmt="json", normalized=False):
+    command = [sys.executable, "-B", str(DEMO / "core.py"), "--fixture", str(fixture), "--variant", variant, "--format", fmt, "--output", str(output)]
+    if normalized:
+        command.append("--normalized")
+    return subprocess.run(command, capture_output=True, text=True, timeout=20, check=False)
+
+
+def require_success(completed, label):
+    if completed.returncode:
+        raise AssertionError(f"{label}: exit {completed.returncode}: {completed.stderr.strip()}")
+
+
+def shell_violations(source, anchored_source, lock):
+    errors = []
+    try:
+        tree = ast.parse(source)
+        ast.parse(anchored_source)
+    except SyntaxError as exc:
+        return [f"native-entrypoint-syntax: {exc}"]
+    classes = {node.name: node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)}
+    shell = classes.get("AnnotationShell")
+    if shell is None or not any(ast.unparse(base) == "tk.Frame" for base in shell.bases):
+        errors.append("native_shell_missing: real AnnotationShell(tk.Frame)")
+    methods = {node.name for node in shell.body if isinstance(node, ast.FunctionDef)} if shell else set()
+    required_methods = {"_build_widgets", "_bind_keyboard", "_draw_timeline", "_apply_layout", "_populate_markers", "_sync_editor", "select_marker", "previous_marker", "next_marker", "pan", "zoom", "save_annotation", "undo", "redo", "toggle_layout", "cycle_focus", "focused_target", "_on_focus_in"}
+    for method in sorted(required_methods - methods):
+        errors.append(f"native-main-flow-method:{method}")
+    required_tokens = [
+        "import tkinter as tk", "from tkinter import ttk", "import core", "core.AnnotationSession",
+        "tk.Canvas", "ttk.Treeview", "ttk.Entry", "tk.Text", "session.apply", "self.session.undo_stack", "self.session.redo_stack",
+        '"<Control-z>"', '"<Control-y>"', '"<Control-s>"', '"<Control-Return>"', '"<Control-Shift-Z>"',
+        '"<Alt-Left>"', '"<Alt-Right>"', '"<Alt-Up>"', '"<Alt-Down>"', '"<Prior>"', '"<Next>"',
+        '"<F6>"', '"<Home>"', '"<End>"', '"<FocusIn>"', "focus_get", "event_generate", "undo=False",
+        '"waveform-timeline"', '"marker-list"', '"persistent-inspector"', '"anchored-editor"',
+        "native-persistent.png", "native-anchored.png", "native-smoke.json", "sys.dont_write_bytecode = True",
+    ]
+    for token in required_tokens:
+        if token not in source:
+            errors.append(f"native-widget-action-linkage:{token}")
+    for token in ("import native", "anchored-editor", "native.main(default_variant=", "sys.dont_write_bytecode = True"):
+        if token not in anchored_source:
+            errors.append(f"anchored-native-entrypoint:{token}")
+    for forbidden in ("MagicMock", "FakeTk", "unittest.mock", "foreignObject"):
+        if forbidden in source:
+            errors.append(f"generated-foreign-object:{forbidden}")
+    try:
+        runtime = lock["runtime_observation"]
+        expected_runtime = {"python": "3.14.10", "tcl_tk_patchlevel": "8.6.16", "adapter_version": "8.6.16"}
+        actual_runtime = {"python": runtime["python"], "tcl_tk_patchlevel": runtime["tcl_tk_patchlevel"], "adapter_version": lock["adapter_version"]}
+        if actual_runtime != expected_runtime:
+            errors.append("native-tested-host-adapter-lock")
+        expected_dependencies = {("python-stdlib-tkinter", "3.14.10"), ("tcl-tk", "8.6.16")}
+        dependencies = lock["dependencies"]
+        if {(item["name"], item["version"]) for item in dependencies} != expected_dependencies:
+            errors.append("native-exact-dependency-lock")
+        for dependency in dependencies:
+            if dependency["source"].startswith(("http:", "https:")) or dependency["integrity_or_local_evidence"] != "demo/dependencies.lock.json":
+                errors.append(f"native-dependency-source:{dependency['name']}")
+    except (KeyError, TypeError, ValueError):
+        errors.append("native-lock-schema")
+    return errors
+
+
+def structural_shell_record():
+    source = (DEMO / "native.py").read_text(encoding="utf-8")
+    anchored_source = (DEMO / "anchored.py").read_text(encoding="utf-8")
+    lock = json.loads((DEMO / "dependencies.lock.json").read_text(encoding="utf-8"))
+    errors = shell_violations(source, anchored_source, lock)
+    if errors:
+        raise AssertionError(f"mandatory native structural failures: {errors}")
+    negative = []
+    missing_shell = source.replace("class AnnotationShell(tk.Frame):", "class AnnotationShell:")
+    if not any(item.startswith("native_shell_missing") for item in shell_violations(missing_shell, anchored_source, lock)):
+        raise AssertionError("native_shell_missing structural negative was not exercised")
+    negative.append("native_shell_missing")
+    missing_core = source.replace("import core", "# no shared model")
+    if "native-widget-action-linkage:import core" not in shell_violations(missing_core, anchored_source, lock):
+        raise AssertionError("native core-linkage negative was not exercised")
+    negative.append("native_core_linkage_missing")
+    foreign = source + "\nMagicMock()\n"
+    if "generated-foreign-object:MagicMock" not in shell_violations(foreign, anchored_source, lock):
+        raise AssertionError("foreign object negative was not exercised")
+    negative.append("generated_foreign_object_rejected")
+    broken_flow = source.replace("def save_annotation(", "def missing_save(")
+    if "native-main-flow-method:save_annotation" not in shell_violations(broken_flow, anchored_source, lock):
+        raise AssertionError("unlinked save main-flow negative was not exercised")
+    negative.append("native_main_flow_missing")
+    broken_lock = copy.deepcopy(lock)
+    broken_lock["dependencies"][0]["version"] = ">=3.10"
+    if "native-exact-dependency-lock" not in shell_violations(source, anchored_source, broken_lock):
+        raise AssertionError("nonexact native dependency-pin negative was not exercised")
+    negative.append("dependency_not_exact")
+    return {
+        "schema_version": 1,
+        "check_id": "native-shell-structural",
+        "state": "pass",
+        "entrypoint": "demo/native.py",
+        "entrypoint_sha256": hashlib.sha256(source.encode("utf-8")).hexdigest(),
+        "alternative_entrypoint": "demo/anchored.py",
+        "alternative_entrypoint_sha256": hashlib.sha256(anchored_source.encode("utf-8")).hexdigest(),
+        "dependency_lock": "demo/dependencies.lock.json",
+        "dependency_lock_sha256": sha256(DEMO / "dependencies.lock.json"),
+        "dependencies": lock["dependencies"],
+        "class": "AnnotationShell(tk.Frame)",
+        "real_widgets": ["tk.Canvas[waveform-timeline]", "ttk.Treeview[marker-list]", "ttk.Entry[annotation-label]", "tk.Text[annotation-editor]", "tk.Text[selected-context]", "ttk.Button[save-annotation/undo/redo/layout]"],
+        "shared_core": "demo/core.py / core.AnnotationSession / session.apply",
+        "main_flow": list(MAIN_FLOW_FOR_RECORD),
+        "keyboard_evidence_in_source": ["real event_generate smoke", "FocusIn and focus_get", "explicit save/undo/redo/layout keys", "no Text widget private undo stack"],
+        "negative_structure_paths": negative,
+        "execution_status": "not_run_by_required_headless_check; actual optional Tk execution and capture are separate observations",
+        "installed_copy_import_safety": "Both native entrypoints disable bytecode before importing package modules; required runs also compare copied package bytes.",
+    }
+
+
+MAIN_FLOW_FOR_RECORD = ("waveform-timeline", "marker-list", "persistent-inspector", "anchored-editor", "edit-annotation", "save-annotation", "undo", "redo", "pan", "zoom", "cycle-focus")
+
+
+def expect_error(name, callback, message_part):
+    try:
+        callback()
+    except core.AnnotationError as exc:
+        if message_part not in str(exc):
+            raise AssertionError(f"{name}: wrong failure: {exc}") from exc
+        return {"check_id": name, "state": "pass", "observed_error": str(exc)}
+    raise AssertionError(f"negative path was accepted: {name}")
+
+
+def negative_paths(primary, alternative, primary_svg, fixture, scratch):
+    checks = []
+    session = core.AnnotationSession(fixture)
+    before = session.state_digest()
+    result = session.apply({"op": "select", "marker_id": "missing"})
+    if result["collision"] != "selection-target-missing" or session.state_digest() != before:
+        raise AssertionError("missing marker changed selection/history")
+    checks.append({"check_id": "missing-selection-preserves-state", "state": "pass", "collision": result["collision"]})
+    result = session.apply({"op": "focus", "target": "not-a-widget"})
+    if result["collision"] != "focus-target-unavailable" or session.state_digest() != before:
+        raise AssertionError("unknown focus changed model state")
+    checks.append({"check_id": "unknown-focus-preserves-state", "state": "pass", "collision": result["collision"]})
+    result = session.apply({"op": "zoom", "direction": "diagonal"})
+    if result["collision"] != "unknown-zoom-direction" or session.state_digest() != before:
+        raise AssertionError("unknown zoom direction changed viewport")
+    checks.append({"check_id": "unknown-zoom-preserves-context", "state": "pass", "collision": result["collision"]})
+    session.apply({"op": "edit", "note": ""})
+    before_empty_save = session.snapshot()
+    result = session.apply({"op": "commit"})
+    if result["collision"] != "empty-annotation-rejected" or session.drafts[session.selected]["note"] != "" or session.snapshot()["saved_markers"] != before_empty_save["saved_markers"]:
+        raise AssertionError("empty draft was silently saved or discarded")
+    checks.append({"check_id": "empty-save-rejected-draft-retained", "state": "pass", "collision": result["collision"]})
+    checks.append(expect_error("unknown-operation-rejected", lambda: session.apply({"op": "clock-skew"}), "unsupported annotation operation"))
+    core.assert_structural_alternatives(primary, alternative)
+    stale = copy.deepcopy(alternative)
+    stale["final_semantic_sha256"] = "0" * 64
+    checks.append(expect_error("stale-expected-semantic-hash-rejected", lambda: core.assert_structural_alternatives(primary, stale), "current semantic state"))
+    changed_final = copy.deepcopy(alternative)
+    changed_final["final_state"]["selected_timestamp_ms"] += 1
+    checks.append(expect_error("same-timestamp-alternative-mutation-rejected", lambda: core.assert_structural_alternatives(primary, changed_final), "selected_timestamp_ms"))
+    stale_trace = copy.deepcopy(primary)
+    stale_trace["operations"][0]["state_sha256_after"] = "0" * 64
+    checks.append(expect_error("bad-canonical-operation-evidence-rejected", lambda: core.assert_report(stale_trace, fixture), "hashes are stale"))
+    root = ET.fromstring(primary_svg)
+    selected = root.find(f".//{{{core.SVG_NS}}}g[@data-selected='true']")
+    selected.set("data-timestamp-ms", str(int(selected.get("data-timestamp-ms")) + 1))
+    checks.append(expect_error("selected-timestamp-svg-mutation-rejected", lambda: core.inspect_state_svg(ET.tostring(root), primary), "timestamp proof drift"))
+    focus_root = ET.fromstring(primary_svg)
+    focus_root.find(f".//{{{core.SVG_NS}}}text[@data-semantic-role='editor-heading']").set("data-focus-target", "layout")
+    checks.append(expect_error("focus-svg-mutation-rejected", lambda: core.inspect_state_svg(ET.tostring(focus_root), primary), "focus proof"))
+    foreign_root = ET.fromstring(primary_svg)
+    ET.SubElement(foreign_root, f"{{{core.SVG_NS}}}foreignObject")
+    checks.append(expect_error("foreign-object-svg-rejected", lambda: core.inspect_state_svg(ET.tostring(foreign_root), primary), "foreign objects"))
+    duplicate = copy.deepcopy(fixture)
+    duplicate["markers"][1]["id"] = duplicate["markers"][0]["id"]
+    duplicate_path = scratch / "duplicate-markers.json"
+    duplicate_path.write_text(core.canonical_json(duplicate), encoding="utf-8")
+    output = scratch / "must-not-exist.json"
+    completed = run_core(duplicate_path, "persistent-inspector", output)
+    if completed.returncode != 2 or "duplicate marker IDs" not in completed.stderr or output.exists():
+        raise AssertionError("duplicate marker fixture did not fail before output")
+    checks.append({"check_id": "duplicate-marker-cli-rejection", "state": "pass", "exit_code": completed.returncode})
+    malformed_path = scratch / "malformed.json"
+    malformed_path.write_text('{"schema_version": 1,\n', encoding="utf-8")
+    completed = run_core(malformed_path, "persistent-inspector", output)
+    if completed.returncode != 2 or "invalid annotation fixture" not in completed.stderr or output.exists():
+        raise AssertionError("malformed JSON did not fail before output")
+    checks.append({"check_id": "malformed-json-cli-rejection", "state": "pass", "exit_code": completed.returncode})
+    completed = run_core(DEMO / "fixture.json", "unknown-layout", scratch / "unknown.json")
+    if completed.returncode != 2 or "invalid choice" not in completed.stderr:
+        raise AssertionError("unknown layout was not rejected")
+    checks.append({"check_id": "unknown-layout-cli-rejection", "state": "pass", "exit_code": completed.returncode})
+    return checks
+
+
+def semantic_checks(primary, alternative, primary_svg, alternative_svg, fixture):
+    core.assert_structural_alternatives(primary, alternative)
+    for report, raw_svg in ((primary, primary_svg), (alternative, alternative_svg)):
+        core.assert_report(report, fixture)
+        core.inspect_state_svg(raw_svg, report)
+    if primary["final_state"]["selected_timecode"] != "00:06.750" or alternative["final_state"]["selected_timecode"] != "00:06.750":
+        raise AssertionError("same exact recording time was not preserved")
+
+
+def generate_run(output_root, run, fixture, checks):
+    fixture_path = DEMO / "fixture.json"
+    raw_fixture = fixture_path.read_bytes()
+    run_root = output_root / f"run-{run}"
+    run_root.mkdir(parents=True, exist_ok=True)
+    paths, reports = {}, {}
+    for variant in core.VARIANTS:
+        json_path = run_root / f"{variant}.json"
+        svg_path = run_root / f"{variant}.state.svg"
+        xml_path = run_root / f"{variant}.normalized.xml"
+        require_success(run_core(fixture_path, variant, json_path), f"{variant} JSON")
+        require_success(run_core(fixture_path, variant, svg_path, "svg"), f"{variant} SVG")
+        require_success(run_core(fixture_path, variant, xml_path, "svg", True), f"{variant} normalized XML")
+        if core.canonical_xml(svg_path.read_bytes()).encode("utf-8") != xml_path.read_bytes():
+            raise AssertionError(f"{variant}: normalized XML differs from canonical raw SVG")
+        paths.update({f"{variant}.json": json_path, f"{variant}.state.svg": svg_path, f"{variant}.normalized.xml": xml_path})
+        reports[variant] = json.loads(json_path.read_text(encoding="utf-8"))
+    structure_path = run_root / "shell-structure.json"
+    structure_path.write_text(core.canonical_json(structural_shell_record()), encoding="utf-8")
+    paths["shell-structure.json"] = structure_path
+    negative = negative_paths(reports["persistent-inspector"], reports["anchored-editor"], paths["persistent-inspector.state.svg"].read_bytes(), fixture, run_root)
+    negative_path = run_root / "negative-paths.json"
+    negative_path.write_text(core.canonical_json({"schema_version": 1, "state": "pass", "checks": negative}), encoding="utf-8")
+    paths["negative-paths.json"] = negative_path
+    for output_name, path in paths.items():
+        actual, expected = sha256(path), sha256(EXPECTED / EXPECTED_FILES[output_name])
+        if actual != expected:
+            raise AssertionError(f"{output_name} run {run}: actual {actual}, expected {expected}")
+        checks.append({"run": run, "artifact": output_name, "actual_sha256": actual, "expected_sha256": expected, "state": "pass"})
+    semantic_checks(reports["persistent-inspector"], reports["anchored-editor"], paths["persistent-inspector.state.svg"].read_bytes(), paths["anchored-editor.state.svg"].read_bytes(), fixture)
+    return {name: sha256(path) for name, path in paths.items()}, negative
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path)
+    args = parser.parse_args(argv)
+    with tempfile.TemporaryDirectory(prefix="craft-annotation-") as automatic:
+        output_root = args.output_root or Path(automatic)
+        output_root.mkdir(parents=True, exist_ok=True)
+        fixture, _raw = core.read_fixture(DEMO / "fixture.json")
+        checks, negatives, runs = [], [], []
+        for run in (1, 2):
+            fingerprint, negative = generate_run(output_root, run, fixture, checks)
+            runs.append(fingerprint)
+            negatives.append({"run": run, "checks": negative})
+        if runs[0] != runs[1]:
+            raise AssertionError("annotation outputs are nondeterministic")
+        report = {
+            "check_id": "verify-craft-annotation",
+            "state": "pass",
+            "runs": 2,
+            "comparison": "normalized-json raw-svg-sha256 normalized-xml complete-command-traces native-source-structure negative-paths",
+            "checks": checks,
+            "negative_checks": negatives,
+            "native_execution_status": "not run by this required headless check; optional actual-Tk interaction and capture are independently probed",
+            "native_structure_state": "pass; source/AST/exact-lock evidence only",
+            "evidence_limit": "Headless JSON/SVG and AST checks are not a native window, real recording, physical measurement, assistive-technology or independent-QA result.",
+        }
+        print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

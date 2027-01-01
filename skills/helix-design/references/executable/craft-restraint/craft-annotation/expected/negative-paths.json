@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "check_id": "missing-selection-preserves-state",
+      "collision": "selection-target-missing",
+      "state": "pass"
+    },
+    {
+      "check_id": "unknown-focus-preserves-state",
+      "collision": "focus-target-unavailable",
+      "state": "pass"
+    },
+    {
+      "check_id": "unknown-zoom-preserves-context",
+      "collision": "unknown-zoom-direction",
+      "state": "pass"
+    },
+    {
+      "check_id": "empty-save-rejected-draft-retained",
+      "collision": "empty-annotation-rejected",
+      "state": "pass"
+    },
+    {
+      "check_id": "unknown-operation-rejected",
+      "observed_error": "unsupported annotation operation: clock-skew",
+      "state": "pass"
+    },
+    {
+      "check_id": "stale-expected-semantic-hash-rejected",
+      "observed_error": "arrangements changed current semantic state",
+      "state": "pass"
+    },
+    {
+      "check_id": "same-timestamp-alternative-mutation-rejected",
+      "observed_error": "arrangements lost the same current selected_timestamp_ms",
+      "state": "pass"
+    },
+    {
+      "check_id": "bad-canonical-operation-evidence-rejected",
+      "observed_error": "operation hashes are stale relative to their complete snapshots",
+      "state": "pass"
+    },
+    {
+      "check_id": "selected-timestamp-svg-mutation-rejected",
+      "observed_error": "selected marker/timestamp proof drift",
+      "state": "pass"
+    },
+    {
+      "check_id": "focus-svg-mutation-rejected",
+      "observed_error": "focus proof differs from the current model",
+      "state": "pass"
+    },
+    {
+      "check_id": "foreign-object-svg-rejected",
+      "observed_error": "generated foreign objects or captures cannot replace the original state drawing",
+      "state": "pass"
+    },
+    {
+      "check_id": "duplicate-marker-cli-rejection",
+      "exit_code": 2,
+      "state": "pass"
+    },
+    {
+      "check_id": "malformed-json-cli-rejection",
+      "exit_code": 2,
+      "state": "pass"
+    },
+    {
+      "check_id": "unknown-layout-cli-rejection",
+      "exit_code": 2,
+      "state": "pass"
+    }
+  ],
+  "schema_version": 1,
+  "state": "pass"
+}

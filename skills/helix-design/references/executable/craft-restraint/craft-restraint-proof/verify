@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Regenerate all static proof scenes twice and test semantic/geometry mutations."""
+
+import argparse
+import copy
+import hashlib
+import json
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+DEMO = HERE / "demo"
+EXPECTED = HERE / "expected"
+core = runpy.run_path(str(DEMO / "core.py"), run_name="helix_craft_restraint_proof_core")
+ProofError = core["ProofError"]
+
+SCENES = {
+    "instruction-led": ("en", "instruction-led", None),
+    "seal-led": ("en", "seal-led", None),
+    "instruction-long": ("long", "instruction-led", None),
+    "seal-long": ("long", "seal-led", None),
+    "decor-a": ("en", "instruction-led", 17),
+    "decor-b": ("en", "instruction-led", 29),
+}
+EXPECTED_FILES = {f"{name}.normalized.xml": f"{name}.normalized.xml" for name in SCENES}
+EXPECTED_FILES.update({"rationale.json": "rationale.json", "negative-paths.json": "negative-paths.json"})
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run_core(output, name, normalized=False, report=False, fixture=None):
+    command = [sys.executable, "-B", str(DEMO / "core.py"), "--fixture", str(fixture or DEMO / "fixture.json"), "--output", str(output)]
+    if report:
+        command.append("--report")
+    else:
+        language, variant, seed = SCENES[name]
+        command.extend(("--language", language, "--variant", variant))
+        if seed is not None:
+            command.extend(("--decor-seed", str(seed)))
+    if normalized:
+        command.append("--normalized")
+    return subprocess.run(command, capture_output=True, text=True, timeout=20, check=False)
+
+
+def require_success(completed, label):
+    if completed.returncode:
+        raise AssertionError(f"{label}: exit {completed.returncode}: {completed.stderr.strip()}")
+
+
+def expect_error(name, callback, message_part):
+    try:
+        callback()
+    except ProofError as exc:
+        if message_part not in str(exc):
+            raise AssertionError(f"{name}: wrong failure: {exc}") from exc
+        return {"check_id": name, "state": "pass", "observed_error": str(exc)}
+    raise AssertionError(f"negative path was accepted: {name}")
+
+
+def negative_paths(raw_svg, fixture, report, scratch):
+    checks = []
+    root = ET.fromstring(raw_svg)
+    trim = copy.deepcopy(root)
+    trim.find(f".//{{{core['SVG_NS']}}}rect[@id='trim']").set("width", "1679")
+    checks.append(expect_error("trim-mutation-rejected", lambda: core["inspect_svg"](ET.tostring(trim), fixture, "en", "instruction-led"), "trim rectangle changed"))
+    crop = copy.deepcopy(root)
+    crop.find(f".//{{{core['SVG_NS']}}}line[@data-crop]").set("x1", "7")
+    checks.append(expect_error("crop-geometry-mutation-rejected", lambda: core["inspect_svg"](ET.tostring(crop), fixture, "en", "instruction-led"), "crop-mark geometry changed"))
+    copy_mutation = copy.deepcopy(root)
+    action = copy_mutation.find(f".//{{{core['SVG_NS']}}}text[@data-semantic-role='action']")
+    action.find(f"{{{core['SVG_NS']}}}tspan").text = "Changed source instruction"
+    checks.append(expect_error("visible-copy-mutation-rejected", lambda: core["inspect_svg"](ET.tostring(copy_mutation), fixture, "en", "instruction-led"), "visible wrapped text or role fidelity"))
+    role = copy.deepcopy(root)
+    role.find(f".//{{{core['SVG_NS']}}}text[@data-semantic-role='action']").set("data-semantic-role", "status")
+    checks.append(expect_error("role-fidelity-mutation-rejected", lambda: core["inspect_svg"](ET.tostring(role), fixture, "en", "instruction-led"), "visible wrapped text or role fidelity"))
+    geometry = copy.deepcopy(root)
+    geometry.find(f".//{{{core['SVG_NS']}}}text[@data-semantic-role='action']").set("data-max-width", "1200")
+    checks.append(expect_error("canonical-bounds-mutation-rejected", lambda: core["inspect_svg"](ET.tostring(geometry), fixture, "en", "instruction-led"), "canonical geometry differs"))
+    baseline = copy.deepcopy(root)
+    baseline.find(f".//{{{core['SVG_NS']}}}text[@data-semantic-role='action']/{{{core['SVG_NS']}}}tspan").set("y", "999")
+    # tspan baseline evidence is on the parent/legacy consumers; set required dy explicitly.
+    baseline.find(f".//{{{core['SVG_NS']}}}text[@data-semantic-role='action']/{{{core['SVG_NS']}}}tspan").set("dy", "999")
+    checks.append(expect_error("canonical-baseline-mutation-rejected", lambda: core["inspect_svg"](ET.tostring(baseline), fixture, "en", "instruction-led"), "baseline geometry changed"))
+    pair = [item for item in report["variants"] if item["language"] == "en"]
+    stale = copy.deepcopy(pair[1])
+    stale["semantic_sha256"] = "0" * 64
+    checks.append(expect_error("stale-expected-semantic-hash-rejected", lambda: core["assert_same_content"](fixture, "en", pair[0], stale), "source semantic content"))
+    nonstructural = copy.deepcopy(pair[1])
+    nonstructural["reading_order"] = copy.deepcopy(pair[0]["reading_order"])
+    checks.append(expect_error("nonstructural-alternative-rejected", lambda: core["assert_same_content"](fixture, "en", pair[0], nonstructural), "non-structural alternative"))
+    removed = copy.deepcopy(fixture)
+    del removed["languages"]["en"]["copy"]["wayfinding"]
+    checks.append(expect_error("role-removal-from-source-rejected", lambda: core["validate_fixture"](removed), "semantic role inventory is incomplete"))
+    low_contrast = copy.deepcopy(fixture)
+    low_contrast["palette"]["paper"] = "#173C35"
+    checks.append(expect_error("contrast-failure-rejected", lambda: core["color_assertions"](low_contrast), "contrast pair primary-ink-on-paper fails"))
+    decor = copy.deepcopy(root)
+    ET.SubElement(decor, f"{{{core['SVG_NS']}}}circle", {"data-decoration": "bleed-entropy", "cx": "5", "cy": "5", "r": "2"})
+    checks.append(expect_error("unexpected-semantic-decoration-rejected", lambda: core["inspect_svg"](ET.tostring(decor), fixture, "en", "instruction-led"), "decorative entropy leaked"))
+    foreign = copy.deepcopy(root)
+    ET.SubElement(foreign, f"{{{core['SVG_NS']}}}foreignObject")
+    checks.append(expect_error("foreign-object-rejected", lambda: core["inspect_svg"](ET.tostring(foreign), fixture, "en", "instruction-led"), "foreign content"))
+    broken = copy.deepcopy(fixture)
+    broken["languages"]["long"]["copy"]["action"] = "W" * 180
+    bad_path = scratch / "unbreakable.json"
+    bad_path.write_text(core["canonical_json"](broken), encoding="utf-8")
+    output = scratch / "must-not-exist.svg"
+    completed = run_core(output, "instruction-long", fixture=bad_path)
+    if completed.returncode != 2 or "unbreakable token exceeds" not in completed.stderr or output.exists():
+        raise AssertionError("unbreakable longest-copy fixture did not fail before output")
+    checks.append({"check_id": "unbreakable-long-copy-cli-rejection", "state": "pass", "exit_code": completed.returncode})
+    malformed = scratch / "malformed.json"
+    malformed.write_text('{"schema_version": 1,\n', encoding="utf-8")
+    completed = run_core(scratch / "must-not-exist-2.svg", "instruction-led", fixture=malformed)
+    if completed.returncode != 2 or "invalid proof fixture" not in completed.stderr:
+        raise AssertionError("malformed proof fixture did not fail closed")
+    checks.append({"check_id": "malformed-json-cli-rejection", "state": "pass", "exit_code": completed.returncode})
+    return checks
+
+
+def semantic_checks(fixture, report):
+    for language in core["LANGUAGES"]:
+        pair = [item for item in report["variants"] if item["language"] == language]
+        if len(pair) != 2:
+            raise AssertionError(f"missing same-content pair: {language}")
+        core["assert_same_content"](fixture, language, pair[0], pair[1])
+    if len(report["rationale"]["why_not_remove"]) != 15 or len(report["iterations"]) != 4:
+        raise AssertionError("reduction rationale or information-bearing iteration record is incomplete")
+    if len({variant["semantic_xml_without_decorations_sha256"] for variant in report["decorative_negative_control"]["variants"].values()}) != 1:
+        raise AssertionError("decorative entropy changed semantic content")
+    if any(variant["structural_iteration"] for variant in report["decorative_negative_control"]["variants"].values()):
+        raise AssertionError("decorative entropy was promoted to an information iteration")
+
+
+def generate_run(output_root, run, fixture, checks):
+    run_root = output_root / f"run-{run}"
+    run_root.mkdir(parents=True, exist_ok=True)
+    paths = {}
+    for name, (language, variant, seed) in SCENES.items():
+        raw_path = run_root / f"{name}.svg"
+        xml_path = run_root / f"{name}.normalized.xml"
+        require_success(run_core(raw_path, name), f"{name} raw SVG")
+        require_success(run_core(xml_path, name, normalized=True), f"{name} normalized XML")
+        if core["canonical_xml"](raw_path.read_bytes()).encode("utf-8") != xml_path.read_bytes():
+            raise AssertionError(f"{name}: normalized XML differs from canonical raw SVG")
+        if raw_path.read_bytes() != (DEMO / f"{name}.svg").read_bytes():
+            raise AssertionError(f"{name}: committed demo SVG differs from deterministic generation")
+        core["inspect_svg"](raw_path.read_bytes(), fixture, language, variant, seed)
+        paths[f"{name}.normalized.xml"] = xml_path
+    report_path = run_root / "rationale.json"
+    require_success(run_core(report_path, "instruction-led", report=True), "rationale report")
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    if report["content_fixture_sha256"] != sha256(DEMO / "fixture.json"):
+        raise AssertionError("rationale report pins a different source fixture")
+    semantic_checks(fixture, report)
+    paths["rationale.json"] = report_path
+    negative = negative_paths((run_root / "instruction-led.svg").read_bytes(), fixture, report, run_root)
+    negative_path = run_root / "negative-paths.json"
+    negative_path.write_text(core["canonical_json"]({"schema_version": 1, "state": "pass", "checks": negative}), encoding="utf-8")
+    paths["negative-paths.json"] = negative_path
+    for name, path in paths.items():
+        actual, expected = sha256(path), sha256(EXPECTED / EXPECTED_FILES[name])
+        if actual != expected:
+            raise AssertionError(f"{name} run {run}: actual {actual}, expected {expected}")
+        checks.append({"run": run, "artifact": name, "actual_sha256": actual, "expected_sha256": expected, "state": "pass"})
+    return {name: sha256(path) for name, path in paths.items()}, negative
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path)
+    args = parser.parse_args(argv)
+    with tempfile.TemporaryDirectory(prefix="craft-restraint-proof-") as automatic:
+        output_root = args.output_root or Path(automatic)
+        output_root.mkdir(parents=True, exist_ok=True)
+        fixture, _raw = core["load_fixture"](DEMO / "fixture.json")
+        checks, negatives, runs = [], [], []
+        for run in (1, 2):
+            fingerprints, negative = generate_run(output_root, run, fixture, checks)
+            runs.append(fingerprints)
+            negatives.append({"run": run, "checks": negative})
+        if runs[0] != runs[1]:
+            raise AssertionError("static proof output is nondeterministic")
+        report = {
+            "check_id": "verify-craft-restraint-proof",
+            "state": "pass",
+            "runs": 2,
+            "comparison": "raw-svg-sha256 normalized-xml normalized-json same-content reading-order trim safe bounds rationale negative-paths",
+            "checks": checks,
+            "negative_checks": negatives,
+            "raster_status": "not run by required core; optional actual font/raster and direct image review are distinct",
+            "deterministic_bounds_not_font_metrics": True,
+            "pdf_status": "not_run; no PDF generated or inspected",
+            "physical_proof_status": "not_run; no physical printer, physical trim, ink, stock or viewing-distance setup",
+        }
+        print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

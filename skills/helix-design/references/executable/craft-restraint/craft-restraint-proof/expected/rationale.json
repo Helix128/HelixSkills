@@ -1,0 +1,1826 @@
+{
+  "content_fixture_sha256": "7f22e8c03725e1081bd8aa7b779c17f7edb4054b9716b82216120263c9b12079",
+  "contrast": [
+    {
+      "background": "#F7F9F6",
+      "foreground": "#173C35",
+      "pair": "primary-ink-on-paper",
+      "ratio": 11.438,
+      "required_minimum": 7.0,
+      "scope": "Deterministic sRGB contrast calculation, not a display, ink or viewing-condition measurement"
+    },
+    {
+      "background": "#F7F9F6",
+      "foreground": "#526760",
+      "pair": "muted-on-paper",
+      "ratio": 5.72,
+      "required_minimum": 4.5,
+      "scope": "Deterministic sRGB contrast calculation, not a display, ink or viewing-condition measurement"
+    },
+    {
+      "background": "#F7F9F6",
+      "foreground": "#A94126",
+      "pair": "action-on-paper",
+      "ratio": 5.715,
+      "required_minimum": 4.5,
+      "scope": "Deterministic sRGB contrast calculation, not a display, ink or viewing-condition measurement"
+    },
+    {
+      "background": "#F0C94A",
+      "foreground": "#173C35",
+      "pair": "ink-on-signal",
+      "ratio": 7.588,
+      "required_minimum": 4.5,
+      "scope": "Deterministic sRGB contrast calculation, not a display, ink or viewing-condition measurement"
+    },
+    {
+      "background": "#A94126",
+      "foreground": "#FFFFFF",
+      "pair": "white-on-action",
+      "ratio": 6.05,
+      "required_minimum": 4.5,
+      "scope": "Deterministic sRGB contrast calculation, not a display, ink or viewing-condition measurement"
+    }
+  ],
+  "decorative_negative_control": {
+    "scope": "Two non-semantic bleed patterns for raster entropy only; excluded from trim delivery and never counted as an information-bearing layout iteration.",
+    "variants": {
+      "a": {
+        "decorative_node_count": 64,
+        "seed": 17,
+        "semantic_xml_without_decorations_sha256": "381cbc4a7991157bb5bac8e600f10fdb50764cd5e8539500b3d417b8a0c932d2",
+        "sha256": "797809951a993440e55e8555c8b071f7fc0b3e824749983f8c6939e3a3657109",
+        "structural_iteration": false
+      },
+      "b": {
+        "decorative_node_count": 64,
+        "seed": 29,
+        "semantic_xml_without_decorations_sha256": "381cbc4a7991157bb5bac8e600f10fdb50764cd5e8539500b3d417b8a0c932d2",
+        "sha256": "d4ab477fd688b386051fcabf62e8c5cce995df12b15379f6d0e5057ab00de155",
+        "structural_iteration": false
+      }
+    }
+  },
+  "document": {
+    "bleed_px": 24,
+    "bounds_model": "Conservative deterministic character factors and bounding boxes only; actual host font metrics/raster review are separate evidence.",
+    "delivery_crop": {
+      "crop_px": [
+        24,
+        24,
+        1680,
+        1188
+      ],
+      "name": "raster-instruction-delivery.png",
+      "resampling": "none; native-pixel trim crop"
+    },
+    "minimum_structural_stroke_px": 2,
+    "minimum_text_px": 20,
+    "outer_px": [
+      1728,
+      1236
+    ],
+    "safe_bounds_px": [
+      72,
+      72,
+      1656,
+      1164
+    ],
+    "trim_mm": [
+      420,
+      297
+    ],
+    "trim_px": [
+      24,
+      24,
+      1680,
+      1188
+    ]
+  },
+  "fixture_provenance": "New fictional HelixSkills maintenance/wayfinding training fixture; both English copy and the deliberately long authored Spanish translation are supplied here. No web translation, downloaded wording, real facility, approved isolation procedure or physical measurement.",
+  "generator": "helix-craft-restraint-proof-core",
+  "generator_version": "1.0.0",
+  "iterations": [
+    {
+      "information_bearing_change": "Make the original procedural hold seal the dominant first read and place the same instruction in the adjacent column.",
+      "language": "en",
+      "name": "seal-led-english",
+      "variant": "seal-led",
+      "why_not_remove": "Keep the badge-led alternative to expose whether recognition is doing work that the actual action should do instead; it is not a decorative color control."
+    },
+    {
+      "information_bearing_change": "Move the stop action ahead of the procedure, demote the identical status to one chip and remove only the second visual emphasis, never the status content.",
+      "language": "en",
+      "name": "instruction-led-english",
+      "variant": "instruction-led",
+      "why_not_remove": "The selected direct reading keeps action, condition and ordered steps because each has a distinct task role."
+    },
+    {
+      "information_bearing_change": "Reflow the same seal-led hierarchy with the supplied longest authored Spanish copy rather than reducing type below 20 px or dropping roles.",
+      "language": "long",
+      "name": "seal-led-longest-translation",
+      "variant": "seal-led",
+      "why_not_remove": "Retains both status-first stress evidence and every translated role for honest comparison."
+    },
+    {
+      "information_bearing_change": "Extend the dominant action and procedure baselines from actual wrapped copy while preserving the 20 px floor, safe area and semantic reading order.",
+      "language": "long",
+      "name": "instruction-led-longest-translation",
+      "variant": "instruction-led",
+      "why_not_remove": "Long-copy fit validates the direct mechanism rather than producing a new fixture disguised as a screenshot crop."
+    }
+  ],
+  "limitations": [
+    "No PDF generated or inspected",
+    "No physical printer, trim, stock, ink, color-condition or physical-distance test",
+    "No universal Rams-based effectiveness or maintenance-safety approval",
+    "Deterministic bounds are not actual glyph metrics; raster inspection has a separate manifest"
+  ],
+  "rationale": {
+    "principle": "Reduce hierarchy by changing what carries the next action, not by applying beige minimalism or deleting necessary instructions.",
+    "reduced_decisions": [
+      {
+        "decision": "removed in instruction-led",
+        "item": "second status emphasis",
+        "why_not_remove_status": "One labeled status remains; duplication rather than information was removed."
+      },
+      {
+        "decision": "not added to instruction-led",
+        "item": "generic decorative identity seal",
+        "why_not_remove": "The original seal survives only in the same-content alternative to test its structural influence; no borrowed seal or brand asset is used."
+      },
+      {
+        "decision": "excluded from all information iterations and trim delivery",
+        "item": "bleed entropy",
+        "why_not_remove": "It is retained only as a negative control proving that visible entropy alone does not create a structural alternative."
+      }
+    ],
+    "same_content_requirement": "Every source role and string appears once per rendered variant in the documented reading order; only spatial/typographic hierarchy and positions differ.",
+    "transfer_label": "inferred hypothesis from Rams/Vitsoe principles, not a universal design law or observed Vitsoe layout",
+    "why_not_remove": [
+      {
+        "reason": "Locates the fictional workshop and bay; removing it makes the instruction ambiguous about place.",
+        "role": "site"
+      },
+      {
+        "reason": "Names the equipment and task; removing it leaves only a generic warning.",
+        "role": "title"
+      },
+      {
+        "reason": "Communicates the current hold once in both structures; removing it loses state, while duplicating it adds no state.",
+        "role": "status"
+      },
+      {
+        "reason": "States the next required stop/confirmation action; it is the primary reason the direct structure exists.",
+        "role": "action"
+      },
+      {
+        "reason": "Preserves the explicit 0-bar opening gate rather than implying that the three steps alone are sufficient.",
+        "role": "condition"
+      },
+      {
+        "reason": "Protects ordered procedure position independently of color or spatial placement.",
+        "role": "step-1-number"
+      },
+      {
+        "reason": "Retains the authored power-isolation and signal-check content.",
+        "role": "step-1"
+      },
+      {
+        "reason": "Protects ordered procedure position independently of color or spatial placement.",
+        "role": "step-2-number"
+      },
+      {
+        "reason": "Retains the authored valve and accessible-exit content.",
+        "role": "step-2"
+      },
+      {
+        "reason": "Protects ordered procedure position independently of color or spatial placement.",
+        "role": "step-3-number"
+      },
+      {
+        "reason": "Retains the authored zero-reading and record-before-guard-removal content.",
+        "role": "step-3"
+      },
+      {
+        "reason": "Identifies the fictional duty contact and channel; the name is not replaced by the avatar alone.",
+        "role": "contact"
+      },
+      {
+        "reason": "Provides a compact AV identity unit tied to A. Vela, with actual font-metric fit checked separately.",
+        "role": "avatar"
+      },
+      {
+        "reason": "Retains the east-door/green-mark/M-2 route after the maintenance instruction.",
+        "role": "wayfinding"
+      },
+      {
+        "reason": "Prevents a fictional training composition from being mistaken for an approved real-facility isolation procedure.",
+        "role": "disclosure"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "variants": [
+    {
+      "blocks": [
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            78.12,
+            501.66,
+            118.28
+          ],
+          "font": "mono",
+          "leading": 34,
+          "line_estimated_widths": [
+            400.66
+          ],
+          "lines": [
+            "NORTH WORKSHOP / BAY 04"
+          ],
+          "max_width": 690,
+          "role": "site",
+          "size": 26,
+          "text": "NORTH WORKSHOP / BAY 04",
+          "x": 96,
+          "y": 106
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            141.72,
+            693.41,
+            187.68
+          ],
+          "font": "sans",
+          "leading": 41,
+          "line_estimated_widths": [
+            592.41
+          ],
+          "lines": [
+            "PUMP P-3 / SAFE SERVICE ROUTE"
+          ],
+          "max_width": 1130,
+          "role": "title",
+          "size": 31,
+          "text": "PUMP P-3 / SAFE SERVICE ROUTE",
+          "x": 96,
+          "y": 174
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            99,
+            207.6,
+            357.1,
+            252.4
+          ],
+          "font": "mono",
+          "leading": 40,
+          "line_estimated_widths": [
+            248.1
+          ],
+          "lines": [
+            "SERVICE HOLD"
+          ],
+          "max_width": 430,
+          "role": "status",
+          "size": 30,
+          "text": "SERVICE HOLD",
+          "x": 104,
+          "y": 239
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            288.68,
+            1477.64,
+            450.92
+          ],
+          "font": "sans",
+          "leading": 78,
+          "line_estimated_widths": [
+            1376.64,
+            267.52
+          ],
+          "lines": [
+            "STOP PUMP P-3 BEFORE OPENING THE",
+            "FILTER"
+          ],
+          "max_width": 1420,
+          "role": "action",
+          "size": 64,
+          "text": "STOP PUMP P-3 BEFORE OPENING THE FILTER",
+          "x": 96,
+          "y": 350
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            99,
+            495.08,
+            507.14,
+            544.52
+          ],
+          "font": "sans",
+          "leading": 45,
+          "line_estimated_widths": [
+            398.14
+          ],
+          "lines": [
+            "OPEN ONLY AT 0 BAR"
+          ],
+          "max_width": 1300,
+          "role": "condition",
+          "size": 34,
+          "text": "OPEN ONLY AT 0 BAR",
+          "x": 104,
+          "y": 530
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            596.36,
+            134.6,
+            638.84
+          ],
+          "font": "mono",
+          "leading": 37,
+          "line_estimated_widths": [
+            33.6
+          ],
+          "lines": [
+            "01"
+          ],
+          "max_width": 68,
+          "role": "step-1-number",
+          "size": 28,
+          "text": "01",
+          "x": 96,
+          "y": 626
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            171,
+            596.36,
+            1250.88,
+            638.84
+          ],
+          "font": "sans",
+          "leading": 37,
+          "line_estimated_widths": [
+            1069.88
+          ],
+          "lines": [
+            "Isolate power at breaker B-17 and confirm that the green signal is off."
+          ],
+          "max_width": 1180,
+          "role": "step-1",
+          "size": 28,
+          "text": "Isolate power at breaker B-17 and confirm that the green signal is off.",
+          "x": 176,
+          "y": 626
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            666.36,
+            134.6,
+            708.84
+          ],
+          "font": "mono",
+          "leading": 37,
+          "line_estimated_widths": [
+            33.6
+          ],
+          "lines": [
+            "02"
+          ],
+          "max_width": 68,
+          "role": "step-2-number",
+          "size": 28,
+          "text": "02",
+          "x": 96,
+          "y": 696
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            171,
+            666.36,
+            1289.24,
+            708.84
+          ],
+          "font": "sans",
+          "leading": 37,
+          "line_estimated_widths": [
+            1108.24
+          ],
+          "lines": [
+            "Close blue valve V-08 without forcing the wheel; keep the exit path clear."
+          ],
+          "max_width": 1180,
+          "role": "step-2",
+          "size": 28,
+          "text": "Close blue valve V-08 without forcing the wheel; keep the exit path clear.",
+          "x": 176,
+          "y": 696
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            736.36,
+            134.6,
+            778.84
+          ],
+          "font": "mono",
+          "leading": 37,
+          "line_estimated_widths": [
+            33.6
+          ],
+          "lines": [
+            "03"
+          ],
+          "max_width": 68,
+          "role": "step-3-number",
+          "size": 28,
+          "text": "03",
+          "x": 96,
+          "y": 766
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            171,
+            736.36,
+            1265.16,
+            815.84
+          ],
+          "font": "sans",
+          "leading": 37,
+          "line_estimated_widths": [
+            1084.16,
+            100.8
+          ],
+          "lines": [
+            "Wait until the dial reads 0 bar, then record the check before removing a",
+            "guard."
+          ],
+          "max_width": 1180,
+          "role": "step-3",
+          "size": 28,
+          "text": "Wait until the dial reads 0 bar, then record the check before removing a guard.",
+          "x": 176,
+          "y": 766
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            1055.64,
+            621.08,
+            1091.16
+          ],
+          "font": "mono",
+          "leading": 29,
+          "line_estimated_widths": [
+            520.08
+          ],
+          "lines": [
+            "DUTY TECHNICIAN / A. VELA / CHANNEL 6"
+          ],
+          "max_width": 620,
+          "role": "contact",
+          "size": 22,
+          "text": "DUTY TECHNICIAN / A. VELA / CHANNEL 6",
+          "x": 96,
+          "y": 1080
+        },
+        {
+          "anchor": "middle",
+          "bold": true,
+          "deterministic_bbox": [
+            1546.0,
+            1064.36,
+            1598.0,
+            1106.84
+          ],
+          "font": "sans",
+          "leading": 37,
+          "line_estimated_widths": [
+            42.0
+          ],
+          "lines": [
+            "AV"
+          ],
+          "max_width": 58,
+          "role": "avatar",
+          "size": 28,
+          "text": "AV",
+          "x": 1572,
+          "y": 1094
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            91,
+            1095.64,
+            924.46,
+            1161.16
+          ],
+          "font": "sans",
+          "leading": 30,
+          "line_estimated_widths": [
+            823.46,
+            209.22
+          ],
+          "lines": [
+            "Exit through the east door and follow green marks to the muster point",
+            "beside shelf M-2."
+          ],
+          "max_width": 900,
+          "role": "wayfinding",
+          "size": 22,
+          "text": "Exit through the east door and follow green marks to the muster point beside shelf M-2.",
+          "x": 96,
+          "y": 1120
+        },
+        {
+          "anchor": "end",
+          "bold": false,
+          "deterministic_bbox": [
+            951.0,
+            81.4,
+            1637.0,
+            141.6
+          ],
+          "font": "sans",
+          "leading": 27,
+          "line_estimated_widths": [
+            676.0,
+            108.0
+          ],
+          "lines": [
+            "TRAINING FIXTURE / fictional site / not an approved isolation",
+            "procedure"
+          ],
+          "max_width": 760,
+          "role": "disclosure",
+          "size": 20,
+          "text": "TRAINING FIXTURE / fictional site / not an approved isolation procedure",
+          "x": 1632,
+          "y": 104
+        }
+      ],
+      "language": "en",
+      "normalized_xml_sha256": "bbbc7f8ac34f9ba5648fb7d48ed94b6010da5e768d19729c9c6be04e40979486",
+      "reading_order": [
+        "site",
+        "title",
+        "status",
+        "action",
+        "condition",
+        "step-1-number",
+        "step-1",
+        "step-2-number",
+        "step-2",
+        "step-3-number",
+        "step-3",
+        "contact",
+        "avatar",
+        "wayfinding",
+        "disclosure"
+      ],
+      "semantic_sha256": "9f96d72eabd3991355758450d2ac37dc02409e21217d39f8bb05580de65745b1",
+      "source_character_count": 548,
+      "svg_sha256": "c79b7b60711de3e9cb229bd25dd167cdbc11bbde7edeaabdf016bca870a642a1",
+      "variant": "instruction-led"
+    },
+    {
+      "blocks": [
+        {
+          "anchor": "middle",
+          "bold": true,
+          "deterministic_bbox": [
+            151.75,
+            256.0,
+            408.25,
+            384.0
+          ],
+          "font": "sans",
+          "leading": 60,
+          "line_estimated_widths": [
+            246.5,
+            150.0
+          ],
+          "lines": [
+            "SERVICE",
+            "HOLD"
+          ],
+          "max_width": 320,
+          "role": "status",
+          "size": 50,
+          "text": "SERVICE HOLD",
+          "x": 280,
+          "y": 305
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            127.12,
+            945.66,
+            167.28
+          ],
+          "font": "mono",
+          "leading": 34,
+          "line_estimated_widths": [
+            400.66
+          ],
+          "lines": [
+            "NORTH WORKSHOP / BAY 04"
+          ],
+          "max_width": 420,
+          "role": "site",
+          "size": 26,
+          "text": "NORTH WORKSHOP / BAY 04",
+          "x": 540,
+          "y": 155
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            182.72,
+            1137.41,
+            228.68
+          ],
+          "font": "sans",
+          "leading": 41,
+          "line_estimated_widths": [
+            592.41
+          ],
+          "lines": [
+            "PUMP P-3 / SAFE SERVICE ROUTE"
+          ],
+          "max_width": 930,
+          "role": "title",
+          "size": 31,
+          "text": "PUMP P-3 / SAFE SERVICE ROUTE",
+          "x": 540,
+          "y": 215
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            261.0,
+            1620.5,
+            391.0
+          ],
+          "font": "sans",
+          "leading": 62,
+          "line_estimated_widths": [
+            1075.5,
+            209.0
+          ],
+          "lines": [
+            "STOP PUMP P-3 BEFORE OPENING THE",
+            "FILTER"
+          ],
+          "max_width": 1080,
+          "role": "action",
+          "size": 50,
+          "text": "STOP PUMP P-3 BEFORE OPENING THE FILTER",
+          "x": 540,
+          "y": 310
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            428.6,
+            896.3,
+            473.4
+          ],
+          "font": "sans",
+          "leading": 40,
+          "line_estimated_widths": [
+            351.3
+          ],
+          "lines": [
+            "OPEN ONLY AT 0 BAR"
+          ],
+          "max_width": 1090,
+          "role": "condition",
+          "size": 30,
+          "text": "OPEN ONLY AT 0 BAR",
+          "x": 540,
+          "y": 460
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            510.12,
+            576.2,
+            550.28
+          ],
+          "font": "mono",
+          "leading": 34,
+          "line_estimated_widths": [
+            31.2
+          ],
+          "lines": [
+            "01"
+          ],
+          "max_width": 68,
+          "role": "step-1-number",
+          "size": 26,
+          "text": "01",
+          "x": 540,
+          "y": 538
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            615,
+            510.12,
+            1547.22,
+            584.28
+          ],
+          "font": "sans",
+          "leading": 34,
+          "line_estimated_widths": [
+            922.22,
+            62.4
+          ],
+          "lines": [
+            "Isolate power at breaker B-17 and confirm that the green signal is",
+            "off."
+          ],
+          "max_width": 970,
+          "role": "step-1",
+          "size": 26,
+          "text": "Isolate power at breaker B-17 and confirm that the green signal is off.",
+          "x": 620,
+          "y": 538
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            608.12,
+            576.2,
+            648.28
+          ],
+          "font": "mono",
+          "leading": 34,
+          "line_estimated_widths": [
+            31.2
+          ],
+          "lines": [
+            "02"
+          ],
+          "max_width": 68,
+          "role": "step-2-number",
+          "size": 26,
+          "text": "02",
+          "x": 540,
+          "y": 636
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            615,
+            608.12,
+            1558.14,
+            682.28
+          ],
+          "font": "sans",
+          "leading": 34,
+          "line_estimated_widths": [
+            933.14,
+            87.1
+          ],
+          "lines": [
+            "Close blue valve V-08 without forcing the wheel; keep the exit path",
+            "clear."
+          ],
+          "max_width": 970,
+          "role": "step-2",
+          "size": 26,
+          "text": "Close blue valve V-08 without forcing the wheel; keep the exit path clear.",
+          "x": 620,
+          "y": 636
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            706.12,
+            576.2,
+            746.28
+          ],
+          "font": "mono",
+          "leading": 34,
+          "line_estimated_widths": [
+            31.2
+          ],
+          "lines": [
+            "03"
+          ],
+          "max_width": 68,
+          "role": "step-3-number",
+          "size": 26,
+          "text": "03",
+          "x": 540,
+          "y": 734
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            615,
+            706.12,
+            1480.14,
+            780.28
+          ],
+          "font": "sans",
+          "leading": 34,
+          "line_estimated_widths": [
+            855.14,
+            245.18
+          ],
+          "lines": [
+            "Wait until the dial reads 0 bar, then record the check before",
+            "removing a guard."
+          ],
+          "max_width": 970,
+          "role": "step-3",
+          "size": 26,
+          "text": "Wait until the dial reads 0 bar, then record the check before removing a guard.",
+          "x": 620,
+          "y": 734
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            1055.64,
+            621.08,
+            1091.16
+          ],
+          "font": "mono",
+          "leading": 29,
+          "line_estimated_widths": [
+            520.08
+          ],
+          "lines": [
+            "DUTY TECHNICIAN / A. VELA / CHANNEL 6"
+          ],
+          "max_width": 620,
+          "role": "contact",
+          "size": 22,
+          "text": "DUTY TECHNICIAN / A. VELA / CHANNEL 6",
+          "x": 96,
+          "y": 1080
+        },
+        {
+          "anchor": "middle",
+          "bold": true,
+          "deterministic_bbox": [
+            1546.0,
+            1064.36,
+            1598.0,
+            1106.84
+          ],
+          "font": "sans",
+          "leading": 37,
+          "line_estimated_widths": [
+            42.0
+          ],
+          "lines": [
+            "AV"
+          ],
+          "max_width": 58,
+          "role": "avatar",
+          "size": 28,
+          "text": "AV",
+          "x": 1572,
+          "y": 1094
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            91,
+            1095.64,
+            924.46,
+            1161.16
+          ],
+          "font": "sans",
+          "leading": 30,
+          "line_estimated_widths": [
+            823.46,
+            209.22
+          ],
+          "lines": [
+            "Exit through the east door and follow green marks to the muster point",
+            "beside shelf M-2."
+          ],
+          "max_width": 900,
+          "role": "wayfinding",
+          "size": 22,
+          "text": "Exit through the east door and follow green marks to the muster point beside shelf M-2.",
+          "x": 96,
+          "y": 1120
+        },
+        {
+          "anchor": "end",
+          "bold": false,
+          "deterministic_bbox": [
+            951.0,
+            81.4,
+            1637.0,
+            141.6
+          ],
+          "font": "sans",
+          "leading": 27,
+          "line_estimated_widths": [
+            676.0,
+            108.0
+          ],
+          "lines": [
+            "TRAINING FIXTURE / fictional site / not an approved isolation",
+            "procedure"
+          ],
+          "max_width": 760,
+          "role": "disclosure",
+          "size": 20,
+          "text": "TRAINING FIXTURE / fictional site / not an approved isolation procedure",
+          "x": 1632,
+          "y": 104
+        }
+      ],
+      "language": "en",
+      "normalized_xml_sha256": "a819f4af09dbfc72a44909aa0b0f9df48f892f2e78f9b9107aeb072db1f7074c",
+      "reading_order": [
+        "status",
+        "site",
+        "title",
+        "action",
+        "condition",
+        "step-1-number",
+        "step-1",
+        "step-2-number",
+        "step-2",
+        "step-3-number",
+        "step-3",
+        "contact",
+        "avatar",
+        "wayfinding",
+        "disclosure"
+      ],
+      "semantic_sha256": "9f96d72eabd3991355758450d2ac37dc02409e21217d39f8bb05580de65745b1",
+      "source_character_count": 548,
+      "svg_sha256": "ee7808eea1deeb8593c7814459781b9d860eeff2fc42d97fecaba6d82897e8a9",
+      "variant": "seal-led"
+    },
+    {
+      "blocks": [
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            78.12,
+            475.66,
+            118.28
+          ],
+          "font": "mono",
+          "leading": 34,
+          "line_estimated_widths": [
+            374.66
+          ],
+          "lines": [
+            "TALLER NORTE / NAVE 04"
+          ],
+          "max_width": 690,
+          "role": "site",
+          "size": 26,
+          "text": "TALLER NORTE / NAVE 04",
+          "x": 96,
+          "y": 106
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            141.72,
+            994.73,
+            187.68
+          ],
+          "font": "sans",
+          "leading": 41,
+          "line_estimated_widths": [
+            893.73
+          ],
+          "lines": [
+            "MANTENIMIENTO / RUTA SEGURA DE LA BOMBA P-3"
+          ],
+          "max_width": 1130,
+          "role": "title",
+          "size": 31,
+          "text": "MANTENIMIENTO / RUTA SEGURA DE LA BOMBA P-3",
+          "x": 96,
+          "y": 174
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            99,
+            207.6,
+            415.0,
+            252.4
+          ],
+          "font": "mono",
+          "leading": 40,
+          "line_estimated_widths": [
+            306.0
+          ],
+          "lines": [
+            "EQUIPO DETENIDO"
+          ],
+          "max_width": 430,
+          "role": "status",
+          "size": 30,
+          "text": "EQUIPO DETENIDO",
+          "x": 104,
+          "y": 239
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            288.68,
+            1455.88,
+            528.92
+          ],
+          "font": "sans",
+          "leading": 78,
+          "line_estimated_widths": [
+            1340.16,
+            1354.88,
+            1059.84
+          ],
+          "lines": [
+            "DETENGA LA BOMBA P-3 Y CONFIRME",
+            "EL AISLAMIENTO ANTES DE ABRIR LA",
+            "TAPA DEL FILTRO PRINCIPAL"
+          ],
+          "max_width": 1420,
+          "role": "action",
+          "size": 64,
+          "text": "DETENGA LA BOMBA P-3 Y CONFIRME EL AISLAMIENTO ANTES DE ABRIR LA TAPA DEL FILTRO PRINCIPAL",
+          "x": 96,
+          "y": 350
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            99,
+            573.08,
+            1096.7,
+            622.52
+          ],
+          "font": "sans",
+          "leading": 45,
+          "line_estimated_widths": [
+            987.7
+          ],
+          "lines": [
+            "ABRA SOLO CUANDO EL MANÓMETRO INDIQUE 0 BAR"
+          ],
+          "max_width": 1300,
+          "role": "condition",
+          "size": 34,
+          "text": "ABRA SOLO CUANDO EL MANÓMETRO INDIQUE 0 BAR",
+          "x": 104,
+          "y": 608
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            674.36,
+            134.6,
+            716.84
+          ],
+          "font": "mono",
+          "leading": 37,
+          "line_estimated_widths": [
+            33.6
+          ],
+          "lines": [
+            "01"
+          ],
+          "max_width": 68,
+          "role": "step-1-number",
+          "size": 28,
+          "text": "01",
+          "x": 96,
+          "y": 704
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            171,
+            674.36,
+            1296.52,
+            753.84
+          ],
+          "font": "sans",
+          "leading": 37,
+          "line_estimated_widths": [
+            1115.52,
+            304.64
+          ],
+          "lines": [
+            "Desconecte la alimentación en el interruptor B-17 y compruebe que la señal",
+            "verde está apagada."
+          ],
+          "max_width": 1180,
+          "role": "step-1",
+          "size": 28,
+          "text": "Desconecte la alimentación en el interruptor B-17 y compruebe que la señal verde está apagada.",
+          "x": 176,
+          "y": 704
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            781.36,
+            134.6,
+            823.84
+          ],
+          "font": "mono",
+          "leading": 37,
+          "line_estimated_widths": [
+            33.6
+          ],
+          "lines": [
+            "02"
+          ],
+          "max_width": 68,
+          "role": "step-2-number",
+          "size": 28,
+          "text": "02",
+          "x": 96,
+          "y": 811
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            171,
+            781.36,
+            1304.36,
+            860.84
+          ],
+          "font": "sans",
+          "leading": 37,
+          "line_estimated_widths": [
+            1123.36,
+            297.64
+          ],
+          "lines": [
+            "Cierre la válvula azul V-08 sin forzar el volante y deje siempre accesible el",
+            "paso de evacuación."
+          ],
+          "max_width": 1180,
+          "role": "step-2",
+          "size": 28,
+          "text": "Cierre la válvula azul V-08 sin forzar el volante y deje siempre accesible el paso de evacuación.",
+          "x": 176,
+          "y": 811
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            888.36,
+            134.6,
+            930.84
+          ],
+          "font": "mono",
+          "leading": 37,
+          "line_estimated_widths": [
+            33.6
+          ],
+          "lines": [
+            "03"
+          ],
+          "max_width": 68,
+          "role": "step-3-number",
+          "size": 28,
+          "text": "03",
+          "x": 96,
+          "y": 918
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            171,
+            888.36,
+            1292.04,
+            967.84
+          ],
+          "font": "sans",
+          "leading": 37,
+          "line_estimated_widths": [
+            1111.04,
+            444.64
+          ],
+          "lines": [
+            "Espere hasta que el manómetro indique 0 bar; registre la revisión antes de",
+            "retirar cualquier protección."
+          ],
+          "max_width": 1180,
+          "role": "step-3",
+          "size": 28,
+          "text": "Espere hasta que el manómetro indique 0 bar; registre la revisión antes de retirar cualquier protección.",
+          "x": 176,
+          "y": 918
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            1055.64,
+            629.22,
+            1091.16
+          ],
+          "font": "mono",
+          "leading": 29,
+          "line_estimated_widths": [
+            528.22
+          ],
+          "lines": [
+            "TÉCNICA DE GUARDIA / A. VELA / CANAL 6"
+          ],
+          "max_width": 620,
+          "role": "contact",
+          "size": 22,
+          "text": "TÉCNICA DE GUARDIA / A. VELA / CANAL 6",
+          "x": 96,
+          "y": 1080
+        },
+        {
+          "anchor": "middle",
+          "bold": true,
+          "deterministic_bbox": [
+            1546.0,
+            1064.36,
+            1598.0,
+            1106.84
+          ],
+          "font": "sans",
+          "leading": 37,
+          "line_estimated_widths": [
+            42.0
+          ],
+          "lines": [
+            "AV"
+          ],
+          "max_width": 58,
+          "role": "avatar",
+          "size": 28,
+          "text": "AV",
+          "x": 1572,
+          "y": 1094
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            91,
+            1095.64,
+            981.22,
+            1161.16
+          ],
+          "font": "sans",
+          "leading": 30,
+          "line_estimated_widths": [
+            880.22,
+            261.8
+          ],
+          "lines": [
+            "Salga por la puerta este y siga las marcas verdes hasta el punto de reunión",
+            "junto al estante M-2."
+          ],
+          "max_width": 900,
+          "role": "wayfinding",
+          "size": 22,
+          "text": "Salga por la puerta este y siga las marcas verdes hasta el punto de reunión junto al estante M-2.",
+          "x": 96,
+          "y": 1120
+        },
+        {
+          "anchor": "end",
+          "bold": false,
+          "deterministic_bbox": [
+            967.0,
+            81.4,
+            1637.0,
+            141.6
+          ],
+          "font": "sans",
+          "leading": 27,
+          "line_estimated_widths": [
+            660.0,
+            250.6
+          ],
+          "lines": [
+            "MODELO FORMATIVO / sitio ficticio / no es un procedimiento",
+            "aprobado de aislamiento"
+          ],
+          "max_width": 760,
+          "role": "disclosure",
+          "size": 20,
+          "text": "MODELO FORMATIVO / sitio ficticio / no es un procedimiento aprobado de aislamiento",
+          "x": 1632,
+          "y": 104
+        }
+      ],
+      "language": "long",
+      "normalized_xml_sha256": "b963c0525de96bef0601934065368a758f8bd4673e1228f657c2ad5ebcf70175",
+      "reading_order": [
+        "site",
+        "title",
+        "status",
+        "action",
+        "condition",
+        "step-1-number",
+        "step-1",
+        "step-2-number",
+        "step-2",
+        "step-3-number",
+        "step-3",
+        "contact",
+        "avatar",
+        "wayfinding",
+        "disclosure"
+      ],
+      "semantic_sha256": "bb159131860e62186f562293fa03fc8c64264c9180157e5d7deb4ac2bfabc6e8",
+      "source_character_count": 733,
+      "svg_sha256": "7da21989dc41dea9a8c626cabf03073a1d96c0a29f059313fac9fdaf4e8d9e40",
+      "variant": "instruction-led"
+    },
+    {
+      "blocks": [
+        {
+          "anchor": "middle",
+          "bold": true,
+          "deterministic_bbox": [
+            133.0,
+            256.0,
+            427.0,
+            384.0
+          ],
+          "font": "sans",
+          "leading": 60,
+          "line_estimated_widths": [
+            209.0,
+            284.0
+          ],
+          "lines": [
+            "EQUIPO",
+            "DETENIDO"
+          ],
+          "max_width": 320,
+          "role": "status",
+          "size": 50,
+          "text": "EQUIPO DETENIDO",
+          "x": 280,
+          "y": 305
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            127.12,
+            919.66,
+            167.28
+          ],
+          "font": "mono",
+          "leading": 34,
+          "line_estimated_widths": [
+            374.66
+          ],
+          "lines": [
+            "TALLER NORTE / NAVE 04"
+          ],
+          "max_width": 420,
+          "role": "site",
+          "size": 26,
+          "text": "TALLER NORTE / NAVE 04",
+          "x": 540,
+          "y": 155
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            182.72,
+            1438.73,
+            228.68
+          ],
+          "font": "sans",
+          "leading": 41,
+          "line_estimated_widths": [
+            893.73
+          ],
+          "lines": [
+            "MANTENIMIENTO / RUTA SEGURA DE LA BOMBA P-3"
+          ],
+          "max_width": 930,
+          "role": "title",
+          "size": 31,
+          "text": "MANTENIMIENTO / RUTA SEGURA DE LA BOMBA P-3",
+          "x": 540,
+          "y": 215
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            261.0,
+            1603.5,
+            453.0
+          ],
+          "font": "sans",
+          "leading": 62,
+          "line_estimated_widths": [
+            1047.0,
+            1058.5,
+            828.0
+          ],
+          "lines": [
+            "DETENGA LA BOMBA P-3 Y CONFIRME",
+            "EL AISLAMIENTO ANTES DE ABRIR LA",
+            "TAPA DEL FILTRO PRINCIPAL"
+          ],
+          "max_width": 1080,
+          "role": "action",
+          "size": 50,
+          "text": "DETENGA LA BOMBA P-3 Y CONFIRME EL AISLAMIENTO ANTES DE ABRIR LA TAPA DEL FILTRO PRINCIPAL",
+          "x": 540,
+          "y": 310
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            490.6,
+            1416.5,
+            535.4
+          ],
+          "font": "sans",
+          "leading": 40,
+          "line_estimated_widths": [
+            871.5
+          ],
+          "lines": [
+            "ABRA SOLO CUANDO EL MANÓMETRO INDIQUE 0 BAR"
+          ],
+          "max_width": 1090,
+          "role": "condition",
+          "size": 30,
+          "text": "ABRA SOLO CUANDO EL MANÓMETRO INDIQUE 0 BAR",
+          "x": 540,
+          "y": 522
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            572.12,
+            576.2,
+            612.28
+          ],
+          "font": "mono",
+          "leading": 34,
+          "line_estimated_widths": [
+            31.2
+          ],
+          "lines": [
+            "01"
+          ],
+          "max_width": 68,
+          "role": "step-1-number",
+          "size": 26,
+          "text": "01",
+          "x": 540,
+          "y": 600
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            615,
+            572.12,
+            1580.5,
+            646.28
+          ],
+          "font": "sans",
+          "leading": 34,
+          "line_estimated_widths": [
+            955.5,
+            363.22
+          ],
+          "lines": [
+            "Desconecte la alimentación en el interruptor B-17 y compruebe que la",
+            "señal verde está apagada."
+          ],
+          "max_width": 970,
+          "role": "step-1",
+          "size": 26,
+          "text": "Desconecte la alimentación en el interruptor B-17 y compruebe que la señal verde está apagada.",
+          "x": 620,
+          "y": 600
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            670.12,
+            576.2,
+            710.28
+          ],
+          "font": "mono",
+          "leading": 34,
+          "line_estimated_widths": [
+            31.2
+          ],
+          "lines": [
+            "02"
+          ],
+          "max_width": 68,
+          "role": "step-2-number",
+          "size": 26,
+          "text": "02",
+          "x": 540,
+          "y": 698
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            615,
+            670.12,
+            1498.34,
+            744.28
+          ],
+          "font": "sans",
+          "leading": 34,
+          "line_estimated_widths": [
+            873.34,
+            446.16
+          ],
+          "lines": [
+            "Cierre la válvula azul V-08 sin forzar el volante y deje siempre",
+            "accesible el paso de evacuación."
+          ],
+          "max_width": 970,
+          "role": "step-2",
+          "size": 26,
+          "text": "Cierre la válvula azul V-08 sin forzar el volante y deje siempre accesible el paso de evacuación.",
+          "x": 620,
+          "y": 698
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            535,
+            768.12,
+            576.2,
+            808.28
+          ],
+          "font": "mono",
+          "leading": 34,
+          "line_estimated_widths": [
+            31.2
+          ],
+          "lines": [
+            "03"
+          ],
+          "max_width": 68,
+          "role": "step-3-number",
+          "size": 26,
+          "text": "03",
+          "x": 540,
+          "y": 796
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            615,
+            768.12,
+            1529.8,
+            842.28
+          ],
+          "font": "sans",
+          "leading": 34,
+          "line_estimated_widths": [
+            904.8,
+            539.76
+          ],
+          "lines": [
+            "Espere hasta que el manómetro indique 0 bar; registre la revisión",
+            "antes de retirar cualquier protección."
+          ],
+          "max_width": 970,
+          "role": "step-3",
+          "size": 26,
+          "text": "Espere hasta que el manómetro indique 0 bar; registre la revisión antes de retirar cualquier protección.",
+          "x": 620,
+          "y": 796
+        },
+        {
+          "anchor": "start",
+          "bold": true,
+          "deterministic_bbox": [
+            91,
+            1055.64,
+            629.22,
+            1091.16
+          ],
+          "font": "mono",
+          "leading": 29,
+          "line_estimated_widths": [
+            528.22
+          ],
+          "lines": [
+            "TÉCNICA DE GUARDIA / A. VELA / CANAL 6"
+          ],
+          "max_width": 620,
+          "role": "contact",
+          "size": 22,
+          "text": "TÉCNICA DE GUARDIA / A. VELA / CANAL 6",
+          "x": 96,
+          "y": 1080
+        },
+        {
+          "anchor": "middle",
+          "bold": true,
+          "deterministic_bbox": [
+            1546.0,
+            1064.36,
+            1598.0,
+            1106.84
+          ],
+          "font": "sans",
+          "leading": 37,
+          "line_estimated_widths": [
+            42.0
+          ],
+          "lines": [
+            "AV"
+          ],
+          "max_width": 58,
+          "role": "avatar",
+          "size": 28,
+          "text": "AV",
+          "x": 1572,
+          "y": 1094
+        },
+        {
+          "anchor": "start",
+          "bold": false,
+          "deterministic_bbox": [
+            91,
+            1095.64,
+            981.22,
+            1161.16
+          ],
+          "font": "sans",
+          "leading": 30,
+          "line_estimated_widths": [
+            880.22,
+            261.8
+          ],
+          "lines": [
+            "Salga por la puerta este y siga las marcas verdes hasta el punto de reunión",
+            "junto al estante M-2."
+          ],
+          "max_width": 900,
+          "role": "wayfinding",
+          "size": 22,
+          "text": "Salga por la puerta este y siga las marcas verdes hasta el punto de reunión junto al estante M-2.",
+          "x": 96,
+          "y": 1120
+        },
+        {
+          "anchor": "end",
+          "bold": false,
+          "deterministic_bbox": [
+            967.0,
+            81.4,
+            1637.0,
+            141.6
+          ],
+          "font": "sans",
+          "leading": 27,
+          "line_estimated_widths": [
+            660.0,
+            250.6
+          ],
+          "lines": [
+            "MODELO FORMATIVO / sitio ficticio / no es un procedimiento",
+            "aprobado de aislamiento"
+          ],
+          "max_width": 760,
+          "role": "disclosure",
+          "size": 20,
+          "text": "MODELO FORMATIVO / sitio ficticio / no es un procedimiento aprobado de aislamiento",
+          "x": 1632,
+          "y": 104
+        }
+      ],
+      "language": "long",
+      "normalized_xml_sha256": "4a0498e4de338933020cccada4b7ffb7860c12b4be92b9bd70d1cd364a0bf6fd",
+      "reading_order": [
+        "status",
+        "site",
+        "title",
+        "action",
+        "condition",
+        "step-1-number",
+        "step-1",
+        "step-2-number",
+        "step-2",
+        "step-3-number",
+        "step-3",
+        "contact",
+        "avatar",
+        "wayfinding",
+        "disclosure"
+      ],
+      "semantic_sha256": "bb159131860e62186f562293fa03fc8c64264c9180157e5d7deb4ac2bfabc6e8",
+      "source_character_count": 733,
+      "svg_sha256": "c03bcde2f7b9edc72d22492d98ebcd7f29fa67b2eb6aa11cfaf06df8925cefec",
+      "variant": "seal-led"
+    }
+  ]
+}

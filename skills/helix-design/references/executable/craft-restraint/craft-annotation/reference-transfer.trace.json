@@ -1,0 +1,239 @@
+{
+  "trace_id": "trace-t306-craft-annotation",
+  "run_id": "run-t306-craft-annotation-inspection",
+  "brief_sha256": "5765148689a87399860b75dc45153f320d2e416339bf7715cc3fbe1d06498fc5",
+  "created_at": "2027-01-01T01:51:29Z",
+  "reference_id": "craft-annotation",
+  "reference_schema_version": 1,
+  "reference_package_sha256": "a5fe80bd915be291edcf45f7e59b9fef51dad1d941bfa3d3ed9a3d4d646b19e1",
+  "route": {
+    "design_problem": "detail-and-context",
+    "medium": "native-gui",
+    "when_match": "Repeated native waveform annotation must preserve current event/timestamp/context, non-drag editing and exact whole-session undo/focus behavior.",
+    "not_when_check": "Not an adequate simple modal edit; no real recording analysis, accessibility certification or universal platform claim is requested.",
+    "selected_reference_ids": [
+      "craft-annotation"
+    ],
+    "rejected_reference_ids": [],
+    "reason": "Problem and native medium precede style. Original Tk widgets and shared complete-session state implement detail/context mechanics instead of copying an overview app."
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-krita-overview-published",
+      "label": "published",
+      "source_id": "krita-overview-5-3",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2026-12-31T21:39:24Z",
+      "inspection_tool": "Read inherited T200 Krita navigation mechanism and limitation"
+    },
+    {
+      "evidence_id": "ev-native-shell-structure-observed",
+      "label": "observed",
+      "source_id": "original-t306-annotation",
+      "package_locator": "expected/shell-structure.json",
+      "artifact_sha256": "e354d4a9b2f36d2f6bf2aa8f4c4cb53f383196f178cc53f0f01a97fe0e4a89b9",
+      "inspection_scope": "source",
+      "opened_at": "2027-01-01T01:51:29Z",
+      "inspection_tool": "Direct source/AST and exact lock inspection"
+    },
+    {
+      "evidence_id": "ev-annotation-command-model-observed",
+      "label": "observed",
+      "source_id": "original-t306-annotation",
+      "package_locator": "expected/persistent-inspector.json",
+      "artifact_sha256": "55721ce5a25534a841ecbf3cbca3f526941591019a8b8e53711866dc652d48f9",
+      "inspection_scope": "runtime",
+      "opened_at": "2027-01-01T01:51:29Z",
+      "inspection_tool": "Opened complete normalized operation snapshots and assertions"
+    },
+    {
+      "evidence_id": "ev-annotation-alternative-observed",
+      "label": "observed",
+      "source_id": "original-t306-annotation",
+      "package_locator": "expected/anchored-editor.normalized.xml",
+      "artifact_sha256": "ac49cf4df29c43841156a5565520b15b7ca8b9186eb13fb9c0436e6fcf823141",
+      "inspection_scope": "export",
+      "opened_at": "2027-01-01T01:51:29Z",
+      "inspection_tool": "Opened same-content normalized alternative"
+    },
+    {
+      "evidence_id": "ev-annotation-native-interaction-observed",
+      "label": "observed",
+      "source_id": "original-t306-annotation",
+      "package_locator": "expected/native-smoke.json",
+      "artifact_sha256": "1553e92dae22ae6df81635ffe2ab2287bdabe0626c4757e265789a1c754da264",
+      "inspection_scope": "interaction",
+      "opened_at": "2027-01-01T01:51:29Z",
+      "inspection_tool": "Opened actual X11/Tk smoke and focus/control measurements"
+    },
+    {
+      "evidence_id": "ev-annotation-capture-observed",
+      "label": "observed",
+      "source_id": "original-t306-annotation",
+      "package_locator": "expected/capture-review.json",
+      "artifact_sha256": "5226905f36f447bd8490bd5eab3e6ad66d6044928b5ccb8fb7988e8b82f376b6",
+      "inspection_scope": "render",
+      "opened_at": "2027-01-01T01:51:29Z",
+      "inspection_tool": "River view_image at native size on both original captures"
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "observed-complete-context-commands",
+      "evidence_ids": [
+        "ev-annotation-command-model-observed",
+        "ev-annotation-alternative-observed"
+      ],
+      "statement": "Per-marker drafts survive selection; three undo/redo steps restore saved and editor content, marker, viewport and focus; both arrangements share eight final undo commands.",
+      "locator": "expected/persistent-inspector.json",
+      "measured_value": "3 / 3 / 8",
+      "measured_unit": "undo / redo / retained commands"
+    },
+    {
+      "observation_id": "observed-native-keyboard-focus",
+      "evidence_ids": [
+        "ev-annotation-native-interaction-observed"
+      ],
+      "statement": "Actual key events exercise navigation, real editing, explicit save, three undo/three redo and layout; actual and model focus agree after every recorded step.",
+      "locator": "expected/native-smoke.json",
+      "measured_value": 21,
+      "measured_unit": "real native interaction records"
+    },
+    {
+      "observation_id": "observed-native-visible-state",
+      "evidence_ids": [
+        "ev-annotation-capture-observed"
+      ],
+      "statement": "Both inspected windows contain all six rows, exact latch/timecode, saved/draft context, save control and complete keyboard hints without clipping.",
+      "locator": "expected/capture-review.json",
+      "measured_value": "6 / 1560x1100 / 2",
+      "measured_unit": "visible markers / native px / layouts"
+    },
+    {
+      "observation_id": "observed-native-proof-layers",
+      "evidence_ids": [
+        "ev-krita-overview-published",
+        "ev-native-shell-structure-observed"
+      ],
+      "statement": "Published overview behavior motivates only context transfer; local source evidence separately links real widgets, exact adapter lock and the shared model.",
+      "locator": "expected/shell-structure.json",
+      "measured_value": "3.14.10 / 8.6.16",
+      "measured_unit": "tested Python / Tcl-Tk host pins"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-shared-complete-snapshots",
+      "observation_ids": [
+        "observed-complete-context-commands"
+      ],
+      "terminology_terms": [
+        "complete-context-command-stack",
+        "context-anchored-selection"
+      ],
+      "output_locator": "demo/core.py",
+      "implementation_change": "Added per-marker saved/draft state, immutable timestamps and before/after snapshots of saved content, drafts, selection, viewport, layout and focus in a real undo/redo stack.",
+      "rationale": "Text-only undo cannot restore the event and navigation context required by repeated detail work.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-explicit-draft-save",
+      "observation_ids": [
+        "observed-complete-context-commands"
+      ],
+      "terminology_terms": [
+        "draft-saved-separation"
+      ],
+      "output_locator": "demo/native.py",
+      "implementation_change": "Synchronized real Entry/Text into per-marker drafts, preserved selection round trips and required explicit save for source updates.",
+      "rationale": "Selecting a marker is not consent to save or discard a draft.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-native-detail-layout",
+      "observation_ids": [
+        "observed-native-keyboard-focus",
+        "observed-native-visible-state"
+      ],
+      "terminology_terms": [
+        "context-anchored-selection",
+        "actual-focus-continuity"
+      ],
+      "output_locator": "demo/native.py",
+      "implementation_change": "Reused one session for persistent and anchored layouts and implemented native shortcuts, FocusIn/focus_get and same-state capture comparisons.",
+      "rationale": "Two arrangements are useful only when the actual event/editor/focus survive movement.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-visible-native-evidence",
+      "observation_ids": [
+        "observed-native-visible-state",
+        "observed-native-proof-layers"
+      ],
+      "terminology_terms": [
+        "native-headless-proof-boundary"
+      ],
+      "output_locator": "verify",
+      "implementation_change": "Added native structural mutations plus real geometry guards for mapped controls, all six marker rows and final visible characters before capture.",
+      "rationale": "Initial source-valid candidates hid required native widgets, so headless success alone is insufficient.",
+      "hypothesis_label": "inferred"
+    }
+  ],
+  "same_content_alternatives": [
+    {
+      "alternative_id": "anchored-live-editor",
+      "decision_ids": [
+        "decision-shared-complete-snapshots",
+        "decision-native-detail-layout"
+      ],
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "625c31843d7c2036fb566f5c9ef4396dd31aca6df2d8b3db698a0bd88109cbae",
+      "output_locator": "expected/anchored-editor.normalized.xml",
+      "structural_delta": "Move the same live editor from the right-hand persistent-inspector stack to an anchored lower region beside persistent context while the timeline spans the top; preserve identical recording fixture, selected marker/timestamp, viewport, focus, saved/draft state and command history.",
+      "comparison_result": "Both live arrangements retain the fixture, semantic hash, m-latch at 6750 ms, viewport, focus, saved/draft state and history. This is a valid workspace alternative, not a universal winner or crop-only variant."
+    }
+  ],
+  "render_critiques": [
+    {
+      "critique_id": "critique-native-two-layout-captures",
+      "decision_ids": [
+        "decision-native-detail-layout",
+        "decision-visible-native-evidence"
+      ],
+      "alternative_ids": [
+        "anchored-live-editor"
+      ],
+      "capture_manifest_id": "native-direct-capture-review",
+      "observed_result": "At native 1560x1100, both final windows show all six markers and required controls/help, complete current latch/draft/source/timestamp and real editor focus. Earlier sixth-marker, anchored-control and context clipping was corrected; those images are not packaged.",
+      "source_observation_comparison": "Krita describes navigation/context generally but supplies no observation of these Tk pixels. Local rendering verifies only this implementation.",
+      "defect_ids": [
+        "initial-anchored-controls-clipped",
+        "initial-persistent-sixth-marker-hidden"
+      ],
+      "revision_decision_ids": [
+        "decision-visible-native-evidence"
+      ],
+      "status": "inspected"
+    }
+  ],
+  "verification": {
+    "core_check_id": "verify-craft-annotation",
+    "core_state": "pass",
+    "offline_check_id": null,
+    "offline_state": "not_run",
+    "network_mode": "unavailable",
+    "render_status": "inspected",
+    "unavailable": [
+      "OS-level network isolation not run",
+      "Assistive technology and broader physical-input/platform checks not run"
+    ],
+    "residual_unknowns": [
+      "One X11/Tk host and exact window size",
+      "No arrangement-preference study",
+      "No real recording, physical measurement or independent QA"
+    ],
+    "trace_validator_version": "1.0.0"
+  }
+}

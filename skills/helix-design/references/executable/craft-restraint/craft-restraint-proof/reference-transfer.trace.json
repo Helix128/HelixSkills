@@ -1,0 +1,245 @@
+{
+  "trace_id": "trace-t306-craft-restraint-proof",
+  "run_id": "run-t306-craft-restraint-proof-inspection",
+  "brief_sha256": "23d035e6a3c20aa12de0e1b6538ac3d08dcfb5df4a2011f906479db9d73f5a9d",
+  "created_at": "2027-01-01T01:51:29Z",
+  "reference_id": "craft-restraint-proof",
+  "reference_schema_version": 1,
+  "reference_package_sha256": "d5612987bfd1c2337e59499933ce7aa0e86707af32047f48260ec20005584a27",
+  "route": {
+    "design_problem": "hierarchy-reduction",
+    "medium": "static",
+    "when_match": "Durable fictional maintenance/wayfinding copy needs a direct-versus-badge same-content hierarchy decision, longest authored translation and real trim/font/raster proof.",
+    "not_when_check": "No beige preset, copied product forms, real facility procedure, universal Rams rule or unperformed PDF/physical approval is requested.",
+    "selected_reference_ids": [
+      "craft-restraint-proof"
+    ],
+    "rejected_reference_ids": [],
+    "reason": "Information hierarchy and static medium precede style. Original layouts change role order/position/measure over one fixture rather than copying a sparse aesthetic."
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-rams-vitsoe-published",
+      "label": "published",
+      "source_id": "vitsoe-rams-good-design",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2026-12-31T21:39:24Z",
+      "inspection_tool": "Read inherited T200 Rams/Vitsœ pointer and cross-medium limit"
+    },
+    {
+      "evidence_id": "ev-restraint-rationale-observed",
+      "label": "observed",
+      "source_id": "original-t306-restraint-proof",
+      "package_locator": "expected/rationale.json",
+      "artifact_sha256": "b3401f3f210d3fbe3424a7ffef3e315c765685f2bcec96cfee1f93a3fc328f39",
+      "inspection_scope": "export",
+      "opened_at": "2027-01-01T01:51:29Z",
+      "inspection_tool": "Opened normalized rationale, retention and canonical geometry"
+    },
+    {
+      "evidence_id": "ev-restraint-alternative-observed",
+      "label": "observed",
+      "source_id": "original-t306-restraint-proof",
+      "package_locator": "expected/seal-led.normalized.xml",
+      "artifact_sha256": "a819f4af09dbfc72a44909aa0b0f9df48f892f2e78f9b9107aeb072db1f7074c",
+      "inspection_scope": "export",
+      "opened_at": "2027-01-01T01:51:29Z",
+      "inspection_tool": "Opened same-language seal-led normalized alternative"
+    },
+    {
+      "evidence_id": "ev-restraint-font-raster-observed",
+      "label": "observed",
+      "source_id": "original-t306-restraint-proof",
+      "package_locator": "expected/raster-report.json",
+      "artifact_sha256": "2612680d5104d460b6665012511ffecaf1753964aedc99757105cf5062094b32",
+      "inspection_scope": "runtime",
+      "opened_at": "2027-01-01T01:51:29Z",
+      "inspection_tool": "Opened actual host glyph bounds, renderer details and pixel entropy"
+    },
+    {
+      "evidence_id": "ev-restraint-direct-images-observed",
+      "label": "observed",
+      "source_id": "original-t306-restraint-proof",
+      "package_locator": "expected/raster-inspection.json",
+      "artifact_sha256": "ffe66671f298dc4a4a49e825dc7aed9249bd64db4c80ca8345fd8ca9647ec486",
+      "inspection_scope": "render",
+      "opened_at": "2027-01-01T01:51:29Z",
+      "inspection_tool": "River view_image at native size on ten original PNGs"
+    },
+    {
+      "evidence_id": "ev-restraint-contrast-observed",
+      "label": "observed",
+      "source_id": "original-t306-restraint-proof",
+      "package_locator": "expected/rationale.json",
+      "artifact_sha256": "b3401f3f210d3fbe3424a7ffef3e315c765685f2bcec96cfee1f93a3fc328f39",
+      "inspection_scope": "export",
+      "opened_at": "2027-01-01T01:51:29Z",
+      "inspection_tool": "Inspected deterministic named sRGB calculations"
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "observed-same-content-reduction",
+      "evidence_ids": [
+        "ev-restraint-rationale-observed",
+        "ev-restraint-alternative-observed"
+      ],
+      "statement": "Direct-led and seal-led preserve fifteen semantic roles in each language and a reason for retention, while reading order and at least eight role geometries change.",
+      "locator": "expected/rationale.json",
+      "measured_value": 15,
+      "measured_unit": "identical source roles per layout"
+    },
+    {
+      "observation_id": "observed-long-copy-trim-avatar",
+      "evidence_ids": [
+        "ev-restraint-font-raster-observed"
+      ],
+      "statement": "Actual font bounds pass safe-area/collision checks; AV has 41.438 px advance in a 72x72 unit, and exact 1680x1188 delivery crops have no resampling.",
+      "locator": "expected/raster-report.json",
+      "measured_value": "733 / 72x72 / 41.438 / 7",
+      "measured_unit": "long chars / unit px / advance px / guard px"
+    },
+    {
+      "observation_id": "observed-direct-static-images",
+      "evidence_ids": [
+        "ev-restraint-direct-images-observed"
+      ],
+      "statement": "Ten native-size reviews show corrected seal containment, complete long-copy delivery/detail, intact avatar and visible bleed-only ornament entropy.",
+      "locator": "expected/raster-inspection.json",
+      "measured_value": 10,
+      "measured_unit": "directly inspected native-pixel PNGs"
+    },
+    {
+      "observation_id": "observed-restraint-contrast-and-source-limit",
+      "evidence_ids": [
+        "ev-restraint-contrast-observed",
+        "ev-rams-vitsoe-published"
+      ],
+      "statement": "Local colors calculate ratios from 5.715 to 11.438; the published source supplies principles, not a source visual or universal cross-medium rule.",
+      "locator": "expected/rationale.json",
+      "measured_value": "5.715–11.438",
+      "measured_unit": "deterministic sRGB contrast range"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-action-first",
+      "observation_ids": [
+        "observed-same-content-reduction",
+        "observed-restraint-contrast-and-source-limit"
+      ],
+      "terminology_terms": [
+        "information-bearing-reduction",
+        "same-content-hierarchy",
+        "documented-reading-order"
+      ],
+      "output_locator": "demo/core.py",
+      "implementation_change": "Created direct action-led and two-line procedural seal-led variants from one fixture, preserving fifteen roles, reading order and explicit reduction rationale.",
+      "rationale": "Restraint should remove duplicate emphasis rather than technician-required information.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-long-copy-safe-roles",
+      "observation_ids": [
+        "observed-long-copy-trim-avatar"
+      ],
+      "terminology_terms": [
+        "documented-reading-order",
+        "trim-safe-delivery"
+      ],
+      "output_locator": "demo/fixture.json",
+      "implementation_change": "Bundled the authored longest Spanish copy, regenerated wrapping without dropping roles or going below 20 px, and produced exact 1:1 delivery crops.",
+      "rationale": "English-only sparse output would not test reduction under long-copy stress.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-actual-font-trim",
+      "observation_ids": [
+        "observed-long-copy-trim-avatar",
+        "observed-direct-static-images"
+      ],
+      "terminology_terms": [
+        "actual-font-avatar-unit",
+        "trim-safe-delivery"
+      ],
+      "output_locator": "demo/raster.py",
+      "implementation_change": "Measured actual advances/ink bounds, constrained seal copy to two contained lines and corrected the detail crop to complete action/condition/steps.",
+      "rationale": "Estimates did not predict initial seal overflow or real-font overmeasure, so actual export proof is necessary.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-no-decoration-iteration",
+      "observation_ids": [
+        "observed-same-content-reduction",
+        "observed-direct-static-images"
+      ],
+      "terminology_terms": [
+        "decorative-entropy-control",
+        "information-bearing-reduction"
+      ],
+      "output_locator": "expected/rationale.json",
+      "implementation_change": "Kept 64 bleed-only decoration nodes per seed as a negative control; stripped XML remains semantic-equivalent and delivery excludes decoration.",
+      "rationale": "Visible entropy alone is not a hierarchy iteration or a reason to remove information.",
+      "hypothesis_label": "inferred"
+    }
+  ],
+  "same_content_alternatives": [
+    {
+      "alternative_id": "seal-led-hierarchy",
+      "decision_ids": [
+        "decision-action-first",
+        "decision-long-copy-safe-roles"
+      ],
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "7f22e8c03725e1081bd8aa7b779c17f7edb4054b9716b82216120263c9b12079",
+      "output_locator": "expected/seal-led.normalized.xml",
+      "structural_delta": "Lead with the same status as a two-line original procedural seal and put the identical action, condition and three ordered steps in the adjacent measured column; primary instead leads with direct action and one small status chip, without any semantic role or string change.",
+      "comparison_result": "Direct-led remains selected because the next action dominates; seal-led survives as a genuine status-first alternative with identical roles and no claimed usability winner. Both final forms are rendered and inspected."
+    }
+  ],
+  "render_critiques": [
+    {
+      "critique_id": "critique-static-direct-font-and-trim",
+      "decision_ids": [
+        "decision-action-first",
+        "decision-actual-font-trim",
+        "decision-no-decoration-iteration"
+      ],
+      "alternative_ids": [
+        "seal-led-hierarchy"
+      ],
+      "capture_manifest_id": "static-direct-raster-inspection",
+      "observed_result": "All ten final files were inspected at native size: corrected seal containment, complete long-copy full/delivery/detail, intact avatar and visible bleed-only ornament differences. Earlier seal overflow, actual-font overmeasure and clipped detail were rejected and regenerated.",
+      "source_observation_comparison": "Vitsœ supplies principles, not observations of these original pixels. Local review verifies this implementation only and gives no source endorsement or universal result.",
+      "defect_ids": [
+        "initial-seal-text-overflow",
+        "initial-long-detail-neighbor-clipping",
+        "initial-real-font-measure-overflow"
+      ],
+      "revision_decision_ids": [
+        "decision-actual-font-trim"
+      ],
+      "status": "inspected"
+    }
+  ],
+  "verification": {
+    "core_check_id": "verify-craft-restraint-proof",
+    "core_state": "pass",
+    "offline_check_id": null,
+    "offline_state": "not_run",
+    "network_mode": "unavailable",
+    "render_status": "inspected",
+    "unavailable": [
+      "OS-level network isolation not run",
+      "PDF/VR/physical print/trim/ink/stock/viewing-distance checks not run"
+    ],
+    "residual_unknowns": [
+      "Other renderers/font substitutions untested",
+      "No participant comparison of task effectiveness",
+      "Worker image review is not independent QA"
+    ],
+    "trace_validator_version": "1.0.0"
+  }
+}

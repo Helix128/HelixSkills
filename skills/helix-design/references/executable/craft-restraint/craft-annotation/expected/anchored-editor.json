@@ -1,0 +1,3620 @@
+{
+  "commands": {
+    "redo_commands": [],
+    "redo_depth": 0,
+    "undo_commands": [
+      "select:m-latch",
+      "pan:1500",
+      "zoom:in",
+      "draft:m-latch",
+      "select:m-relay",
+      "draft:m-relay",
+      "save:m-relay",
+      "select:m-latch"
+    ],
+    "undo_depth": 8
+  },
+  "content_fixture_sha256": "625c31843d7c2036fb566f5c9ef4396dd31aca6df2d8b3db698a0bd88109cbae",
+  "evidence_limit": "Deterministic shared-model JSON and original SVG state proof only; not a native-window execution, real recording, physical measurement, screen-reader or independent-quality result.",
+  "final_semantic_sha256": "60b7d64e753d6cdaf205e55642fc8410f1e4555eb298515b1de13b9dfbf3b179",
+  "final_state": {
+    "dirty_marker_ids": [
+      "m-latch"
+    ],
+    "draft_markers": [
+      {
+        "id": "m-open",
+        "label": "Door open",
+        "note": "Initial seam is visible beside the latch housing."
+      },
+      {
+        "id": "m-latch",
+        "label": "Latch click",
+        "note": "Unsaved latch draft: compare both shoulders before saving."
+      },
+      {
+        "id": "m-relay",
+        "label": "Relay transient",
+        "note": "Relay note saved during the repeated-detail pass."
+      },
+      {
+        "id": "m-hum",
+        "label": "Fan starts",
+        "note": "Broad oscillation begins; retain this as context, not a measured device state."
+      },
+      {
+        "id": "m-rail",
+        "label": "Rail contact",
+        "note": "Two close peaks mark the authored rail-contact example."
+      },
+      {
+        "id": "m-tail",
+        "label": "Tail quiet",
+        "note": "The final marker preserves a low-amplitude comparison point."
+      }
+    ],
+    "focus": "editor",
+    "layout": "anchored-editor",
+    "saved_markers": [
+      {
+        "id": "m-open",
+        "label": "Door open",
+        "note": "Initial seam is visible beside the latch housing."
+      },
+      {
+        "id": "m-latch",
+        "label": "Latch click",
+        "note": "Compare the short transient with the hinge movement."
+      },
+      {
+        "id": "m-relay",
+        "label": "Relay transient",
+        "note": "Relay note saved during the repeated-detail pass."
+      },
+      {
+        "id": "m-hum",
+        "label": "Fan starts",
+        "note": "Broad oscillation begins; retain this as context, not a measured device state."
+      },
+      {
+        "id": "m-rail",
+        "label": "Rail contact",
+        "note": "Two close peaks mark the authored rail-contact example."
+      },
+      {
+        "id": "m-tail",
+        "label": "Tail quiet",
+        "note": "The final marker preserves a low-amplitude comparison point."
+      }
+    ],
+    "selected_marker_id": "m-latch",
+    "selected_timecode": "00:06.750",
+    "selected_timestamp_ms": 6750,
+    "viewport": {
+      "center_ms": 6750,
+      "end_ms": 9750,
+      "span_ms": 6000,
+      "start_ms": 3750
+    }
+  },
+  "generator": "helix-craft-annotation-core",
+  "generator_version": "1.0.0",
+  "initial_state": {
+    "dirty_marker_ids": [],
+    "draft_markers": [
+      {
+        "id": "m-open",
+        "label": "Door open",
+        "note": "Initial seam is visible beside the latch housing."
+      },
+      {
+        "id": "m-latch",
+        "label": "Latch click",
+        "note": "Compare the short transient with the hinge movement."
+      },
+      {
+        "id": "m-relay",
+        "label": "Relay transient",
+        "note": "A second narrow peak precedes the steady synthetic level."
+      },
+      {
+        "id": "m-hum",
+        "label": "Fan starts",
+        "note": "Broad oscillation begins; retain this as context, not a measured device state."
+      },
+      {
+        "id": "m-rail",
+        "label": "Rail contact",
+        "note": "Two close peaks mark the authored rail-contact example."
+      },
+      {
+        "id": "m-tail",
+        "label": "Tail quiet",
+        "note": "The final marker preserves a low-amplitude comparison point."
+      }
+    ],
+    "focus": "timeline",
+    "layout": "anchored-editor",
+    "saved_markers": [
+      {
+        "id": "m-open",
+        "label": "Door open",
+        "note": "Initial seam is visible beside the latch housing."
+      },
+      {
+        "id": "m-latch",
+        "label": "Latch click",
+        "note": "Compare the short transient with the hinge movement."
+      },
+      {
+        "id": "m-relay",
+        "label": "Relay transient",
+        "note": "A second narrow peak precedes the steady synthetic level."
+      },
+      {
+        "id": "m-hum",
+        "label": "Fan starts",
+        "note": "Broad oscillation begins; retain this as context, not a measured device state."
+      },
+      {
+        "id": "m-rail",
+        "label": "Rail contact",
+        "note": "Two close peaks mark the authored rail-contact example."
+      },
+      {
+        "id": "m-tail",
+        "label": "Tail quiet",
+        "note": "The final marker preserves a low-amplitude comparison point."
+      }
+    ],
+    "selected_marker_id": "m-open",
+    "selected_timecode": "00:01.200",
+    "selected_timestamp_ms": 1200,
+    "viewport": {
+      "center_ms": 6000,
+      "end_ms": 12000,
+      "span_ms": 12000,
+      "start_ms": 0
+    }
+  },
+  "keyboard": {
+    "bindings": {
+      "Alt+Left/Alt+Right": "pan without dragging",
+      "Alt+Up/Alt+Down": "zoom out/in without dragging",
+      "Ctrl+L": "switch persistent/anchored arrangement without resetting state",
+      "Ctrl+S or Ctrl+Return": "save the selected annotation explicitly",
+      "Ctrl+Y or Ctrl+Shift+Z": "redo one complete context snapshot",
+      "Ctrl+Z": "undo one complete context snapshot",
+      "F6": "cycle from actual Tk focus, not stale sidebar state",
+      "Home/End": "first/last marker while timeline has focus",
+      "PageUp/PageDown": "previous/next marker"
+    },
+    "focus_help": {
+      "editor": "Type annotation copy; Ctrl+S or Ctrl+Return saves explicitly",
+      "layout": "Ctrl+L moves the same editor without resetting history",
+      "redo": "Return reapplies the next complete editing context",
+      "save": "Return saves the selected draft; Ctrl+Z undoes; Ctrl+Y redoes",
+      "timeline": "PageUp/PageDown select; Alt+Left/Right pan; Alt+Up/Down zoom",
+      "undo": "Return restores the prior complete editing context"
+    },
+    "focus_order": [
+      "timeline",
+      "editor",
+      "save",
+      "undo",
+      "redo",
+      "layout"
+    ]
+  },
+  "marker_timestamps": [
+    {
+      "id": "m-open",
+      "timestamp_ms": 1200
+    },
+    {
+      "id": "m-latch",
+      "timestamp_ms": 6750
+    },
+    {
+      "id": "m-relay",
+      "timestamp_ms": 14125
+    },
+    {
+      "id": "m-hum",
+      "timestamp_ms": 19800
+    },
+    {
+      "id": "m-rail",
+      "timestamp_ms": 25450
+    },
+    {
+      "id": "m-tail",
+      "timestamp_ms": 30500
+    }
+  ],
+  "operations": [
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 6000,
+          "end_ms": 12000,
+          "span_ms": 12000,
+          "start_ms": 0
+        }
+      },
+      "announcement": "Selected m-latch at 00:06.750; prior drafts remain unsaved and retained.",
+      "before": {
+        "dirty_marker_ids": [],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-open",
+        "selected_timecode": "00:01.200",
+        "selected_timestamp_ms": 1200,
+        "viewport": {
+          "center_ms": 6000,
+          "end_ms": 12000,
+          "span_ms": 12000,
+          "start_ms": 0
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [],
+        "redo_depth": 0,
+        "undo_commands": [
+          "select:m-latch"
+        ],
+        "undo_depth": 1
+      },
+      "operation": "select",
+      "selected_marker_id": "m-latch",
+      "selected_timestamp_ms": 6750,
+      "state_sha256_after": "ea638851c7ae061b8f17172439477521286943cc148f41db5560c9fb4adbafb9",
+      "state_sha256_before": "dd6d77d16ac68a4e9b81babd9134e75cb206952e7cfbf4649027de5bbc60c8c6"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 7500,
+          "end_ms": 13500,
+          "span_ms": 12000,
+          "start_ms": 1500
+        }
+      },
+      "announcement": "Panned 1500 ms; m-latch remains at 00:06.750.",
+      "before": {
+        "dirty_marker_ids": [],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 6000,
+          "end_ms": 12000,
+          "span_ms": 12000,
+          "start_ms": 0
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [],
+        "redo_depth": 0,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500"
+        ],
+        "undo_depth": 2
+      },
+      "operation": "pan",
+      "selected_marker_id": "m-latch",
+      "selected_timestamp_ms": 6750,
+      "state_sha256_after": "1152d5ded4182dd36ac9fd32c2c76ebad48878584d8b8d498d3c7e18d649d007",
+      "state_sha256_before": "ea638851c7ae061b8f17172439477521286943cc148f41db5560c9fb4adbafb9"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 7500,
+          "end_ms": 10500,
+          "span_ms": 6000,
+          "start_ms": 4500
+        }
+      },
+      "announcement": "Zoomed in; selection and exact timestamp are unchanged.",
+      "before": {
+        "dirty_marker_ids": [],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 7500,
+          "end_ms": 13500,
+          "span_ms": 12000,
+          "start_ms": 1500
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [],
+        "redo_depth": 0,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in"
+        ],
+        "undo_depth": 3
+      },
+      "operation": "zoom",
+      "selected_marker_id": "m-latch",
+      "selected_timestamp_ms": 6750,
+      "state_sha256_after": "4c051289021cc2aacfd82cf5b9ddef26c8291e877819ec045f408de43a184b4a",
+      "state_sha256_before": "1152d5ded4182dd36ac9fd32c2c76ebad48878584d8b8d498d3c7e18d649d007"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 7500,
+          "end_ms": 10500,
+          "span_ms": 6000,
+          "start_ms": 4500
+        }
+      },
+      "announcement": "Focus is editor. Type annotation copy; Ctrl+S or Ctrl+Return saves explicitly",
+      "before": {
+        "dirty_marker_ids": [],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 7500,
+          "end_ms": 10500,
+          "span_ms": 6000,
+          "start_ms": 4500
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [],
+        "redo_depth": 0,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in"
+        ],
+        "undo_depth": 3
+      },
+      "operation": "focus",
+      "selected_marker_id": "m-latch",
+      "selected_timestamp_ms": 6750,
+      "state_sha256_after": "ad4dbd745bf338e332e326615f0dc98e113a782dd8caeb904090c111d783cf71",
+      "state_sha256_before": "4c051289021cc2aacfd82cf5b9ddef26c8291e877819ec045f408de43a184b4a"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 7500,
+          "end_ms": 10500,
+          "span_ms": 6000,
+          "start_ms": 4500
+        }
+      },
+      "announcement": "Draft changed for m-latch; saved content is unchanged until explicit save.",
+      "before": {
+        "dirty_marker_ids": [],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 7500,
+          "end_ms": 10500,
+          "span_ms": 6000,
+          "start_ms": 4500
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [],
+        "redo_depth": 0,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch"
+        ],
+        "undo_depth": 4
+      },
+      "operation": "edit",
+      "selected_marker_id": "m-latch",
+      "selected_timestamp_ms": 6750,
+      "state_sha256_after": "94be89862f1bec158a035410b4ae41f912213cda242a566647623b378d19fa10",
+      "state_sha256_before": "ad4dbd745bf338e332e326615f0dc98e113a782dd8caeb904090c111d783cf71"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "announcement": "Selected m-relay at 00:14.125; prior drafts remain unsaved and retained.",
+      "before": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 7500,
+          "end_ms": 10500,
+          "span_ms": 6000,
+          "start_ms": 4500
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [],
+        "redo_depth": 0,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch",
+          "select:m-relay"
+        ],
+        "undo_depth": 5
+      },
+      "operation": "select",
+      "selected_marker_id": "m-relay",
+      "selected_timestamp_ms": 14125,
+      "state_sha256_after": "ff5ea9ff649deeb48c8c61793423aeb681d34d1b43ad9f998bbee972aab23dba",
+      "state_sha256_before": "94be89862f1bec158a035410b4ae41f912213cda242a566647623b378d19fa10"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "announcement": "Focus is editor. Type annotation copy; Ctrl+S or Ctrl+Return saves explicitly",
+      "before": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [],
+        "redo_depth": 0,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch",
+          "select:m-relay"
+        ],
+        "undo_depth": 5
+      },
+      "operation": "focus",
+      "selected_marker_id": "m-relay",
+      "selected_timestamp_ms": 14125,
+      "state_sha256_after": "3386c0cd9937cba98ffa7855f35c99aa1330fa758eaee2797741af860b82c20b",
+      "state_sha256_before": "ff5ea9ff649deeb48c8c61793423aeb681d34d1b43ad9f998bbee972aab23dba"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch",
+          "m-relay"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "announcement": "Draft changed for m-relay; saved content is unchanged until explicit save.",
+      "before": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [],
+        "redo_depth": 0,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch",
+          "select:m-relay",
+          "draft:m-relay"
+        ],
+        "undo_depth": 6
+      },
+      "operation": "edit",
+      "selected_marker_id": "m-relay",
+      "selected_timestamp_ms": 14125,
+      "state_sha256_after": "2ece9df9f6f3691f43d509c4c983b8e77211549227b797426eafbae478e88d80",
+      "state_sha256_before": "3386c0cd9937cba98ffa7855f35c99aa1330fa758eaee2797741af860b82c20b"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "save",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "announcement": "Saved m-relay at 00:14.125; selection and viewport retained.",
+      "before": {
+        "dirty_marker_ids": [
+          "m-latch",
+          "m-relay"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [],
+        "redo_depth": 0,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch",
+          "select:m-relay",
+          "draft:m-relay",
+          "save:m-relay"
+        ],
+        "undo_depth": 7
+      },
+      "operation": "commit",
+      "selected_marker_id": "m-relay",
+      "selected_timestamp_ms": 14125,
+      "state_sha256_after": "d27b83fcb7ca56423fa0aeb59c20d15bb915c2fb45a725093536688f55323e5c",
+      "state_sha256_before": "2ece9df9f6f3691f43d509c4c983b8e77211549227b797426eafbae478e88d80"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 6750,
+          "end_ms": 9750,
+          "span_ms": 6000,
+          "start_ms": 3750
+        }
+      },
+      "announcement": "Selected m-latch at 00:06.750; prior drafts remain unsaved and retained.",
+      "before": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "save",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [],
+        "redo_depth": 0,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch",
+          "select:m-relay",
+          "draft:m-relay",
+          "save:m-relay",
+          "select:m-latch"
+        ],
+        "undo_depth": 8
+      },
+      "operation": "select",
+      "selected_marker_id": "m-latch",
+      "selected_timestamp_ms": 6750,
+      "state_sha256_after": "f0b17959b467f23a3a6d951675b80564290290fddd725f1b8ee8fd65c695148c",
+      "state_sha256_before": "d27b83fcb7ca56423fa0aeb59c20d15bb915c2fb45a725093536688f55323e5c"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "save",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "announcement": "Undo restored select:m-latch: marker, content, viewport, layout and focus come from one snapshot.",
+      "before": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 6750,
+          "end_ms": 9750,
+          "span_ms": 6000,
+          "start_ms": 3750
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [
+          "select:m-latch"
+        ],
+        "redo_depth": 1,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch",
+          "select:m-relay",
+          "draft:m-relay",
+          "save:m-relay"
+        ],
+        "undo_depth": 7
+      },
+      "current_sha256_before_restore": "f0b17959b467f23a3a6d951675b80564290290fddd725f1b8ee8fd65c695148c",
+      "operation": "undo",
+      "restored_command": "select:m-latch",
+      "selected_marker_id": "m-relay",
+      "selected_timestamp_ms": 14125,
+      "state_sha256_after": "d27b83fcb7ca56423fa0aeb59c20d15bb915c2fb45a725093536688f55323e5c",
+      "state_sha256_before": "f0b17959b467f23a3a6d951675b80564290290fddd725f1b8ee8fd65c695148c"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch",
+          "m-relay"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "announcement": "Undo restored save:m-relay: marker, content, viewport, layout and focus come from one snapshot.",
+      "before": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "save",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [
+          "save:m-relay",
+          "select:m-latch"
+        ],
+        "redo_depth": 2,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch",
+          "select:m-relay",
+          "draft:m-relay"
+        ],
+        "undo_depth": 6
+      },
+      "current_sha256_before_restore": "d27b83fcb7ca56423fa0aeb59c20d15bb915c2fb45a725093536688f55323e5c",
+      "operation": "undo",
+      "restored_command": "save:m-relay",
+      "selected_marker_id": "m-relay",
+      "selected_timestamp_ms": 14125,
+      "state_sha256_after": "2ece9df9f6f3691f43d509c4c983b8e77211549227b797426eafbae478e88d80",
+      "state_sha256_before": "d27b83fcb7ca56423fa0aeb59c20d15bb915c2fb45a725093536688f55323e5c"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "announcement": "Undo restored draft:m-relay: marker, content, viewport, layout and focus come from one snapshot.",
+      "before": {
+        "dirty_marker_ids": [
+          "m-latch",
+          "m-relay"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [
+          "draft:m-relay",
+          "save:m-relay",
+          "select:m-latch"
+        ],
+        "redo_depth": 3,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch",
+          "select:m-relay"
+        ],
+        "undo_depth": 5
+      },
+      "current_sha256_before_restore": "2ece9df9f6f3691f43d509c4c983b8e77211549227b797426eafbae478e88d80",
+      "operation": "undo",
+      "restored_command": "draft:m-relay",
+      "selected_marker_id": "m-relay",
+      "selected_timestamp_ms": 14125,
+      "state_sha256_after": "3386c0cd9937cba98ffa7855f35c99aa1330fa758eaee2797741af860b82c20b",
+      "state_sha256_before": "2ece9df9f6f3691f43d509c4c983b8e77211549227b797426eafbae478e88d80"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch",
+          "m-relay"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "announcement": "Redo restored draft:m-relay: marker, content, viewport, layout and focus come from one snapshot.",
+      "before": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [
+          "save:m-relay",
+          "select:m-latch"
+        ],
+        "redo_depth": 2,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch",
+          "select:m-relay",
+          "draft:m-relay"
+        ],
+        "undo_depth": 6
+      },
+      "current_sha256_before_restore": "3386c0cd9937cba98ffa7855f35c99aa1330fa758eaee2797741af860b82c20b",
+      "operation": "redo",
+      "restored_command": "draft:m-relay",
+      "selected_marker_id": "m-relay",
+      "selected_timestamp_ms": 14125,
+      "state_sha256_after": "2ece9df9f6f3691f43d509c4c983b8e77211549227b797426eafbae478e88d80",
+      "state_sha256_before": "3386c0cd9937cba98ffa7855f35c99aa1330fa758eaee2797741af860b82c20b"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "save",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "announcement": "Redo restored save:m-relay: marker, content, viewport, layout and focus come from one snapshot.",
+      "before": {
+        "dirty_marker_ids": [
+          "m-latch",
+          "m-relay"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "A second narrow peak precedes the steady synthetic level."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [
+          "select:m-latch"
+        ],
+        "redo_depth": 1,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch",
+          "select:m-relay",
+          "draft:m-relay",
+          "save:m-relay"
+        ],
+        "undo_depth": 7
+      },
+      "current_sha256_before_restore": "2ece9df9f6f3691f43d509c4c983b8e77211549227b797426eafbae478e88d80",
+      "operation": "redo",
+      "restored_command": "save:m-relay",
+      "selected_marker_id": "m-relay",
+      "selected_timestamp_ms": 14125,
+      "state_sha256_after": "d27b83fcb7ca56423fa0aeb59c20d15bb915c2fb45a725093536688f55323e5c",
+      "state_sha256_before": "2ece9df9f6f3691f43d509c4c983b8e77211549227b797426eafbae478e88d80"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 6750,
+          "end_ms": 9750,
+          "span_ms": 6000,
+          "start_ms": 3750
+        }
+      },
+      "announcement": "Redo restored select:m-latch: marker, content, viewport, layout and focus come from one snapshot.",
+      "before": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "save",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-relay",
+        "selected_timecode": "00:14.125",
+        "selected_timestamp_ms": 14125,
+        "viewport": {
+          "center_ms": 14125,
+          "end_ms": 17125,
+          "span_ms": 6000,
+          "start_ms": 11125
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [],
+        "redo_depth": 0,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch",
+          "select:m-relay",
+          "draft:m-relay",
+          "save:m-relay",
+          "select:m-latch"
+        ],
+        "undo_depth": 8
+      },
+      "current_sha256_before_restore": "d27b83fcb7ca56423fa0aeb59c20d15bb915c2fb45a725093536688f55323e5c",
+      "operation": "redo",
+      "restored_command": "select:m-latch",
+      "selected_marker_id": "m-latch",
+      "selected_timestamp_ms": 6750,
+      "state_sha256_after": "f0b17959b467f23a3a6d951675b80564290290fddd725f1b8ee8fd65c695148c",
+      "state_sha256_before": "d27b83fcb7ca56423fa0aeb59c20d15bb915c2fb45a725093536688f55323e5c"
+    },
+    {
+      "accepted": true,
+      "after": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "editor",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 6750,
+          "end_ms": 9750,
+          "span_ms": 6000,
+          "start_ms": 3750
+        }
+      },
+      "announcement": "Focus is editor. Type annotation copy; Ctrl+S or Ctrl+Return saves explicitly",
+      "before": {
+        "dirty_marker_ids": [
+          "m-latch"
+        ],
+        "draft_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Unsaved latch draft: compare both shoulders before saving."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "focus": "timeline",
+        "layout": "anchored-editor",
+        "saved_markers": [
+          {
+            "id": "m-open",
+            "label": "Door open",
+            "note": "Initial seam is visible beside the latch housing."
+          },
+          {
+            "id": "m-latch",
+            "label": "Latch click",
+            "note": "Compare the short transient with the hinge movement."
+          },
+          {
+            "id": "m-relay",
+            "label": "Relay transient",
+            "note": "Relay note saved during the repeated-detail pass."
+          },
+          {
+            "id": "m-hum",
+            "label": "Fan starts",
+            "note": "Broad oscillation begins; retain this as context, not a measured device state."
+          },
+          {
+            "id": "m-rail",
+            "label": "Rail contact",
+            "note": "Two close peaks mark the authored rail-contact example."
+          },
+          {
+            "id": "m-tail",
+            "label": "Tail quiet",
+            "note": "The final marker preserves a low-amplitude comparison point."
+          }
+        ],
+        "selected_marker_id": "m-latch",
+        "selected_timecode": "00:06.750",
+        "selected_timestamp_ms": 6750,
+        "viewport": {
+          "center_ms": 6750,
+          "end_ms": 9750,
+          "span_ms": 6000,
+          "start_ms": 3750
+        }
+      },
+      "collision": null,
+      "commands": {
+        "redo_commands": [],
+        "redo_depth": 0,
+        "undo_commands": [
+          "select:m-latch",
+          "pan:1500",
+          "zoom:in",
+          "draft:m-latch",
+          "select:m-relay",
+          "draft:m-relay",
+          "save:m-relay",
+          "select:m-latch"
+        ],
+        "undo_depth": 8
+      },
+      "operation": "focus",
+      "selected_marker_id": "m-latch",
+      "selected_timestamp_ms": 6750,
+      "state_sha256_after": "f13f0a2e542346d6d42c7b3d157f47a683e7c280439ca8f9f64542b551d9fc48",
+      "state_sha256_before": "f0b17959b467f23a3a6d951675b80564290290fddd725f1b8ee8fd65c695148c"
+    }
+  ],
+  "recording": {
+    "amplitude_unit": "arbitrary synthetic units, range -100..100; not sound pressure, voltage or a physical measurement",
+    "duration_ms": 32000,
+    "id": "synthetic-workbench-take-07",
+    "origin": "New authored event copy and deterministic synthetic waveform; no audio file, real recording, sensor or calibrated physical measurement.",
+    "sample_rate_hz": 8,
+    "samples": [
+      20,
+      50,
+      45,
+      33,
+      48,
+      68,
+      54,
+      11,
+      -16,
+      -11,
+      -8,
+      -32,
+      -56,
+      -43,
+      -4,
+      17,
+      9,
+      11,
+      41,
+      67,
+      53,
+      16,
+      0,
+      7,
+      -1,
+      -39,
+      -69,
+      -57,
+      -28,
+      -22,
+      -33,
+      -21,
+      20,
+      49,
+      37,
+      14,
+      15,
+      27,
+      11,
+      -33,
+      -61,
+      -52,
+      -36,
+      -46,
+      -62,
+      -44,
+      1,
+      28,
+      20,
+      12,
+      32,
+      51,
+      33,
+      -10,
+      -31,
+      -22,
+      -21,
+      -47,
+      -67,
+      -48,
+      -7,
+      10,
+      3,
+      11,
+      45,
+      70,
+      53,
+      19,
+      10,
+      19,
+      7,
+      -31,
+      -55,
+      -38,
+      -10,
+      -7,
+      -17,
+      1,
+      45,
+      69,
+      55,
+      35,
+      41,
+      52,
+      31,
+      -14,
+      -38,
+      -25,
+      -14,
+      -28,
+      -43,
+      -20,
+      24,
+      44,
+      33,
+      28,
+      50,
+      65,
+      40,
+      -3,
+      -21,
+      -13,
+      -18,
+      -48,
+      -67,
+      -44,
+      -7,
+      4,
+      -6,
+      5,
+      40,
+      59,
+      36,
+      3,
+      -2,
+      5,
+      -13,
+      -54,
+      -74,
+      -55,
+      -30,
+      -32,
+      -41,
+      -18,
+      25,
+      45,
+      28,
+      12,
+      22,
+      32,
+      6,
+      -38,
+      -56,
+      -41,
+      -32,
+      -49,
+      -59,
+      -30,
+      14,
+      31,
+      20,
+      22,
+      48,
+      61,
+      33,
+      -6,
+      -17,
+      -7,
+      -15,
+      -46,
+      -59,
+      -31,
+      6,
+      13,
+      6,
+      23,
+      61,
+      76,
+      51,
+      22,
+      21,
+      28,
+      6,
+      -35,
+      -50,
+      -28,
+      -7,
+      -13,
+      -19,
+      7,
+      51,
+      65,
+      45,
+      32,
+      44,
+      50,
+      19,
+      -26,
+      -40,
+      -25,
+      -23,
+      -44,
+      -51,
+      -20,
+      21,
+      31,
+      18,
+      22,
+      48,
+      55,
+      23,
+      -16,
+      -24,
+      -16,
+      -31,
+      -64,
+      -73,
+      -43,
+      -11,
+      -9,
+      -16,
+      5,
+      43,
+      52,
+      24,
+      -1,
+      2,
+      6,
+      -21,
+      -61,
+      -71,
+      -46,
+      -28,
+      -37,
+      -39,
+      -7,
+      36,
+      46,
+      27,
+      20,
+      36,
+      40,
+      6,
+      -35,
+      -42,
+      -26,
+      -26,
+      -47,
+      -49,
+      -12,
+      28,
+      35,
+      24,
+      35,
+      64,
+      67,
+      33,
+      -2,
+      -4,
+      4,
+      -14,
+      -47,
+      -51,
+      -18,
+      11,
+      10,
+      6,
+      32,
+      69,
+      73,
+      43,
+      21,
+      27,
+      28,
+      -5,
+      -45
+    ],
+    "title": "Latch study / synthetic inspection take"
+  },
+  "schema_version": 1,
+  "source_semantic_sha256": "2ccd5a812d528835c7136a6e4cbf4849eb121513cf851f7d51ae98d692862ca4",
+  "variant": "anchored-editor"
+}
