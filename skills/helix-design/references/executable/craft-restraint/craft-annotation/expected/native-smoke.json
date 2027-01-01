@@ -27,7 +27,7 @@
   "final_variant": "anchored-editor",
   "initial_variant": "persistent-inspector",
   "input_context_case_count": 6,
-  "input_context_event_record_count": 27,
+  "input_context_event_record_count": 33,
   "input_context_regressions": [
     {
       "case_id": "entry-identity-caret-and-save",
@@ -688,6 +688,271 @@
           },
           "timestamp_ms": 1200,
           "undo_depth": 94
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 91,
+            "selection": [],
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "entry_render": {
+            "actual_bbox_supported": true,
+            "fully_visible_character_count": 63,
+            "fully_visible_first_index": 28,
+            "fully_visible_last_index": 90,
+            "insert": 91,
+            "last_glyph_bbox_px": [
+              623,
+              3,
+              10,
+              23
+            ],
+            "last_glyph_fully_visible": true,
+            "measurement_scope": "Actual tk Entry character and last-glyph boxes at current local font and local widget width, not a universal pixels-per-character or fractional xview claim",
+            "visible_first_index": 28,
+            "visible_last_index": 91,
+            "widget_height_px": 29,
+            "widget_width_px": 641,
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "anchored-editor",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "layout to anchored keeps last glyph and surrounding tail fully visible",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 95
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 91,
+            "selection": [],
+            "xview": [
+              0.38461538461538464,
+              1.0
+            ]
+          },
+          "entry_render": {
+            "actual_bbox_supported": true,
+            "fully_visible_character_count": 56,
+            "fully_visible_first_index": 35,
+            "fully_visible_last_index": 90,
+            "insert": 91,
+            "last_glyph_bbox_px": [
+              553,
+              3,
+              10,
+              23
+            ],
+            "last_glyph_fully_visible": true,
+            "measurement_scope": "Actual tk Entry character and last-glyph boxes at current local font and local widget width, not a universal pixels-per-character or fractional xview claim",
+            "visible_first_index": 35,
+            "visible_last_index": 91,
+            "widget_height_px": 29,
+            "widget_width_px": 570,
+            "xview": [
+              0.38461538461538464,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 1,
+          "selected_marker_id": "m-open",
+          "step": "layout undo to persistent exposes long tail with INSERT at 91",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 94
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 91,
+            "selection": [],
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "entry_render": {
+            "actual_bbox_supported": true,
+            "fully_visible_character_count": 63,
+            "fully_visible_first_index": 28,
+            "fully_visible_last_index": 90,
+            "insert": 91,
+            "last_glyph_bbox_px": [
+              623,
+              3,
+              10,
+              23
+            ],
+            "last_glyph_fully_visible": true,
+            "measurement_scope": "Actual tk Entry character and last-glyph boxes at current local font and local widget width, not a universal pixels-per-character or fractional xview claim",
+            "visible_first_index": 28,
+            "visible_last_index": 91,
+            "widget_height_px": 29,
+            "widget_width_px": 641,
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "anchored-editor",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "layout redo to anchored exposes last glyph at its actual width",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 95
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 45,
+            "selection": [],
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "anchored-editor",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "middle caret at 45 before another layout/undo",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 95
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 45,
+            "selection": [],
+            "xview": [
+              0.38461538461538464,
+              1.0
+            ]
+          },
+          "entry_render": {
+            "actual_bbox_supported": true,
+            "fully_visible_character_count": 56,
+            "fully_visible_first_index": 35,
+            "fully_visible_last_index": 90,
+            "insert": 45,
+            "last_glyph_bbox_px": [
+              553,
+              3,
+              10,
+              23
+            ],
+            "last_glyph_fully_visible": true,
+            "measurement_scope": "Actual tk Entry character and last-glyph boxes at current local font and local widget width, not a universal pixels-per-character or fractional xview claim",
+            "visible_first_index": 35,
+            "visible_last_index": 91,
+            "widget_height_px": 29,
+            "widget_width_px": 570,
+            "xview": [
+              0.38461538461538464,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "middle caret exposed leftward after layout without jumping to End",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 96
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 45,
+            "selection": [],
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "entry_render": {
+            "actual_bbox_supported": true,
+            "fully_visible_character_count": 63,
+            "fully_visible_first_index": 28,
+            "fully_visible_last_index": 90,
+            "insert": 45,
+            "last_glyph_bbox_px": [
+              623,
+              3,
+              10,
+              23
+            ],
+            "last_glyph_fully_visible": true,
+            "measurement_scope": "Actual tk Entry character and last-glyph boxes at current local font and local widget width, not a universal pixels-per-character or fractional xview claim",
+            "visible_first_index": 28,
+            "visible_last_index": 91,
+            "widget_height_px": 29,
+            "widget_width_px": 641,
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "anchored-editor",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 1,
+          "selected_marker_id": "m-open",
+          "step": "middle caret remains visible at 45 after layout undo",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 95
         }
       ]
     },

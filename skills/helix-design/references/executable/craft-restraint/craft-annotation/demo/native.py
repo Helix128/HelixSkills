@@ -435,6 +435,17 @@ class AnnotationShell(tk.Frame):
                 self.label_entry.icursor(insert)
         xview = entry_values.get("xview") or [0.0]
         self.label_entry.xview_moveto(xview[0])
+        # Let Configure settle the actual widget width inside the existing
+        # restore guard before computing the visible window. The root layout
+        # has just been regridded above; scroll moved now, history unchanged.
+        self.master.update_idletasks()
+        # Preserve contextual scrolling without forcing the logical caret.
+        # Only an actual text-end caret explicitly moves the viewport to its
+        # tail; middle carets expose their current index, not a forced End.
+        if self.label_entry.index("insert") == len(self.label_entry.get()):
+            self.label_entry.xview_moveto(1.0)
+        else:
+            self.label_entry.xview(self.label_entry.index("insert"))
         self.annotation_editor.mark_set("insert", text_values.get("insert", "1.0"))
         selection = text_values.get("selection", [])
         for index in range(0, len(selection) - 1, 2):
@@ -747,6 +758,52 @@ def _real_edit_context(shell):
     }
 
 
+def _entry_render_metrics(shell):
+    """Read actual character bounds, not an assumed pixels-per-char ratio."""
+    widget = shell.label_entry
+    shell.master.update_idletasks()
+    shell.master.update()
+    text = widget.get()
+    visible = []
+    for index in range(len(text)):
+        bounds = tuple(widget.bbox(index))
+        if len(bounds) != 4:
+            raise AssertionError("native Entry bbox is indeterminate; direct native image review is required instead of an index-only claim")
+        x, y, width, height = map(int, bounds)
+        if width > 0 and height > 0 and x >= 0 and y >= 0 and x + width <= widget.winfo_width() and y + height <= widget.winfo_height():
+            visible.append(index)
+    last_bbox = list(map(int, widget.bbox(len(text) - 1))) if text else None
+    if text and len(last_bbox) != 4:
+        raise AssertionError("native Entry last-glyph bbox is indeterminate; inspect the actual PNG instead")
+    return {
+        "actual_bbox_supported": True,
+        "widget_width_px": widget.winfo_width(),
+        "widget_height_px": widget.winfo_height(),
+        "insert": widget.index("insert"),
+        "xview": [float(value) for value in widget.xview()],
+        "visible_first_index": widget.index("@0"),
+        "visible_last_index": widget.index(f"@{max(0, widget.winfo_width() - 1)}"),
+        "fully_visible_first_index": visible[0] if visible else None,
+        "fully_visible_last_index": visible[-1] if visible else None,
+        "last_glyph_bbox_px": last_bbox,
+        "last_glyph_fully_visible": bool(visible) and visible[-1] == len(text) - 1,
+        "fully_visible_character_count": len(visible),
+        "measurement_scope": "Actual tk Entry character and last-glyph boxes at current local font and local widget width, not a universal pixels-per-character or fractional xview claim",
+    }
+
+
+def _assert_entry_tail_visible(shell, step, case, record):
+    metrics = record(case, step, shell)
+    render = _entry_render_metrics(shell)
+    metrics["entry_render"] = render
+    assert render["insert"] == len(shell.label_entry.get()) == 91
+    assert render["fully_visible_last_index"] == 90 and render["last_glyph_fully_visible"]
+    assert render["fully_visible_first_index"] is not None and render["fully_visible_first_index"] < 90
+    bbox = render["last_glyph_bbox_px"]
+    assert bbox[2] > 0 and bbox[0] >= 0 and bbox[0] + bbox[2] <= render["widget_width_px"]
+    return metrics
+
+
 def run_focus_context_regressions():
     """Additional real Tk checks for the P1 Entry/Text editing-context failure."""
     cases = []
@@ -901,6 +958,39 @@ def run_focus_context_regressions():
     ending = record(case, "long Entry End reaches index 91 and scrolls to its tail", shell)
     assert home["entry"]["insert"] == 0 and ending["entry"]["insert"] == 91
     assert 0 <= ending["entry"]["xview"][0] <= ending["entry"]["xview"][1] <= 1
+    # End must expose its real tail through both layout directions and undo/redo.
+    # Bounds come from Entry.bbox, not a fixed horizontal fraction assumed from
+    # font widths. Middle caret instead uses contextual xview(index), never an
+    # End/value rewrite or indiscriminate xview_moveto(1).
+    history_before = (len(shell.session.undo_stack), len(shell.session.redo_stack))
+    event(shell.label_entry, "<Control-l>", root)
+    anchored_tail = _assert_entry_tail_visible(shell, "layout to anchored keeps last glyph and surrounding tail fully visible", case, record)
+    assert anchored_tail["actual_widget_id"] == "annotation-label" and anchored_tail["label"] == long_label
+    event(shell.label_entry, "<Control-z>", root)
+    undone_tail = _assert_entry_tail_visible(shell, "layout undo to persistent exposes long tail with INSERT at 91", case, record)
+    assert undone_tail["actual_widget_id"] == "annotation-label" and undone_tail["undo_depth"] == history_before[0] and undone_tail["redo_depth"] == 1
+    event(shell.label_entry, "<Control-y>", root)
+    redone_tail = _assert_entry_tail_visible(shell, "layout redo to anchored exposes last glyph at its actual width", case, record)
+    assert redone_tail["actual_widget_id"] == "annotation-label" and redone_tail["redo_depth"] == 0
+    focus(shell.label_entry, root)
+    shell.label_entry.icursor(45)
+    shell.label_entry.xview_moveto(1.0)
+    pump(root)
+    middle_before = record(case, "middle caret at 45 before another layout/undo", shell)
+    assert middle_before["entry"]["insert"] == 45
+    event(shell.label_entry, "<Control-l>", root)
+    middle_layout = record(case, "middle caret exposed leftward after layout without jumping to End", shell)
+    middle_render = _entry_render_metrics(shell)
+    middle_layout["entry_render"] = middle_render
+    assert middle_layout["entry"]["insert"] == 45 and middle_render["insert"] == 45
+    assert middle_render["visible_first_index"] <= 45 <= middle_render["visible_last_index"]
+    event(shell.label_entry, "<Control-z>", root)
+    middle_undo = record(case, "middle caret remains visible at 45 after layout undo", shell)
+    middle_undo_render = _entry_render_metrics(shell)
+    middle_undo["entry_render"] = middle_undo_render
+    assert middle_undo["entry"]["insert"] == 45 and middle_undo_render["insert"] == 45
+    assert middle_undo_render["visible_first_index"] <= 45 <= middle_undo_render["visible_last_index"]
+    assert middle_undo["label"] == long_label and middle_undo["timestamp_ms"] == 1200
     cases.append(case)
     root.destroy()
 

@@ -81,7 +81,7 @@
       "publication_date": "2027-01-01",
       "version": "1.0.0",
       "revision_or_commit": null,
-      "accessed_at": "2027-01-01T02:51:43Z",
+      "accessed_at": "2027-01-01T03:30:50.378821Z",
       "version_note": "P1 corrective working-tree contribution after be7d3d2; original synthetic fixture and headless hashes are unchanged unless behavior/evidence actually changed. Commit identity is assigned after push."
     }
   ],
@@ -91,9 +91,10 @@
       "Krita 5.3 Overview [P] for detail/navigation; inherited Apple Keyboard HIG [P] for keyboard access; no complete source application transfer",
       "T300 native conditional validator and actual native_shell_missing structural gate",
       "T306 original command model → actual Tk widgets/keys → two-run headless validation → corrected native captures and direct inspection",
-      "Independent QA P1 real-X11 Entry/Text reproduction → native optional command-frame identity/INSERT/SEL/xview and guarded callback finalization"
+      "Independent QA P1 real-X11 Entry/Text reproduction → native optional command-frame identity/INSERT/SEL/xview and guarded callback finalization",
+      "Reviewer P2 real Entry layout-undo viewport symptom → guarded Configure/width settle and actual Entry.bbox visibility assertions"
     ],
-    "inspected_at": "2027-01-01T02:51:43Z",
+    "inspected_at": "2027-01-01T03:30:50.378821Z",
     "inspector": "T306 implementation worker; independent QA not claimed",
     "local_evidence": [
       {
@@ -116,7 +117,7 @@
       },
       {
         "path": "demo/native.py",
-        "sha256": "d05fbc77231c69d1d6098f4906d49b5a62c2eef12ca9b3b41acfcc074d1ffc47",
+        "sha256": "a72a93a68c76e8fe9052ad2b6aa145b4171b061d34a80ffc26d3f85211204d29",
         "inspection_tool": "python -B plus direct source/runtime inspection",
         "scope": "Original real native widgets and main-flow bindings"
       },
@@ -134,7 +135,7 @@
       },
       {
         "path": "expected/shell-structure.json",
-        "sha256": "54d0636dc9a9710b1ef7ce1803b8399b30a453f5af15bbc63361914c1cb9d201",
+        "sha256": "c53a26a771feb647ec224bae1d89115efeffb6c5e3ae672e342ad010455bb65a",
         "inspection_tool": "python -B plus direct source/runtime inspection",
         "scope": "Original deterministic model and expected evidence"
       },
@@ -146,7 +147,7 @@
       },
       {
         "path": "expected/native-smoke.json",
-        "sha256": "9242ab62616a1b838546b266e8c84c92ada78daa35f10713afd18277a72dfa50",
+        "sha256": "9ca99f70242c81fa6fda84fccbeb801b3a71b8cd58ca7c184e6591841de7fedd",
         "inspection_tool": "python -B plus direct source/runtime inspection",
         "scope": "Original deterministic model and expected evidence"
       },
@@ -164,7 +165,7 @@
       },
       {
         "path": "expected/capture-review.json",
-        "sha256": "01de76439e04a4d595df7b06a34c5c2c374d91b67bff7881df5a874df4e7649b",
+        "sha256": "e732293ebd6602b5a4187ce0c0a8fd13e3b0c11d9fc2eb56c55f912ef440cd27",
         "inspection_tool": "python -B plus direct source/runtime inspection",
         "scope": "Actual Tk interaction/capture/review evidence, separately scoped"
       }
@@ -176,7 +177,8 @@
       "Clipped native candidates were rejected; later geometry checks require mapped parent-bounded controls, all six visible marker rows and final visible text characters.",
       "Actual Tk/X11 capture and direct inspection remain distinct from mandatory deterministic JSON/SVG and AST evidence.",
       "After QA P1, actual Entry/Text identities, caret/selection/xview and per-marker caches are captured before native frame mutations and restored after content/layout callbacks without changing synthetic fixture data.",
-      "Native optional invocation and probe use the QA-required xvfb-run -d screen to avoid the observed -a/:99 startup race without weakening real X11 execution evidence."
+      "Native optional invocation and probe use the QA-required xvfb-run -d screen to avoid the observed -a/:99 startup race without weakening real X11 execution evidence.",
+      "Follow-up P2 ensures Entry caret visibility after restoring/regridding layout: wait for Configure inside callback guard, preserve current index, and only request the tail when INSERT is actually the label end; middle uses its own position."
     ],
     "fixture_origin": {
       "generator": "T306 authored JSON and helix-craft-annotation-core",
@@ -237,8 +239,8 @@
       ],
       "locator": "expected/shell-structure.json",
       "observation_scope": "source",
-      "artifact_sha256": "54d0636dc9a9710b1ef7ce1803b8399b30a453f5af15bbc63361914c1cb9d201",
-      "observed_at": "2027-01-01T02:51:43Z",
+      "artifact_sha256": "c53a26a771feb647ec224bae1d89115efeffb6c5e3ae672e342ad010455bb65a",
+      "observed_at": "2027-01-01T03:30:50.378821Z",
       "tool": "python -B verify; direct source/AST inspection",
       "limitations": [
         "Structural source evidence does not prove execution, visual quality or accessibility."
@@ -254,7 +256,7 @@
       "locator": "expected/persistent-inspector.json",
       "observation_scope": "runtime",
       "artifact_sha256": "55721ce5a25534a841ecbf3cbca3f526941591019a8b8e53711866dc652d48f9",
-      "observed_at": "2027-01-01T02:51:43Z",
+      "observed_at": "2027-01-01T03:30:50.378821Z",
       "tool": "python -B verify; two-run normalized runtime/model assertions",
       "limitations": [
         "The headless model is not a real Tk window, audio recording or device measurement."
@@ -270,7 +272,7 @@
       "locator": "expected/anchored-editor.normalized.xml",
       "observation_scope": "export",
       "artifact_sha256": "ac49cf4df29c43841156a5565520b15b7ca8b9186eb13fb9c0436e6fcf823141",
-      "observed_at": "2027-01-01T02:51:43Z",
+      "observed_at": "2027-01-01T03:30:50.378821Z",
       "tool": "python -B verify; same-content normalized XML/JSON comparison",
       "limitations": [
         "Deterministic state drawings are not screenshots and do not establish which arrangement users prefer."
@@ -279,15 +281,15 @@
     {
       "evidence_id": "ev-annotation-native-interaction-observed",
       "label": "observed",
-      "claim": "Twenty-one main-flow Tk steps plus six focused cases/27 actual event records under xvfb-run -d exercised navigation, Entry/Text input, Ctrl+S, undo/redo/caret/selection, marker cache, long Entry Home/End and Ctrl+L; semantic snapshots and real focus/widget targets match.",
+      "claim": "Twenty-one main-flow Tk steps plus six focused cases/33 actual event records cover real editing, Entry/Text undo/redo/selection, marker-local cache, long Entry Home/End and layout/undo/redo visibility: actual Entry.bbox shows the final glyph after undo and a middle caret without forcing End.",
       "source_ids": [
         "original-t306-annotation"
       ],
       "locator": "expected/native-smoke.json",
       "observation_scope": "interaction",
-      "artifact_sha256": "9242ab62616a1b838546b266e8c84c92ada78daa35f10713afd18277a72dfa50",
-      "observed_at": "2027-01-01T02:51:43Z",
-      "tool": "Real Python 3.14.10 / Tcl-Tk 8.6.16 on Xvfb X11 with generated native key events; assertions read focus_get, Entry INSERT/selection/xview and Text LINE.COL/tag SEL",
+      "artifact_sha256": "9ca99f70242c81fa6fda84fccbeb801b3a71b8cd58ca7c184e6591841de7fedd",
+      "observed_at": "2027-01-01T03:30:50.378821Z",
+      "tool": "Real Python 3.14.10 / Tcl-Tk 8.6.16 using xvfb-run -d plus Entry.bbox/INSERT/selection/xview and Text LINE.COL/tag SEL; Configure settles under callback guard before scroll restoration",
       "limitations": [
         "One virtual X11 display and one 1560x1100 size; no screen reader, VoiceOver, physical input or cross-platform coverage."
       ]
@@ -301,8 +303,8 @@
       ],
       "locator": "expected/capture-review.json",
       "observation_scope": "render",
-      "artifact_sha256": "01de76439e04a4d595df7b06a34c5c2c374d91b67bff7881df5a874df4e7649b",
-      "observed_at": "2027-01-01T02:51:43Z",
+      "artifact_sha256": "e732293ebd6602b5a4187ce0c0a8fd13e3b0c11d9fc2eb56c55f912ef440cd27",
+      "observed_at": "2027-01-01T03:30:50.378821Z",
       "tool": "River view_image at 1.0 native pixels; earlier clipped candidates were rejected and not packaged",
       "limitations": [
         "Worker inspection only, not independent visual QA or assistive-technology review."
@@ -318,7 +320,7 @@
       "locator": "expected/negative-paths.json",
       "observation_scope": "runtime",
       "artifact_sha256": "ff7193f099331c69c6a91252185c5e96698b1c00438a8875150a91707e764eb1",
-      "observed_at": "2027-01-01T02:51:43Z",
+      "observed_at": "2027-01-01T03:30:50.378821Z",
       "tool": "python -B verify; direct CLI and mutation assertions",
       "limitations": [
         "Focused failures are not exhaustive fuzzing or security certification."
@@ -393,7 +395,7 @@
     {
       "term": "actual-focus-continuity",
       "definition": "Model focus follows real Tk FocusIn/focus_get and is restored alongside the command context rather than inferred from a sidebar.",
-      "observable_implementation": "Stable annotation-label/annotation-editor IDs plus button targets are captured after X11 callbacks; Entry selection_range/icursor/xview_moveto and Text tag SEL/INSERT are restored after reinsert/regrid, including empty selection and per-marker caches.",
+      "observable_implementation": "Stable annotation-label/annotation-editor IDs plus button targets are captured after X11 callbacks; Entry selection_range/icursor/xview_moveto and Text tag SEL/INSERT are restored after reinsert/regrid, including empty selection and per-marker caches. After Configure, Entry visibility is checked with actual glyph bbox at the restored widget width; End-only tail movement never relocates a middle caret or model text.",
       "verification": "All 21 real-Tk records require matching native/model focus; capture metrics repeat it before each PNG.",
       "evidence_ids": [
         "ev-annotation-native-interaction-observed",
@@ -473,16 +475,16 @@
     },
     {
       "choice_id": "choice-explicit-keyboard-path",
-      "statement": "Actual P1 regression cases prove Entry/Text focus, caret and selection restoration through undo/redo/branching/layout, plus a 91-character Entry path with Home/End and marker-local context; 21 main-flow records remain passing.",
+      "statement": "Actual editing regressions restore Entry/Text focus, caret and selection through undo/redo/branching/layout. A 91-character Entry exposes index 91 and its final glyph on layout undo/redo; middle caret 45 remains visible without End forcing, using actual Entry.bbox.",
       "source_locator": "expected/native-smoke.json",
       "evidence_ids": [
         "ev-native-shell-structure-observed",
         "ev-annotation-native-interaction-observed"
       ],
       "measurement": {
-        "value": "21 + 6 / 27",
+        "value": "21 + 6 / 33",
         "unit": "main-flow + focused cases / focused event records",
-        "method": "Generate real X11 key events and compare actual widget identity, Entry caret/selection/xview and Text tag ranges before/after undo/redo/save/marker/layout."
+        "method": "Generate real X11 events and read actual widget identity/caret/selection plus Entry.bbox at current widget width after layout undo/redo; no exact universal xview fraction assertions."
       }
     }
   ],
@@ -532,7 +534,7 @@
           "context-anchored-selection",
           "actual-focus-continuity"
         ],
-        "implementation_instruction": "Reuse one live session for persistent-inspector and anchored-editor arrangements; synchronize FocusIn/focus_get and give every documented operation an actual non-drag key binding.",
+        "implementation_instruction": "Reuse one live session for persistent-inspector and anchored-editor arrangements; synchronize FocusIn/focus_get and give every documented operation an actual non-drag key binding. After regrid/context restoration, settle Configure under guard then preserve caret visibility with current-index xview; only actual text-end explicitly requests its scroll tail.",
         "verification_ids": [
           "verify-craft-annotation",
           "native-real-tk-interaction-capture"
@@ -736,7 +738,7 @@
       "media_type": "application/json",
       "origin": "Mandatory real-widget/core-linkage/dependency structural assertions, not display execution.",
       "comparison": "normalized-json",
-      "sha256_or_assertions": "54d0636dc9a9710b1ef7ce1803b8399b30a453f5af15bbc63361914c1cb9d201",
+      "sha256_or_assertions": "c53a26a771feb647ec224bae1d89115efeffb6c5e3ae672e342ad010455bb65a",
       "tolerance": null
     },
     {
@@ -759,7 +761,7 @@
       "sha256_or_assertions": {
         "required_steps": 21,
         "input_context_cases": 6,
-        "input_context_event_records": 27,
+        "input_context_event_records": 33,
         "same_semantic_state": true,
         "entry_focus_caret": "annotation-label / 4→5",
         "empty_and_restored_sel": true,
@@ -813,8 +815,10 @@
         "scale": "1.0",
         "independent_qa": false,
         "input_context_cases": 6,
-        "input_context_event_records": 27,
-        "png_bytes_unchanged": true
+        "input_context_event_records": 33,
+        "png_bytes_unchanged": true,
+        "layout_undo_last_glyph_bbox_verified": true,
+        "middle_caret_no_forced_end": true
       },
       "tolerance": null
     }

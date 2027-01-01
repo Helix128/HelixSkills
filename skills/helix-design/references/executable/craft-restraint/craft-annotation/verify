@@ -147,7 +147,7 @@ def structural_shell_record():
         "real_widgets": ["tk.Canvas[waveform-timeline]", "ttk.Treeview[marker-list]", "ttk.Entry[annotation-label]", "tk.Text[annotation-editor]", "tk.Text[selected-context]", "ttk.Button[save-annotation/undo/redo/layout]"],
         "shared_core": "demo/core.py / core.AnnotationSession / session.apply",
         "main_flow": list(MAIN_FLOW_FOR_RECORD),
-        "keyboard_evidence_in_source": ["21 main-flow records plus six focused real-Tk cases with 27 event records", "FocusIn/focus_get and stable annotation-label versus annotation-editor identities", "actual INSERT/SEL/xview captured per command frame and restored after content/layout callbacks", "explicit save/undo/redo/layout keys", "no Text widget private undo stack or callback-generated duplicate history"],
+        "keyboard_evidence_in_source": ["21 main-flow records plus six focused real-Tk cases with 33 event records including actual last-glyph Entry.bbox proof", "FocusIn/focus_get and stable annotation-label versus annotation-editor identities", "actual INSERT/SEL/xview captured per command frame and restored after content/layout callbacks", "Entry last glyph fully visible after layout undo/redo and contextual middle-caret xview", "no Text widget private undo stack, unsupported Entry.see, callback-generated duplicate history or forced middle End"],
         "negative_structure_paths": negative,
         "execution_status": "not_run_by_required_headless_check; actual optional Tk execution and capture are separate observations",
         "installed_copy_import_safety": "Both native entrypoints disable bytecode before importing package modules; required runs also compare copied package bytes.",
