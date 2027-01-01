@@ -1,5 +1,6 @@
 """Real T305 regression tests for pending views, renderer failure and Tk text entry."""
 
+import importlib.util
 import json
 import os
 import signal
@@ -16,124 +17,33 @@ ROOT = Path(__file__).resolve().parents[1]
 EXECUTABLE = ROOT / "skills/helix-design/references/executable/immersive-webgl"
 BROWSER_CHECK = EXECUTABLE / "immersive-progressive/demo/browser_check.py"
 NATIVE_CHECK = EXECUTABLE / "immersive-controller/demo/native_check.py"
+VALIDATOR_PATH = ROOT / "skills/helix-design/scripts/validate_references.py"
+VALIDATOR_SPEC = importlib.util.spec_from_file_location("validate_references", VALIDATOR_PATH)
+validator = importlib.util.module_from_spec(VALIDATOR_SPEC)
+VALIDATOR_SPEC.loader.exec_module(validator)
 
 
 def process_group_members(pgid):
-    """Inspect only our own process group; zombies are not live work."""
-    completed = subprocess.run(
-        ["ps", "--no-headers", "--sid", str(pgid), "-o", "pid=,pgid=,stat=,args="],
-        capture_output=True, text=True, timeout=3, check=False,
-    )
-    if completed.returncode != 0 and (completed.stdout.strip() or completed.stderr.strip()):
-        raise RuntimeError(f"unable to inspect process group {pgid}: {completed.stderr}")
-    members = []
-    for line in completed.stdout.splitlines():
-        fields = line.strip().split(None, 3)
-        if len(fields) == 4:
-            # `--sid` selects the private session; verify PGID defensively too.
-            if int(fields[1]) == pgid:
-                members.append({"pid": int(fields[0]), "state": fields[2], "args": fields[3]})
-    return members
+    return validator.GroupExecutor.members(pgid)
 
 
 def live_process_group_members(pgid):
-    return [member for member in process_group_members(pgid) if not member["state"].startswith("Z")]
+    return validator.GroupExecutor.live_members(pgid)
 
 
 def execute_report(command, output, timeout=240, environment=None, observer=None, cleanup_wait=1.0):
-    """Run a report command and reap its complete fresh process session on every exit."""
+    """Use the validator's single bounded group-cleanup contract."""
     if timeout <= 0 or cleanup_wait <= 0:
         raise ValueError("timeout and cleanup_wait must be positive")
-    process = subprocess.Popen(
-        command, cwd=output, env=environment,
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-        start_new_session=True,
+    completed = validator._run_group_command(
+        command, timeout=timeout, cwd=output, env=environment,
+        capture_output=True, text=True, check=False, observer=observer,
+        phase="immersive-lifecycle", cleanup_timeout=cleanup_wait,
+        timing_report=Path(output) / "lifecycle-timing.jsonl",
     )
-    pgid = process.pid  # start_new_session guarantees a private PGID/SID owned by this call.
-    launch = {"pid": process.pid, "pgid": pgid, "sid": os.getsid(process.pid)}
-    if launch["pgid"] != process.pid or launch["sid"] != process.pid:
-        os.kill(process.pid, signal.SIGKILL)
-        process.wait(timeout=cleanup_wait)
-        raise RuntimeError(f"fresh subprocess did not own its session: {launch}")
-    def signal_and_wait(signum):
-        # The session was created here and cannot be a caller/shared GUI group.
-        if process.poll() is None:
-            try:
-                actual_pgid = os.getpgid(process.pid)
-            except ProcessLookupError:
-                actual_pgid = None
-            if actual_pgid is not None and actual_pgid != pgid:
-                raise RuntimeError(f"child PGID changed unexpectedly: {process.pid}/{pgid}")
-        try:
-            os.killpg(pgid, signum)
-        except ProcessLookupError:
-            pass
-        deadline = time.monotonic() + cleanup_wait
-        while time.monotonic() < deadline:
-            if not live_process_group_members(pgid):
-                return True
-            time.sleep(0.01)
-        return not live_process_group_members(pgid)
-
-    def reap_group():
-        cleanup = {"event": "reaped", **launch, "signals": [], "live_before": live_process_group_members(pgid)}
-        if process.poll() is not None and not cleanup["live_before"]:
-            cleanup["members"] = []
-            if observer:
-                observer(cleanup)
-            return
-        if signal_and_wait(signal.SIGTERM):
-            cleanup["signals"].append("SIGTERM")
-        elif signal_and_wait(signal.SIGKILL):
-            cleanup["signals"].append("SIGKILL")
-        else:
-            raise RuntimeError(f"process group still alive after bounded SIGTERM/SIGKILL: {live_process_group_members(pgid)}")
-        cleanup["members"] = live_process_group_members(pgid)
-        if observer:
-            observer(cleanup)
-        if cleanup["members"]:
-            raise RuntimeError(f"active process group remains: {cleanup['members']}")
-
-    def close_streams():
-        for stream in (process.stdout, process.stderr):
-            if stream and not stream.closed:
-                stream.close()
-        if process.poll() is None:
-            try:
-                process.wait(timeout=cleanup_wait)
-            except subprocess.TimeoutExpired:
-                try:
-                    os.kill(process.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                process.wait(timeout=cleanup_wait)
-
-    try:
-        if observer:
-            observer({"event": "started", **launch})
-        stdout, stderr = process.communicate(timeout=timeout)
-        # A normal wrapper exit is not sufficient: descendants may retain fds or live on.
-        reap_group()
-        close_streams()
-        if process.returncode:
-            raise AssertionError(f"real directed check failed ({process.returncode}):\nSTDOUT:\n{stdout}\nSTDERR:\n{stderr}")
-        return subprocess.CompletedProcess(process.args, process.returncode, stdout, stderr)
-    except subprocess.TimeoutExpired as expired:
-        # Preserve TimeoutExpired, but only after the entire fresh session is dead.
-        try:
-            reap_group()
-        finally:
-            close_streams()
-        expired.add_note(f"Complete private session reaped: pid/pgid/sid={process.pid}.")
-        raise
-    except BaseException:
-        # Missing binaries, startup errors, assertions and every other failure also reap.
-        try:
-            if process.poll() is None:
-                reap_group()
-        finally:
-            close_streams()
-        raise
+    if completed.returncode:
+        raise AssertionError(f"real directed check failed ({completed.returncode}):\nSTDOUT:\n{completed.stdout}\nSTDERR:\n{completed.stderr}")
+    return completed
 
 
 @unittest.skipUnless(shutil.which("chromium") and shutil.which("chromedriver"), "REAL WEBGL REGRESSION SKIP: matching local Chromium/ChromeDriver and real WebGL2 are required")
