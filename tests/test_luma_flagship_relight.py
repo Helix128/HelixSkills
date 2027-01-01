@@ -6,11 +6,13 @@ import os
 from pathlib import Path
 import platform
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
 from unittest import mock
+import zlib
 
 import numpy as np
 import PIL
@@ -29,6 +31,29 @@ POOL = 'flagship.relight.pool'
 SURFACE = 'flagship.relight.surface'
 OPERATION_IDS = (POOL, SURFACE)
 WEIGHTS = np.array([.2126, .7152, .0722], dtype=np.float64)
+
+
+def write_true_png16(path, codes, color_type):
+    """Write genuine big-endian RGB16/gray16 PNG samples with valid chunk CRCs."""
+    samples = np.asarray(codes, dtype=np.uint16)
+    if color_type == 2:
+        assert samples.ndim == 3 and samples.shape[-1] == 3
+    elif color_type == 0:
+        assert samples.ndim == 2
+    else:
+        raise AssertionError('test writer supports color types 0 and 2')
+    height, width = samples.shape[:2]
+    scanlines = b''.join(b'\0' + row.astype('>u2', copy=False).tobytes()
+                         for row in samples)
+
+    def chunk(kind, payload):
+        crc = zlib.crc32(kind + payload) & 0xffffffff
+        return struct.pack('>I', len(payload)) + kind + payload + struct.pack('>I', crc)
+
+    ihdr = struct.pack('>IIBBBBB', width, height, 16, color_type, 0, 0, 0)
+    payload = (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', ihdr) +
+               chunk(b'IDAT', zlib.compress(scanlines)) + chunk(b'IEND', b''))
+    path.write_bytes(payload)
 
 
 def independent_color(value):
@@ -327,6 +352,49 @@ class SurfaceTest(unittest.TestCase):
                                   float(2*luma.linear(np.array(64/255))-1))
 
 
+class RawPngBitDepthTest(unittest.TestCase):
+    def test_true_rgb16_rejected_and_valid_rgb8_numeric_results_unchanged(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            codes = np.array([[[128, 128, 255], [64, 192, 128]],
+                              [[255, 128, 128], [32, 224, 160]]], dtype=np.uint8)
+            Image.fromarray(codes, 'RGB').save(root/'normal8.png')
+            before = common.load_data_png(root/'normal8.png', (2, 2), 'normal')
+            np.testing.assert_allclose(before, 2*codes.astype(np.float32)/255-1,
+                                       rtol=0, atol=0)
+
+            # Pillow loses the high byte and presents this valid RGB16 as RGB.
+            write_true_png16(root/'normal16.png', codes.astype(np.uint16)*257, 2)
+            payload = (root/'normal16.png').read_bytes()
+            self.assertEqual(payload[24], 16)
+            self.assertEqual(payload[25], 2)
+            self.assertEqual(zlib.crc32(payload[12:29]) & 0xffffffff,
+                             int.from_bytes(payload[29:33], 'big'))
+            with Image.open(root/'normal16.png') as image:
+                image.load()  # Valid complete IDAT stream, not a header-only fake.
+                self.assertEqual(image.mode, 'RGB')
+                self.assertEqual(np.asarray(image).dtype, np.uint8)
+            with self.assertRaisesRegex(ValueError, 'normal map must be 8-bit RGB'):
+                common.load_data_png(root/'normal16.png', (2, 2), 'normal')
+            after = common.load_data_png(root/'normal8.png', (2, 2), 'normal')
+            np.testing.assert_array_equal(after, before)
+
+    def test_depth8_unchanged_depth16_and_header_only_png_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            codes = np.array([[0, 64, 255], [128, 32, 192]], dtype=np.uint8)
+            Image.fromarray(codes, 'L').save(root/'depth8.png')
+            actual = common.load_data_png(root/'depth8.png', (3, 2), 'depth')
+            np.testing.assert_array_equal(actual, codes.astype(np.float32)/255)
+            write_true_png16(root/'depth16.png', codes.astype(np.uint16)*257, 0)
+            with self.assertRaisesRegex(ValueError, 'depth map must be 8-bit L'):
+                common.load_data_png(root/'depth16.png', (3, 2), 'depth')
+            # A valid IHDR prefix alone must not bypass complete PNG decoding.
+            (root/'header-only.png').write_bytes((root/'depth8.png').read_bytes()[:33])
+            with self.assertRaises(ValueError):
+                common.load_data_png(root/'header-only.png', (3, 2), 'depth')
+
+
 class CompositorMaskTest(unittest.TestCase):
     def test_zero_full_and_partial_masks_match_reference_for_both(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -568,6 +636,52 @@ class InstalledFixtureTest(unittest.TestCase):
                     after = {path.relative_to(fixture): hashlib.sha256(path.read_bytes()).digest()
                              for path in fixture.rglob('*') if path.suffix in ('.png', '.jpg')}
                     self.assertEqual(after, sources)
+
+    def test_installed_rel02_true_rgb16_cli2_no_output_and_valid_repeat_unchanged(self):
+        with tempfile.TemporaryDirectory(prefix='helix relight rgb16 ') as directory:
+            scratch = Path(directory)
+            installed = scratch/'installed client'/'helix-luma'
+            shutil.copytree(SKILL, installed)
+            script = installed/'scripts/luma.py'
+            fixture = installed/'examples/flagship/relight/REL-02'
+            recipe_path = fixture/'recipe.json'
+            source_reference = FIXTURES/'REL-02'/'output.png'
+            source_hash_before = hashlib.sha256(source_reference.read_bytes()).digest()
+
+            valid = scratch/'valid.png'
+            valid_result = self.render(script, recipe_path, valid)
+            self.assertEqual(valid_result.returncode, 0, valid_result.stderr)
+            self.assertEqual(valid.read_bytes(), (fixture/'output.png').read_bytes())
+            repeat = scratch/'valid-repeat.png'
+            repeat_result = self.render(script, recipe_path, repeat)
+            self.assertEqual(repeat_result.returncode, 0, repeat_result.stderr)
+            self.assertEqual(repeat.read_bytes(), valid.read_bytes())
+
+            with Image.open(fixture/'normals.png') as normal:
+                codes = np.asarray(normal).astype(np.uint16)*257
+            write_true_png16(fixture/'normals16-test.png', codes, 2)
+            invalid = json.loads(recipe_path.read_text())
+            target = next(operation for layer in invalid['layers']
+                          for operation in layer.get('operations', [])
+                          if operation.get('op') == SURFACE)
+            target['normals'] = 'normals16-test.png'
+            invalid_recipe = fixture/'invalid-rgb16-test.json'
+            invalid_recipe.write_text(json.dumps(invalid))
+
+            rejected = scratch/'must-not-exist.png'
+            result = self.render(script, invalid_recipe, rejected)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertFalse(rejected.exists())
+            self.assertIn('normal map must be 8-bit RGB', result.stderr)
+            self.assertNotIn('missing normal PNG', result.stderr)
+            self.assertNotIn('Traceback', result.stderr)
+
+            valid_before = valid.read_bytes()
+            existing = self.render(script, invalid_recipe, valid)
+            self.assertEqual(existing.returncode, 2, existing.stderr)
+            self.assertEqual(valid.read_bytes(), valid_before)
+            self.assertEqual(hashlib.sha256(source_reference.read_bytes()).digest(), source_hash_before)
+            self.assertEqual(repeat.read_bytes(), (fixture/'output.png').read_bytes())
 
     def test_alternative_previous_edited_and_invalid_cli_no_output(self):
         with tempfile.TemporaryDirectory(prefix='helix-relight-installed-') as directory:

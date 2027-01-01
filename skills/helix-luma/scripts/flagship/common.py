@@ -7,6 +7,7 @@ the area-center coordinates returned by :func:`pixel_area_centers`.
 from __future__ import annotations
 
 import math
+import zlib
 from numbers import Integral
 from pathlib import Path
 
@@ -299,10 +300,23 @@ def load_data_png(path, size, kind):
     if not path.is_file():
         raise ValueError(f'missing {kind} PNG: {path}')
     try:
+        # Pillow reports both RGB8 and RGB16 as RGB. Inspect only the bounded
+        # PNG signature/IHDR prefix so RGB16 is never accepted via its low byte.
+        with path.open('rb') as stream:
+            header = stream.read(33)
+        if (len(header) != 33 or header[:8] != b'\x89PNG\r\n\x1a\n' or
+                header[8:12] != b'\x00\x00\x00\x0d' or
+                header[12:16] != b'IHDR'):
+            raise ValueError(f'invalid {kind} PNG: {path}')
+        if (zlib.crc32(header[12:29]) & 0xffffffff) != int.from_bytes(header[29:33], 'big'):
+            raise ValueError(f'invalid {kind} PNG: {path}')
+        expected_mode = 'L' if kind == 'depth' else 'RGB'
+        expected_color_type = 0 if kind == 'depth' else 2
+        if header[24] != 8 or header[25] != expected_color_type:
+            raise ValueError(f'{kind} map must be 8-bit {expected_mode}')
         with Image.open(path) as source:
             if source.format != 'PNG' or source.info.get('icc_profile'):
                 raise ValueError(f'{kind} map must be an untagged PNG')
-            expected_mode = 'L' if kind == 'depth' else 'RGB'
             if source.mode != expected_mode:
                 raise ValueError(f'{kind} map must be 8-bit {expected_mode}')
             image = ImageOps.exif_transpose(source)
