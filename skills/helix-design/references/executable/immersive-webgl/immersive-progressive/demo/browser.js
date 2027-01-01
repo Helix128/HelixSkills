@@ -4,14 +4,16 @@
   let fixture;
   let state;
   let backend = null;
-  let stagedView = "overview";
+  let pendingView = null;
+  const runtimeErrors = [];
+  let activeRendererError = null;
   const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = reducedQuery.matches;
   let viewToken = 0;
   const eventLog = [];
   const sceneElement = document.getElementById("scene");
   if (!sceneElement) return;
-  const canvas = document.getElementById("scene-canvas");
+  let canvas = document.getElementById("scene-canvas");
   const status = document.getElementById("render-status");
   const announce = document.getElementById("scene-announcement");
   const buttons = [...document.querySelectorAll("[data-view-control]")];
@@ -180,13 +182,50 @@
     return {primitive_vertices: vertices.length, draw_calls: faces.length, quality: state.quality};
   }
   function render() {
-    if (!backend) return;
-    const before = {view:state.view,quality:state.quality,revision:state.revision};
-    const stats = backend.kind === "webgl2" ? drawWebGL() : drawCanvas();
+    if (!backend) return null;
+    const rendererName = backend.kind;
+    const before = {view:state.view,quality:state.quality,revision:state.revision,camera:clonePublic(state.camera)};
+    const stats = rendererName === "webgl2" ? drawWebGL() : drawCanvas();
     state = Object.freeze(state);
-    if (before.view !== state.view || before.quality !== state.quality || before.revision !== state.revision) throw new Error("Renderer mutated semantic state");
-    document.documentElement.dataset.renderer = backend.kind;
-    window.CalderDemo.last_frame = {view:state.view,quality:state.quality,width:canvas.width,height:canvas.height,...stats};
+    if (before.view !== state.view || before.quality !== state.quality || before.revision !== state.revision || JSON.stringify(before.camera) !== JSON.stringify(state.camera)) throw new Error("Renderer mutated semantic state");
+    document.documentElement.dataset.renderer = rendererName;
+    window.CalderDemo.last_frame = {view:state.view,quality:state.quality,revision:state.revision,camera:clonePublic(state.camera),renderer:rendererName,width:canvas.width,height:canvas.height,...stats};
+    return window.CalderDemo.last_frame;
+  }
+  function rendererName() { return backend ? backend.kind : "inline-svg"; }
+  function recordRendererError(kind,error) {
+    const record = {kind,message:error && error.message ? error.message : String(error)};
+    runtimeErrors.push(record);
+    activeRendererError = record;
+    return record;
+  }
+  function clearRenderer() {
+    backend = null;
+    canvas.hidden = true;
+    window.CalderDemo.last_frame = null;
+    document.documentElement.dataset.renderer = "inline-svg";
+  }
+  function preserveSvg(reason,error=null,kind="renderer_failure") {
+    if(error) recordRendererError(kind,error);
+    clearRenderer();
+    status.textContent = `Inline SVG / ${reason}; reading preserved`;
+    status.dataset.rendererState = "unavailable";
+    publish(error ? "renderer_error" : "renderer_unavailable","inline-svg");
+    return null;
+  }
+  function renderCurrent() {
+    if(!backend) return null;
+    try { return render(); }
+    catch(error) { return preserveSvg("active renderer failed",error,"renderer_draw_failed"); }
+  }
+  function freshCanvas() {
+    const next = document.createElement("canvas");
+    next.id = "scene-canvas";
+    next.width = 800; next.height = 480; next.hidden = true;
+    next.setAttribute("aria-hidden","true");
+    canvas.replaceWith(next);
+    canvas = next;
+    return canvas;
   }
   function publish(event, rendererName) {
     const record = {event,renderer:rendererName,state:window.CalderScene.apply(fixture,state,{type:"renderer_downshift"})};
@@ -201,31 +240,66 @@
     sceneElement.dataset.activeView = state.view;
     announce.textContent = `${state.view}: ${fixture.views.find((view) => view.id === state.view).title}`;
   }
+  function cancelPendingView(reason) {
+    if(!pendingView) return;
+    const pending = pendingView;
+    pendingView = null;
+    window.clearTimeout(pending.timer);
+    publish("interrupted_view",rendererName());
+    pending.resolve({committed:false,reason,state:clonePublic(state)});
+  }
   function setView(view) {
-    const next = window.CalderScene.apply(fixture,state,{type:"select_view",view});
-    if (reduced) { state = next; updateUI(); publish("select_view/reduced",backend ? backend.kind : "inline-svg"); return; }
-    viewToken += 1;
-    const token = viewToken;
-    stagedView = next.view;
-    status.textContent = `${backend ? backend.kind : "inline-svg"} / preparing ${next.view}`;
-    status.dataset.rendererState = "staging";
-    window.setTimeout(() => {
-      if (token !== viewToken) { publish("interrupted_view",backend ? backend.kind : "inline-svg"); return; }
-      state = next; updateUI(); render();
-      status.textContent = `${backend ? backend.kind : "inline-svg"} / ready / ${state.view} / ${state.quality}`;
-      status.dataset.rendererState = "ready";
-      publish("select_view/committed",backend ? backend.kind : "inline-svg");
-    },90);
+    // Validate immediately, but apply later against the state current at completion.
+    window.CalderScene.apply(fixture,state,{type:"select_view",view});
+    cancelPendingView("superseded");
+    if(reduced) {
+      state = window.CalderScene.apply(fixture,state,{type:"select_view",view});
+      updateUI();
+      publish("select_view/reduced",rendererName());
+      return Promise.resolve({committed:true,state:clonePublic(state)});
+    }
+    return new Promise((resolve) => {
+      viewToken += 1;
+      const pending = {token:viewToken,view,resolve,timer:null};
+      pendingView = pending;
+      status.textContent = `${rendererName()} / preparing ${view} / current ${state.view}/${state.quality}/rev${state.revision}`;
+      status.dataset.rendererState = "staging";
+      pending.timer = window.setTimeout(() => {
+        if(pendingView !== pending) return;
+        pendingView = null;
+        state = window.CalderScene.apply(fixture,state,{type:"select_view",view});
+        updateUI();
+        const frame = renderCurrent();
+        if(frame) {
+          status.textContent = `${rendererName()} / ready / ${state.view} / ${state.quality} / rev${state.revision}`;
+          status.dataset.rendererState = "ready";
+        }
+        publish("select_view/committed",rendererName());
+        pending.resolve({committed:true,state:clonePublic(state),frame:clonePublic(window.CalderDemo.last_frame)});
+      },90);
+    });
   }
   function useCanvas(reason) {
-    if (backend && backend.kind === "webgl2") { backend = null; }
-    if (!backend) { backend = {kind:"canvas2d",ctx:canvas.getContext("2d"),info:{reason}}; if (!backend.ctx) throw new Error("Canvas2D fallback unavailable"); }
-    canvas.hidden = false;
-    status.textContent = `Canvas2D / ${reason}`;
-    status.dataset.rendererState = "fallback";
-    document.documentElement.dataset.renderer = "canvas2d";
-    render();
-    publish("renderer_downshift","canvas2d");
+    try {
+      if(!backend || backend.kind !== "canvas2d") {
+        // A canvas cannot switch context families after getContext succeeds.
+        backend = null;
+        window.CalderDemo.last_frame = null;
+        freshCanvas();
+        const context = canvas.getContext("2d");
+        if(!context) return preserveSvg(`${reason}; Canvas2D unavailable`);
+        backend = {kind:"canvas2d",ctx:context,info:{reason}};
+      }
+      canvas.hidden = false;
+      const frame = renderCurrent();
+      if(!frame) return null;
+      status.textContent = `Canvas2D / ${reason} / ${state.view}/${state.quality}/rev${state.revision}`;
+      status.dataset.rendererState = "fallback";
+      publish("renderer_downshift","canvas2d");
+      return backend;
+    } catch(error) {
+      return preserveSvg(`${reason}; Canvas2D unavailable`,error,"canvas_initialization_failed");
+    }
   }
   function init() {
     const embedded = document.getElementById("calder-fixture");
@@ -235,7 +309,7 @@
     updateUI();
     document.documentElement.dataset.motion = reduced ? "reduced" : "still";
     buttons.forEach((button) => button.addEventListener("click",() => setView(button.dataset.viewControl)));
-    reducedQuery.addEventListener("change",(event) => { reduced = event.matches; document.documentElement.dataset.motion = reduced ? "reduced" : "still"; if(reduced){viewToken+=1;} });
+    reducedQuery.addEventListener("change",(event) => { reduced = event.matches; document.documentElement.dataset.motion = reduced ? "reduced" : "still"; if(reduced)cancelPendingView("reduced-motion"); });
     if (reduced || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) {
       status.textContent = reduced ? "Static SVG / reduced motion selected before enhancement" : "Static SVG / low-concurrency downshift";
       status.dataset.rendererState = "reduced";
@@ -244,31 +318,37 @@
     }
     try {
       backend = createWebGL();
-      if (!backend) {
-        try { useCanvas("WebGL2 unavailable"); }
-        catch (error) {
-          backend = null; canvas.hidden = true;
-          status.textContent = "Inline SVG / WebGL2 and Canvas2D unavailable; reading preserved";
-          status.dataset.rendererState = "unavailable";
-          document.documentElement.dataset.renderer = "inline-svg";
-          publish("renderer_unavailable","inline-svg");
-        }
-        return;
-      }
+      if(!backend) { useCanvas("WebGL2 unavailable"); return; }
       canvas.hidden = false;
-      render();
-      status.textContent = "WebGL2 / ready / overview / balanced";
+      const frame = renderCurrent();
+      if(!frame) return;
+      status.textContent = "WebGL2 / ready / overview / balanced / rev0";
       status.dataset.rendererState = "ready";
-      canvas.addEventListener("webglcontextlost",(event) => { event.preventDefault(); backend=null; canvas.hidden=true; status.textContent="Inline SVG / WebGL context lost";status.dataset.rendererState="fallback";publish("context_lost","inline-svg"); });
+      canvas.addEventListener("webglcontextlost",(event) => {
+        event.preventDefault();
+        recordRendererError("webgl_context_lost",new Error("Actual WebGL context lost"));
+        preserveSvg("WebGL context lost");
+      });
       publish("initial_frame","webgl2");
-    } catch (error) { backend=null; useCanvas("WebGL2 initialization failed"); }
-    window.addEventListener("resize",() => { if(backend)render(); });
+    } catch(error) {
+      recordRendererError("webgl_initialization_failed",error);
+      useCanvas("WebGL2 initialization failed");
+    }
+    window.addEventListener("resize",renderCurrent);
   }
   window.CalderDemo = {
     setView,
-    selectQuality(quality) { state=window.CalderScene.apply(fixture,state,{type:"select_quality",quality});updateUI();render();publish("select_quality",backend?backend.kind:"inline-svg"); },
+    selectQuality(quality) {
+      state = window.CalderScene.apply(fixture,state,{type:"select_quality",quality});
+      updateUI();
+      const frame = renderCurrent();
+      if(pendingView) status.textContent = `${rendererName()} / preparing ${pendingView.view} / current ${state.view}/${state.quality}/rev${state.revision}`;
+      else if(frame) { status.textContent = `${rendererName()} / ready / ${state.view} / ${state.quality} / rev${state.revision}`; status.dataset.rendererState = backend.kind === "canvas2d" ? "fallback" : "ready"; }
+      publish("select_quality",rendererName());
+      return clonePublic(state);
+    },
     getState() {return clonePublic(state);},
-    getReport() {return {state:clonePublic(state),events:clonePublic(eventLog),backend:backend?{kind:backend.kind,info:backend.info}:null,last_frame:window.CalderDemo.last_frame||null,reduced_motion:reduced};},
+    getReport() {return {state:clonePublic(state),events:clonePublic(eventLog),errors:clonePublic(runtimeErrors),renderer_error:activeRendererError?clonePublic(activeRendererError):null,pending_view:pendingView?{token:pendingView.token,view:pendingView.view}:null,backend:backend?{kind:backend.kind,info:backend.info,context_valid:Boolean(backend.ctx||backend.gl)}:null,last_frame:window.CalderDemo.last_frame||null,reduced_motion:reduced};},
     forceContextLoss() { if(backend&&backend.kind==="webgl2"){const extension=backend.gl.getExtension("WEBGL_lose_context");if(!extension)throw new Error("WEBGL_lose_context unavailable");extension.loseContext();return true;}return false; },
     pollGpuTiming() {
       if (!backend || backend.kind !== "webgl2" || !backend.timer || !backend.queries.length) return backend ? backend.last_gpu_timing : null;

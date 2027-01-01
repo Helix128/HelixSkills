@@ -75,6 +75,30 @@ def check_browser_evidence():
         raise core.SceneContractError("WebGL quality tiers lack a real geometry/pixel difference")
     if data["reduced_motion"]["animated_frames"] != 0 or data["reduced_motion"]["first"]["report"]["last_frame"] is not None or not data["reduced_motion"]["first"]["canvas"] or data["reduced_motion"].get("static_selected_view") != "flow":
         raise core.SceneContractError("reduced-motion record does not prove flat state before first frame and selected static SVG")
+    qa = data["qa_regressions"]
+    same = qa["same_tick"]
+    for field, value in (("view", "flow"), ("quality", "detail"), ("revision", 2)):
+        if same["settled"]["state"][field] != value or same["settled"]["last_frame"][field] != value:
+            raise core.SceneContractError(f"pending view/quality regressed on {field}")
+    if same["during"]["state"]["quality"] != "detail" or same["during"]["state"]["revision"] != 1:
+        raise core.SceneContractError("quality event was lost during pending transition")
+    if same["settled"]["last_frame"]["primitive_vertices"] != 360 + 36 * 32:
+        raise core.SceneContractError("detail renderer geometry does not follow the normalized tier")
+    if [item["committed"] for item in qa["rapid_repeats"]["transitions"]] != [False, False, True]:
+        raise core.SceneContractError("stale rapid view Promises were not interrupted/resolved in order")
+    if qa["pointer_selection"]["pressed"] != ["flow"] or qa["pointer_selection"]["poster"] != ["flow"]:
+        raise core.SceneContractError("pointer controls/poster diverged from current view")
+    if qa["quality_before_after_settle"]["after"]["state"]["quality"] != "balanced" or qa["quality_before_after_settle"]["after"]["state"]["revision"] != 7:
+        raise core.SceneContractError("quality selection after completion was lost or reverted")
+    recovered = qa["renderer_denied_then_recovered"]
+    denied = recovered["denied"]
+    if denied["report"]["backend"] is not None or not denied["canvasHidden"] or denied["page_errors"] or denied["visiblePosters"] != 1 or denied["articles"] != 3:
+        raise core.SceneContractError("hard renderer failure no longer fails closed to accessible SVG without uncaught errors")
+    canvas_recovery = recovered["recovered"]
+    if canvas_recovery["page_errors"] or canvas_recovery["report"]["backend"]["kind"] != "canvas2d" or not canvas_recovery["report"]["backend"]["context_valid"] or not canvas_recovery["contextFamilyReset"]:
+        raise core.SceneContractError("shader failure did not recover through a fresh valid Canvas2D context")
+    if qa["no_gpu_only"]["renderer_error"] is not None or qa["no_gpu_only"]["errors"] != []:
+        raise core.SceneContractError("no-GPU baseline was mislabeled as an active renderer failure")
     if data["no_webgl"]["actual_backend"]["kind"] != "canvas2d" or data["absent_renderer"]["backend"] is not None:
         raise core.SceneContractError("no-WebGL/no-renderer paths lack explicit observations")
     if any(item["overlap_count"] for item in data["inventory"]):

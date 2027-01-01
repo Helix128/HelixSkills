@@ -92,6 +92,9 @@ class BrowserSession:
     def execute(self, script, *args):
         return self.request("POST", "/execute/sync", {"script": script, "args": list(args)})
 
+    def execute_async(self, script, *args):
+        return self.request("POST", "/execute/async", {"script": script, "args": list(args)})
+
     def open(self, path):
         self.request("POST", "/url", {"url": Path(path).resolve().as_uri()})
         for _ in range(100):

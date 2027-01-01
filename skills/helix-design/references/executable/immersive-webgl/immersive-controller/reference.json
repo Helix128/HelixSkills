@@ -78,9 +78,9 @@
         "expected/native-runtime.json"
       ],
       "publication_date": "2027-01-01",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "revision_or_commit": null,
-      "accessed_at": "2027-01-01T00:59:44Z",
+      "accessed_at": "2027-01-01T01:54:17Z",
       "version_note": "Original fixture/controller view and local deterministic artifacts. Working-tree inputs are hash-pinned; repository revision is assigned only after commit. Xvfb 26.1.0-5.1, Python 3.14.10 and Tcl/Tk 8.6.16 are observed local runtimes, not vendored dependencies."
     }
   ],
@@ -90,7 +90,7 @@
       "T305 original brief and same fictitious Calder C3 semantic fixture as the web reference; no Bruno code, world, car, sound, portfolio personality or dependency tree entered implementation",
       "T305 original Python/tkinter/ttk/Tk Canvas shell, deterministic command alternative, exact lock, AST structural checks and actual X11 Tk widget event/capture evidence"
     ],
-    "inspected_at": "2027-01-01T00:59:44Z",
+    "inspected_at": "2027-01-01T01:54:17Z",
     "inspector": "T305 implementation worker; independent QA is assigned separately",
     "local_evidence": [
       {
@@ -101,7 +101,7 @@
       },
       {
         "path": "demo/native.py",
-        "sha256": "70aca3e931c2f60856cd51a4b83cbe6becd79b010724d29972affa585b9d7a5b",
+        "sha256": "720472576dc6d4978a2ba3d0bac609cc5894141523b71eb07880afc0d9d78ace",
         "inspection_tool": "AST structure plus actual Tcl/Tk 8.6.16 widgets/event_generate/invoke and River view_image",
         "scope": "Native Canvas viewport, persistent view/quality controls, command entry, run/reset buttons and real input callbacks"
       },
@@ -125,9 +125,9 @@
       },
       {
         "path": "expected/native-runtime.json",
-        "sha256": "23832e666b63a7652d53df7f01ae9d6a3c1ea0873fdbaa776aeb4948ecc11bf2",
+        "sha256": "a0fc1fee46128c8931c8318e8009f4cebeb98eb45c990198c1c721011dfe4d5c",
         "inspection_tool": "Actual Tcl/Tk 8.6.16 widgets on isolated Xvfb 26.1.0-5.1; ImageMagick import; River view_image; required freshness assertions",
-        "scope": "Seventeen actual bound actions, identical sixteen-event command trace, three captured native windows and explicit interruption evidence"
+        "scope": "Twenty-eight actual bound actions including text Entry/global shortcuts, identical sixteen-event command trace, three fixed captures plus directed Entry capture and explicit interruption evidence"
       },
       {
         "path": "expected/native-service.png",
@@ -147,11 +147,12 @@
       "The original controller calls core.apply_event for every widget, keyboard, pointer and command transition; adapter-only pointer coordinates never enter semantic state outside that function.",
       "The command alternative and persistent route use the same fixture and sixteen-event input trace; actual Tk execution additionally compares every native state to the model.",
       "Headless JSON and original reduced SVG supplement but never replace the real Tk Canvas/controller requirement. Structural tests reject a missing entry, headless-only shell, missing lock and aliased core dispatch.",
-      "The main X11 display eventually returned iconic/unmapped windows during repeated capture. Optional proof was rerun on a newly allocated Xvfb display, still using actual native widgets/events/captures, with that isolation disclosed rather than simulated."
+      "The main X11 display eventually returned iconic/unmapped windows during repeated capture. Optional proof was rerun on a newly allocated Xvfb display, still using actual native widgets/events/captures, with that isolation disclosed rather than simulated.",
+      "QA 0b73681 attempt-2 correction updates native evidence to 1.1.0: every global scene shortcut is guarded in editable fields while real text input/editing continues; explicit commands and outside-Entry global shortcuts still dispatch through the unchanged model, and directed Entry capture is separately reviewed."
     ],
     "fixture_origin": {
       "generator": "T305 authored fixture and helix-immersive-controller-core/native",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "seed": null,
       "source_inputs": [
         "Original implementation brief in demo/brief.txt",
@@ -236,13 +237,13 @@
     {
       "evidence_id": "ev-native-interaction-observed",
       "label": "observed",
-      "claim": "Actual Tcl/Tk 8.6.16 widgets on isolated Xvfb processed seventeen bound actions across view/quality radios, keyboard, pointer and command entry, reproducing all sixteen recorded events/states exactly before one additional command check.",
+      "claim": "Actual Tcl/Tk 8.6.16 widgets on isolated Xvfb processed twenty-eight bound actions, reproducing all sixteen recorded events/states and proving literal Entry r/digits/signs/edit keys leave service/detail/rev4 unchanged until explicit Run; ordinary outside-Entry shortcuts still operate.",
       "source_ids": [
         "original-calder-controller"
       ],
       "locator": "expected/native-runtime.json",
       "observation_scope": "interaction",
-      "artifact_sha256": "23832e666b63a7652d53df7f01ae9d6a3c1ea0873fdbaa776aeb4948ecc11bf2",
+      "artifact_sha256": "a0fc1fee46128c8931c8318e8009f4cebeb98eb45c990198c1c721011dfe4d5c",
       "observed_at": "2027-01-01T00:59:44Z",
       "tool": "Tk invoke/event_generate/update on actual Canvas/controls; independent per-step core comparison; isolated Xvfb",
       "limitations": [
@@ -258,7 +259,7 @@
       ],
       "locator": "expected/native-runtime.json",
       "observation_scope": "render",
-      "artifact_sha256": "23832e666b63a7652d53df7f01ae9d6a3c1ea0873fdbaa776aeb4948ecc11bf2",
+      "artifact_sha256": "a0fc1fee46128c8931c8318e8009f4cebeb98eb45c990198c1c721011dfe4d5c",
       "observed_at": "2027-01-01T00:59:44Z",
       "tool": "ImageMagick import -window <own Tk ID>; River view_image on final captures; python -B source/capture freshness checks",
       "limitations": [
@@ -274,7 +275,7 @@
       ],
       "locator": "demo/native.py",
       "observation_scope": "source",
-      "artifact_sha256": "70aca3e931c2f60856cd51a4b83cbe6becd79b010724d29972affa585b9d7a5b",
+      "artifact_sha256": "720472576dc6d4978a2ba3d0bac609cc5894141523b71eb07880afc0d9d78ace",
       "observed_at": "2027-01-01T00:59:44Z",
       "tool": "python -B verify AST structure/lock checks plus shared validator native checks",
       "limitations": [
@@ -655,7 +656,7 @@
       "media_type": "application/json",
       "origin": "Actual Python 3.14.10/Tcl-Tk 8.6.16 widgets on Xvfb 26.1.0-5.1 plus implementation-agent visual review",
       "comparison": "assertion-set",
-      "sha256_or_assertions": "23832e666b63a7652d53df7f01ae9d6a3c1ea0873fdbaa776aeb4948ecc11bf2",
+      "sha256_or_assertions": "a0fc1fee46128c8931c8318e8009f4cebeb98eb45c990198c1c721011dfe4d5c",
       "tolerance": "Current native/core/lock source hashes, exact 16-event command equality and real action/capture assertions"
     },
     {

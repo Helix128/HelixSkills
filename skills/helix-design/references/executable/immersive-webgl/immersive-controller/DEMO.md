@@ -42,7 +42,15 @@ Pointer screen anchoring belongs to the Tk adapter, not normalized scene state. 
 
 [Actual native runtime evidence](expected/native-runtime.json) records **Python 3.14.10**, **Tcl/Tk 8.6.16** (`info patchlevel`), interpreter hash, exact lock hash and **Xvfb 26.1.0-5.1**. Captures use **ImageMagick `import` 7.1.2-39 Q16-HDRI** against the ID of this package's own Tk window.
 
-The runner performed **17 actual bound actions**: view radios, quality radios, keyboard arrows/zoom, pointer press/motion/release and the command Run button. The first sixteen match the bundled input fixture event-for-event and state-for-state; the seventeenth independently exercises the command entry. Nothing is passed merely by executing the pure model.
+The runner performs **28 actual bound actions**: view radios, quality radios, keyboard arrows/zoom, pointer press/motion/release, the command Run button and the QA text-entry/global-shortcut cases. The first sixteen inputs continue to match the bundled trace event-for-event and state-for-state; the seventeenth independently exercises the existing command path. The remaining actions prove the editable-field and outside-Entry cases below. Nothing is passed merely by executing the pure model.
+
+### QA 0b73681 editable-field correction
+
+At `503620f`, typing `r` in the focused command Entry reset the whole scene to `overview/balanced/rev0`; numeric quality and zoom bindings had the same global-focus defect. All global shortcuts now pass through an explicit editable-field guard covering `Entry/TEntry/Text/Combobox/Spinbox` widgets. Normal Entry editing retains letters, digits, signs, spaces, cursor arrows, Home/End and deletion; no scene action occurs until the user explicitly invokes a command.
+
+The real Tk regression establishes **`service/detail/rev4`**, then types `r123+-` and edits toward a `quality`/`draft` command, exercises cursor movement/Home/End/Delete/Backspace and leaves the scene **unchanged at `service/detail/rev4`**. After editing the documented command to `quality draft`, explicit Run produces **`service/draft/rev5`**. An explicit `right` command next produces yaw 40/rev6. Outside the Entry, `r`, numeric quality, plus and arrows continue to work, verified to overview/detail/rev3 in the final run. The original sixteen-event equality remains unchanged.
+
+`native_check.py --output-root <scratch>` emits this full report and the additional scratch `native-entry-guard.png`, which shows the literal text alongside the unchanged scene. It was inspected at full size with the three fixed captures; no additional fixed PNG is added. Runtime evidence is now `evidence_version: 1.1.0`.
 
 During repeated capture, the main `DISPLAY=:0` began returning `iconic`/unmapped new windows. The reproducible proof therefore uses a newly allocated **isolated Xvfb X11 display**. These are still actual mapped Tk widgets receiving Tk events and actual X11 window captures, not headless substitutions or remote UI operations. Optional native absence/unavailability is not a pass.
 

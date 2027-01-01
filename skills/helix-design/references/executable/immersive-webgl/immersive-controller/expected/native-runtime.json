@@ -8,12 +8,13 @@
     "view_controls": ".!frame.!frame2.!frame2.!labelframe"
   },
   "bound_action_counts": {
-    "command_entry": 1,
-    "keyboard": 3,
-    "keyboard_or_command": 2,
+    "command_entry": 3,
+    "keyboard": 4,
+    "keyboard_or_command": 3,
     "pointer": 6,
-    "quality_radiobutton": 3,
-    "view_radiobutton": 2
+    "quality_radiobutton": 6,
+    "reset_button": 2,
+    "view_radiobutton": 4
   },
   "captures": [
     {
@@ -80,7 +81,124 @@
   "claim_boundary": "Actual local Tk widget callbacks and X11 window captures; not an accessibility, other-platform or performance certification.",
   "core_source_sha256": "a04dc92eb5f5a164e57205148a0a235f183717cfb723e73fb687a097cf4fa5aa",
   "dependency_lock_sha256": "f45bdca91fb651febb73551e3544b4c26d6384fe7d313a01b9d62a68c948e214",
-  "native_source_sha256": "70aca3e931c2f60856cd51a4b83cbe6becd79b010724d29972affa585b9d7a5b",
+  "entry_regression": {
+    "after_explicit_run": {
+      "state": {
+        "camera": {
+          "pitch": 26.0,
+          "yaw": 34.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "select_quality",
+        "quality": "draft",
+        "revision": 5,
+        "schema": "calder-controller-state/v1",
+        "view": "service"
+      },
+      "text": ""
+    },
+    "after_right_command": {
+      "state": {
+        "camera": {
+          "pitch": 26.0,
+          "yaw": 40.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "key_orbit",
+        "quality": "draft",
+        "revision": 6,
+        "schema": "calder-controller-state/v1",
+        "view": "service"
+      },
+      "text": ""
+    },
+    "after_typing": {
+      "focus": ".!frame.!frame3.command_entry",
+      "state": {
+        "camera": {
+          "pitch": 26.0,
+          "yaw": 34.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "select_quality",
+        "quality": "detail",
+        "revision": 4,
+        "schema": "calder-controller-state/v1",
+        "view": "service"
+      },
+      "text": "quality 1",
+      "trace_length": 23
+    },
+    "before": {
+      "camera": {
+        "pitch": 26.0,
+        "yaw": 34.0,
+        "zoom": 1.15
+      },
+      "fixture_id": "calder-c3-air-corridor",
+      "gesture": null,
+      "interruption": null,
+      "last_action": "select_quality",
+      "quality": "detail",
+      "revision": 4,
+      "schema": "calder-controller-state/v1",
+      "view": "service"
+    },
+    "directed_capture": "native-entry-guard.png",
+    "editing_keys_verified": [
+      "Left",
+      "Right",
+      "Home",
+      "End",
+      "Delete",
+      "BackSpace",
+      "space"
+    ],
+    "final_outside_shortcuts": {
+      "camera": {
+        "pitch": 20.0,
+        "yaw": -18.0,
+        "zoom": 1.1
+      },
+      "fixture_id": "calder-c3-air-corridor",
+      "gesture": null,
+      "interruption": null,
+      "last_action": "key_orbit",
+      "quality": "detail",
+      "revision": 3,
+      "schema": "calder-controller-state/v1",
+      "view": "overview"
+    },
+    "literal_shortcut_text_verified": [
+      "r",
+      "1",
+      "2",
+      "3",
+      "+",
+      "-"
+    ],
+    "scene_actions_unchanged_until_run": true,
+    "trace_events_before_explicit_run": 23,
+    "unchanged_while_typing": true,
+    "visual_review": {
+      "capture": "native-entry-guard.png",
+      "observed_at": "2027-01-01T01:51:29Z",
+      "scope": "Complete X11 native window at service/detail/rev4 before explicit Run",
+      "state": "inspected",
+      "tool": "River view_image"
+    }
+  },
+  "evidence_version": "1.1.0",
+  "native_source_sha256": "720472576dc6d4978a2ba3d0bac609cc5894141523b71eb07880afc0d9d78ace",
   "negative_observations": {
     "quality_interrupts_active_gesture": true,
     "release_after_interrupt_noop": true
@@ -96,11 +214,6 @@
     "capture_tool": "/usr/bin/import",
     "capture_tool_version": "Version: ImageMagick 7.1.2-39 Q16-HDRI x86_64 c3c401152:20261225 https://imagemagick.org",
     "display": ":99.0",
-    "display_isolation": {
-      "command": "xvfb-run -a -s \"-screen 0 1920x1200x24\" python -B demo/native_check.py --output-root <scratch>",
-      "mechanism": "xvfb-run on newly allocated local X11 display",
-      "xvfb_package_version": "26.1.0-5.1"
-    },
     "pillow_version": "13.0.0",
     "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44",
     "python": "3.14.10",
@@ -486,6 +599,186 @@
         "view": "flow"
       },
       "step_id": "actual-command-entry-run-button"
+    },
+    {
+      "core_equal": true,
+      "native_source": "reset_button",
+      "state": {
+        "camera": {
+          "pitch": 20.0,
+          "yaw": -24.0,
+          "zoom": 1.0
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "reset",
+        "quality": "balanced",
+        "revision": 0,
+        "schema": "calder-controller-state/v1",
+        "view": "overview"
+      },
+      "step_id": "regression-reset-outside-entry"
+    },
+    {
+      "core_equal": true,
+      "native_source": "quality_radiobutton",
+      "state": {
+        "camera": {
+          "pitch": 26.0,
+          "yaw": 34.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "select_quality",
+        "quality": "detail",
+        "revision": 4,
+        "schema": "calder-controller-state/v1",
+        "view": "service"
+      },
+      "step_id": "regression-service-detail-revision-4"
+    },
+    {
+      "core_equal": true,
+      "native_source": "command_entry",
+      "state": {
+        "camera": {
+          "pitch": 26.0,
+          "yaw": 34.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "select_quality",
+        "quality": "draft",
+        "revision": 5,
+        "schema": "calder-controller-state/v1",
+        "view": "service"
+      },
+      "step_id": "explicit-run-after-r1213-editing"
+    },
+    {
+      "core_equal": true,
+      "native_source": "command_entry",
+      "state": {
+        "camera": {
+          "pitch": 26.0,
+          "yaw": 40.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "key_orbit",
+        "quality": "draft",
+        "revision": 6,
+        "schema": "calder-controller-state/v1",
+        "view": "service"
+      },
+      "step_id": "explicit-right-command-after-guard"
+    },
+    {
+      "core_equal": true,
+      "native_source": "reset_button",
+      "state": {
+        "camera": {
+          "pitch": 20.0,
+          "yaw": -24.0,
+          "zoom": 1.0
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "reset",
+        "quality": "balanced",
+        "revision": 0,
+        "schema": "calder-controller-state/v1",
+        "view": "overview"
+      },
+      "step_id": "global-r-still-works-outside-entry"
+    },
+    {
+      "core_equal": true,
+      "native_source": "quality_radiobutton",
+      "state": {
+        "camera": {
+          "pitch": 20.0,
+          "yaw": -24.0,
+          "zoom": 1.0
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "select_quality",
+        "quality": "detail",
+        "revision": 1,
+        "schema": "calder-controller-state/v1",
+        "view": "overview"
+      },
+      "step_id": "global-quality-still-works-outside-entry"
+    },
+    {
+      "core_equal": true,
+      "native_source": "keyboard_or_command",
+      "state": {
+        "camera": {
+          "pitch": 20.0,
+          "yaw": -24.0,
+          "zoom": 1.1
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "zoom",
+        "quality": "detail",
+        "revision": 2,
+        "schema": "calder-controller-state/v1",
+        "view": "overview"
+      },
+      "step_id": "global-plus-still-works-outside-entry"
+    },
+    {
+      "core_equal": true,
+      "native_source": "keyboard",
+      "state": {
+        "camera": {
+          "pitch": 20.0,
+          "yaw": -18.0,
+          "zoom": 1.1
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "key_orbit",
+        "quality": "detail",
+        "revision": 3,
+        "schema": "calder-controller-state/v1",
+        "view": "overview"
+      },
+      "step_id": "global-arrow-still-works-outside-entry"
+    },
+    {
+      "no_scene_events_until_explicit_run": true,
+      "state": {
+        "camera": {
+          "pitch": 26.0,
+          "yaw": 34.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "gesture": null,
+        "interruption": null,
+        "last_action": "select_quality",
+        "quality": "detail",
+        "revision": 4,
+        "schema": "calder-controller-state/v1",
+        "view": "service"
+      },
+      "step_id": "real-entry-shortcut-guard",
+      "text_after_editing": "quality 1"
     }
   ],
   "visual_review": {
@@ -494,18 +787,17 @@
       "native-flow-detail.png",
       "native-service.png"
     ],
-    "inspector": "T305 implementation agent using River view_image on all three final PNGs",
+    "inspector": "T305 correction implementation agent using River view_image on all three fixed PNGs and the directed Entry capture",
     "limitations": [
-      "Xvfb/X11 only; no Windows/macOS, accessibility API, physical pointer/keyboard device or performance claim.",
-      "Main DISPLAY later produced iconic/unmapped windows; reproducible proof uses the isolated Xvfb display and records it explicitly.",
-      "Non-visual main-flow identifier map and SVG namespace removal refreshed source hashes without changing scene pixels."
+      "X11/Xvfb implementation-agent visual review only; no physical input, accessibility, other-platform or independent-QA claim.",
+      "Directed Entry capture is regenerated in scratch by native_check and intentionally not added to the fixed expected set."
     ],
     "observations": [
-      "All view/quality radios, Command entry, Run command and Reset scene are visible with their state/readout.",
-      "Six front-rack ports are separate in overview, flow and service; the tracer route and service zone are visible.",
-      "The actual X11 client windows are captured, not screenshots of SVG or a headless approximation."
+      "All three fixed native captures remain complete with controls, scene state and six separated ports.",
+      "native-entry-guard.png is reviewed at full size: quality 1 is literal Entry text while service/detail/revision4 and the whole control dock remain unchanged.",
+      "Native Entry regression preserves the original sixteen-event equality and adds actual letter/digit/sign/editing/Run/global-shortcut observations."
     ],
-    "observed_at": "2027-01-01T00:59:44Z",
+    "observed_at": "2027-01-01T01:51:29Z",
     "state": "inspected"
   }
 }

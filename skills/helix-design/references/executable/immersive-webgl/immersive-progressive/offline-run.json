@@ -1,12 +1,12 @@
 {
-  "run_id": "run-t305-offline-isolation-20270101t012320z",
-  "utc_time": "2027-01-01T01:23:20Z",
-  "repository_commit": "8e3aab2689b4c86f0e77c9b165baccafe6469eab",
-  "repository_state": "Uncommitted T305 working tree based on the recorded base commit; package fingerprint identifies exact executed inputs and no later commit is asserted retroactively.",
+  "run_id": "run-t305-qa-correction-offline-20270101t015750z",
+  "utc_time": "2027-01-01T01:57:50Z",
+  "repository_commit": "503620f462f29ffb58fe1249f3b951228fa24f3c",
+  "repository_state": "Uncommitted QA-correction working tree based on the recorded approved commit; package fingerprint identifies the exact executed inputs and no later commit is asserted retroactively.",
   "package": "immersive-progressive",
-  "package_fingerprint": "3c5a19b6da7531e1bf2633e6e19dcdde887c89d3a6de4e0d1fd59d722f2c8334",
+  "package_fingerprint": "556a38962e691bf0234076ab2f07443391bf0578aff5cc64a744a36e7945cbcc",
   "isolation_mechanism": "Linux user/network namespaces (unshare -Urn) with inherited pre-isolation OS namespace descriptor",
-  "isolation_command": "exec 3</proc/self/ns/net; unshare -Urn -- python -B skills/helix-design/scripts/validate_references.py --root skills/helix-design/references/executable/immersive-webgl --schema skills/helix-design/references/executable/schema.json --network-sentinel --network-reference-fd 3 --report /tmp/river-pilot-7f4ea463/62b0bdd3-f341/tmp.TghC9aZNvE/offline.json",
+  "isolation_command": "exec 3</proc/self/ns/net; unshare -Urn -- python -B skills/helix-design/scripts/validate_references.py --root skills/helix-design/references/executable/immersive-webgl --schema skills/helix-design/references/executable/schema.json --network-sentinel --network-reference-fd 3 --report /tmp/river-pilot-7f4ea463/62b0bdd3-f341/tmp.o8mAIdkYWx/offline.json",
   "namespace_monitor": {
     "current": "net:[4026532669]",
     "current_device_inode": [
@@ -35,11 +35,11 @@
       "argv": [
         "/usr/bin/python",
         "-B",
-        "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-8beji7u6/work-1/immersive-progressive/verify",
+        "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-85v9_8tn/work-1/immersive-progressive/verify",
         "--output-root",
-        "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-8beji7u6/output-1"
+        "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-85v9_8tn/output-1"
       ],
-      "working_directory": "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-8beji7u6/work-1/immersive-progressive",
+      "working_directory": "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-85v9_8tn/work-1/immersive-progressive",
       "exit_code": 0,
       "state": "pass",
       "output_hashes": {
@@ -63,11 +63,11 @@
       "argv": [
         "/usr/bin/python",
         "-B",
-        "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-8beji7u6/work-2/immersive-progressive/verify",
+        "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-85v9_8tn/work-2/immersive-progressive/verify",
         "--output-root",
-        "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-8beji7u6/output-2"
+        "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-85v9_8tn/output-2"
       ],
-      "working_directory": "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-8beji7u6/work-2/immersive-progressive",
+      "working_directory": "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/reference-validator-85v9_8tn/work-2/immersive-progressive",
       "exit_code": 0,
       "state": "pass",
       "output_hashes": {
@@ -146,21 +146,21 @@
       "target": "http://192.0.2.1/"
     }
   ],
-  "temporary_output_root": "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/tmp.TghC9aZNvE",
+  "temporary_output_root": "/tmp/river-pilot-7f4ea463/62b0bdd3-f341/tmp.o8mAIdkYWx",
   "expected_hashes": {
     "expected/primary.json": "314b1413cbec5b0d3f2bf9ca888fc40ed91aced792f4dcddc7cc9922c178dc8d",
     "expected/alternative.json": "c17a8f05754f4938e4d807d080b989b11a956ec452453e9cf983bdf0bd3495d2",
     "expected/reduced.svg": "c1b28d6cb3c9d9da5c6c2089442c6d9bfd8b7b64a0cb732ece9fc42059df1efc",
-    "expected/browser-runtime.json": "2d7e6163c30b4b2289ee1308b2adb5ea9756a93f8a44e5d9ce3a7147f760fd7c",
-    "expected/desktop-overview.png": "27011cd455696aae9e946b72cdcb0dde58337e52a3d406254a83597100351114",
-    "expected/desktop-flow.png": "61f2ec583bee2f73727f555f27477ff4bbb558322de6c4c76f2729f41babc877",
-    "expected/desktop-service.png": "8c71aa42ca676d5b15308dcb776a6694a6a2be471bab78caaa25c6c9a2476f88",
+    "expected/browser-runtime.json": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
+    "expected/desktop-overview.png": "321e3efe490aab37297f5a354b6a40ae6f08e242d2be0436662b3a246645f466",
+    "expected/desktop-flow.png": "e392259f5af763c8cbf69a4893a33305b29868e96d4690f67545d438a58c4f1d",
+    "expected/desktop-service.png": "d8985d6770ddf593fba089036a05cc051550c6d0122b3284bf51cd3cc296c905",
     "expected/canvas-flow.png": "92f10ab1aeb43e70862ff7d35eef77e54ae5069ac460a1439d88c66b83e3b3ee",
     "expected/canvas-service.png": "40593777c250640fd1da8a90806082b2310ac5da518b27825f6af90c5c0218a0",
-    "expected/canvas2d-downshift.png": "48071b7c3d5dd920996a041c06cea72451737704c43c9810156651a5be2f2c60",
+    "expected/canvas2d-downshift.png": "a34006fb4b4f11aecce58120619b3115258deeb64c1d45b17d7f5a1a1f57888c",
     "expected/reduced-motion-mobile.png": "0441ab0e94c62adde5926d684cd63267da649c990277ea8fb58d04fda70a0460",
-    "expected/mobile-layered.png": "5b36bf0e26b4b2ad57e4d89560b7a9fc265feacc084c9a1681d05f388ef526dc",
-    "expected/zoom-200-equivalent.png": "2f0fdc211f3fac35b3dfa4a658f50b33c4ea3a900fffdc45700429968900e0d8",
+    "expected/mobile-layered.png": "51f31facf6ff05d984803bf046cdd983697bceec7def277a3c420c424ec5fc58",
+    "expected/zoom-200-equivalent.png": "f0817198d5b2114f5dcfb6d41ab55f9839991b48f734d0be04a838787d7734d6",
     "expected/narrow-layered.png": "deb3304904a97edbfffa0bfc25b49ae8067efcd35516425bf7f6a043c006649f",
     "expected/desktop-flat-sequence.png": "c6d94dee3d85311e91a54ea8955fe8d8069ed4d2114c1da967edd0a693e42a4c",
     "expected/mobile-flat-sequence.png": "0489fa5452bea3430f4c03e15e3f82e778b57a65140c71af47faa9747dc5bd43"
@@ -180,5 +180,11 @@
     "Other engines/devices, assistive technology and physical performance remain outside this scoped offline proof."
   ],
   "offline_proof": "proven",
-  "scope_note": "OS-isolated required core checks and direct-IP-negative sentinel. Ordinary non-isolated Chromium WebGL proof passed separately; its ChromeDriver status probe was unavailable inside this namespace and was not promoted to pass. Native Tk/Xvfb real widget execution also passed inside. No T350 evaluation, independent QA or corpus-completeness claim. Final repeat also covers reduced-motion static-SVG selection via HTML hidden attributes."
+  "scope_note": "OS-isolated required core checks and direct-IP-negative sentinel. Ordinary non-isolated Chromium WebGL proof passed separately; its ChromeDriver status probe was unavailable inside this namespace and was not promoted to pass. Native Tk/Xvfb real widget execution also passed inside. No T350 evaluation, independent QA or corpus-completeness claim. Final repeat also covers reduced-motion static-SVG selection via HTML hidden attributes.",
+  "qa_correction": {
+    "independent_review": "0b73681 attempt-2 needs_fix addressed",
+    "normalized_model_unchanged": true,
+    "evidence_version": "1.1.0",
+    "scope": "Real pending view/quality/frame lifecycle and fresh-context failure recovery or native editable-Entry/global shortcut correction as applicable."
+  }
 }

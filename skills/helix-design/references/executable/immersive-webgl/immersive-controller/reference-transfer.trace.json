@@ -2,10 +2,10 @@
   "trace_id": "trace-t305-immersive-controller-inspection",
   "run_id": "run-t305-immersive-controller-local-inspection",
   "brief_sha256": "b78faef8a5ae088c1eb906e08da92d6ba43fce38627ff50b00cee88539c78964",
-  "created_at": "2027-01-01T01:10:20Z",
+  "created_at": "2027-01-01T01:54:17Z",
   "reference_id": "immersive-controller",
   "reference_schema_version": 1,
-  "reference_package_sha256": "c082cd8e91a5e0b08a1e787b8665fa544dfc0208fe3119cf90977a3cbee3a27c",
+  "reference_package_sha256": "193caeb7c0596f310e63dd8a6d07a4d24b9e2c3ea929d6137c0a33814fb25e28",
   "route": {
     "design_problem": "scene-inspection",
     "medium": "native-gui",
@@ -25,7 +25,7 @@
       "package_locator": "reference.json",
       "artifact_sha256": null,
       "inspection_scope": "none",
-      "opened_at": "2027-01-01T00:59:44Z",
+      "opened_at": "2027-01-01T01:54:17Z",
       "inspection_tool": "Read exact published/inferred claim boundary; no upgraded source observation"
     },
     {
@@ -53,7 +53,7 @@
       "label": "observed",
       "source_id": "original-calder-controller",
       "package_locator": "expected/native-runtime.json",
-      "artifact_sha256": "23832e666b63a7652d53df7f01ae9d6a3c1ea0873fdbaa776aeb4948ecc11bf2",
+      "artifact_sha256": "a0fc1fee46128c8931c8318e8009f4cebeb98eb45c990198c1c721011dfe4d5c",
       "inspection_scope": "interaction",
       "opened_at": "2027-01-01T00:59:44Z",
       "inspection_tool": "Tk invoke/event_generate/update on actual Canvas/controls; independent per-step core comparison; isolated Xvfb"
@@ -63,7 +63,7 @@
       "label": "observed",
       "source_id": "original-calder-controller",
       "package_locator": "expected/native-runtime.json",
-      "artifact_sha256": "23832e666b63a7652d53df7f01ae9d6a3c1ea0873fdbaa776aeb4948ecc11bf2",
+      "artifact_sha256": "a0fc1fee46128c8931c8318e8009f4cebeb98eb45c990198c1c721011dfe4d5c",
       "inspection_scope": "render",
       "opened_at": "2027-01-01T00:59:44Z",
       "inspection_tool": "ImageMagick import -window <own Tk ID>; River view_image on final captures; python -B source/capture freshness checks"
@@ -75,7 +75,7 @@
       "package_locator": "reference.json",
       "artifact_sha256": null,
       "inspection_scope": "none",
-      "opened_at": "2027-01-01T00:59:44Z",
+      "opened_at": "2027-01-01T01:54:17Z",
       "inspection_tool": "Read exact published/inferred claim boundary; no upgraded source observation"
     }
   ],
@@ -89,7 +89,7 @@
       ],
       "statement": "The command inspector and actual native route preserve the same sixteen-event input array and every normalized state; quality cancellation prevents further pointer motion and the release is a no-op.",
       "locator": "expected/native-runtime.json",
-      "measured_value": "16 identical inputs / 17 actual bound actions",
+      "measured_value": "16 identical inputs / 28 actual bound actions",
       "measured_unit": "trace inputs and actual widget actions"
     },
     {
@@ -98,7 +98,7 @@
         "ev-native-render-observed",
         "ev-native-interaction-observed"
       ],
-      "statement": "Three actual Xvfb/Tk windows contain the separated 2x3 rack, persistent view/quality controls, command dock and visible flow/service state.",
+      "statement": "Three actual Xvfb/Tk windows contain the separated 2x3 rack and persistent controls. The directed Entry case additionally preserves service/detail/rev4 under literal r/digit/sign/editing keys before explicit Run applies quality draft/rev5, while outside-Entry global shortcuts continue working.",
       "locator": "expected/native-service.png",
       "measured_value": "3 native windows / 6 separated ports",
       "measured_unit": "directly inspected real native captures"
@@ -115,7 +115,7 @@
         "headless-plus-shell"
       ],
       "output_locator": "demo/native.py",
-      "implementation_change": "Include actual Tk Canvas and persistent controls; move the command dock into visible layout and arrange rack ports as a 2x3 front grid after capture review.",
+      "implementation_change": "Keep actual Tk Canvas and persistent controls, preserve 2x3 racks and the command dock, and guard every global scene shortcut in editable fields. Verify literal r/digits/signs/editing at service/detail/rev4 before explicit Run and outside-Entry shortcuts afterward. The normalized command model and original sixteen-event equality remain unchanged.",
       "rationale": "The controller must remain operable and inspectable as a real native window rather than a state-only claim.",
       "hypothesis_label": "inferred"
     },
@@ -160,13 +160,14 @@
         "command-driven-inspection"
       ],
       "capture_manifest_id": "calder-native-runtime-v1",
-      "observed_result": "Inspected all three final native PNGs. Corrected clipped persistent controls, missing button labels and stacked ports; final windows show viewport, quality/view controls, command entry/run/reset and final states.",
+      "observed_result": "Inspected all three fixed native PNGs and the directed Entry capture. Controls are unclipped, ports are separated, and the literal quality 1 prompt coexists with unchanged service/detail/rev4 until explicit Run; 28 actual bound actions preserve the original sixteen-event command/core equality.",
       "source_observation_comparison": "Published quality/multi-input material and root code-license record are evidence only. No upstream portfolio visual, car, world, sound or code was copied or rerun.",
       "defect_ids": [
         "clipped-controls-at-first-capture",
         "port-label-collision",
         "invisible-button-labels",
-        "main-display-iconic-windows"
+        "main-display-iconic-windows",
+        "editable-field-global-shortcut-reset"
       ],
       "revision_decision_ids": [
         "decision-real-native-widgets",
@@ -185,7 +186,8 @@
     "unavailable": [
       "Main DISPLAY repeated iconic windows; isolated Xvfb was used successfully",
       "Scoped unshare -Urn proof with external namespace FD and negative sentinel passed; Chromium unavailable in isolated probe, not promoted to pass.",
-      "Final scoped unshare -Urn proof with external namespace FD and negative sentinel passed; Chromium unavailable in isolated probe, not promoted to pass."
+      "Final scoped unshare -Urn proof with external namespace FD and negative sentinel passed; Chromium unavailable in isolated probe, not promoted to pass.",
+      "QA attempt-2 correction: final scoped unshare -Urn proof with external namespace FD and negative sentinel passed; Chromium unavailable in isolated probe, not promoted to pass."
     ],
     "residual_unknowns": [
       "Other native platforms, accessibility APIs, physical devices and performance; unaudited external per-asset rights omitted"

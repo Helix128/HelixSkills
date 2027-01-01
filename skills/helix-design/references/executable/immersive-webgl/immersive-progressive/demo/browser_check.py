@@ -90,15 +90,175 @@ def dom_inventory(browser, label):
     return value
 
 
+def assert_frame_current(report, context):
+    frame = report["last_frame"]
+    if frame is None:
+        raise AssertionError(f"{context}: a valid renderer did not emit a frame")
+    for key in ("view", "quality", "revision"):
+        if frame[key] != report["state"][key]:
+            raise AssertionError(f"{context}: frame/state {key} mismatch: {frame} / {report['state']}")
+    if frame["camera"] != report["state"]["camera"] or frame["renderer"] != report["backend"]["kind"]:
+        raise AssertionError(f"{context}: stale camera or renderer: {frame}")
+    if report["backend"]["kind"] == "webgl2" and report["state"]["view"] == "flow":
+        fixture = json.loads((HERE / "fixture.json").read_text(encoding="utf-8"))
+        expected = 360 + 36 * fixture["quality_tiers"][report["state"]["quality"]]["route_segments"]
+        if frame["primitive_vertices"] != expected:
+            raise AssertionError(f"{context}: geometry does not match normalized quality: {frame} != {expected}")
+
+
+def assert_expected_state(report, view, quality, revision, context, allow_pending=False):
+    actual = report["state"]
+    if (actual["view"], actual["quality"], actual["revision"]) != (view, quality, revision):
+        raise AssertionError(f"{context}: {(view, quality, revision)} expected; got {actual}")
+    assert_frame_current(report, context)
+    if report["pending_view"] is not None and not allow_pending:
+        raise AssertionError(f"{context}: completion left a pending view token")
+
+
+def assert_no_uncaught(browser, context):
+    entries = browser.logs()
+    severe = [entry for entry in entries if entry.get("level") == "SEVERE"]
+    if severe:
+        raise AssertionError(f"{context}: uncaught browser errors: {severe}")
+    return severe
+
+
+def run_qa_regressions(output_root):
+    output_root = Path(output_root)
+    output_root.mkdir(parents=True, exist_ok=True)
+    result = {"state": "pass", "evidence_version": "1.1.0"}
+    browser = BrowserSession()
+    captures = []
+    try:
+        browser.open(HERE / "index.html")
+        same_tick = browser.execute_async("""
+          const done=arguments[arguments.length-1];
+          const transition=window.CalderDemo.setView('flow');
+          window.CalderDemo.selectQuality('detail');
+          const during=window.CalderDemo.getReport();
+          transition.then((completion)=>done({during,completion,settled:window.CalderDemo.getReport()}));
+        """)
+        assert_expected_state(same_tick["during"], "overview", "detail", 1, "quality before pending view settles", allow_pending=True)
+        assert_expected_state(same_tick["settled"], "flow", "detail", 2, "same-tick view and quality rebased on completion")
+        result["same_tick"] = same_tick
+        rapid = browser.execute_async("""
+          const done=arguments[arguments.length-1];
+          const first=window.CalderDemo.setView('service');
+          const second=window.CalderDemo.setView('overview');
+          const third=window.CalderDemo.setView('service');
+          Promise.all([first,second,third]).then((transitions)=>done({transitions,report:window.CalderDemo.getReport()}));
+        """)
+        if [item["committed"] for item in rapid["transitions"]] != [False, False, True]:
+            raise AssertionError(f"rapid transitions did not resolve superseded Promises explicitly: {rapid}")
+        assert_expected_state(rapid["report"], "service", "detail", 3, "rapid repeat latest view wins")
+        result["rapid_repeats"] = rapid
+        browser.execute("document.querySelector('[data-view-control=overview]').click();document.querySelector('[data-view-control=flow]').click();return true;")
+        wait_until(browser, "return window.CalderDemo.getState().revision===4 && window.CalderDemo.getReport().pending_view===null", "pointer selections left stale pending state", attempts=120)
+        pointer = browser.execute("return {report:window.CalderDemo.getReport(),pressed:[...document.querySelectorAll('[data-view-control]')].filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.dataset.viewControl),poster:[...document.querySelectorAll('#scene svg[data-view]')].filter(x=>!x.hasAttribute('hidden')).map(x=>x.dataset.view)}")
+        if pointer["pressed"] != ["flow"] or pointer["poster"] != ["flow"]:
+            raise AssertionError(f"pointer controls/poster are stale: {pointer}")
+        assert_expected_state(pointer["report"], "flow", "detail", 4, "pointer latest view wins")
+        result["pointer_selection"] = pointer
+        before_after = browser.execute_async("""
+          const done=arguments[arguments.length-1];
+          const pending=window.CalderDemo.setView('overview');
+          window.CalderDemo.selectQuality('draft');
+          const before=window.CalderDemo.getReport();
+          pending.then((completion)=>{
+            const committed=window.CalderDemo.getReport();
+            window.CalderDemo.selectQuality('balanced');
+            done({before,committed,after:window.CalderDemo.getReport()});
+          });
+        """)
+        assert_expected_state(before_after["before"], "flow", "draft", 5, "quality update before view completion", allow_pending=True)
+        assert_expected_state(before_after["committed"], "overview", "draft", 6, "view completion rebased after quality update")
+        assert_expected_state(before_after["after"], "overview", "balanced", 7, "quality update after view completion")
+        result["quality_before_after_settle"] = before_after
+        browser.execute("document.getElementById('scene').scrollIntoView({block:'center'});return true;")
+        browser.screenshot(output_root / "qa-quality-sequence.png")
+        captures.append("qa-quality-sequence.png")
+        assert_no_uncaught(browser, "quality transition regressions")
+    finally:
+        browser.close()
+
+    failure_source = """
+      window.allowCanvas2d=false;
+      const originalContext=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type,...args){
+        if(type==='2d'&&!window.allowCanvas2d)return null;
+        return originalContext.call(this,type,...args);
+      };
+      const originalShader=WebGL2RenderingContext.prototype.getShaderParameter;
+      WebGL2RenderingContext.prototype.getShaderParameter=function(shader,pname){
+        if(pname===this.COMPILE_STATUS)return false;
+        return originalShader.call(this,shader,pname);
+      };
+    """
+    failure = BrowserSession()
+    try:
+        failure.request("POST", "/chromium/send_command_and_get_result", {"cmd": "Page.addScriptToEvaluateOnNewDocument", "params": {"source": failure_source}})
+        failure.open(HERE / "index.html")
+        wait_until(failure, "return window.CalderDemo.getReport().events.some(x=>x.event==='renderer_unavailable')", "hard compile failure did not reach preserved SVG")
+        denied = failure.execute("return {report:window.CalderDemo.getReport(),canvasHidden:document.getElementById('scene-canvas').hidden,status:document.getElementById('render-status').textContent,rendererState:document.getElementById('render-status').dataset.rendererState,articles:document.querySelectorAll('article[data-content-id^=\"view-\"]').length,visiblePosters:[...document.querySelectorAll('#scene svg')].filter(x=>!x.hasAttribute('hidden')).length}")
+        if denied["report"]["backend"] is not None or not denied["canvasHidden"] or denied["visiblePosters"] != 1 or denied["articles"] != 3 or denied["rendererState"] != "unavailable":
+            raise AssertionError(f"compiler plus Canvas-denied failure did not preserve valid SVG baseline: {denied}")
+        if len(denied["report"]["errors"]) != 1 or denied["report"]["errors"][0]["kind"] != "webgl_initialization_failed" or denied["report"]["last_frame"] is not None:
+            raise AssertionError(f"active shader failure was not captured with semantic/no-frame distinction: {denied}")
+        for _ in range(2):
+            failure.execute("window.CalderDemo.useCanvas('repeated fallback failure');return window.CalderDemo.getReport();")
+            if failure.execute("return window.CalderDemo.getReport().backend") is not None:
+                raise AssertionError("a null Canvas2D context was presented as a valid backend")
+        failure.execute("document.getElementById('scene').scrollIntoView({block:'center'});return true;")
+        failure.screenshot(output_root / "qa-renderer-unavailable.png")
+        captures.append("qa-renderer-unavailable.png")
+        denied["page_errors"] = assert_no_uncaught(failure, "compile failure with Canvas2D denied")
+        failure.execute("window.allowCanvas2d=true;window.CalderDemo.useCanvas('recovery-after-failure');return true;")
+        recovered = failure.execute("return {report:window.CalderDemo.getReport(),contextFamilyReset:document.getElementById('scene-canvas').getContext('webgl2')===null,status:document.getElementById('render-status').textContent}")
+        if recovered["report"]["backend"]["kind"] != "canvas2d" or not recovered["report"]["backend"]["context_valid"] or not recovered["contextFamilyReset"]:
+            raise AssertionError(f"fallback did not allocate/validate a fresh native canvas context: {recovered}")
+        assert_frame_current(recovered["report"], "fresh Canvas2D after shader failure")
+        for _ in range(2):
+            failure.execute("window.CalderDemo.useCanvas('repeat valid fallback');")
+            assert_frame_current(failure.execute("return window.CalderDemo.getReport()"), "repeat valid Canvas2D fallback")
+        failure.execute("document.getElementById('scene').scrollIntoView({block:'center'});return true;")
+        failure.screenshot(output_root / "qa-renderer-recovery.png")
+        captures.append("qa-renderer-recovery.png")
+        recovered["page_errors"] = assert_no_uncaught(failure, "fresh Canvas2D failure and recovery")
+        result["renderer_denied_then_recovered"] = {"denied": denied, "recovered": recovered}
+    finally:
+        failure.close()
+
+    absent = BrowserSession()
+    try:
+        absent.request("POST", "/chromium/send_command_and_get_result", {"cmd": "Page.addScriptToEvaluateOnNewDocument", "params": {"source": "HTMLCanvasElement.prototype.getContext=function(){return null;};"}})
+        absent.open(HERE / "index.html")
+        no_gpu = absent.execute("return window.CalderDemo.getReport()")
+        if no_gpu["backend"] is not None or no_gpu["renderer_error"] is not None or no_gpu["errors"] != []:
+            raise AssertionError(f"headless/no-GPU baseline misclassified as active renderer failure: {no_gpu}")
+        result["no_gpu_only"] = no_gpu
+        assert_no_uncaught(absent, "headless no-GPU baseline")
+    finally:
+        absent.close()
+    result["directed_captures"] = captures
+    (output_root / "regression.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", type=Path, required=True)
     parser.add_argument("--expected", type=Path, help="Compare a previous browser report; regenerate temporary PNGs")
+    parser.add_argument("--regressions-only", action="store_true", help="Run only the QA interleaving and renderer failure/recovery cases")
     args = parser.parse_args()
     args.output_root.mkdir(parents=True, exist_ok=True)
+    if args.regressions_only:
+        regression = run_qa_regressions(args.output_root)
+        print(json.dumps({"state": regression["state"], "cases": sorted(regression), "directed_captures": regression["directed_captures"]}))
+        return
     report = {
         "schema": "calder-browser-runtime/v1", "result": "pass",
         "claim_boundary": "Headless Chromium on local X11 build with real WebGL2 and forced no-WebGL Canvas2D/SVG paths. Not Firefox/Safari, physical-device, assistive-technology, FPS or independent-QA evidence.",
+        "evidence_version": "1.1.0",
         "source_hashes": {name: digest_file(HERE / name) for name in EXPECTED_HASH_FILES},
         "captures": [], "views": [], "inventory": [], "negative_checks": [],
     }
@@ -253,6 +413,7 @@ def main():
     finally:
         responsive.close()
 
+    report["qa_regressions"] = run_qa_regressions(args.output_root / "directed")
     (args.output_root / "browser-runtime-v2.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     if args.expected:
         previous = json.loads(args.expected.read_text(encoding="utf-8"))
@@ -262,6 +423,10 @@ def main():
         for name, record in previous.items():
             if name in ("reduced_motion", "no_webgl", "absent_renderer") and record != report[name]:
                 raise AssertionError(f"current behavior differs from expected {name}")
+        for name in ("same_tick", "rapid_repeats", "pointer_selection", "quality_before_after_settle", "renderer_denied_then_recovered", "no_gpu_only"):
+            if previous["qa_regressions"][name] != report["qa_regressions"][name]:
+                raise AssertionError(f"current QA regression behavior differs from expected {name}")
+    print(json.dumps({"state": "pass", "webgl_views": len(report["views"]), "captures": len(report["captures"]), "responsive_inventories": len(report["inventory"]), "qa_regressions": report["qa_regressions"]["state"], "gpu": report["gpu"], "visual_review_required": True}))
     print(json.dumps({"state": "pass", "webgl_views": len(report["views"]), "captures": len(report["captures"]), "responsive_inventories": len(report["inventory"]), "gpu": report["gpu"], "visual_review_required": True}))
 
 

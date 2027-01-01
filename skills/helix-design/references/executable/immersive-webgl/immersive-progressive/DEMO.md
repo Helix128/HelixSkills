@@ -68,6 +68,21 @@ The pinned [browser runtime report](expected/browser-runtime.json) records:
 
 Direct review corrected capture framing, an incorrect depth sign, an occluded route, overlapping rack ports and Canvas2D vertical projection. The final images were revisited, not accepted from hashes alone. This remains implementation-agent visual review, not independent QA.
 
+## QA 0b73681 interleaving and renderer-failure correction
+
+Independent QA reproduced two real defects at `503620f`. The directed before/after checks now form part of the optional runtime and the focused unit suite:
+
+- **Pending view + quality:** previously `setView('flow')` followed by `selectQuality('detail')` settled at `flow/balanced/rev1`. Now the pending completion recomputes `select_view` from the **current normalized state**, immediately after quality it is `overview/detail/rev1`, and its resolved Promise/frame settles at **`flow/detail/rev2`**. The flow-detail frame records matching camera/revision and **1512 vertices** (base 360 + 32×36). Rapid same-tick selections resolve two superseded Promises as interrupted and only the latest commits. Successive DOM pointer selections keep button, image and current frame aligned; quality before and after settling is preserved.
+- **Shader/context lifecycle:** previously a forced WebGL compile failure attempted `getContext('2d')` on the same canvas, set a fake `canvas2d` backend and threw an uncaught error. Backend construction now requires a valid context and a **fresh canvas** when changing context families. Actual Canvas2D is announced only after a successful render; otherwise `backend=null`, `last_frame=null`, the original SVG/HTML stay readable and errors appear in `getReport().errors`. Repeated failures/retries and recovery were executed with **zero uncaught SEVERE page errors**. No-GPU absence is kept distinct from active renderer failure.
+
+Use the exact directed regression command (no new files are added to the fixed package):
+
+```sh
+python3 -B demo/browser_check.py --regressions-only --output-root /tmp/calder-browser-regressions
+```
+
+It writes `regression.json` plus scratch `qa-quality-sequence.png`, `qa-renderer-unavailable.png` and `qa-renderer-recovery.png`. The full optional runner also executes these regressions and records the result as `evidence_version: 1.1.0`. Fixed expected images remain the original twelve files and were regenerated/reinspected after the lifecycle fix.
+
 ## Deterministic commands
 
 Run from this package directory:

@@ -125,12 +125,12 @@ class SceneController(tk.Tk):
     def _bind_inputs(self):
         for key in ("Left", "Right", "Up", "Down"):
             self.bind(f"<Key-{key}>", self.keyboard_orbit)
-        self.bind("<Key-plus>", lambda event: self.zoom_scene(1))
-        self.bind("<Key-equal>", lambda event: self.zoom_scene(1))
-        self.bind("<Key-minus>", lambda event: self.zoom_scene(-1))
-        self.bind("<Key-r>", lambda event: self.reset_scene())
+        self.bind("<Key-plus>", lambda event: self.keyboard_zoom(event, 1))
+        self.bind("<Key-equal>", lambda event: self.keyboard_zoom(event, 1))
+        self.bind("<Key-minus>", lambda event: self.keyboard_zoom(event, -1))
+        self.bind("<Key-r>", self.keyboard_reset)
         for index, quality in enumerate(core.QUALITIES, 1):
-            self.bind(f"<Key-{index}>", lambda event, selected=quality: self.select_quality(selected))
+            self.bind(f"<Key-{index}>", lambda event, selected=quality: self.keyboard_quality(event, selected))
         self.scene_viewport.bind("<ButtonPress-1>", self.pointer_begin)
         self.scene_viewport.bind("<B1-Motion>", self.pointer_orbit)
         self.scene_viewport.bind("<ButtonRelease-1>", self.pointer_end)
@@ -152,10 +152,33 @@ class SceneController(tk.Tk):
     def select_quality(self, selected):
         return self.dispatch({"type": "select_quality", "quality": selected}, "quality_radiobutton")
 
+    def shortcut_blocked(self):
+        focused = self.focus_get()
+        editable_classes = {"Entry", "TEntry", "Text", "TCombobox", "Spinbox"}
+        return focused is not None and focused.winfo_class() in editable_classes
+
     def keyboard_orbit(self, event):
-        if self.focus_get() == self.command_entry:
+        if self.shortcut_blocked():
             return "break"
         self.dispatch({"type": "key_orbit", "key": event.keysym}, "keyboard")
+        return "break"
+
+    def keyboard_zoom(self, event, steps):
+        if self.shortcut_blocked():
+            return "break"
+        self.zoom_scene(steps)
+        return "break"
+
+    def keyboard_quality(self, event, selected):
+        if self.shortcut_blocked():
+            return "break"
+        self.select_quality(selected)
+        return "break"
+
+    def keyboard_reset(self, event=None):
+        if self.shortcut_blocked():
+            return "break"
+        self.reset_scene()
         return "break"
 
     def zoom_scene(self, steps):

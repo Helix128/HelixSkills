@@ -73,7 +73,7 @@ def main():
             app.event_generate(name, keysym=keysym)
             pump()
 
-        def capture(name):
+        def capture(name, directed=False):
             pump()
             x, y = app.winfo_rootx(), app.winfo_rooty()
             width, height = app.winfo_width(), app.winfo_height()
@@ -86,7 +86,8 @@ def main():
             with image_module.open(path) as captured:
                 image = captured.convert("RGB")
                 image.load()
-            captures.append({"path": path.name, "sha256": digest(path), "window_bbox": [x, y, x + width, y + height], "pixel_size": list(image.size), "center_pixel": list(image.getpixel((width // 2, height // 2)))[:3]})
+            if not directed:
+                captures.append({"path": path.name, "sha256": digest(path), "window_bbox": [x, y, x + width, y + height], "pixel_size": list(image.size), "center_pixel": list(image.getpixel((width // 2, height // 2)))[:3]})
             return path
 
         assert_state("actual-tk-window-and-widgets", None)
@@ -168,15 +169,126 @@ def main():
         pump()
         expected = core.apply_event(app.fixture, expected, {"type": "select_view", "view": "flow"})
         assert_state("actual-command-entry-run-button", "command_entry")
+
+        # Real editable-field regression: text keys must not dispatch global scene shortcuts.
+        app.focus_force()
+        app.reset_scene()
+        pump()
+        expected = core.initial_state(app.fixture)
+        assert_state("regression-reset-outside-entry")
+        for widget, selected, event_name in ((app.view_controls, "flow", "select_view"), (app.quality_controls, "detail", "select_quality"), (app.view_controls, "service", "select_view"), (app.quality_controls, "detail", "select_quality")):
+            group = widget
+            prefix = "view_" if group is app.view_controls else "quality_"
+            app.nametowidget(str(group) + "." + prefix + selected).invoke()
+            pump()
+            expected = core.apply_event(app.fixture, expected, {"type": event_name, "view" if event_name == "select_view" else "quality": selected})
+        assert_state("regression-service-detail-revision-4")
+        before_typing = copy.deepcopy(app.state)
+        before_trace = copy.deepcopy(app.trace)
+        before_observations = len(app.native_observations)
+        before_buffer = app.command_variable.get()
+        if before_buffer:
+            raise AssertionError("command entry was not cleared for the typing regression")
+
+        def entry_key(keysym, sequence="<KeyPress>"):
+            app.command_entry.focus_set()
+            app.command_entry.event_generate(sequence, keysym=keysym)
+            pump()
+            if app.state != before_typing or app.trace != before_trace or len(app.native_observations) != before_observations:
+                raise AssertionError(f"entry key {keysym} modified scene state instead of only editing text")
+
+        for text, keysyms in (("r123+-", ("r", "1", "2", "3", "plus", "minus")),):
+            for keysym in keysyms:
+                entry_key(keysym)
+            if app.command_variable.get() != text:
+                raise AssertionError(f"real Tk text insertion differs: {app.command_variable.get()!r} != {text!r}")
+        app.command_variable.set("")
+        for keysym in ("q", "u", "a", "l", "i", "t", "y", "space", "1", "plus", "minus"):
+            entry_key(keysym)
+        if app.command_variable.get() != "quality 1+-":
+            raise AssertionError("quality shortcut/plus/minus did not remain literal command text")
+        entry_key("Home", "<Home>")
+        entry_key("Delete", "<Delete>")
+        if app.command_variable.get() != "uality 1+-":
+            raise AssertionError("Home/Delete did not perform ordinary Entry editing")
+        entry_key("Home", "<Home>")
+        entry_key("q")
+        entry_key("End", "<End>")
+        entry_key("BackSpace", "<BackSpace>")
+        entry_key("BackSpace", "<BackSpace>")
+        entry_key("Left", "<Left>")
+        entry_key("Right", "<Right>")
+        if app.command_variable.get() != "quality 1" or app.quality_variable.get() != "detail" or app.view_variable.get() != "service":
+            raise AssertionError("text buffer, quality or view changed while using Entry editing keys")
+        capture("native-entry-guard.png", directed=True)
+        after_typing = {"text": app.command_variable.get(), "state": copy.deepcopy(app.state), "trace_length": len(app.trace), "focus": str(app.focus_get())}
+        if after_typing["state"] != before_typing or after_typing["trace_length"] != len(before_trace):
+            raise AssertionError("real text entry changed scene revision/state")
+        entry_key("End", "<End>")
+        entry_key("BackSpace", "<BackSpace>")
+        for keysym in ("d", "r", "a", "f", "t"):
+            entry_key(keysym)
+        if app.command_variable.get() != "quality draft":
+            raise AssertionError("real editing did not produce the documented quality-draft command")
+        app.execute_button.invoke()
+        pump()
+        expected = core.apply_event(app.fixture, expected, {"type": "select_quality", "quality": "draft"})
+        assert_state("explicit-run-after-r1213-editing", "command_entry")
+        after_run = {"state": copy.deepcopy(app.state), "text": app.command_variable.get()}
+        if after_run["state"]["quality"] != "draft" or after_run["state"]["revision"] != 5 or after_run["text"]:
+            raise AssertionError("explicit command Run did not produce the intended quality transition")
+        app.command_variable.set("right")
+        app.command_entry.focus_set()
+        command_before_arrows = copy.deepcopy(app.state)
+        app.command_entry.event_generate("<Right>")
+        pump()
+        if app.state != command_before_arrows or app.command_variable.get() != "right":
+            raise AssertionError("Right in entry orbited scene instead of moving the text cursor")
+        app.execute_button.invoke()
+        pump()
+        expected = core.apply_event(app.fixture, expected, {"type": "key_orbit", "key": "Right"})
+        assert_state("explicit-right-command-after-guard", "command_entry")
+        after_right = {"state": copy.deepcopy(app.state), "text": app.command_variable.get()}
+        app.scene_viewport.focus_set()
+        app.event_generate("<Key-r>")
+        pump()
+        expected = core.apply_event(app.fixture, expected, {"type": "reset"})
+        assert_state("global-r-still-works-outside-entry")
+        app.event_generate("<Key-3>")
+        pump()
+        expected = core.apply_event(app.fixture, expected, {"type": "select_quality", "quality": "detail"})
+        assert_state("global-quality-still-works-outside-entry")
+        app.event_generate("<Key-plus>")
+        pump()
+        expected = core.apply_event(app.fixture, expected, {"type": "zoom", "steps": 1})
+        assert_state("global-plus-still-works-outside-entry")
+        app.event_generate("<Key-Right>")
+        pump()
+        expected = core.apply_event(app.fixture, expected, {"type": "key_orbit", "key": "Right"})
+        assert_state("global-arrow-still-works-outside-entry")
+        entry_regression = {
+            "before": before_typing,
+            "after_typing": after_typing,
+            "after_explicit_run": after_run,
+            "after_right_command": after_right,
+            "final_outside_shortcuts": copy.deepcopy(app.state),
+            "unchanged_while_typing": True,
+            "literal_shortcut_text_verified": ["r", "1", "2", "3", "+", "-"],
+            "editing_keys_verified": ["Left", "Right", "Home", "End", "Delete", "BackSpace", "space"],
+            "trace_events_before_explicit_run": len(before_trace),
+            "scene_actions_unchanged_until_run": True,
+            "directed_capture": "native-entry-guard.png",
+        }
+        steps.append({"step_id": "real-entry-shortcut-guard", "state": before_typing, "text_after_editing": "quality 1", "no_scene_events_until_explicit_run": True})
         report = {
-            "schema": "calder-native-runtime/v1", "result": "pass",
+            "schema": "calder-native-runtime/v1", "evidence_version": "1.1.0", "result": "pass",
             "claim_boundary": "Actual local Tk widget callbacks and X11 window captures; not an accessibility, other-platform or performance certification.",
             "runtime": {"python": platform.python_version(), "python_executable_sha256": digest(sys.executable), "tk_patchlevel": app.tk.call("info", "patchlevel"), "tkinter_version": tk.TkVersion, "pillow_version": image_version, "capture_tool": capture_tool, "capture_tool_version": capture_tool_version, "display": app.winfo_screen(), "window_class": app.winfo_class(), "platform": platform.platform()},
             "dependency_lock_sha256": digest(HERE / "dependencies.lock.json"),
             "native_source_sha256": digest(HERE / "native.py"), "core_source_sha256": digest(HERE / "core.py"),
             "actual_widgets": {"root": str(app), "scene_viewport": str(app.scene_viewport), "view_controls": str(app.view_controls), "quality_controls": str(app.quality_controls), "command_entry": str(app.command_entry), "execute_button": str(app.execute_button)},
             "bound_action_counts": {source: sum(1 for item in app.native_observations if item["source"] == source) for source in sorted({item["source"] for item in app.native_observations})},
-            "steps": steps, "captures": captures, "recorded_trace_equivalence": recorded_trace_equivalence,
+            "steps": steps, "captures": captures, "recorded_trace_equivalence": recorded_trace_equivalence, "entry_regression": entry_regression,
             "negative_observations": {"quality_interrupts_active_gesture": True, "release_after_interrupt_noop": True},
         }
         (args.output_root / "native-runtime.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")

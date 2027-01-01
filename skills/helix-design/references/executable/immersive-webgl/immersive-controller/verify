@@ -119,6 +119,17 @@ def check_native_evidence():
             raise core.ControllerContractError(f"real native action source is missing: {source}")
     if data["negative_observations"] != {"quality_interrupts_active_gesture": True, "release_after_interrupt_noop": True}:
         raise core.ControllerContractError("native interruption evidence is incomplete")
+    entry = data["entry_regression"]
+    if entry["before"]["view"] != "service" or entry["before"]["quality"] != "detail" or entry["before"]["revision"] != 4:
+        raise core.ControllerContractError("editable-field regression lacks service/detail/rev4 baseline")
+    if entry["after_typing"]["state"] != entry["before"] or entry["after_typing"]["text"] != "quality 1" or not entry["unchanged_while_typing"]:
+        raise core.ControllerContractError("Entry typing corrupted scene state, quality or revision")
+    if entry["after_explicit_run"]["state"]["quality"] != "draft" or entry["after_explicit_run"]["state"]["revision"] != 5:
+        raise core.ControllerContractError("explicit Run failed to apply quality draft after literal text editing")
+    if entry["after_right_command"]["state"]["camera"]["yaw"] != 40 or entry["final_outside_shortcuts"]["last_action"] != "key_orbit":
+        raise core.ControllerContractError("ordinary outside-Entry commands/shortcuts regressed")
+    if len(data["captures"]) != 3:
+        raise core.ControllerContractError("original bounded native capture set unexpectedly changed")
     if data["visual_review"]["state"] != "inspected":
         raise core.ControllerContractError("native captures have no recorded visual review")
     for capture in data["captures"]:

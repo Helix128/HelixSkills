@@ -60,9 +60,9 @@
         "expected/browser-runtime.json"
       ],
       "publication_date": "2027-01-01",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "revision_or_commit": null,
-      "accessed_at": "2027-01-01T01:00:06Z",
+      "accessed_at": "2027-01-01T01:54:17Z",
       "version_note": "Original fictitious dimensions, geometry, copy, JavaScript/Python and captures. Working-tree inputs are pinned by file/artifact hashes; a repository commit is assigned only after this contribution is committed."
     }
   ],
@@ -72,7 +72,7 @@
       "T305 original brief and fictitious Calder C3 fixture; no upstream source template, brand, code, shader, model or imagery entered implementation",
       "T305 original HTML/CSS/JS/Python generation, normalized model, flat structural alternative, real Chromium WebGL2/Canvas2D evidence and implementation-agent capture review"
     ],
-    "inspected_at": "2027-01-01T01:00:06Z",
+    "inspected_at": "2027-01-01T01:54:17Z",
     "inspector": "T305 implementation worker; independent QA is assigned separately",
     "local_evidence": [
       {
@@ -89,9 +89,9 @@
       },
       {
         "path": "demo/browser.js",
-        "sha256": "f8b8bd0452ef20f51548c4a9071f82c05674404b4714cfaca65e2048ffd4bd48",
+        "sha256": "8abe5b36b7101f875ec35c88234ac138e3b1e179215d190b9104ea71c02fbf6e",
         "inspection_tool": "Chromium 159.0.8154.112 runtime and direct capture inspection",
-        "scope": "Original generated WebGL2/Canvas2D geometry, local shaders and progressive downshift without remote dependencies"
+        "scope": "Original generated WebGL2/Canvas2D geometry, local shaders, current-revision frames and rebased pending view/quality transitions without remote dependencies or stale renderer contexts"
       },
       {
         "path": "expected/primary.json",
@@ -107,13 +107,13 @@
       },
       {
         "path": "expected/browser-runtime.json",
-        "sha256": "2d7e6163c30b4b2289ee1308b2adb5ea9756a93f8a44e5d9ce3a7147f760fd7c",
+        "sha256": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
         "inspection_tool": "Chromium 159.0.8154.112/ChromeDriver 159.0.8154.112; River view_image; python -B freshness checks",
-        "scope": "SwiftShader WebGL2, forced Canvas2D/no-renderer/reduced-motion paths, pixel changes, DOM overlap/overflow checks and 12 reviewed local captures"
+        "scope": "SwiftShader WebGL2, forced Canvas2D/no-renderer/reduced-motion paths, same-tick flow/detail/rev2 with 1512 vertices, rapid/pointer cases, shader failure/fresh-context recovery and 12 reviewed fixed captures plus directed scratch captures"
       },
       {
         "path": "expected/desktop-flow.png",
-        "sha256": "61f2ec583bee2f73727f555f27477ff4bbb558322de6c4c76f2729f41babc877",
+        "sha256": "e392259f5af763c8cbf69a4893a33305b29868e96d4690f67545d438a58c4f1d",
         "inspection_tool": "Chromium capture and River view_image",
         "scope": "Actual layered flow state with six separate front-rack ports and visible explanatory route"
       },
@@ -129,11 +129,12 @@
       "New fictitious Calder C3 copy, dimensions, six-port geometry, camera scenes and shaders replace all external subjects and trade dress.",
       "One layered scene and a three-panel flat sequence are generated from the same canonical fixture; composition and spatial structure change, not merely palette.",
       "Offline first HTML contains inline SVG and all text. WebGL2/Canvas2D are generated locally after the readable baseline; GPU capability never enters normalized semantic state.",
-      "Real Chromium evidence was refined after direct pixel review: capture framing, depth sign, route visibility, six-port separation and Canvas2D projection were corrected; no browser failure was promoted to a pass."
+      "Real Chromium evidence was refined after direct pixel review: capture framing, depth sign, route visibility, six-port separation and Canvas2D projection were corrected; no browser failure was promoted to a pass.",
+      "QA 0b73681 attempt-2 correction keeps normalized model version 1.0.0 but updates browser evidence to 1.1.0: pending view commits are rebased onto current state, frame revision/camera/geometry is asserted, context-family changes allocate a fresh canvas, shader failure never claims a null renderer, and repeated fallback/recovery is observed without uncaught page errors."
     ],
     "fixture_origin": {
       "generator": "T305 authored JSON and helix-immersive-progressive-core/browser",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "seed": null,
       "source_inputs": [
         "Original implementation brief in demo/brief.txt"
@@ -207,7 +208,7 @@
       ],
       "locator": "expected/browser-runtime.json",
       "observation_scope": "render",
-      "artifact_sha256": "2d7e6163c30b4b2289ee1308b2adb5ea9756a93f8a44e5d9ce3a7147f760fd7c",
+      "artifact_sha256": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
       "observed_at": "2027-01-01T00:59:44Z",
       "tool": "Chromium WebDriver/readPixels; River view_image including final twelve-capture contact sheet",
       "limitations": [
@@ -223,7 +224,7 @@
       ],
       "locator": "expected/browser-runtime.json",
       "observation_scope": "DOM",
-      "artifact_sha256": "2d7e6163c30b4b2289ee1308b2adb5ea9756a93f8a44e5d9ce3a7147f760fd7c",
+      "artifact_sha256": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
       "observed_at": "2027-01-01T00:59:44Z",
       "tool": "Chromium DOM geometry/computed styles and direct mobile/zoom capture review",
       "limitations": [
@@ -233,13 +234,13 @@
     {
       "evidence_id": "ev-browser-interaction-observed",
       "label": "observed",
-      "claim": "Actual browser inputs commit normalized view changes, reject stale staged-view completion after interruption, preserve reading after forced renderer loss and use Tab+Enter to reach the full explanation under reduced motion.",
+      "claim": "Actual browser inputs preserve quality during pending view transitions: overview/detail/rev1 settles at flow/detail/rev2 with matching frame/camera and 1512 vertices. Rapid/Promise/pointer cases resolve only the latest commit, and shader failures use valid fresh Canvas2D or preserved SVG without uncaught page errors.",
       "source_ids": [
         "original-calder-progressive"
       ],
       "locator": "expected/browser-runtime.json",
       "observation_scope": "interaction",
-      "artifact_sha256": "2d7e6163c30b4b2289ee1308b2adb5ea9756a93f8a44e5d9ce3a7147f760fd7c",
+      "artifact_sha256": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
       "observed_at": "2027-01-01T00:59:44Z",
       "tool": "ChromeDriver key dispatch, script-injected capability probes and normalized event reports",
       "limitations": [
@@ -569,7 +570,7 @@
       "media_type": "application/json",
       "origin": "Actual local Chromium 159.0.8154.112 and ChromeDriver 159.0.8154.112 on SwiftShader; capability variants and DOM reports; implementation-agent visual review",
       "comparison": "assertion-set",
-      "sha256_or_assertions": "2d7e6163c30b4b2289ee1308b2adb5ea9756a93f8a44e5d9ce3a7147f760fd7c",
+      "sha256_or_assertions": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
       "tolerance": "Current-demo source/capture hashes and semantic invariants; environment records are not normalized core output"
     },
     {
@@ -579,7 +580,7 @@
       "media_type": "image/png",
       "origin": "Original Chromium WebGL2 scene capture",
       "comparison": "pixel-metric",
-      "sha256_or_assertions": "27011cd455696aae9e946b72cdcb0dde58337e52a3d406254a83597100351114",
+      "sha256_or_assertions": "321e3efe490aab37297f5a354b6a40ae6f08e242d2be0436662b3a246645f466",
       "tolerance": "Pinned original evidence, not a cross-rasterizer golden"
     },
     {
@@ -589,7 +590,7 @@
       "media_type": "image/png",
       "origin": "Original Chromium WebGL2 flow scene capture",
       "comparison": "pixel-metric",
-      "sha256_or_assertions": "61f2ec583bee2f73727f555f27477ff4bbb558322de6c4c76f2729f41babc877",
+      "sha256_or_assertions": "e392259f5af763c8cbf69a4893a33305b29868e96d4690f67545d438a58c4f1d",
       "tolerance": "Different states must produce different actual pixels"
     },
     {
@@ -599,7 +600,7 @@
       "media_type": "image/png",
       "origin": "Original Chromium WebGL2 service capture",
       "comparison": "pixel-metric",
-      "sha256_or_assertions": "8c71aa42ca676d5b15308dcb776a6694a6a2be471bab78caaa25c6c9a2476f88",
+      "sha256_or_assertions": "d8985d6770ddf593fba089036a05cc051550c6d0122b3284bf51cd3cc296c905",
       "tolerance": "Pinned original evidence"
     },
     {
@@ -629,7 +630,7 @@
       "media_type": "image/png",
       "origin": "Chromium with WebGL2 deliberately forced unavailable",
       "comparison": "pixel-metric",
-      "sha256_or_assertions": "48071b7c3d5dd920996a041c06cea72451737704c43c9810156651a5be2f2c60",
+      "sha256_or_assertions": "a34006fb4b4f11aecce58120619b3115258deeb64c1d45b17d7f5a1a1f57888c",
       "tolerance": "Capability-specific original capture"
     },
     {
@@ -649,7 +650,7 @@
       "media_type": "image/png",
       "origin": "Chromium 390x844 original layered view",
       "comparison": "pixel-metric",
-      "sha256_or_assertions": "5b36bf0e26b4b2ad57e4d89560b7a9fc265feacc084c9a1681d05f388ef526dc",
+      "sha256_or_assertions": "51f31facf6ff05d984803bf046cdd983697bceec7def277a3c420c424ec5fc58",
       "tolerance": "No horizontal overflow or visible text overlap"
     },
     {
@@ -659,7 +660,7 @@
       "media_type": "image/png",
       "origin": "Chromium 720px 200%-equivalent reflow from 1440px reference",
       "comparison": "pixel-metric",
-      "sha256_or_assertions": "2f0fdc211f3fac35b3dfa4a658f50b33c4ea3a900fffdc45700429968900e0d8",
+      "sha256_or_assertions": "f0817198d5b2114f5dcfb6d41ab55f9839991b48f734d0be04a838787d7734d6",
       "tolerance": "Reflow evidence only, not all zoom modes"
     },
     {

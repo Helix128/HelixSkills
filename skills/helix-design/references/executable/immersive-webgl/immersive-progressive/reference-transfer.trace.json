@@ -2,10 +2,10 @@
   "trace_id": "trace-t305-immersive-progressive-inspection",
   "run_id": "run-t305-immersive-progressive-local-inspection",
   "brief_sha256": "27c040067d9e8ebccafde8e8832bf3a5017dd7cbd6b982a33757ac265c226ba9",
-  "created_at": "2027-01-01T01:10:20Z",
+  "created_at": "2027-01-01T01:54:17Z",
   "reference_id": "immersive-progressive",
   "reference_schema_version": 1,
-  "reference_package_sha256": "3c5a19b6da7531e1bf2633e6e19dcdde887c89d3a6de4e0d1fd59d722f2c8334",
+  "reference_package_sha256": "556a38962e691bf0234076ab2f07443391bf0578aff5cc64a744a36e7945cbcc",
   "route": {
     "design_problem": "spatial-explanation",
     "medium": "web",
@@ -25,7 +25,7 @@
       "package_locator": "reference.json",
       "artifact_sha256": null,
       "inspection_scope": "none",
-      "opened_at": "2027-01-01T01:00:06Z",
+      "opened_at": "2027-01-01T01:54:17Z",
       "inspection_tool": "Read exact published/inferred claim boundary; no upgraded source observation"
     },
     {
@@ -53,7 +53,7 @@
       "label": "observed",
       "source_id": "original-calder-progressive",
       "package_locator": "expected/browser-runtime.json",
-      "artifact_sha256": "2d7e6163c30b4b2289ee1308b2adb5ea9756a93f8a44e5d9ce3a7147f760fd7c",
+      "artifact_sha256": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
       "inspection_scope": "render",
       "opened_at": "2027-01-01T00:59:44Z",
       "inspection_tool": "Chromium WebDriver/readPixels; River view_image including final twelve-capture contact sheet"
@@ -63,7 +63,7 @@
       "label": "observed",
       "source_id": "original-calder-progressive",
       "package_locator": "expected/browser-runtime.json",
-      "artifact_sha256": "2d7e6163c30b4b2289ee1308b2adb5ea9756a93f8a44e5d9ce3a7147f760fd7c",
+      "artifact_sha256": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
       "inspection_scope": "DOM",
       "opened_at": "2027-01-01T00:59:44Z",
       "inspection_tool": "Chromium DOM geometry/computed styles and direct mobile/zoom capture review"
@@ -75,7 +75,7 @@
       "package_locator": "reference.json",
       "artifact_sha256": null,
       "inspection_scope": "none",
-      "opened_at": "2027-01-01T01:00:06Z",
+      "opened_at": "2027-01-01T01:54:17Z",
       "inspection_tool": "Read exact published/inferred claim boundary; no upgraded source observation"
     }
   ],
@@ -97,7 +97,7 @@
         "ev-browser-render-observed",
         "ev-browser-dom-observed"
       ],
-      "statement": "Actual SwiftShader WebGL2 flow/service pixels differ; forced Canvas2D and absent-renderer paths preserve reading, reduced motion starts with zero frames and 1440/720/390/320 inventories report no overlap.",
+      "statement": "Actual SwiftShader WebGL2 preserves quality through pending transitions: same-tick becomes overview/detail/rev1 then flow/detail/rev2, with 1512 real route vertices and matching frame/camera; rapid pointer/view Promises resolve only latest state, shader compile failure preserves SVG, and valid Canvas2D is recovered on a fresh canvas without uncaught errors.",
       "locator": "expected/browser-runtime.json",
       "measured_value": "2 WebGL views / 3 capability paths / 12 PNGs / 0 overlaps",
       "measured_unit": "observed browser states and direct-review records"
@@ -114,7 +114,7 @@
         "reduced-before-first-frame"
       ],
       "output_locator": "demo/index.html",
-      "implementation_change": "Generate complete semantic copy and inline SVG before enhancement; probe reduced motion/capabilities separately and keep DOM controls outside canvas.",
+      "implementation_change": "Generate complete semantic copy and inline SVG before enhancement; probe reduced motion/capabilities separately, keep DOM controls outside canvas, rebase pending view completion on current state, assert frame revision/camera/geometry, and use a fresh valid canvas or preserved SVG after renderer failure.",
       "rationale": "Depth is optional explanatory enhancement, never a prerequisite for reading.",
       "hypothesis_label": "inferred"
     },
@@ -166,7 +166,9 @@
         "occluded-flow-route",
         "stacked-rack-ports",
         "canvas-projection-mismatch",
-        "offscreen-stage-captures"
+        "offscreen-stage-captures",
+        "pending-view-lost-quality",
+        "null-context-renderer-claimed"
       ],
       "revision_decision_ids": [
         "decision-reading-before-gpu",
@@ -185,7 +187,8 @@
     "unavailable": [
       "GPU timer extension",
       "Scoped unshare -Urn proof with external namespace FD and negative sentinel passed; Chromium unavailable in isolated probe, not promoted to pass.",
-      "Final scoped unshare -Urn proof with external namespace FD and negative sentinel passed; Chromium unavailable in isolated probe, not promoted to pass."
+      "Final scoped unshare -Urn proof with external namespace FD and negative sentinel passed; Chromium unavailable in isolated probe, not promoted to pass.",
+      "QA attempt-2 correction: final scoped unshare -Urn proof with external namespace FD and negative sentinel passed; Chromium unavailable in isolated probe, not promoted to pass."
     ],
     "residual_unknowns": [
       "Other engines, assistive technology, physical devices and physical-GPU performance"
