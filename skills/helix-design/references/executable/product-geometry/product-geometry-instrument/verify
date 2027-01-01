@@ -65,7 +65,7 @@ def check_shell_structure(source=None, lock_data=None):
     tree = ast.parse(source)
     if "InstrumentShell" not in {item.name for item in tree.body if isinstance(item, ast.ClassDef)}:
         raise core.GeometryError("native shell class is missing")
-    required_tokens = ("import core", "import tkinter as tk", "tk.Canvas", "ttk.Treeview", "ttk.Button", "ttk.Combobox", "core.InstrumentModel", "mainloop", "smoke_report")
+    required_tokens = ("import core", "import tkinter as tk", "tk.Canvas", "ttk.Treeview", "ttk.Button", "ttk.Combobox", "core.InstrumentModel", "mainloop", "smoke_report", "measure_native_state", "segment_intersects_rect", "state_measurements", "plot_bounds")
     for token in required_tokens:
         if token not in source:
             raise core.GeometryError(f"native structural linkage/widget missing: {token}")

@@ -463,26 +463,38 @@ def native_canvas_geometry(model, width=720, height=280):
     """Real Tk canvas coordinates derived from the same samples and view state."""
     if width < 240 or height < 120:
         raise GeometryError("native waveform canvas requires at least 240 by 120 pixels")
-    margin_x, margin_y = D(28), D(20)
-    draw_width, draw_height = D(width) - margin_x * 2, D(height) - margin_y * 2
+    # Presentation-only rails keep threshold labels and status text off acquired samples.
+    # Canonical coordinates and measurement values are unchanged by these pixel bounds.
+    plot_left, plot_top = D(96), D(44)
+    plot_right, plot_bottom = D(width) - D(12), D(height) - D(20)
+    if plot_right <= plot_left or plot_bottom <= plot_top:
+        raise GeometryError("native waveform needs room for label rails and acquired samples")
+    draw_width, draw_height = plot_right - plot_left, plot_bottom - plot_top
+    label_x = plot_left / 2
+    status_x, status_y = D(width) / 2, plot_top / 2
     scale_x, translate_x = model.view_transform_exact()
     points = []
     selected_point = None
     visible_indices = set(range(model.start_index, model.start_index + model.window_samples))
     for point in model.canonical["points"]:
         canonical_x = D(point["x"]) * scale_x + translate_x
-        x = margin_x + canonical_x / 120 * draw_width
-        y = margin_y + D(point["y"]) / 48 * draw_height
+        x = plot_left + canonical_x / 120 * draw_width
+        y = plot_top + D(point["y"]) / 48 * draw_height
         if point["sample_index"] == model.selected_index:
             selected_point = [float(x), float(y)]
         if point["sample_index"] in visible_indices and 0 <= canonical_x <= 120:
             points.append([float(x), float(y)])
+    high_y = plot_top + D(model.canonical["high_threshold_y"]) / 48 * draw_height
+    low_y = plot_top + D(model.canonical["low_threshold_y"]) / 48 * draw_height
     return {
         "waveform_points": points, "selected_point": selected_point,
         "visible_sample_indices": sorted(visible_indices),
         "canvas_size": [width, height],
-        "high_threshold_y": float(margin_y + D(model.canonical["high_threshold_y"]) / 48 * draw_height),
-        "low_threshold_y": float(margin_y + D(model.canonical["low_threshold_y"]) / 48 * draw_height),
+        "plot_bounds": [float(plot_left), float(plot_top), float(plot_right), float(plot_bottom)],
+        "status_label_center": [float(status_x), float(status_y)],
+        "high_label_center": [float(label_x), float(high_y)],
+        "low_label_center": [float(label_x), float(low_y)],
+        "high_threshold_y": float(high_y), "low_threshold_y": float(low_y),
         "selected_index": model.selected_index, "window_samples": model.window_samples,
         "canonical_path_sha256": sha256_bytes(model.canonical["path"].encode("ascii")),
     }

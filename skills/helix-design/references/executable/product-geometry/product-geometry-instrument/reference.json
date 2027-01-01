@@ -62,7 +62,7 @@
       "publication_date": "2027-01-01",
       "version": "1.0.0",
       "revision_or_commit": null,
-      "accessed_at": "2027-01-01T00:30:08Z",
+      "accessed_at": "2027-01-01T01:05:35Z",
       "version_note": "New original synthetic acquisition and native code pinned by file/artifact hashes. These 33 samples are an interface fixture, not a physical measurement or claim about marketed hardware."
     }
   ],
@@ -72,7 +72,7 @@
       "T200 published Rivian dashboard numeral rationale; no Rivian or Teenage Engineering custom assets were reused",
       "T304 original 250 us / millivolt fixture, immutable canonical geometry, pure Python model, real Tk adapter and separate deterministic verification"
     ],
-    "inspected_at": "2027-01-01T00:30:08Z",
+    "inspected_at": "2027-01-01T01:05:35Z",
     "inspector": "T304 implementation worker",
     "local_evidence": [
       {
@@ -83,13 +83,13 @@
       },
       {
         "path": "demo/core.py",
-        "sha256": "cef027d7bd1f775d815acacd5926088c040fd572b1cf3e42dadc81db3d6f7be1",
+        "sha256": "1975b0acd1847996d120a4242dda491cee12bb93f902e963d9be05824d15cea0",
         "inspection_tool": "python -B and direct source inspection",
         "scope": "Selection, exact two-times zoom, immutable canonical path, native canvas coordinates and deterministic SVG model"
       },
       {
         "path": "demo/native.py",
-        "sha256": "33a16ccf9d81a575299c6e34cf17a889001865637da03468e804795719916a3a",
+        "sha256": "b499cd67b3a05153130819b4434e0fc02276a35630c5e92435c034cfe80d6b01",
         "inspection_tool": "AST/source structural validation and real Tk 8.6.16 execution",
         "scope": "Original native Canvas, readout, Combobox, two Treeviews, buttons, role access, keyboard actions and responsive two-structure shell"
       },
@@ -101,22 +101,22 @@
       },
       {
         "path": "expected/native-smoke.json",
-        "sha256": "5751440b2b07322f3c62c931886cb26ada2e37d688c9340281348819275f8c23",
+        "sha256": "abeff896de6a5e288cdcd60f0e5c6f4a1a86f16df87899e92ca0cbc29c533260",
         "inspection_tool": "Real Tk 8.6.16 / CPython 3.14.10 native execution",
-        "scope": "Actual Button/Treeview interaction and 900 x 900 panel/text/canvas assertions; separate from required headless core"
+        "scope": "Real Button/Treeview interaction in nine measured states at 1180x900 and 900x900, selection, zoom, layout and pan preserved; selection/zoom labels, threshold-center anchors and segment/text collisions measured in both structures"
       },
       {
         "path": "expected/native-waveform-first.png",
-        "sha256": "32f4059a812f719b5c363a3434c2c8c6cfcce2b9323ea46e909a77ba8d13c9bd",
+        "sha256": "2b8c317679c1a48f2a65914ef0b8a9ba95132349e05c49a53d3549efed989971",
         "inspection_tool": "ImageMagick 7.1.2-39 X-window capture and direct image inspection",
-        "scope": "Original Tk primary capture at 1180 x 900; no other application or third-party UI is the depicted instrument"
+        "scope": "Original Tk waveform-first capture at 900 x 900 with sample 10 / 200%; directly inspected for label rails, complete zoom metadata and clean sample segments"
       }
     ],
     "transformations": [
       "No Rivian/Teenage Engineering source quotation, numeral outlines, headlight shapes, signature palette or product assets were imported; only a general numeral-first/system-rule hypothesis was retained.",
       "The original model keeps integer microseconds/millivolts separate from two-decimal millisecond readouts and derives threshold/selection roles from fixture values.",
       "Native Canvas geometry and SVG canonical points share InstrumentModel; 16-to-8 zoom uses an exact 2-to-4 spatial transform rather than only changing a label.",
-      "Real native event recursion, clipped alternative panels and label collisions found during inspection were corrected before the final smoke/captures. SVG namespaces use offline-safe entity encoding without changing their parsed value."
+      "Prior native event recursion and clipping defects were corrected, then independent QA's P1 defects were addressed with presentation-only 96 px left/44 px top label rails, exact threshold-centered text, measured readout allocation and nine same-state checks across both structures. JSON/SVG canonical bytes are unchanged; final Tk smoke and both X-window captures were regenerated. SVG namespaces use offline-safe entity encoding without changing their parsed value."
     ],
     "fixture_origin": {
       "generator": "T304 authored JSON and helix-product-geometry-instrument-core",
@@ -162,7 +162,7 @@
       "locator": "expected/trace.json",
       "observation_scope": "export",
       "artifact_sha256": "38a1b64424134f39406a09e1f2a6b8123e2952863fe75bf2850997958376a988",
-      "observed_at": "2027-01-01T00:30:08Z",
+      "observed_at": "2027-01-01T01:05:35Z",
       "tool": "python -B product-geometry-instrument/verify; normalized JSON, XML and mutation assertions",
       "limitations": [
         "Deterministic samples are synthetic; SVG/JSON exports do not establish physical acquisition, native interaction or visual quality."
@@ -178,7 +178,7 @@
       "locator": "expected/number-first.normalized.xml",
       "observation_scope": "export",
       "artifact_sha256": "2dc3e98f75a4d06f7aea9cef3fb5ef1bc64ab4e1da532f443b01526115c0f296",
-      "observed_at": "2027-01-01T00:30:08Z",
+      "observed_at": "2027-01-01T01:05:35Z",
       "tool": "python -B verify; canonical XML and same-semantic-content assertions",
       "limitations": [
         "Structural difference does not declare a usability or aesthetic winner."
@@ -193,8 +193,8 @@
       ],
       "locator": "demo/native.py",
       "observation_scope": "source",
-      "artifact_sha256": "33a16ccf9d81a575299c6e34cf17a889001865637da03468e804795719916a3a",
-      "observed_at": "2027-01-01T00:30:08Z",
+      "artifact_sha256": "b499cd67b3a05153130819b4434e0fc02276a35630c5e92435c034cfe80d6b01",
+      "observed_at": "2027-01-01T01:05:35Z",
       "tool": "AST/source and dependency-lock checks in two required verifier runs",
       "limitations": [
         "Source presence is not itself native execution or native-medium visual evidence; the optional real smoke and captures are separate records."
@@ -203,15 +203,15 @@
     {
       "evidence_id": "ev-native-interaction-observed",
       "label": "observed",
-      "claim": "Real Tk 8.6.16 execution drove three Next-button actions, 200% zoom, zoom-out, structural switch and Treeview selection to sample 20; it verified exact 6..13 zoom samples, 2.50 ms / 650 mV then 5.00 ms / 3300 mV, 33 sample rows, five role rows and all panels/text inside a 900 x 900 window.",
+      "claim": "Real Tk 8.6.16 execution exercised eight matrix states across both layouts at 1180x900 and 900x900, with initial sample 7 / 100% and selected sample 10 / 200% repeated identically, then a final number-first sample 20 / start 5 pan. Under isolated Xvfb/X11 at :99.0 1600x1000x24 with wm_state=normal, every state measured visible selection and zoom text at 19/19 allocated/required pixels, threshold-center distances below 0.6 px, the expected 16 or 8 source points, unchanged canonical path hashes and zero acquired-segment/text collisions.",
       "source_ids": [
         "original-k3-contact-acquisition"
       ],
       "locator": "expected/native-smoke.json",
       "observation_scope": "interaction",
-      "artifact_sha256": "5751440b2b07322f3c62c931886cb26ada2e37d688c9340281348819275f8c23",
-      "observed_at": "2027-01-01T00:30:08Z",
-      "tool": "python -B demo/native.py --smoke on the host display; real Tk widgets and measured widget bounds",
+      "artifact_sha256": "abeff896de6a5e288cdcd60f0e5c6f4a1a86f16df87899e92ca0cbc29c533260",
+      "observed_at": "2027-01-01T01:05:35Z",
+      "tool": "xvfb-run -a -s '-screen 0 1600x1000x24' python -B demo/native.py --smoke; real X11/Tk widgets and measured widget/pixel bounds",
       "limitations": [
         "One host/Tk run is not proof of other platforms, high-contrast modes, screen readers, electrical accuracy or independent usability."
       ]
@@ -219,14 +219,14 @@
     {
       "evidence_id": "ev-native-render-observed",
       "label": "observed",
-      "claim": "Direct inspection of original X-window captures at 1180 x 900 and 900 x 900 found the final waveform, both readout metadata lines, 33-row scrollable sample table, role table with horizontal access and full long notes visible; labeled threshold/status roles stay separate after the final corrections.",
+      "claim": "Direct inspection of original X-window captures at 900 x 900, both showing sample 10 / 200%, found threshold labels fully inside their left rail and aligned to the corresponding rule, sample/status text in a reserved top rail, no acquired trace drawn through text, and visible selection plus 8 samples / 200% / start 6 metadata in both layouts.",
       "source_ids": [
         "original-k3-contact-acquisition"
       ],
       "locator": "expected/native-number-first.png",
       "observation_scope": "render",
-      "artifact_sha256": "89cda1c90facbdc2443963dca98ebad91b43e3a11d338e6200c9b38e6d36530a",
-      "observed_at": "2027-01-01T00:30:08Z",
+      "artifact_sha256": "c4011d0f8c2ae4229d2c42681fcb74a7a86bcd88d6055ddc2d745af0af639e2f",
+      "observed_at": "2027-01-01T01:05:35Z",
       "tool": "ImageMagick 7.1.2-39 import -window plus direct image inspection of both final native captures",
       "limitations": [
         "The images establish only those captured states on this host; they are not all-resolution, accessibility, physical-device or independent-quality approval."
@@ -348,7 +348,7 @@
     },
     {
       "choice_id": "choice-native-real-controls",
-      "statement": "The real native shell completed Button/Treeview actions, resized to 900 x 900, displayed both readout metadata lines and provided horizontal role access without placing panels outside the root.",
+      "statement": "The real native shell measured both readout metadata labels in both layouts at identical states and sizes, kept selection 10 / 200% consistent at 6..13, and showed no clipped or partially allocated text, missing zoom labels, or acquired-segment crossings after reserved-rail correction.",
       "source_locator": "expected/native-smoke.json",
       "evidence_ids": [
         "ev-native-interaction-observed",
@@ -651,9 +651,9 @@
       "path": "expected/native-smoke.json",
       "kind": "original-capture",
       "media_type": "application/json",
-      "origin": "Original real Tk 8.6.16 / CPython 3.14.10 execution report: real Button/Treeview actions, exact 200% window, layout switch and 900 x 900 visible-panel checks.",
+      "origin": "Original real Tk 8.6.16 / CPython 3.14.10 execution report: nine measured states, both structures, initial/200% zoom and terminal pan, with actual label allocation, threshold anchors and segment/bbox collision evidence.",
       "comparison": "assertion-set",
-      "sha256_or_assertions": "5751440b2b07322f3c62c931886cb26ada2e37d688c9340281348819275f8c23",
+      "sha256_or_assertions": "abeff896de6a5e288cdcd60f0e5c6f4a1a86f16df87899e92ca0cbc29c533260",
       "tolerance": null
     },
     {
@@ -661,9 +661,9 @@
       "path": "expected/native-waveform-first.png",
       "kind": "original-capture",
       "media_type": "image/png",
-      "origin": "Original real Tk X-window capture at 1180 x 900 before action trace; inspected directly for waveform, readout and table visibility.",
+      "origin": "Original real Tk X-window capture from isolated Xvfb/X11 at 1600x1000x24 of waveform-first at 900 x 900 with sample 10 / 200%; inspected directly for reserved label rails, threshold anchoring, sample segments and complete zoom metadata.",
       "comparison": "pixel-metric",
-      "sha256_or_assertions": "32f4059a812f719b5c363a3434c2c8c6cfcce2b9323ea46e909a77ba8d13c9bd",
+      "sha256_or_assertions": "2b8c317679c1a48f2a65914ef0b8a9ba95132349e05c49a53d3549efed989971",
       "tolerance": "Original host capture only, not a portable rendering baseline."
     },
     {
@@ -671,9 +671,9 @@
       "path": "expected/native-number-first.png",
       "kind": "original-capture",
       "media_type": "image/png",
-      "origin": "Original real Tk X-window capture at the minimum 900 x 900 size after zoom-out/layout/sample actions; inspected directly for panel and long-label visibility.",
+      "origin": "Original real Tk X-window capture from isolated Xvfb/X11 at 1600x1000x24 of number-first at 900 x 900 with sample 10 / 200%; inspected directly for identical selection/window semantics, reserved labels and zero visible clipping/crossings.",
       "comparison": "pixel-metric",
-      "sha256_or_assertions": "89cda1c90facbdc2443963dca98ebad91b43e3a11d338e6200c9b38e6d36530a",
+      "sha256_or_assertions": "c4011d0f8c2ae4229d2c42681fcb74a7a86bcd88d6055ddc2d745af0af639e2f",
       "tolerance": "Original host capture only, not a portable rendering baseline."
     }
   ],
@@ -721,14 +721,22 @@
   "optional_checks": [
     {
       "check_id": "native-product-geometry-instrument-smoke",
-      "runtime": "Real Tk 8.6.16 / CPython 3.14.10 desktop on an available display; unavailable display is not a pass",
+      "runtime": "Optional real Tk 8.6.16 / CPython 3.14.10 under isolated Xvfb/X11 26.1.0-5.1 at 1600x1000x24; if Xvfb or Tk cannot create an actual display, unavailable is not a pass",
       "probe_argv": [
+        "/usr/bin/xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1600x1000x24",
         "python3",
         "-B",
         "demo/native.py",
         "--probe"
       ],
       "command_argv": [
+        "/usr/bin/xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1600x1000x24",
         "python3",
         "-B",
         "demo/native.py",
@@ -787,21 +795,21 @@
     {
       "question": "Do other native platforms, themes, display scaling and actual assistive technologies preserve instrument operation and role meaning?",
       "attempted_route": "Real CPython 3.14.10 / Tk 8.6.16 on the available host executed controls and 1180 x 900 + 900 x 900 states. Original X-window captures were directly inspected after layout/label fixes. No other OS, mobile shell, high-contrast mode, OS text-scaling profile, screen reader or VoiceOver/Tk interaction was tested.",
-      "observed_at": "2027-01-01T00:30:08Z",
+      "observed_at": "2027-01-01T01:05:35Z",
       "resolution_required": "Run target-native input, assistive technology, display scaling and theme checks, preserving selection and role text; report each runtime separately rather than generalizing this Tk host result.",
       "blocks_ready": false
     },
     {
       "question": "Does the instrument remain responsive and correct for sustained real-time electrical acquisition?",
       "attempted_route": "Only the deterministic 33-sample synthetic sequence and finite UI action trace were exercised. No physical electrical device, live acquisition, real-time scheduling, latency measurement or safety test was performed.",
-      "observed_at": "2027-01-01T00:30:08Z",
+      "observed_at": "2027-01-01T01:05:35Z",
       "resolution_required": "Use a separately authorized device and characterize timing, input, safety and acquisition before any real-time/electrical claim.",
       "blocks_ready": false
     },
     {
       "question": "Does the complete 12-reference corpus pass aggregate coverage?",
       "attempted_route": "T304 adds only product-geometry-spec and product-geometry-instrument. No INDEX.md is created and no independent aggregate completion is claimed; --complete must fail below 12 despite ready packages.",
-      "observed_at": "2027-01-01T00:30:08Z",
+      "observed_at": "2027-01-01T01:05:35Z",
       "resolution_required": "Wait for the remaining assigned references and independent aggregate validation.",
       "blocks_ready": false
     }

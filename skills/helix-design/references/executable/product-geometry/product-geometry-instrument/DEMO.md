@@ -22,7 +22,7 @@ python3 -B demo/native.py
 python3 -B demo/native.py --layout number-first
 ```
 
-The original Tk shell includes a real Canvas waveform, numeric readout labels, read-only sample Combobox, previous/next and zoom buttons, a structural switch, a 33-row sample Treeview and a five-row role Treeview. Left/Right/Home/End select samples; Control-plus/minus zooms. The layout switch re-grids the same widgets and preserves selection/data. Long header/inspection labels wrap; role columns have an explicit horizontal scrollbar.
+The original Tk shell includes a real Canvas waveform, numeric readout labels, read-only sample Combobox, previous/next and zoom buttons, a structural switch, a 33-row sample Treeview and a five-row role Treeview. Left/Right/Home/End select samples; Control-plus/minus zooms. The layout switch re-grids the same widgets and preserves selection/data. Long header/inspection labels wrap; role columns have an explicit horizontal scrollbar. The Canvas reserves a **96 px left label rail** and **44 px top status rail**: threshold labels are centered on their computed rules, sample/status text has a separate lane, acquired segments stay in the plot, and clicks in reserved rails do not change selection.
 
 The exact observed host lock is [dependencies.lock.json](demo/dependencies.lock.json): **CPython 3.14.10** and **Tkinter/Tcl-Tk 8.6.16**. The standard-library headless core accepts Python 3.10 or newer separately. Nothing is downloaded or installed at runtime.
 
@@ -33,21 +33,22 @@ python3 -B demo/native.py --probe
 python3 -B demo/native.py --smoke --output /tmp/k3-native-smoke.json
 ```
 
-`--probe` creates and destroys a real Tk root; without a display it reports unavailable. An unavailable optional native check is **not a pass** and is never replaced by the required headless result.
+`--probe` creates and destroys a real Tk root; without a display it reports unavailable. The versioned optional command wraps this probe and smoke with `xvfb-run -a -s '-screen 0 1600x1000x24'` so it creates a **real isolated X11 display**, not a JSON/headless substitute, and avoids the shared host window manager becoming iconic. If Xvfb/Tk cannot create that display, the optional check is **unavailable, not a pass**; required headless verification is separate. The recorded screen was `:99.0` with `wm_state=normal`.
 
-On the available host, [the original native smoke](expected/native-smoke.json) passed with Tk 8.6.16 / CPython 3.14.10. It drove three Next-button actions, 200% zoom, zoom-out, structural switch and Treeview selection. It verified:
+On the available host, [the original native smoke](expected/native-smoke.json) passed with Tk 8.6.16 / CPython 3.14.10. It exercised **nine real states** using actual Next, zoom, layout-switch and Treeview controls, including both layouts × 1180×900/900×900 × initial/sample10-zoom200 plus final pan. It verified:
 
 - sample 10 at **2.50 ms / 650 mV**, window exactly **6..13**, eight native points and 200%;
 - sample 20 at **5.00 ms / 3300 mV**, start 5 after zoom-out/pan;
 - 33 sample rows, five role rows and unchanged canonical-path hash;
-- 1180×900 and minimum 900×900 states, all controls/panels inside the root, both metadata labels allocated their requested heights, no threshold/status overlap, and a real horizontal access path for long role columns.
+- in every matrix state, both selection and zoom labels are mapped and have **allocated = required height (19 px in this X11 run)**, with identical text/model selection-window in either structure; all panels and click targets remain accessible;
+- threshold-label centers remain within **0.591 px** of their computed rules, all text bboxes stay on-canvas, and **zero acquired-segment/text collisions** occur across the initial 16-point and zoomed 8-point spans; the canonical-path hash is unchanged.
 
-Original host captures, separately made from actual X windows with ImageMagick 7.1.2-39 and directly inspected:
+The reproducible evidence runtime is an isolated real **Xvfb/X11 screen at 1600×1000×24** (not a headless JSON path or a physical measurement). Original captures from that runtime were made with ImageMagick 7.1.2-39 and directly inspected:
 
-- [Waveform-first native Tk, 1180×900](expected/native-waveform-first.png)
-- [Number-first native Tk after actions, 900×900](expected/native-number-first.png)
+- [Waveform-first native Tk, 900×900, sample 10 / 200%](expected/native-waveform-first.png)
+- [Number-first native Tk, 900×900, sample 10 / 200%](expected/native-number-first.png)
 
-Native event recursion, clipped alternate panels and label-allocation issues found during inspection were corrected before these final captures. They are evidence for the depicted host states only; no other desktop, physical device, screen reader or independent quality approval is depicted or implied.
+The earlier P1 crossing, clipped low labels and missing/compressed metadata were corrected through measured allocation and reserved presentation rails, not changed samples or schematic substitutes. Both final screenshots were inspected after regeneration. They are evidence for the depicted host states only; no other desktop, physical device, screen reader or independent quality approval is depicted or implied.
 
 ## Separate deterministic headless core
 
