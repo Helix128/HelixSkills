@@ -394,36 +394,70 @@ class FixtureNumericTest(unittest.TestCase):
         previous = luma.load(root / 'previous.png')
         result = luma.load(root / 'output.png')
         op = json.loads((root / 'recipe.json').read_text())['layers'][0]['operations'][0]
-        direct = effects.apply(source, op, root)
+        direct_primary = effects.apply(source, op, root)
         self.assertEqual(result.shape, (256, 256, 4))
         np.testing.assert_array_equal(result[..., 3], source[..., 3])
         np.testing.assert_array_equal(result[source[..., 3] == 0], source[source[..., 3] == 0])
-        delta = direct[..., :3] - source[..., :3]
-        np.testing.assert_array_equal(delta[..., 0], delta[..., 1])
-        np.testing.assert_array_equal(delta[..., 1], delta[..., 2])
-        calibration = np.zeros(source.shape[:2], dtype=bool)
-        calibration[48:, :] = True
-        self.assertGreaterEqual(int(calibration.sum()), 50000)
-        observed = delta[calibration, 0].astype(np.float64)
-        protection_field = .08 * (1 - .65 * common.smoothstep(
-            .5, 1, common.luminance(source[..., :3])))
-        protection = protection_field[calibration]
-        sigma_delta = float(protection.mean())
-        tolerance = max(2e-4, 5 * sigma_delta / math.sqrt(int(calibration.sum())))
-        self.assertLessEqual(abs(float(observed.mean())), tolerance)
-        unclipped = calibration & np.all(
-            (direct[..., :3] > 0) & (direct[..., :3] < 1), axis=-1)
-        self.assertGreaterEqual(int(unclipped.sum()), 50000)
-        measured_std = float(delta[unclipped, 0].std())
-        analytic_std = float(protection_field[unclipped].mean())
-        self.assertLess(abs(measured_std - analytic_std) / analytic_std, .08)
-        changed = effects.apply(source, {**op, 'seed': 402}, root)
-        changed_values = np.any(changed[unclipped, :3] != direct[unclipped, :3], axis=-1)
-        self.assertGreaterEqual(float(changed_values.mean()), .95)
+        primary_delta = direct_primary[..., :3] - source[..., :3]
+        np.testing.assert_array_equal(primary_delta[..., 0], primary_delta[..., 1])
+        np.testing.assert_array_equal(primary_delta[..., 1], primary_delta[..., 2])
+        # The original 18%-linear branch deliberately keeps its signed clipping
+        # and photographic artifacts; it is not the statistical population.
+        self.assertGreater(int(np.sum((direct_primary[..., :3] == 0) &
+                                      (source[..., :3] > 0))), 0)
         mask = luma.coverage('mask.png', root, [256, 256])
         edited = luma.load(root / 'edited.png')
         np.testing.assert_array_equal(edited[mask == 0], previous[mask == 0])
         self.assertTrue(np.any(edited[mask > 0] != result[mask > 0]))
+
+        calibration_source = luma.load(root / 'calibration-input.png')
+        calibration_png = luma.load(root / 'calibration-output.png')
+        calibration_direct = effects.apply(calibration_source, op, root)
+        luminance = common.luminance(calibration_source[..., :3])
+        # This typed mask is entirely source-defined, before seeing either
+        # result: opaque neutral pixels with linear luminance in [0.25,0.75].
+        population = ((calibration_source[..., 3] == 1) &
+                      np.all(calibration_source[..., :3] == calibration_source[..., :1], axis=-1) &
+                      (luminance >= .25) & (luminance <= .75))
+        self.assertEqual(int(population.sum()), 256 * 256)
+        self.assertGreaterEqual(int(population.sum()), 50000)
+        protection = op['amount'] * (1 - op['highlight_protection'] * common.smoothstep(
+            .5, 1, luminance))
+        # Correct for both constant and heterogeneous protection fields. Use
+        # this same population for mean, RMS and the no-clipping equivalence.
+        predicted_sigma = math.sqrt(float(np.mean(protection[population].astype(np.float64) ** 2)))
+
+        def assert_literal_statistics(label, actual):
+            delta = (actual[..., :3] - calibration_source[..., :3]).astype(np.float64)
+            np.testing.assert_array_equal(delta[..., 0], delta[..., 1])
+            np.testing.assert_array_equal(delta[..., 1], delta[..., 2])
+            unclipped = population & np.all(
+                (actual[..., :3] > 0) & (actual[..., :3] < 1), axis=-1)
+            # Filtering by output is only an equivalence check here, never a
+            # selector that replaces or removes samples from the statistic.
+            np.testing.assert_array_equal(unclipped, population)
+            lower = int(np.sum(population & np.all(actual[..., :3] <= 0, axis=-1)))
+            upper = int(np.sum(population & np.all(actual[..., :3] >= 1, axis=-1)))
+            self.assertEqual((lower, upper), (0, 0))
+            observed = delta[population, 0]
+            count = int(observed.size)
+            self.assertGreaterEqual(count, 50000)
+            mean = float(observed.mean())
+            rms = float(np.sqrt(np.mean((observed - mean) ** 2)))
+            tolerance = max(2e-4, 5 * predicted_sigma / math.sqrt(count))
+            self.assertLessEqual(abs(mean), tolerance)
+            self.assertLessEqual(abs(rms - predicted_sigma) / predicted_sigma, .08)
+            print(f'GRA01_CAL route={label} N={count} unclipped={int(unclipped.sum())} '
+                  f'lower={lower} upper={upper} mean={mean:.12f} tolerance={tolerance:.12f} '
+                  f'rms={rms:.12f} predicted_sigma={predicted_sigma:.12f}')
+
+        with self.subTest(route='direct-float32'):
+            assert_literal_statistics('direct-float32', calibration_direct)
+        with self.subTest(route='installed-cli-png-reread'):
+            assert_literal_statistics('installed-cli-png-reread', calibration_png)
+        changed = effects.apply(calibration_source, {**op, 'seed': 402}, root)
+        changed_values = np.any(changed[population, :3] != calibration_direct[population, :3], axis=-1)
+        self.assertGreaterEqual(float(changed_values.mean()), .95)
 
     def test_gra02_stage_badge_black_multiplier_and_authored_anisotropy(self):
         root = FIXTURES / 'GRA-02'
@@ -545,6 +579,19 @@ class FixtureNumericTest(unittest.TestCase):
                     self.assertEqual(delivery.size, (width * 2 + 16, height + 28))
                 self.assertTrue(manifest['expected']['numeric'])
                 self.assertTrue(manifest['expected']['visual_evidence'])
+                if fixture_id == 'GRA-01':
+                    calibration = manifest['calibration']
+                    self.assertEqual(calibration['mid_gray_definition']['type'],
+                                     'opaque-neutral-linear-sRGB')
+                    self.assertEqual(calibration['mid_gray_definition']['linear_luminance_range'], [.25, .75])
+                    self.assertEqual(calibration['sample_count'], 256 * 256)
+                    self.assertEqual(calibration['expected']['lower_clips'], 0)
+                    self.assertEqual(calibration['expected']['upper_clips'], 0)
+                    self.assertEqual(calibration['expected']['sha256'],
+                                     sha256(root / 'calibration-output.png'))
+                    self.assertEqual(calibration['generator']['sha256'],
+                                     sha256(FIXTURES / 'calibrate_gra01.py'))
+                    self.assertTrue((root / manifest['evidence']['calibration_delivery_size']).is_file())
 
 
 def sha256(path):
@@ -601,6 +648,29 @@ class InstalledFixtureTest(unittest.TestCase):
                     completed = self.render(installed / 'scripts/luma.py', fixture / 'edit-recipe.json', edited)
                     self.assertEqual(completed.returncode, 0, completed.stderr)
                     self.assertEqual(edited.read_bytes(), (fixture / 'edited.png').read_bytes())
+                    if fixture_id == 'GRA-01':
+                        calibration_outputs = []
+                        for origin, script, recipe in (
+                                ('calibration-source', SCRIPTS / 'luma.py',
+                                 source_fixture / 'calibration-recipe.json'),
+                                ('calibration-installed-first', installed / 'scripts/luma.py',
+                                 fixture / 'calibration-recipe.json'),
+                                ('calibration-installed-repeat', installed / 'scripts/luma.py',
+                                 fixture / 'calibration-recipe.json')):
+                            destination = scratch / f'{origin}.png'
+                            completed = self.render(script, recipe, destination)
+                            self.assertEqual(completed.returncode, 0, completed.stderr)
+                            with Image.open(destination) as rendered:
+                                rendered.load()
+                                self.assertEqual(rendered.size, (256, 256))
+                                self.assertEqual(rendered.info.get('icc_profile'), luma.SRGB)
+                            calibration_outputs.append(destination.read_bytes())
+                        self.assertTrue(all(value == calibration_outputs[0]
+                                            for value in calibration_outputs))
+                        self.assertEqual(calibration_outputs[0],
+                                         (source_fixture / 'calibration-output.png').read_bytes())
+                        self.assertEqual(sha256(scratch / 'calibration-installed-first.png'),
+                                         manifest['calibration']['expected']['sha256'])
                     original_bytes = outputs[0]
                     destination = scratch / f'{fixture_id}-source-first.png'
                     refused = self.render(SCRIPTS / 'luma.py', source_fixture / 'recipe.json', destination)
@@ -647,6 +717,12 @@ class InstalledFixtureTest(unittest.TestCase):
                          '--seed', str(FIXTURE_SEEDS[fixture_id]), '--out', str(scratch)],
                         text=True, capture_output=True)
                     self.assertEqual(completed.returncode, 0, completed.stderr)
+                    if fixture_id == 'GRA-01':
+                        calibrated = subprocess.run(
+                            [sys.executable, '-B', str(FIXTURES / 'calibrate_gra01.py'),
+                             '--out', str(scratch / fixture_id)],
+                            text=True, capture_output=True)
+                        self.assertEqual(calibrated.returncode, 0, calibrated.stderr)
                     expected_root = FIXTURES / fixture_id
                     actual_root = scratch / fixture_id
                     expected_files = sorted(path.relative_to(expected_root) for path in expected_root.rglob('*')

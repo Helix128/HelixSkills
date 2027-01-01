@@ -51,5 +51,25 @@
       ]
     },
     "stderr": ""
+  },
+  {
+    "command": "python -B scripts/luma.py render calibration-recipe.json calibration-output.png --backend cpu",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "calibration-output.png",
+      "size": [
+        256,
+        256
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.texture.grain",
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
   }
 ]

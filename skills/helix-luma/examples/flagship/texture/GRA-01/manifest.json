@@ -31,7 +31,8 @@
   "input_sha256": "d41174479056774dc958586389c042fd3558277c96450245833b3c3fe31e1026",
   "source_sha256": {
     "input.png": "d41174479056774dc958586389c042fd3558277c96450245833b3c3fe31e1026",
-    "mask.png": "82af8a35d040237e716e2ff0b21a1ca119f95ce9c063dfe8504e2a28cd21bb15"
+    "mask.png": "82af8a35d040237e716e2ff0b21a1ca119f95ce9c063dfe8504e2a28cd21bb15",
+    "calibration-input.png": "5e878fbf68c75d77fbbd2476f762a1b96ec25b1b8f42cf9dd78c746588b2b216"
   },
   "previous": "previous.png",
   "previous_sha256": "d483e100efa42c6ecac4ef5b72d5ca3f72481c74b304aed2a27082b5e65b75a7",
@@ -74,7 +75,10 @@
     "previous_recipe": "previous-recipe.json",
     "edited_recipe": "edit-recipe.json",
     "edited_output": "edited.png",
-    "events": "render-events.json"
+    "events": "render-events.json",
+    "calibration_recipe": "calibration-recipe.json",
+    "calibration_output": "calibration-output.png",
+    "calibration_delivery_size": "review/calibration-delivery.png"
   },
   "protection": {
     "mask.png": {
@@ -83,16 +87,41 @@
     }
   },
   "calibration": {
-    "linear_gray": 0.18,
+    "input": "calibration-input.png",
+    "recipe": "calibration-recipe.json",
+    "output": "calibration-output.png",
+    "generator": {
+      "entry": "../calibrate_gra01.py",
+      "command": "python -B calibrate_gra01.py --out GRA-01",
+      "algorithm_version": 1,
+      "sha256": "7a1a780f23c12d4b63a90ece390ee1296e41ed5b0ac4a57e49df64ef2ada8772",
+      "license_permission": "CC0-1.0 dedication in calibrate_gra01.py header"
+    },
+    "mid_gray_definition": {
+      "type": "opaque-neutral-linear-sRGB",
+      "neutrality": "source R=G=B exactly",
+      "linear_luminance_range": [
+        0.25,
+        0.75
+      ],
+      "alpha": 1,
+      "selection": "computed from source only, a priori; never from noisy output"
+    },
     "bounds_xyxy": [
       0,
-      48,
+      0,
       256,
       256
     ],
-    "sample_count": 53248,
-    "mean": "actual output delta including legitimate signed-noise clipping",
-    "standard_deviation": "unclipped output subset with at least 50000 samples"
+    "sample_count": 65536,
+    "population_rule": "use every source-defined calibration sample for both mean and RMS; output-unclipped must be the identical population",
+    "predicted_sigma": "sqrt(mean((amount*protection)**2)) over that same population",
+    "expected": {
+      "lower_clips": 0,
+      "upper_clips": 0,
+      "sha256": "8b89e6eeb478bc1e0d1b274700aea51e32ecc69664bdf10fc68da8c0525c84ea"
+    },
+    "photographic_artifact_control": "original input.png/output.png and legitimate 18%-linear clipping remain unchanged and are not removed from visual/numeric tests"
   },
   "capabilities": {
     "littlecms": true,
