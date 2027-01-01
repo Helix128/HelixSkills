@@ -15,9 +15,11 @@ from pathlib import Path, PurePosixPath
 import platform
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 import traceback
 from urllib.parse import unquote
 
@@ -354,7 +356,7 @@ def _validate_native(data, package, expected_ids):
     return errors
 
 
-def validate_package(package, schema=None, root=None, run_checks=False):
+def validate_package(package, schema=None, root=None, run_checks=False, timing_report=None):
     package = Path(package).resolve()
     data = json.loads((package / "reference.json").read_text(encoding="utf-8"))
     schema = schema or json.loads((Path(__file__).resolve().parents[1] / "references/executable/schema.json").read_text(encoding="utf-8"))
@@ -528,8 +530,8 @@ def validate_package(package, schema=None, root=None, run_checks=False):
     if result["errors"]:
         result["state"] = "fail"
     if run_checks and not errors:
-        run_required_verification(result, package)
-        probe_optional_checks(result, package)
+        run_required_verification(result, package, timing_report=timing_report)
+        probe_optional_checks(result, package, timing_report=timing_report)
     return result
 
 
@@ -542,6 +544,165 @@ def _argv(argv, package, scratch):
         value = item.replace("{package}", str(package)).replace("{scratch}", str(scratch)).replace("{python}", sys.executable)
         expanded.append(value)
     return expanded
+
+
+class GroupExecutor:
+    """Bounded subprocess runner with POSIX process-session cleanup.
+
+    On non-POSIX platforms this delegates to subprocess.run and does not claim
+    that descendants are cleaned up. Those environments need a separate platform
+    adapter for job objects; this class does not invent that guarantee.
+    """
+
+    def __init__(self, timing_report=None, cleanup_timeout=1.0):
+        self.timing_report = Path(timing_report) if timing_report else None
+        self.cleanup_timeout = cleanup_timeout
+        self.started_monotonic = None
+        self.phase = None
+        self.command_argv = None
+        if self.timing_report:
+            self.timing_report.parent.mkdir(parents=True, exist_ok=True)
+
+    def _record_timing(self, phase, result):
+        record = {"phase": phase, "argv": self.command_argv, "result": result,
+                  "seconds": round(time.perf_counter() - self.started_monotonic, 5)}
+        if self.timing_report:
+            with self.timing_report.open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(record, sort_keys=True) + "\n")
+
+    @staticmethod
+    def members(pgid):
+        completed = subprocess.run(
+            ["ps", "--no-headers", "--sid", str(pgid), "-o", "pid=,pgid=,stat=,args="],
+            capture_output=True, text=True, timeout=3, check=False,
+        )
+        if completed.returncode != 0 and (completed.stdout.strip() or completed.stderr.strip()):
+            raise RuntimeError(f"unable to inspect private process session {pgid}: {completed.stderr}")
+        members = []
+        for line in completed.stdout.splitlines():
+            fields = line.strip().split(None, 3)
+            if len(fields) == 4 and int(fields[1]) == pgid:
+                members.append({"pid": int(fields[0]), "state": fields[2], "args": fields[3]})
+        return members
+
+    @classmethod
+    def live_members(cls, pgid):
+        # Zombies are not active work and must not cause a cleanup failure.
+        return [member for member in cls.members(pgid) if not member["state"].startswith("Z")]
+
+    def _signal_and_wait(self, process, pgid, signum, observer):
+        if process.poll() is None:
+            try:
+                current_pgid = os.getpgid(process.pid)
+            except ProcessLookupError:
+                current_pgid = None
+            if current_pgid is not None and current_pgid != pgid:
+                raise RuntimeError(f"refusing to signal unexpected process group {current_pgid} != {pgid}")
+        observer({"event": "signal", "signal": signal.Signals(signum).name, "pid": process.pid, "pgid": pgid,
+                  "members": self.live_members(pgid)})
+        try:
+            os.killpg(pgid, signum)
+        except ProcessLookupError:
+            return True
+        deadline = time.monotonic() + self.cleanup_timeout
+        while time.monotonic() < deadline:
+            if not self.live_members(pgid):
+                return True
+            time.sleep(0.01)
+        return not self.live_members(pgid)
+
+    def _reap(self, process, observer):
+        if process.poll() is not None and not self.live_members(process.pid):
+            observer({"event": "reaped", "pid": process.pid, "pgid": process.pid,
+                      "signals": [], "members": [], "live_before": []})
+            return
+        terminated = self._signal_and_wait(process, process.pid, signal.SIGTERM, observer) or self._signal_and_wait(process, process.pid, signal.SIGKILL, observer)
+        if not terminated:
+            raise RuntimeError(f"active processes remain in private session {process.pid}")
+        observer({"event": "reaped", "pid": process.pid, "pgid": process.pid,
+                  "signals": observer.signals, "members": self.live_members(process.pid),
+                  "live_before": observer.live_before})
+        if self.live_members(process.pid):
+            raise RuntimeError(f"active processes remain in private session {process.pid}")
+        try:
+            process.wait(timeout=self.cleanup_timeout)
+        except subprocess.TimeoutExpired:
+            os.kill(process.pid, signal.SIGKILL)
+            process.wait(timeout=self.cleanup_timeout)
+
+    def run(self, command, *, timeout, cwd=None, env=None, capture_output=True,
+            text=True, check=False, phase="command", observer=None):
+        self.command_argv = list(command)
+        self.phase = phase
+        self.started_monotonic = time.perf_counter()
+        if os.name != "posix":
+            return subprocess.run(command, cwd=cwd, env=env, capture_output=capture_output,
+                                  text=text, timeout=timeout, check=check)
+        popen_kwargs = {
+            "cwd": cwd, "env": env, "stdout": subprocess.PIPE, "stderr": subprocess.PIPE,
+            "text": text, "start_new_session": True,
+        }
+        try:
+            process = subprocess.Popen(command, **popen_kwargs)
+        except OSError as exc:
+            self._record_timing(phase, "startup-" + type(exc).__name__)
+            raise
+        launch = {"event": "start", "pid": process.pid, "pgid": process.pid,
+                  "sid": os.getsid(process.pid)}
+        if launch["pgid"] != process.pid or launch["sid"] != process.pid:
+            os.kill(process.pid, signal.SIGKILL)
+            process.wait(timeout=self.cleanup_timeout)
+            raise RuntimeError(f"failed to establish private subprocess session: {launch}")
+
+        class Observer:
+            def __init__(self):
+                self.events = []
+                self.signals = []
+                self.live_before = []
+
+            def __call__(self, event):
+                self.events.append(event)
+                if event["event"] == "signal":
+                    self.signals.append(event["signal"])
+                    self.live_before = event["members"]
+                if observer:
+                    observer(event)
+
+        group_observer = Observer()
+        try:
+            group_observer({"event": "started", **{key: value for key, value in launch.items() if key != "event"}})
+            try:
+                stdout, stderr = process.communicate(timeout=timeout)
+            except subprocess.TimeoutExpired as expired:
+                # Reap the group first, then re-raise the original timeout type.
+                self._reap(process, group_observer)
+                raise
+            self._reap(process, group_observer)
+            completed = subprocess.CompletedProcess(process.args, process.returncode, stdout, stderr)
+            if check and completed.returncode:
+                raise subprocess.CalledProcessError(completed.returncode, completed.args,
+                                                    output=completed.stdout, stderr=completed.stderr)
+            timing_result = "completed"
+            self._record_timing(phase, completed.returncode)
+            return completed
+        except (FileNotFoundError, subprocess.TimeoutExpired):
+            raise
+        except BaseException:
+            self._reap(process, group_observer)
+            raise
+        finally:
+            try:
+                closed = False
+                for stream in (process.stdout, process.stderr):
+                    if stream and not stream.closed:
+                        stream.close()
+                closed = True
+            finally:
+                self._record_timing(phase, "closed_streams" if closed else "stream_close_failed")
+
+
+def _run_group_command(command, **kwargs):
+    return GroupExecutor(kwargs.pop("timing_report", None), kwargs.pop("cleanup_timeout", 1.0)).run(command, **kwargs)
 
 
 def _snapshot(root):
@@ -559,7 +720,7 @@ def _undeclared_writes(package, scratch, before, after):
     return errors
 
 
-def run_required_verification(result, package):
+def run_required_verification(result, package, timing_report=None):
     data = result["data"]
     verification = data["verification"]
     runs = []
@@ -578,10 +739,11 @@ def run_required_verification(result, package):
                 working_directory = work_package
             command = _argv(verification["command_argv"], work_package, scratch)
             try:
-                completed = subprocess.run(
+                completed = _run_group_command(
                     command, cwd=working_directory, capture_output=True, text=True,
                     timeout=verification["timeout_seconds"], check=False,
                     env={"PATH": os.environ.get("PATH", ""), "HOME": str(scratch), "LANG": "C.UTF-8"},
+                    timing_report=timing_report, phase="required-verification",
                 )
                 record = {
                     "check_id": verification["check_id"], "run": run, "argv": command,
@@ -613,7 +775,181 @@ def run_required_verification(result, package):
         result["state"] = "pass_with_unavailable_optional_checks"
 
 
-def probe_optional_checks(result, package):
+def _optional_object_without_duplicate_keys(pairs):
+    duplicates = sorted(key for key, count in Counter(key for key, _ in pairs).items() if count > 1)
+    if duplicates:
+        raise ValueError(f"duplicate JSON keys: {', '.join(duplicates)}")
+    return dict(pairs)
+
+
+def _optional_json_object_failure(document, channel):
+    if not isinstance(document, dict):
+        return f"{channel}: structured result must be a JSON object, got {type(document).__name__}"
+    if "state" not in document and "status" not in document:
+        return f"{channel}: structured result lacks the required top-level state/status"
+    for field in ("state", "status"):
+        if field in document and (type(document[field]) is not str or document[field] != "pass"):
+            return f"{channel}: structured {field} is not literal 'pass': {document[field]!r}"
+    return None
+
+
+def _optional_json_stream_failure(text, channel):
+    """Each document consumes its span once; log framing is not accepted."""
+    decoder = json.JSONDecoder(object_pairs_hook=_optional_object_without_duplicate_keys)
+    position = 0
+    try:
+        while position < len(text):
+            document, position = decoder.raw_decode(text, position)
+            failure = _optional_json_object_failure(document, channel)
+            if failure:
+                return failure
+            while position < len(text) and text[position].isspace():
+                position += 1
+            if position < len(text) and text[position] != "{":
+                return f"{channel}: trailing text or non-object following structured output"
+    except (json.JSONDecodeError, ValueError) as exc:
+        return f"{channel}: invalid complete or trailing structured JSON: {exc}"
+    return None
+
+
+def _optional_mixed_json_failure(text, channel):
+    """Locate structured payloads without treating ordinary brace logs as JSON."""
+    decoder = json.JSONDecoder(object_pairs_hook=_optional_object_without_duplicate_keys)
+    saw_text = False
+    for line in text.splitlines():
+        candidate = line.strip()
+        if not candidate:
+            continue
+        inline_failure = _optional_inline_array_failure(candidate, channel)
+        if inline_failure:
+            return inline_failure
+        if "{" in candidate:
+            # A quoted JSON key, not an arbitrary brace, marks an object intent.
+            marker = re.search(r'\{\s*"(?:[^"\\]|\\.)*"\s*:', candidate)
+            if marker:
+                try:
+                    document, _ = decoder.raw_decode(candidate, marker.start())
+                except (json.JSONDecodeError, ValueError) as exc:
+                    return f"{channel}: malformed structured object mixed with text: {exc}"
+                failure = _optional_json_object_failure(document, channel)
+                if failure:
+                    return failure
+                if saw_text or candidate[:marker.start()].strip():
+                    return f"{channel}: text before structured JSON object is not permitted"
+                return f"{channel}: trailing text after structured JSON object is not permitted"
+        try:
+            document = json.loads(candidate, object_pairs_hook=_optional_object_without_duplicate_keys)
+        except (json.JSONDecodeError, ValueError):
+            # Human logs (including numbers and bracketed Chromium/DBus lines) stay text.
+            saw_text = True
+            continue
+        failure = _optional_json_object_failure(document, channel)
+        if failure:
+            return failure
+        position = "before" if saw_text else "after"
+        return f"{channel}: text {position} structured JSON value is not permitted"
+    return None
+
+
+def _optional_inline_array_failure(text, channel):
+    """Recognize complete inline JSON arrays without guessing at bracketed logs."""
+    decoder = json.JSONDecoder(object_pairs_hook=_optional_object_without_duplicate_keys)
+    for line in text.splitlines():
+        start = 0
+        while True:
+            start = line.find("[", start)
+            if start < 0:
+                break
+            try:
+                document, end = decoder.raw_decode(line, start)
+            except (json.JSONDecodeError, ValueError) as exc:
+                # A quoted value gives clear JSON intent, unlike SDK hex/log brackets.
+                if line[start + 1:].lstrip().startswith('"'):
+                    return f"{channel}: malformed structured array embedded in text: {exc}"
+                close = line.find("]", start + 1)
+                if close < 0:
+                    break
+                start = close + 1
+                continue
+            if isinstance(document, list) and line[end - 1] == "]":
+                return _optional_json_object_failure(document, channel)
+            start = max(end, start + 1)
+    return None
+
+
+def _optional_fenced_payload_failure(body, channel):
+    """A JSON fence is a declaration, never permission for legacy plain text."""
+    if body.lstrip().startswith("{"):
+        return _optional_json_stream_failure(body, channel)
+    try:
+        document = json.loads(body, object_pairs_hook=_optional_object_without_duplicate_keys)
+    except (json.JSONDecodeError, ValueError) as exc:
+        return f"{channel}: fenced result must be complete positive JSON object(s): {exc}"
+    return _optional_json_object_failure(document, channel)
+
+
+def _optional_fenced_report_failure(text, channel):
+    """Accept exactly one complete JSON code fence, with no outer prose."""
+    fence = "`" * 3
+    lines = text.splitlines(keepends=True)
+    if not lines or lines[0].strip().lower() != fence + "json":
+        return f"{channel}: unsupported structured markdown fence"
+    for index in range(1, len(lines)):
+        if lines[index].strip() != fence:
+            continue
+        if "".join(lines[index + 1:]).strip():
+            return f"{channel}: extra text outside a JSON fence"
+        body = "".join(lines[1:index]).strip()
+        if not body:
+            return f"{channel}: JSON fence contains no structured object"
+        if body.startswith(fence):
+            return f"{channel}: nested or multiple JSON fences are not supported"
+        return _optional_fenced_payload_failure(body, channel)
+    return f"{channel}: unterminated JSON code fence"
+
+
+def _optional_stream_failure(stream, channel):
+    """Require deliberate structured framing instead of mixed-text fallbacks."""
+    text = stream.lstrip()
+    if text.startswith(chr(0xFEFF)):
+        text = text[1:].lstrip()
+        if not text or text.startswith(chr(0xFEFF)):
+            return f"{channel}: empty or repeated BOM prefix is not a supported report"
+        if not (text.startswith("{") or text.startswith("`" * 3)):
+            return f"{channel}: BOM must introduce JSON or an explicit JSON fence, not legacy text"
+    if not text.strip():
+        return None
+    if text.startswith("{"):
+        return _optional_json_stream_failure(text.rstrip(), channel)
+    if text.startswith("`" * 3):
+        return _optional_fenced_report_failure(text, channel)
+    try:
+        document = json.loads(text, object_pairs_hook=_optional_object_without_duplicate_keys)
+    except (json.JSONDecodeError, ValueError):
+        # Only actual decoded values become structured evidence. Ordinary SDK logs
+        # retain their text protocol; multi-line object candidates reject mixing.
+        return _optional_mixed_json_failure(text, channel)
+    return _optional_json_object_failure(document, channel)
+
+
+def _optional_output_failure(stdout, stderr=""):
+    """Validate full stdout and stderr separately, not their mixed tails.
+
+    Structured streams contain complete positive JSON objects; existing adapters
+    may emit consecutive reports. One complete JSON code fence is allowed, never
+    arbitrary prefix/trailing prose, partial fences or mixed log output. One
+    leading BOM on structured data is supported. Human-readable adapters retain
+    their exit-code/artifact contract. Ordinary stderr warnings are separate from
+    a structured stdout result even when no structured result exists in stderr.
+    """
+    for channel, stream in (("stdout", stdout), ("stderr", stderr)):
+        failure = _optional_stream_failure(stream or "", channel)
+        if failure:
+            return failure
+    return None
+
+
+def probe_optional_checks(result, package, timing_report=None):
     data = result["data"]
     temporary = tempfile.TemporaryDirectory(prefix="reference-optional-")
     result["_optional_temp"] = temporary
@@ -625,7 +961,7 @@ def probe_optional_checks(result, package):
         probe_output = ""
         command_timeout = False
         try:
-            probed = subprocess.run(probe, cwd=package, capture_output=True, text=True, timeout=15, check=False)
+            probed = _run_group_command(probe, cwd=package, capture_output=True, text=True, timeout=15, check=False, timing_report=timing_report, phase="optional-probe")
         except (OSError, subprocess.TimeoutExpired) as exc:
             state, exit_code, output = "unavailable", None, str(exc)
             probe_output = output
@@ -635,7 +971,7 @@ def probe_optional_checks(result, package):
                 state, exit_code, output = "unavailable", probed.returncode, probe_output
             else:
                 try:
-                    run = subprocess.run(command, cwd=package, capture_output=True, text=True, timeout=45, check=False)
+                    run = _run_group_command(command, cwd=package, capture_output=True, text=True, timeout=45, check=False, timing_report=timing_report, phase="optional-command")
                 except subprocess.TimeoutExpired as exc:
                     state, exit_code, output = "fail", None, str(exc)
                     command_timeout = True
@@ -647,6 +983,10 @@ def probe_optional_checks(result, package):
                     if run.returncode == 0 and re.search(r"(?:ERR_[A-Z_]+|Page load failed|Traceback \(most recent call last\))", output):
                         state = "fail"
                         output += " command reported a runtime/load failure despite exit zero"
+                    structured_failure = _optional_output_failure(run.stdout, run.stderr) if run.returncode == 0 else None
+                    if structured_failure:
+                        state = "fail"
+                        output += " " + structured_failure
                     if run.returncode == 0:
                         for argument in command:
                             if argument.startswith("--screenshot="):
@@ -821,11 +1161,11 @@ def _route_errors(references):
     return errors
 
 
-def validate_root(root, complete=False, exact_initial=False, run_checks=True, schema_path=None, isolation_mechanism=None, isolation_command=None, network_sentinel=False, network_reference_fd=None):
+def validate_root(root, complete=False, exact_initial=False, run_checks=True, schema_path=None, isolation_mechanism=None, isolation_command=None, network_sentinel=False, network_reference_fd=None, timing_report=None):
     root = Path(root).resolve()
     schema = json.loads(Path(schema_path).read_text(encoding="utf-8")) if schema_path else json.loads((root / "schema.json").read_text(encoding="utf-8"))
     packages = sorted({path.parent for path in root.rglob("reference.json") if not any(part.startswith(".") for part in path.relative_to(root).parts)}, key=lambda p: p.as_posix())
-    references = [validate_package(package, schema, root, run_checks=run_checks) for package in packages]
+    references = [validate_package(package, schema, root, run_checks=run_checks, timing_report=timing_report) for package in packages]
     deduped = []
     for package, item in zip(packages, references):
         item["package_path"] = package.relative_to(root).as_posix()
@@ -852,7 +1192,7 @@ def validate_root(root, complete=False, exact_initial=False, run_checks=True, sc
         report["coverage"] = _coverage(references, exact_initial=False)
         report["initial_corpus"] = _coverage(references, exact_initial=True) if exact_initial else None
     if network_sentinel:
-        record = run_network_sentinel(namespace_observation=namespace)
+        record = run_network_sentinel(namespace_observation=namespace, timing_report=timing_report)
         report["sentinel_results"] = [record]
         report["offline_proof"] = "proven" if record["result"] == "pass" and namespace["verified"] else "failed"
     failed = bool(global_errors or any(item["state"] == "fail" for item in references))
@@ -951,7 +1291,7 @@ except Exception as exc:
 '''
 
 
-def run_network_sentinel(argv=None, target="http://192.0.2.1/", isolation_mechanism=None, isolation_command=None, namespace_observation=None):
+def run_network_sentinel(argv=None, target="http://192.0.2.1/", isolation_mechanism=None, isolation_command=None, namespace_observation=None, timing_report=None):
     namespace = namespace_observation if namespace_observation is not None else observe_network_namespace()
     if argv is None:
         argv = [sys.executable, "-c", _network_sentinel_source(target)]
@@ -964,7 +1304,7 @@ def run_network_sentinel(argv=None, target="http://192.0.2.1/", isolation_mechan
         "outcome": {"type": "not_run"},
     }
     try:
-        completed = subprocess.run(argv, capture_output=True, text=True, timeout=8, check=False, env={"PATH": os.environ.get("PATH", ""), "HOME": os.environ.get("HOME", ""), "LANG": "C.UTF-8"})
+        completed = _run_group_command(argv, capture_output=True, text=True, timeout=8, check=False, env={"PATH": os.environ.get("PATH", ""), "HOME": os.environ.get("HOME", ""), "LANG": "C.UTF-8"}, timing_report=timing_report, phase="network-sentinel")
         record["exit_status"] = completed.returncode
         record["stderr"] = completed.stderr[-1000:]
         try:
@@ -1053,9 +1393,12 @@ def main(argv=None):
     parser.add_argument("--isolation-command")
     parser.add_argument("--network-sentinel", action="store_true", help="run structured direct-IP denial sentinel; required for offline_proof=proven")
     parser.add_argument("--network-reference-fd", type=int, help="inherited OS descriptor for the pre-isolation network namespace; required with --network-sentinel")
+    parser.add_argument("--timing-report", type=Path, help="optional external JSONL diagnostic timing log; validation report fields stay unchanged")
     args = parser.parse_args(argv)
+    if args.timing_report:
+        args.timing_report.parent.mkdir(parents=True, exist_ok=True)
     if args.generate_index:
-        report = validate_root(args.root, run_checks=not args.skip_run)
+        report = validate_root(args.root, run_checks=not args.skip_run, timing_report=args.timing_report)
         failed = report["state"] == "fail"
         if not failed:
             generate_index(args.root, report["_internal_references"], write=True)
@@ -1066,7 +1409,7 @@ def main(argv=None):
             run_checks=not args.skip_run and not args.validate_trace,
             schema_path=args.schema, isolation_mechanism=args.isolation_mechanism,
             isolation_command=args.isolation_command, network_sentinel=args.network_sentinel,
-            network_reference_fd=args.network_reference_fd,
+            network_reference_fd=args.network_reference_fd, timing_report=args.timing_report,
         )
     failed = report["state"] == "fail"
     if args.validate_trace:

@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -152,17 +153,21 @@ class RealPackageTests(ReferenceFixture):
                 declared_ready_ids.add(data["id"])
         index = EXECUTABLE / "INDEX.md"
         self.assertFalse(index.exists())
-        report = validator.validate_root(EXECUTABLE, complete=True, run_checks=True)
-        self.assertEqual("fail", report["state"])
-        self.assertEqual("fail", report["coverage"]["state"])
+        report = validator.validate_root(EXECUTABLE, complete=True, exact_initial=True, run_checks=True)
+        self.assertEqual("pass", report["state"])
+        self.assertEqual("pass", report["coverage"]["state"])
+        self.assertEqual("pass", report["initial_corpus"]["state"])
         self.assertEqual([], report["errors"])
         self.assertTrue(all(not item["errors"] for item in report["references"]))
-        self.assertEqual(discovered_ids, {item["reference_id"] for item in report["references"]})
-        self.assertEqual(declared_ready_ids, set(report["coverage"]["ready_ids"]))
+        self.assertEqual(set(validator.INITIAL_IDS), discovered_ids)
+        self.assertEqual(declared_ready_ids, set(discovered_ids))
+        self.assertEqual(set(validator.INITIAL_IDS), set(report["coverage"]["ready_ids"]))
         self.assertEqual(len(declared_ready_ids), report["coverage"]["ready"])
-        self.assertIn("swiss-measure", report["coverage"]["ready_ids"])
-        self.assertLess(report["coverage"]["ready"], 12)
-        self.assertIn("invalid_ready_total", {error["code"] for error in report["coverage"]["errors"]})
+        self.assertEqual({base: 2 for base in validator.BASES}, report["coverage"]["by_base"])
+        self.assertEqual({"web": 4, "native-gui": 4, "static": 4}, report["coverage"]["by_medium"])
+        self.assertEqual(set(validator.NATIVE_IDS), set(report["coverage"]["native_shell_headless_pairs"]))
+        self.assertEqual([], report["coverage"]["errors"])
+        self.assertEqual([], report["initial_corpus"]["errors"])
         self.assertFalse(index.exists())
 
     def test_complete_isolated_single_package_stays_incomplete_without_index(self):
@@ -193,16 +198,30 @@ class RealPackageTests(ReferenceFixture):
         validator.generate_index(root, report["_internal_references"], write=True)
         self.assertTrue((root / "INDEX.md").is_file())
         self.assertFalse((EXECUTABLE / "INDEX.md").exists())
-
-    def test_cli_reports_json_and_nonzero_complete_failure(self):
-        report_path = self.temp / "report.json"
-        completed = subprocess.run(
-            [sys.executable, "-B", str(VALIDATOR_PATH), "--root", str(EXECUTABLE), "--complete", "--report", str(report_path)],
-            capture_output=True, text=True, timeout=90, check=False,
+        (root / "INDEX.md").unlink()
+        completed = validator.GroupExecutor(timing_report=self.temp / "cli-index-timing.jsonl").run(
+            [sys.executable, "-B", str(VALIDATOR_PATH), "--root", str(root), "--generate-index"],
+            capture_output=True, text=True, timeout=90, check=False, phase="cli-index",
         )
-        self.assertNotEqual(0, completed.returncode)
+        self.assertEqual(0, completed.returncode, completed.stderr)
+        self.assertTrue((root / "INDEX.md").is_file())
+        self.assertFalse((EXECUTABLE / "INDEX.md").exists())
+
+    def test_cli_complete_corpus_pass_without_creating_index(self):
+        report_path = self.temp / "report.json"
+        completed = validator.GroupExecutor(timing_report=self.temp / "cli-corpus-timing.jsonl").run(
+            [sys.executable, "-B", str(VALIDATOR_PATH), "--root", str(EXECUTABLE), "--complete", "--initial-corpus", "--report", str(report_path)],
+            capture_output=True, text=True, timeout=90, check=False, phase="cli-corpus",
+        )
+        self.assertEqual(0, completed.returncode, completed.stderr)
         report = json.loads(report_path.read_text(encoding="utf-8"))
-        self.assertIn("invalid_ready_total", {e["code"] for e in report["coverage"]["errors"]})
+        self.assertEqual("pass", report["state"])
+        self.assertEqual("pass", report["coverage"]["state"])
+        self.assertEqual("pass", report["initial_corpus"]["state"])
+        self.assertEqual({base: 2 for base in validator.BASES}, report["coverage"]["by_base"])
+        self.assertEqual({"web": 4, "native-gui": 4, "static": 4}, report["coverage"]["by_medium"])
+        self.assertEqual(set(validator.INITIAL_IDS), set(report["coverage"]["ready_ids"]))
+        self.assertEqual(set(validator.NATIVE_IDS), set(report["coverage"]["native_shell_headless_pairs"]))
         self.assertFalse((EXECUTABLE / "INDEX.md").exists())
 
 
@@ -414,6 +433,94 @@ class NegativePackageTests(ReferenceFixture):
         self.assertIn("route_contradiction", codes)
 
 
+class ProcessLifecycleTests(ReferenceFixture):
+    def assert_group_dead(self, pgid, events):
+        self.assertEqual(pgid, events[0]["pgid"])
+        self.assertEqual(pgid, events[0]["sid"])
+        self.assertTrue(events, events)
+        self.assertEqual("reaped", events[-1]["event"])
+        self.assertEqual([], validator.GroupExecutor.live_members(pgid))
+        self.assertEqual([], events[-1]["members"], events)
+        return events[-1]
+
+    def run_sleeping_tree(self, directory, fallback):
+        auth = directory / "private-auth-token"
+        marker = directory / "grandchild-ready.json"
+        child = (
+            "import json,os,pathlib,signal,sys,time;"
+            + ("signal.signal(signal.SIGTERM,signal.SIG_IGN);" if fallback else "")
+            + "pathlib.Path(sys.argv[1]).write_text(json.dumps({'pid':os.getpid(),'pgid':os.getpgid(0),'sid':os.getsid(0)}));time.sleep(600)"
+        )
+        parent = (
+            "import pathlib,signal,subprocess,sys,time;"
+            "pathlib.Path(sys.argv[1]).write_text('private-test-token');"
+            + ("signal.signal(signal.SIGTERM,signal.SIG_IGN);" if fallback else "")
+            + "subprocess.Popen([sys.executable,'-B','-c',sys.argv[3],sys.argv[2]]);time.sleep(600)"
+        )
+        events = []
+        def observer(event):
+            events.append(event)
+            if event["event"] != "started":
+                return
+            deadline = time.monotonic() + 4
+            while time.monotonic() < deadline:
+                try:
+                    if json.loads(marker.read_text(encoding="utf-8")):
+                        return
+                except (FileNotFoundError, json.JSONDecodeError):
+                    time.sleep(0.01)
+            raise RuntimeError("real grandchild did not reach readiness within 4 seconds")
+        with self.assertRaises(subprocess.TimeoutExpired):
+            validator.GroupExecutor(cleanup_timeout=0.1, timing_report=directory / "timing.jsonl").run([
+                sys.executable, "-B", "-c", parent, str(auth), str(marker), child,
+            ], timeout=.35, cwd=directory, capture_output=True, text=True,
+                observer=observer, phase="child-grandchild-kill" if fallback else "child-grandchild-timeout")
+        reaped = self.assert_group_dead(events[0]["pgid"], events)
+        grandchild = json.loads(marker.read_text(encoding="utf-8"))
+        members = {item["pid"] for event in events for item in event.get("members", [])}
+        self.assertIn(grandchild["pid"], members)
+        self.assertNotEqual(events[0]["pid"], grandchild["pid"])
+        self.assertEqual(events[0]["pid"], grandchild["pgid"])
+        self.assertEqual(events[0]["sid"], grandchild["sid"])
+        self.assertTrue(auth.is_file())
+        return reaped, grandchild, auth
+
+    def test_group_executor_matches_completedprocess_and_input_bytes(self):
+        with tempfile.TemporaryDirectory(prefix="reference-normal-execution-") as temp_name:
+            directory = Path(temp_name)
+            timing = directory / "timing.jsonl"
+            before = sha(VALIDATOR_PATH)
+            with tempfile.TemporaryDirectory(prefix="reference-output-") as output:
+                completed = validator.GroupExecutor(timing_report=timing).run([
+                    sys.executable, "-B", "-c", "print('quick-normal-exit')",
+                ], timeout=10, cwd=output, capture_output=True, text=True, check=True,
+                    phase="normal-output-test")
+            self.assertIsInstance(completed, subprocess.CompletedProcess)
+            self.assertEqual(0, completed.returncode)
+            self.assertEqual("quick-normal-exit\n", completed.stdout)
+            self.assertEqual("", completed.stderr)
+            self.assertEqual(before, sha(VALIDATOR_PATH))
+            timing_lines = [json.loads(line) for line in timing.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual("normal-output-test", timing_lines[0]["phase"])
+            self.assertTrue(all(item["seconds"] >= 0 for item in timing_lines))
+
+    def test_timeout_reaps_child_and_grandchild_before_temp_cleanup(self):
+        with tempfile.TemporaryDirectory(prefix="reference-timeout-normal-term-") as temp_name:
+            directory = Path(temp_name)
+            reaped, grandchild, auth = self.run_sleeping_tree(directory, fallback=False)
+            self.assertIn("SIGTERM", reaped["signals"])
+        self.assertFalse(directory.exists(), "temporal directory/auth remained after bounded group reap")
+        self.assertFalse(auth.exists())
+
+    def test_sigterm_ignoring_child_falls_back_to_bounded_sigkill(self):
+        with tempfile.TemporaryDirectory(prefix="reference-timeout-kill-fallback-") as temp_name:
+            directory = Path(temp_name)
+            reaped, grandchild, auth = self.run_sleeping_tree(directory, fallback=True)
+            self.assertEqual(["SIGTERM", "SIGKILL"], reaped["signals"])
+        self.assertFalse(directory.exists())
+        self.assertFalse(auth.exists())
+
+
 class OptionalRuntimeTests(ReferenceFixture):
     def optional_result(self, check_id):
         package, data = self.copy_package()
@@ -439,7 +546,7 @@ class OptionalRuntimeTests(ReferenceFixture):
 
     def test_post_probe_command_timeout_is_a_real_optional_failure(self):
         package, result, probe, command, before = self.optional_result("optional-command-timeout")
-        with mock.patch.object(validator.subprocess, "run", side_effect=[
+        with mock.patch.object(validator, "_run_group_command", side_effect=[
             subprocess.CompletedProcess(probe, 0, stdout="probe ready", stderr=""),
             subprocess.TimeoutExpired(command, 45),
         ]) as run:
@@ -476,7 +583,7 @@ class OptionalRuntimeTests(ReferenceFixture):
         for name, probe_result in scenarios.items():
             with self.subTest(name=name):
                 package, result, probe, command, before = self.optional_result(f"optional-{name.replace('_', '-')}")
-                with mock.patch.object(validator.subprocess, "run", side_effect=[probe_result]) as run:
+                with mock.patch.object(validator, "_run_group_command", side_effect=[probe_result]) as run:
                     validator.probe_optional_checks(result, package)
                 self.assertEqual("pass_with_unavailable_optional_checks", result["state"], result)
                 self.assertEqual([], result["errors"])
@@ -495,7 +602,7 @@ class OptionalRuntimeTests(ReferenceFixture):
 
     def test_post_probe_command_oserror_is_not_runtime_unavailability(self):
         package, result, probe, command, before = self.optional_result("optional-command-oserror")
-        with mock.patch.object(validator.subprocess, "run", side_effect=[
+        with mock.patch.object(validator, "_run_group_command", side_effect=[
             subprocess.CompletedProcess(probe, 0, stdout="probe ready", stderr=""),
             OSError("optional command launch denied"),
         ]) as run:
@@ -513,7 +620,7 @@ class OptionalRuntimeTests(ReferenceFixture):
 
     def test_successful_probe_and_command_pass(self):
         package, result, probe, command, before = self.optional_result("optional-command-pass")
-        with mock.patch.object(validator.subprocess, "run", side_effect=[
+        with mock.patch.object(validator, "_run_group_command", side_effect=[
             subprocess.CompletedProcess(probe, 0, stdout="probe ready", stderr=""),
             subprocess.CompletedProcess(command, 0, stdout="optional command passed", stderr=""),
         ]) as run:
@@ -529,9 +636,254 @@ class OptionalRuntimeTests(ReferenceFixture):
         self.assertIn("optional command passed", check["output"])
         self.assertTrue(check["unavailable_is_not_pass"])
         self.assert_source_unchanged(package, before)
+    def test_exit_zero_unavailable_json_after_successful_probe_fails(self):
+        package, result, probe, command, before = self.optional_result("optional-structured-unavailable")
+        data = result["data"]
+        failure = {"state": "unavailable", "reason": "synthetic failed function after available probe"}
+        data["optional_checks"][0]["probe_argv"] = [sys.executable, "-B", "-c", "print('runtime-present-not-a-ui-pass')"]
+        data["optional_checks"][0]["command_argv"] = [sys.executable, "-B", "-c", "import json; print(json.dumps(" + repr(failure) + "))"]
+        validator.probe_optional_checks(result, package)
+        self.assertEqual("fail", result["state"])
+        self.assertCode(result, "optional_check_failed")
+        check = result["optional_checks"][0]
+        self.assertEqual("fail", check["state"])
+        self.assertEqual(0, check["exit_code"])
+        self.assertIn("unavailable", check["output"])
+        self.assertIn("runtime-present-not-a-ui-pass", check["probe_output"])
+        self.assert_source_unchanged(package, before)
+
+    def test_structured_output_requires_object_and_unambiguous_positive_state(self):
+        package, result, probe, command, before = self.optional_result("optional-structured-types")
+        rejected = {
+            "explicit-unavailable": {"state": "unavailable", "reason": "synthetic failed function after available probe"},
+            "explicit-fail": {"state": "fail"},
+            "missing-state": {"artifacts": ["present-but-not-proven"]},
+            "untyped-state": {"state": None},
+            "numeric-state": {"state": 0},
+            "scalar": "42",
+            "boolean": "true",
+            "wrapper-not-pass": {"state": "pass_with_unavailable_optional_checks"},
+            "contradictory-state-status": {"state": "pass", "status": "fail"},
+            "unknown-state": {"state": "maybe"},
+        }
+        for name, payload in rejected.items():
+            with self.subTest(name=name):
+                self.assertIsNotNone(validator._optional_output_failure(json.dumps(payload)))
+        for name, text in {
+            "malformed": '{"state":pass}',
+            "trailing-text": '{"state":"pass"}\nnot-json',
+            "null": "null",
+            "list": '[{"state":"pass"}]',
+            "string": '"pass"',
+            "duplicate-state": '{"state":"unavailable","state":"pass"}',
+            "mixed-json-sequence": '{"state":"pass"}\n{"state":"unavailable"}',
+        }.items():
+            with self.subTest(name=name):
+                self.assertIsNotNone(validator._optional_output_failure(text))
+        accepted = [
+            {"state": "pass", "nested": {"status": "captured"}},
+            {"state": "pass", "status": "pass"},
+            {"status": "pass"},
+        ]
+        for payload in accepted:
+            self.assertIsNone(validator._optional_output_failure(json.dumps(payload)))
+        self.assertIsNone(validator._optional_output_failure("\n".join(json.dumps(payload) for payload in accepted)))
+        for text in ("", "Chromium 159.0.8154.112", "SVG rendering completed"):
+            self.assertIsNone(validator._optional_output_failure(text), text)
+        self.assert_source_unchanged(package, before)
+
+    def test_structured_positive_with_declared_artifacts_and_probe_stays_pass(self):
+        package, result, probe, command, before = self.optional_result("optional-structured-positive")
+        data = result["data"]
+        optional = data["optional_checks"][0]
+        expected_id = "expected-time-led-state"
+        optional["expected_artifact_ids"] = [expected_id]
+        optional["probe_argv"] = [sys.executable, "-B", "-c", "print('runtime-present-not-a-ui-pass')"]
+        source = package / "expected/primary.json"
+        code = (
+            "import json,pathlib,shutil,sys;"
+            "shutil.copyfile(sys.argv[1],sys.argv[2]);"
+            "print(json.dumps({'state':'pass','captures':[{'status':'captured'}]}))"
+        )
+        optional["command_argv"] = [sys.executable, "-B", "-c", code, str(source), "{scratch}/primary.json"]
+        validator.probe_optional_checks(result, package)
+        self.assertEqual("pass", result["state"], result)
+        self.assertEqual([], result["errors"])
+        check = result["optional_checks"][0]
+        self.assertEqual("pass", check["state"])
+        self.assertIn("runtime-present-not-a-ui-pass", check["probe_output"])
+        self.assertEqual({"primary.json": validator.sha256_file(source)}, check["output_hashes"])
+        self.assert_source_unchanged(package, before)
+
+
+class StructuredStreamTests(unittest.TestCase):
+    def setUp(self):
+        self.optional_fixture = OptionalRuntimeTests("test_successful_probe_and_command_pass")
+        self.optional_fixture.setUp()
+
+    def tearDown(self):
+        self.optional_fixture.tearDown()
+    def run_protocol_child(self, check_id, code):
+        package, result, probe, command, before = OptionalRuntimeTests.optional_result(self.optional_fixture, check_id)
+        option = result["data"]["optional_checks"][0]
+        option["probe_argv"] = [sys.executable, "-B", "-c", "print('runtime-present-not-a-ui-pass')"]
+        option["command_argv"] = [sys.executable, "-B", "-c", code]
+        validator.probe_optional_checks(result, package)
+        OptionalRuntimeTests.assert_source_unchanged(self.optional_fixture, package, before)
+        return result
+
+    def test_prefixed_unavailable_exit_zero_and_large_prefix_fail(self):
+        result = self.run_protocol_child(
+            "optional-mixed-prefix",
+            "import json; print('warning line'); print(json.dumps({'state':'unavailable','reason':'synthetic failed function after available probe'}))",
+        )
+        self.assertEqual("fail", result["state"])
+        check = result["optional_checks"][0]
+        self.assertEqual("fail", check["state"])
+        self.assertEqual(0, check["exit_code"])
+        self.assertIn("structured state", check["output"])
+        self.assertIn("unavailable", check["output"])
+        self.optional_fixture.assertCode(result, "optional_check_failed")
+        huge_prefix = "ordinary log line\n" * 30000 + json.dumps({"state": "pass"})
+        self.assertIn("text before structured JSON", validator._optional_output_failure(huge_prefix))
+        self.assertIn("trailing text", validator._optional_output_failure(json.dumps({"state": "pass"}) + " trailing text"))
+        malformed_fence = "```json\n" + json.dumps({"state": "pass"})
+        self.assertIn("unterminated", validator._optional_output_failure(malformed_fence))
+
+    def test_explicit_fenced_json_and_bom_policies(self):
+        positive_fence = "```json\n" + json.dumps({"state": "pass"}) + "\n```\n"
+        self.assertIsNone(validator._optional_output_failure(positive_fence))
+        self.assertIsNone(validator._optional_output_failure("```json\n" + json.dumps({"state": "pass"}) + "\n" + json.dumps({"status": "pass"}) + "\n```\n"))
+        self.assertIsNone(validator._optional_output_failure("\ufeff" + json.dumps({"state": "pass"})))
+        self.assertIsNotNone(validator._optional_output_failure("\ufeff" + json.dumps({"state": "unavailable"})))
+        self.assertIn("BOM", validator._optional_output_failure("\ufeff\ufeff" + json.dumps({"state": "pass"})))
+        self.assertIn("BOM", validator._optional_output_failure("\ufeffSVG rendering completed"))
+        self.assertIn("text before structured JSON", validator._optional_output_failure("# Comment\n" + positive_fence))
+        self.assertIn("unterminated", validator._optional_output_failure("```json\n" + json.dumps({"state": "pass"})))
+        self.assertIn("outside", validator._optional_output_failure(positive_fence + "# trailing"))
+        self.assertIn("trailing", validator._optional_output_failure(json.dumps({"state": "pass"}) + "\nnot-json"))
+        positive = json.dumps({"state": "pass"})
+        self.assertIsNotNone(validator._optional_output_failure(positive[:-1]))
+        self.assertIsNone(validator._optional_output_failure('{"state":"pass"}\n{"status":"pass"}'))
+        self.assertIsNotNone(validator._optional_output_failure('{"state":"pass"}\n{"state":"unavailable"}'))
+        self.assertIsNotNone(validator._optional_output_failure(positive_fence.replace("json", "text")))
+        self.assertIsNone(validator._optional_output_failure("Chromium 159.0.8154.112"))
+        self.assertIsNone(validator._optional_output_failure("SVG rendering completed"))
+
+    def test_stdout_and_stderr_are_evaluated_separately(self):
+        self.assertIsNone(validator._optional_output_failure('{"state":"pass"}', "warning text only"))
+        stderr_pass = self.run_protocol_child(
+            "optional-stderr-positive",
+            "import json,sys; sys.stdout.write('SVG rendering completed\\n'); sys.stderr.write(json.dumps({'state':'pass'}))",
+        )
+        self.assertEqual("pass", stderr_pass["state"], stderr_pass)
+        stderr_failure = self.run_protocol_child(
+            "optional-stderr-failure",
+            "import json,sys; sys.stdout.write('SVG rendering completed\\n'); sys.stderr.write(json.dumps({'state':'unavailable'}))",
+        )
+        self.assertEqual("fail", stderr_failure["state"])
+        self.assertEqual(0, stderr_failure["optional_checks"][0]["exit_code"])
+        self.assertIn("stderr", stderr_failure["optional_checks"][0]["output"])
+        self.optional_fixture.assertCode(stderr_failure, "optional_check_failed")
+        self.assertIn("stderr", validator._optional_output_failure(
+            "warning text", "warning line\n" + json.dumps({"state": "unavailable"})))
+        self.assertIn("stdout", validator._optional_output_failure('{"state":pass}', json.dumps({"state": "pass"})))
+        self.assertIn("stdout", validator._optional_output_failure(
+            json.dumps({"state": "unavailable"}), json.dumps({"state": "pass"})))
+        self.assertIsNone(validator._optional_output_failure("Chromium 159.0.8154.112", "ordinary warning text"))
+
+        dbus_log = (
+            "[1484602:1484602:0101/063140.793019:ERROR:dbus/object_proxy.cc:572] "
+            "Failed to call method: org.freedesktop.DBus.NameHasOwner\n"
+            "92811 bytes written to file /tmp/example.png\n"
+        )
+        # Human SDK logs, even with bracket prefixes, are not JSON reports.
+        self.assertIsNone(validator._optional_output_failure("", dbus_log))
+        self.assertIsNone(validator._optional_output_failure('{"state":"pass"}', dbus_log))
+        self.assertIsNotNone(validator._optional_output_failure("", '[{"state":"pass"}]'))
+        self.assertIsNotNone(validator._optional_output_failure("", '[[{"state":"pass"}]'))
+        self.assertIn("stderr", validator._optional_output_failure(
+            "SVG render completed", dbus_log + json.dumps({"state": "unavailable"})))
+
+    def test_arrays_scalars_and_prefixed_values_cannot_become_legacy(self):
+        cases = {
+            "prefix_array_unavailable": "warning line\n" + json.dumps(["unavailable"]),
+            "prefix_quoted_unavailable": "warning line\n" + json.dumps("unavailable"),
+            "prefix_null": "warning line\nnull",
+            "prefix_scalar_pass": "warning line\n" + json.dumps("pass"),
+            "prefix_scalar_42": "warning line\n42",
+            "prefix_json_unavailable": "warning line\n" + json.dumps({"state": "unavailable"}),
+        }
+        for name, text in cases.items():
+            with self.subTest(name=name):
+                self.assertIsNotNone(validator._optional_output_failure(text), name)
+        result = self.run_protocol_child(
+            "optional-prefix-array",
+            "import json,sys; print('warning line'); sys.stdout.write(json.dumps(['unavailable']))",
+        )
+        self.assertEqual("fail", result["state"])
+        self.assertEqual(0, result["optional_checks"][0]["exit_code"])
+        self.assertIn("optional_check_failed", [error["code"] for error in result["errors"]])
+        self.assertIsNone(validator._optional_output_failure(
+            json.dumps({"state": "pass"}) + "\n" + json.dumps({"status": "pass"})))
+
+    def test_fenced_result_always_requires_positive_json_objects(self):
+        plain_bodies = ["unavailable", "pass", "JSON pass", "JSONpass", "null", "true", "42"]
+        for body in plain_bodies:
+            with self.subTest(body=body):
+                error = validator._optional_output_failure("```json\n" + body + "\n```\n")
+                self.assertIsInstance(error, str)
+                if body in ("null", "true", "42"):
+                    self.assertIn("structured result must be a JSON object", error)
+                else:
+                    self.assertIn("fenced result must be complete positive JSON object", error)
+        for body in ["[\"unavailable\"]", '"unavailable"', '{"state":pass}']:
+            with self.subTest(wrong_object=body):
+                self.assertIsNotNone(validator._optional_output_failure("```json\n" + body + "\n```\n"))
+        successful = "```json\n" + json.dumps({"state": "pass"}) + "\n" + json.dumps({"status": "pass"}) + "\n```\n"
+        self.assertIsNone(validator._optional_output_failure(successful))
+
+    def test_bracket_and_curly_dbus_logs_stay_human_readable(self):
+        log = (
+            "[1484602:1:0101/063140.793019:ERROR:dbus/object_proxy.cc:572] "
+            "Failed to call method: org.freedesktop.DBus.NameHasOwner {name=org.x}\n"
+            "92811 bytes written to file /tmp/example.png\n"
+        )
+        self.assertIsNone(validator._optional_output_failure("SVG rendering completed\n", log))
+        self.assertIsNone(validator._optional_output_failure(
+            json.dumps({"state": "pass"}), log))
+        result = self.run_protocol_child(
+            "optional-dbus-with-brace",
+            "import sys; sys.stdout.write('SVG rendering completed\\n'); "
+            "sys.stderr.write(" + repr(log) + ")",
+        )
+        self.assertEqual("pass", result["state"], result)
+        self.assertEqual([], result["errors"])
+        self.assertEqual(0, result["optional_checks"][0]["exit_code"])
+        self.assertIn("text before structured JSON", validator._optional_output_failure(
+            "warning\n" + json.dumps({"state": "pass"})))
+
+    def test_inline_json_array_is_not_a_bracketed_human_log(self):
+        self.assertIsNotNone(validator._optional_output_failure('warning ["unavailable"]'))
+        self.assertIsNotNone(validator._optional_output_failure('warning ["pass"]'))
+        self.assertIsNotNone(validator._optional_output_failure('warning []'))
+        self.assertIsNotNone(validator._optional_output_failure("warning [123] text"))
+        for legitimate in ("warning [0x123] text", "[120:dbus] WARNING bus disconnected at [0x123]"):
+            with self.subTest(legitimate=legitimate):
+                self.assertIsNone(validator._optional_output_failure(legitimate))
+        self.assertIsNone(validator._optional_output_failure(
+            json.dumps({"state": "pass"}) + "\n" + json.dumps({"status": "pass"})))
+        result = self.run_protocol_child(
+            "optional-inline-array",
+            "import json; print('warning '+json.dumps(['unavailable']))",
+        )
+        self.assertEqual("fail", result["state"])
+        self.assertEqual(0, result["optional_checks"][0]["exit_code"])
+        self.assertEqual(["optional_check_failed"], [error["code"] for error in result["errors"]])
 
 
 class NativeShellTests(ReferenceFixture):
+
     def test_structurally_valid_synthetic_native_shell(self):
         package, data = self.copy_package("synthetic-native", native=True)
         result = self.validate(package, run_checks=True)
@@ -936,9 +1288,10 @@ class SentinelTests(unittest.TestCase):
                 f"{sys.executable} -B {VALIDATOR_PATH} --root {EXECUTABLE} "
                 f"--network-sentinel --network-reference-fd 3 --report {report_path}"
             )
-            completed = subprocess.run([
+            completed = validator.GroupExecutor().run([
                 "sh", "-c", command,
-            ], capture_output=True, text=True, timeout=90, check=False)
+            ], capture_output=True, text=True, timeout=90, check=False,
+                phase="real-unshare-namespace")
             self.assertEqual(0, completed.returncode, completed.stdout + completed.stderr)
             report = json.loads(report_path.read_text(encoding="utf-8"))
             self.assertEqual("proven", report["offline_proof"])
