@@ -358,7 +358,15 @@ def _validate_native(data, package, expected_ids):
 
 def validate_package(package, schema=None, root=None, run_checks=False, timing_report=None):
     package = Path(package).resolve()
-    data = json.loads((package / "reference.json").read_text(encoding="utf-8"))
+    document = package / "reference.json"
+    try:
+        data = json.loads(document.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        return {
+            "reference_id": package.name, "status": "invalid",
+            "errors": [_error("reference_document_invalid", "$", f"{document}: {exc}")],
+            "state": "fail", "checks": [], "optional_checks": [],
+        }
     schema = schema or json.loads((Path(__file__).resolve().parents[1] / "references/executable/schema.json").read_text(encoding="utf-8"))
     errors = validate_against_schema(data, schema)
     # Structural checks below are deliberately conditional so malformed fixtures produce

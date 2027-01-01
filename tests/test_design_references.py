@@ -232,6 +232,59 @@ class RealPackageTests(ReferenceFixture):
         self.assertEqual(set(validator.NATIVE_IDS), set(report["coverage"]["native_shell_headless_pairs"]))
         self.assertEqual(real_index_before, INDEX.read_bytes())
 
+    def test_invalid_reference_documents_return_controlled_cli_failures(self):
+        installed = self.temp / "installed CLI with spaces" / "skills/helix-design"
+        shutil.copytree(ROOT / "skills/helix-design", installed, ignore=shutil.ignore_patterns("__pycache__"))
+        script = installed / "scripts/validate_references.py"
+        other_cwd = self.temp / "unrelated working directory"
+        other_cwd.mkdir()
+        shipped_index = INDEX.read_bytes()
+        for name, payload, diagnostic in (
+            ("malformed-json", b"{not json\n", "Expecting property name enclosed in double quotes: line 1 column 2"),
+            ("invalid-utf8", b"{\xff}\n", "'utf-8' codec can't decode byte"),
+        ):
+            with self.subTest(name=name):
+                root = self.temp / f"private {name} root with spaces"
+                shutil.copytree(installed / "references/executable", root)
+                (root / "INDEX.md").unlink()
+                document = root / "swiss-availability/reference.json"
+                pristine = (PACKAGE / "reference.json").read_bytes()
+                self.assertEqual(pristine, document.read_bytes())
+                document.write_bytes(payload)
+                inputs = {path.relative_to(root).as_posix(): path.read_bytes() for path in root.rglob("*") if path.is_file()}
+                report_path = self.temp / f"{name} report.json"
+                completed = validator.GroupExecutor(timing_report=self.temp / f"{name} timing.jsonl").run(
+                    [
+                        sys.executable, "-B", str(script), "--root", str(root),
+                        "--complete", "--initial-corpus", "--generate-index",
+                        "--report", str(report_path),
+                    ],
+                    cwd=other_cwd, capture_output=True, text=True,
+                    timeout=90, check=False, phase=f"document-{name}",
+                )
+                output = completed.stdout + completed.stderr
+                self.assertNotEqual(0, completed.returncode, output)
+                self.assertNotIn("Traceback", output, output)
+                self.assertNotIn("JSONDecodeError", output, output)
+                summary = json.loads(completed.stdout)
+                self.assertEqual("fail", summary["state"])
+                self.assertEqual(12, summary["references"])
+                self.assertGreater(summary["errors"], 0)
+                self.assertNotIn("ready", summary)
+                report = json.loads(report_path.read_text(encoding="utf-8"))
+                failed = next(item for item in report["references"] if item["reference_id"] == "swiss-availability")
+                self.assertEqual("invalid", failed["status"])
+                self.assertEqual("fail", failed["state"])
+                self.assertEqual("fail", report["state"])
+                self.assertEqual([], failed["checks"])
+                error = next(item for item in failed["errors"] if item["code"] == "reference_document_invalid")
+                self.assertIn("swiss-availability/reference.json", error["message"])
+                self.assertIn(diagnostic, error["message"])
+                self.assertFalse(list(root.rglob("INDEX.md")), output)
+                self.assertEqual(inputs, {path.relative_to(root).as_posix(): path.read_bytes() for path in root.rglob("*") if path.is_file()})
+                self.assertEqual(pristine, (PACKAGE / "reference.json").read_bytes())
+                self.assertEqual(shipped_index, INDEX.read_bytes())
+
 
 class ReferenceIndexTests(unittest.TestCase):
     def setUp(self):
