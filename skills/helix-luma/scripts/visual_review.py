@@ -7,7 +7,6 @@ visual acceptance.  It only writes inside a new, empty output directory.
 from __future__ import annotations
 
 import argparse
-import ast
 import copy
 import hashlib
 import json
@@ -786,6 +785,56 @@ def _data_probe(kind, mode):
         return False
 
 
+def _pixels_equal(first, second):
+    """Return None on unavailable/corrupt input, rather than asserting equality."""
+    try:
+        if not first.is_file() or not second.is_file():
+            return None
+        if first.suffix.lower() == second.suffix.lower() and _file_sha(first) == _file_sha(second):
+            return True
+        before = luma.load(first)
+        after = luma.load(second)
+        return before.shape == after.shape and bool(common.np.array_equal(before, after))
+    except (OSError, ValueError, TypeError, RuntimeError):
+        return None
+
+
+def _canonical_baseline_artifacts(manifest, path):
+    """Collect declared aliases and bounded canonical baseline rendering targets.
+
+    The canonical generator is used only as a read-only artifact inventory,
+    never as proof of random code passed under a local filename. Any candidate
+    match is established with numeric RGBA, not with the name alone.
+    """
+    result = []
+    for branch in manifest.get("alternatives", []):
+        if "baseline" in str(branch.get("id", "")).lower() or "baseline" in str(branch.get("recipe", "")).lower():
+            result.append(branch["output"])
+    trusted = _canonical_generator_bytes(path.parent.parent.name)
+    if trusted is not None:
+        for name in re.findall(r"[A-Za-z0-9_./-]*baseline[A-Za-z0-9_.-]*\.(?:png|jpg|jpeg)", trusted.decode("utf-8")):
+            if name not in result and (path.parent / name).is_file():
+                result.append(name)
+    return result
+
+
+def _alternative_baseline_input(manifest, path, alternative, recipe):
+    """Detect a baseline payload renamed into an alternate effect source."""
+    scoped = _documented_identity(manifest, recipe, path,
+                                  f"alternative:{alternative['id']}", alternative["input"])
+    source = _resource(path.parent.parent, path.parent, alternative["input"], "alternative.input")
+    for name in _canonical_baseline_artifacts(manifest, path):
+        target = _resource(path.parent.parent, path.parent, name, "baseline artifact")
+        equal = _pixels_equal(source, target)
+        if equal:
+            # Identity is valid only for a measured, narrowly declared no-op.
+            if not scoped:
+                return name, scoped
+        elif equal is None:
+            return name, False
+    return None, scoped
+
+
 def _audit_branches(manifest, path, reporter):
     records = []
     alternatives = manifest.get("alternatives", [])
@@ -827,12 +876,33 @@ def _audit_branches(manifest, path, reporter):
             expected_png = observed_output.read_bytes() if observed_output.is_file() else None
             encoded = _png_reference(luma.png_image(data))
             exact = expected_png is not None and encoded == expected_png
+            # A scoped neutral control may be reencoded by the runtime, but it
+            # must preserve actual RGBA and carry the standard sRGB profile,
+            # not ahash/container mask for a different result.
+            if manifest.get("declared_no_op", {}).get("scope") == f"alternative:{alternate['id']}":
+                with Image.open(observed_output) as verified_output:
+                    expected_profile = verified_output.info.get("icc_profile")
+                    exact = (expected_profile in (None, luma.SRGB)
+                             and _decoded_rgba_payload(verified_output) == _decoded_rgba_payload(luma.png_image(data)))
             validation = {"source_input": alternate["input"], "recipe": alternate["recipe"],
                           "rendered_twice_cpu": True, "repeat_rgba_exact": common.np.array_equal(data, repeated),
                           "bytes_exact_with_declared_output": exact, "events": _stable_events(events)}
             item["cpu_validation"] = validation
             reporter.check(f"alternative.{role}.runtime", validation["repeat_rgba_exact"] and exact,
                            f"new effect CPU render from declared input/recipe/output: {validation}")
+            inherited, scoped = _alternative_baseline_input(manifest, path, alternate, recipe)
+            reporter.check(f"alternative.{role}.baseline_source", inherited is None or scoped,
+                           "an alternative input must not be a renamed baseline artifact unless it is an explicitly scoped neutral control" +
+                           (f"; matching artifact: {inherited}" if inherited else ""))
+            input_path = _resource(path.parent.parent, path.parent, alternate["input"], "alternative.input")
+            source_pixels = luma.load(input_path)
+            neutral_pixels = source_pixels.shape == data.shape and common.np.array_equal(source_pixels, data)
+            identity = _documented_identity(manifest, recipe, path,
+                                            f"alternative:{alternate['id']}", alternate["input"])
+            reporter.check(f"alternative.{role}.identity_declaration",
+                           bool(identity) or not neutral_pixels,
+                           "real identity without a declared scope is not a new effect; input vs CPU comparison is required even with --no-render")
+            item["runtime_identity_control"] = bool(identity or neutral_pixels)
             if is_baseline:
                 compared = _same_stage_pixels(manifest, path, alternate["output"])
                 identity = _documented_identity(manifest, recipe, path,
@@ -943,28 +1013,30 @@ def _validate_review_object(value, field, legacy_required=False):
             raise ReviewError(f"{field}.{name}: expected a nonempty string or explicit null")
 
 
+def _canonical_generator_bytes(family):
+    source = DEFAULT_FIXTURES / family / "generate.py"
+    return source.read_bytes() if source.is_file() else None
+
+
 def _generator_anchor(manifest, path, reporter, family):
     """Anchor the complete generator, never merely a copied CC0 header/hash.
 
-    Known package generators are SHA-anchored against the installed family
-    corpus. Other legitimate variants must describe the exact fixture and real
-    primary output files in their full AST, and shared sibling entries must agree
-    on source identity. Unknown generators are never executed by this validator.
+    Canonical installed-family bytes and sha256 bind every alias. Literal
+    case/input/output/recipe strings are not a fallback. No declared generator
+    is ever executed by this validator; unknown generators cannot self-certify.
     """
     generator = manifest.get("generator", {})
     if not isinstance(generator, dict):
         return
     try:
         entry = _resource(path.parent.parent, path.parent, generator.get("entry"), "generator.entry", True)
-        source = entry.read_text(encoding="utf-8")
-        name_set = {node.value for node in ast.walk(ast.parse(source))
-                    if isinstance(node, ast.Constant) and isinstance(node.value, str)}
-        trusted = _file_sha(DEFAULT_FIXTURES / family / "generate.py") if (DEFAULT_FIXTURES / family / "generate.py").is_file() else None
-        known = trusted is not None and _file_sha(entry) == trusted
-        required_text = {path.parent.name, manifest["input"], manifest["output"], manifest["recipe"]}
-        reporter.check("generator.artifact_anchor",
-                       known or required_text <= name_set,
-                       "a trusted installed-family generator hash or complete variant coverage of case/input/output/recipe; a CC0 line is not generation proof")
+        if entry != path.parent.parent / "generate.py":
+            raise ReviewError("generator must resolve to the installed family ../generate.py or generate.py alias")
+        canonical = _canonical_generator_bytes(family)
+        known = canonical is not None and entry.read_bytes() == canonical
+        expected_sha = _sha_bytes(canonical) if canonical is not None else None
+        reporter.check("generator.artifact_anchor", known,
+                       "exact bytes of the canonical installed family generate.py are required; arbitrary code and copied CC0 are not anchors")
         anchors = []
         for sibling in sorted(path.parent.parent.glob("*/manifest.json")):
             try:
@@ -972,11 +1044,12 @@ def _generator_anchor(manifest, path, reporter, family):
                 other_gen = other.get("generator", {})
                 sibling_entry = _resource(sibling.parent.parent, sibling.parent, other_gen.get("entry"), "sibling generator.entry", True)
                 if sibling_entry.resolve() == entry.resolve():
-                    anchors.append(other_gen.get("sha256"))
+                    anchors.append((other_gen.get("sha256"), sibling_entry.read_bytes()))
             except (ReviewError, OSError, ValueError, AttributeError, TypeError) as exc:
                 reporter.fail("generator.sibling_anchor", f"{sibling}: {exc}")
-        reporter.check("generator.sibling_anchor", all(value == _file_sha(entry) for value in anchors),
-                       f"{len(anchors)} family sibling records agree on the real shared generator digest")
+        reporter.check("generator.sibling_anchor", bool(anchors) and expected_sha is not None
+                       and all(digest == expected_sha and body == canonical for digest, body in anchors),
+                       f"{len(anchors)} sibling entries share exactly canonical generator bytes and sha256 {expected_sha}")
     except (ReviewError, OSError, UnicodeError, ValueError, AttributeError, KeyError, TypeError) as exc:
         reporter.fail("generator.artifact_anchor", str(exc))
 
@@ -1166,7 +1239,8 @@ def _validate_manifest_shape(manifest, path):
         fail("declared_no_op", "an explicit reason and exact edited-output:<path> or alternative:<id> scope")
 
 
-def _validate_recipe_contract(recipe, family, input_name, allowed_sources, allow_identity=False):
+def _validate_recipe_contract(recipe, family, input_name, allowed_sources, allow_identity=False, disallowed_sources=()):
+
     """Validate editable layers and declared effect-source bindings.
 
     Flagship operations can act on a previous stage or a declared auxiliary
@@ -1200,6 +1274,8 @@ def _validate_recipe_contract(recipe, family, input_name, allowed_sources, allow
         raise ReviewError(f"recipe must expose an editable flagship.{family} operation rather than a substituted stage")
     for index, layer, operation in effect_operations:
         source = layer.get("path")
+        if source in disallowed_sources:
+            raise ReviewError(f"layer {index}: generated review/control image {source!r} cannot become a new effect source")
         if source not in declarations:
             raise ReviewError(f"undeclared effect source at layer {index}: {source!r}; allowed paths are {sorted(declarations)!r}")
         if "baseline" in PurePosixPath(source).name.lower() and source != input_name:
@@ -1458,11 +1534,16 @@ def _validate_case_recipes(manifest, path):
 
     def read(field, input_name, previous_name, identity_scope=None):
         recipe = _load_json(_resource(path.parent.parent, path.parent, field, "recipe"))
-        declarations = {input_name, previous_name, *(manifest.get("source_sha256") or {}),
-                        *(record["path"] for record in (manifest.get("auxiliary_inputs") or {}).values()),
-                        *_control_evidence_paths(manifest)}
+        declarations = {manifest["input"], manifest["previous"], *(manifest.get("source_sha256") or {}),
+                        *(record["path"] for record in (manifest.get("auxiliary_inputs") or {}).values()), previous_name}
+        # The role is decisive. A genuine primary input/previous can be evidence
+        # itself (including a scoped no-op alias), but generated review controls
+        # must not become effect sources merely by being added to the DAG.
+        primary_stages = {manifest["input"], manifest["previous"]}
+        control_paths = set(_control_evidence_paths(manifest)) - primary_stages
         return _validate_recipe_contract(recipe, path.parent.parent.name, input_name, declarations,
-                                         allow_identity=identity_scope is not None and declared_scope == identity_scope)
+                                         allow_identity=identity_scope is not None and declared_scope == identity_scope,
+                                         disallowed_sources=control_paths)
 
     primary = read(manifest["recipe"], manifest["input"], manifest["previous"])
     if primary["size"] != manifest["expected"]["size"]:
@@ -1472,9 +1553,9 @@ def _validate_case_recipes(manifest, path):
         branch = read(alternate["recipe"], alternate["input"], alternate["previous"], scope)
         if branch["size"] != alternate["expected"]["size"]:
             raise ReviewError(f"{path.name}: alternatives[{index}] recipe.size differs from expected.size")
-        if "baseline" in PurePosixPath(alternate["input"]).name.lower():
+        if "baseline" in PurePosixPath(alternate["input"]).name.lower() or declared_scope == scope:
             if not _documented_identity(manifest, branch, path, scope, alternate["input"]):
-                raise ReviewError(f"alternatives[{index}].input: a baseline cannot be promoted to a new effect's real source; only a scoped CPU-proven neutral control is admissible")
+                raise ReviewError(f"{path.name}: alternative {alternate['id']} is not CPU/bitwise identity across declared input, neutral render and output artifact")
     evidence = manifest["evidence"]
     if "edited_output" in evidence or "edited_recipe" in evidence:
         if "edited_output" not in evidence or "edited_recipe" not in evidence:
@@ -1501,24 +1582,64 @@ def _validate_case_recipes(manifest, path):
                 raise ReviewError(f"{path.name}: edited output digest differs from edited_sha256")
 
 
-def _documented_identity(manifest, recipe, path, scope, input_name):
-    """Prove a narrow no-op with actual, repeatable CPU reads of the real source.
+def _identity_output_name(manifest, scope):
+    """Resolve the unique target covered by a declared no-op scope."""
+    evidence = manifest.get("evidence", {})
+    if scope == f"edited-output:{evidence.get('edited_output')}":
+        return evidence["edited_output"]
+    if scope.startswith("alternative:"):
+        outputs = [entry["output"] for entry in manifest.get("alternatives", [])
+                   if f"alternative:{entry.get('id')}" == scope]
+        return outputs[0] if len(outputs) == 1 else None
+    return None
 
-    An empty operation list is admissible, but real neutral operations such as
-    radius-zero bokeh are admitted by pixels, not by a description or a zero
-    literal alone. This function never writes or substitutes source pixels.
+
+def _decoded_rgba_payload(image):
+    """Return raw RGBA pixel bytes in the runtime orientation, not PNG metadata."""
+    return ImageOps.exif_transpose(image).convert("RGBA").tobytes()
+
+
+def _documented_identity(manifest, recipe, path, scope, input_name):
+    """Prove source, two CPU renders and declared output are the same identity.
+
+    This is a content check, not an operation-name or SHA-only check. In
+    particular, a neutral render cannot excuse an arbitrary edited artifact.
+    Only the explicitly scoped control is considered; no source is written.
     """
     declaration = manifest.get("declared_no_op")
     if (not isinstance(declaration, dict) or not isinstance(declaration.get("reason"), str)
             or not declaration["reason"].strip() or declaration.get("scope") != scope):
         return False
+    output_name = _identity_output_name(manifest, scope)
+    if output_name is None:
+        return False
     try:
         source_path = _resource(path.parent.parent, path.parent, input_name, f"no-op.{scope}.input")
+        output_path = _resource(path.parent.parent, path.parent, output_name, f"no-op.{scope}.output")
         before = luma.load(source_path).copy()
         actual, _ = luma.render(recipe, path.parent, "cpu")
         repeat, _ = luma.render(recipe, path.parent, "cpu")
-        return bool(before.shape == actual.shape and common.np.array_equal(before, actual)
-                    and common.np.array_equal(actual, repeat))
+        edited = luma.load(output_path).copy()
+        if not (before.shape == actual.shape == repeat.shape == edited.shape
+                and common.np.array_equal(before, actual)
+                and common.np.array_equal(before, repeat)
+                and common.np.array_equal(before, edited)):
+            return False
+        if output_path.suffix.lower() != '.png':
+            return False
+        info = _image_info(output_path)
+        if (info.get("error") or info.get("bit_depth") != 8 or info.get("png_color_type") != 6
+                or info.get("mode") != "RGBA"):
+            return False
+        # A neutral render need not conserve container/profile bytes. Compare
+        # exact raw RGBA and validate the standard output profile really present.
+        with Image.open(output_path) as artifact:
+            artifact_profile = artifact.info.get("icc_profile")
+            if artifact_profile is not None and artifact_profile != luma.SRGB:
+                return False
+            artifact_pixels = _decoded_rgba_payload(artifact)
+        actual_pixels = _decoded_rgba_payload(luma.png_image(actual))
+        return artifact_pixels == actual_pixels and artifact_pixels == _decoded_rgba_payload(luma.png_image(before))
     except (OSError, ValueError, TypeError, KeyError, RuntimeError):
         return False
 

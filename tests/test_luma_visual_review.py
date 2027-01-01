@@ -104,21 +104,9 @@ class TemporaryFixture:
         self.case = self.family / "OPT-01"
         self.case.mkdir(parents=True)
         generator = self.family / "generate.py"
-        generator.write_text(
-            "#!/usr/bin/env python3\n"
-            "# CC0-1.0 dedication: HelixSkills contributors waive these original test pixels.\n"
-            "from pathlib import Path\nimport sys\n"
-            "HERE=Path(__file__).resolve().parent\n"
-            "sys.path.insert(0,str(HERE.parents[2]/'scripts'))\nimport luma\n"
-            "root=HERE/'OPT-01'; root.mkdir(exist_ok=True)\n"
-            "for name,color in (('input.png',(42,80,130,255)),('previous.png',(40,82,130,255))):\n"
-            "    image=luma.Image.new('RGBA',(8,6),color); image.putpixel((3,3),(250,123,77,0)); image.putpixel((4,4),(34,155,187,128)); image.save(root/name,icc_profile=luma.SRGB)\n"
-            "lumas=[{'version':1,'size':[8,6],'layers':[{'type':'image','path':'input.png','operations':[{'op':'flagship.optics.bloom','version':1,'sigma':sigma,'amount':.3,'threshold':0,'source_chroma':.75}]}]} for sigma in (0,.5)]\n"
-            "import json\n"
-            "for name,spec in zip(('recipe.json','baseline-recipe.json'),lumas):\n"
-            "    (root/name).write_text(json.dumps(spec)); luma.main(['render',str(root/name),str(root/('output.png' if name=='recipe.json' else 'baseline.png')),'--backend','cpu'])\n"
-            "prev=dict(lumas[0]); prev['layers']=[{'type':'image','path':'previous.png','operations':[]}]; (root/'previous-recipe.json').write_text(json.dumps(prev))\n",
-            encoding="utf-8")
+        # Test custom fixture roots without re-certifying an unrelated local clone.
+        # The canonical installed-family generator is copied but never executed here.
+        shutil.copy2(SKILL / "examples" / "flagship" / "optics" / "generate.py", generator)
         for name, color in (("input.png", (42, 80, 130, 255)),
                             ("previous.png", (40, 82, 130, 255))):
             image = Image.new("RGBA", (8, 6), color)
@@ -159,7 +147,7 @@ class TemporaryFixture:
                           "command": "python -B generate.py --fixture OPT-01",
                           "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
                           "algorithm_version": 1, "sha256": file_sha(generator)},
-            "seed": 4, "input": "input.png", "input_sha256": file_sha(self.case / "input.png"),
+            "seed": 101, "input": "input.png", "input_sha256": file_sha(self.case / "input.png"),
             "source_sha256": {"input.png": file_sha(self.case / "input.png")},
             "previous": "previous.png", "recipe": "recipe.json", "output": "output.png",
             "alternatives": [{
@@ -207,6 +195,9 @@ class AdversarialFixture:
 
     def save(self):
         self.manifest_path.write_text(json.dumps(self.manifest), encoding="utf-8")
+        # Establish the post-mutation source snapshot for every CLI helper,
+        # including direct/subprocess invocations that bypass fixture.cli().
+        self.before = source_digests(self.root / "fixtures with spaces")
 
     def cli(self, script=None, no_render=True):
         output = self.root / "output with spaces"
@@ -743,7 +734,8 @@ class SemanticInventoryTest(unittest.TestCase):
         out = self.root / f"semantic output {self.output_index}"
         return subprocess.run([sys.executable, "-B", str(self.executable),
                                "--fixtures", str(root if root.name == "fixtures with spaces" else root / "fixtures with spaces"),
-                               "--family", family, "--case", case, "--outdir", str(out),
+                               "--family", family, "--outdir", str(out),
+                               *(["--case", case] if case else []),
                                *(["--no-render"] if not render else [])], capture_output=True, text=True, timeout=300), out
 
     def assert_failure(self, fixture, text, code=1):
@@ -774,7 +766,7 @@ class SemanticInventoryTest(unittest.TestCase):
         completed = fixture.cli(script=self.executable)
         out = fixture.output
         self.assertEqual(completed.returncode, 2, completed.stderr)
-        self.assertIn("baseline cannot be promoted", completed.stderr)
+        self.assertIn("baseline.png", completed.stderr)
         self.assertFalse((out / "manifest.json").exists())
         fixture.assert_unchanged(self)
 
@@ -812,6 +804,86 @@ class SemanticInventoryTest(unittest.TestCase):
         self.assertEqual(completed.returncode, 2, completed.stdout + completed.stderr)
         self.assertIn("not CPU/bitwise identity", completed.stderr)
         self.assertFalse((out / "manifest.json").exists())
+        fixture.assert_unchanged(self)
+
+    def neutral_identity_case(self, name, masked=False, alternative=False):
+        fixture = self.bokeh(name)
+        recipe = json.loads((fixture.case / "edit-recipe.json").read_text())
+        recipe["layers"][0]["path"] = "input.png"
+        recipe["layers"][0]["operations"] = [{"op": "flagship.bokeh.depth", "version": 1,
+            "depth": "depth.png", "focus": 1.0, "depth_scale": 0.6,
+            "max_radius": 0, "aperture": "quadratic", "depth_tolerance": 0.025}]
+        if masked:
+            recipe["layers"][0]["operations"][0]["mask"] = "mask.png"
+        input_file = fixture.case / "input.png"
+        actual, _ = luma.render(recipe, fixture.case, "cpu")
+        np.testing.assert_array_equal(luma.load(input_file), actual)
+        if alternative:
+            output = "alt-neutral.png"
+            target = fixture.case / output
+            target.write_bytes(input_file.read_bytes())
+            branch = fixture.manifest["alternatives"][0]
+            branch.update(input="input.png", recipe="alt-neutral.json", output=output,
+                          alternative_branch=True)
+            branch["expected"]["sha256"] = file_sha(target)
+            (fixture.case / "alt-neutral.json").write_text(json.dumps(recipe))
+            scope = f"alternative:{branch['id']}"
+        else:
+            target = fixture.case / "edited.png"
+            target.write_bytes(input_file.read_bytes())
+            (fixture.case / "edit-recipe.json").write_text(json.dumps(recipe))
+            fixture.manifest["evidence"]["edited_sha256"] = file_sha(target)
+            scope = "edited-output:edited.png"
+        fixture.manifest["declared_no_op"] = {
+            "reason": "Neutral radius-zero control from this exact source; not a new effect or baseline comparison.",
+            "scope": scope}
+        fixture.save()
+        return fixture, target, recipe
+
+    def test_neutral_recipe_requires_matching_artifact_even_without_render(self):
+        for alternative in (False, True):
+            fixture, target, _ = self.neutral_identity_case(f"mismatched-neutral-{alternative}", alternative=alternative)
+            with Image.open(target) as image:
+                # Reencode the already neutral source while adding a different
+                # profile, so metadata/container equality alone cannot mask this.
+                edited = image.convert("RGBA")
+                edited.putpixel((0, 0), (255, 0, 255, 255))
+                edited.save(target, icc_profile=luma.SRGB)
+            expected = target.read_bytes()
+            self.assertNotEqual(expected, (fixture.case / "input.png").read_bytes())
+            # Satisfy hashes so no mere SHA mismatch hides the actual content error.
+            if alternative:
+                fixture.manifest["alternatives"][0]["expected"]["sha256"] = file_sha(target)
+            else:
+                fixture.manifest["evidence"]["edited_sha256"] = file_sha(target)
+            fixture.save()
+            completed = fixture.cli(script=self.executable)
+            self.assertNotEqual(completed.returncode, 0, f"neutral renderer accepted arbitrary edited content: {alternative}")
+            self.assertIn("identity", completed.stderr)
+            fixture.assert_unchanged(self)
+
+    def test_masked_noop_source_render_and_artifact_are_all_exact(self):
+        fixture, target, _ = self.neutral_identity_case("neutral-real-mask-accepted", masked=True)
+        before = luma.load(fixture.case / "input.png")
+        after = luma.load(target)
+        np.testing.assert_array_equal(before, after)
+        completed = fixture.cli(script=self.executable)
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+        report = json.loads((fixture.output / "manifest.json").read_text())
+        self.assertTrue(report["valid"], report["failing_checks"])
+        fixture.assert_unchanged(self)
+
+    def test_alternative_neutral_source_and_output_must_also_match(self):
+        fixture, target, _ = self.neutral_identity_case("neutral-real-alternative", alternative=True)
+        with Image.open(target) as original:
+            edited = original.convert("RGBA")
+            edited.putpixel((0, 0), (255, 0, 255, 111))
+            edited.save(target, icc_profile=luma.SRGB)
+        fixture.manifest["alternatives"][0]["expected"]["sha256"] = file_sha(target)
+        fixture.save()
+        completed = fixture.cli(script=self.executable)
+        self.assertNotEqual(completed.returncode, 0, "alternative accepted a different RGBA artifact from neutral input/render")
+        self.assertIn("identity", completed.stderr)
         fixture.assert_unchanged(self)
 
     def test_backings_list_is_audited_and_shape_is_not_silently_dropped(self):
@@ -905,6 +977,91 @@ class SemanticInventoryTest(unittest.TestCase):
         report = review.build(families=["procedural"], cases=["PRO-03"], outdir=self.root / "missing-alt-criteria", render=False)
         self.assertTrue(report["valid"])
         self.assertTrue(any("worley-gated.numeric.available" in item for item in report["unavailable"]))
+
+
+    def test_generator_names_never_replace_canonical_bytes_and_hash(self):
+        fixture = self.bokeh("generator-literal-names-single")
+        generator = fixture.family / "generate.py"
+        generator.write_text("#!/usr/bin/env python3\n# CC0-1.0 dedication: fake copy\n"
+                             "print('BOK-02 input.png output.png recipe.json previous.png')\n")
+        fixture.manifest["generator"]["sha256"] = file_sha(generator)
+        self.assert_failure(fixture, "artifact_anchor")
+        root, metadata = self.fixture_family("generator-literal-names-family", "bokeh", "BOK-02")
+        generator = root / "bokeh" / "generate.py"
+        generator.write_text("#!/usr/bin/env python3\n# CC0-1.0 dedicated fake\n"
+                             "print('BOK-01 BOK-02 BOK-03 input.png output.png recipe.json')\n")
+        for manifest_path in root.glob("bokeh/*/manifest.json"):
+            data = json.loads(manifest_path.read_text())
+            data["generator"]["sha256"] = file_sha(generator)
+            manifest_path.write_text(json.dumps(data))
+        completed, out = self.cli(root, "bokeh", None)
+        self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
+        report = json.loads((out / "manifest.json").read_text())
+        self.assertFalse(report["valid"])
+        self.assertEqual(report["counts"]["by_family"]["bokeh"], 3)
+        self.assertTrue(any("generator.artifact_anchor" in item for item in report["failing_checks"]))
+        self.assertTrue(all(not case["valid"] for case in report["families"]))
+
+    def test_renamed_baseline_payload_is_rejected_by_actual_pixels(self):
+        fixture = self.bokeh("baseline-renamed-real-pixels")
+        fixture.case.joinpath("alt-source.png").write_bytes(fixture.case.joinpath("baseline.png").read_bytes())
+        fixture.manifest["source_sha256"]["alt-source.png"] = file_sha(fixture.case / "alt-source.png")
+        alternative = fixture.manifest["alternatives"][0]
+        alternative.update(id="normal-branch", input="alt-source.png")
+        fixture.save()
+        completed, out = self.cli(fixture.root, "bokeh", "BOK-02")
+        self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
+        report = json.loads((out / "manifest.json").read_text())
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("baseline_source" in fail and "baseline.png" in fail
+                            for fail in report["failing_checks"]), report["failing_checks"])
+        fixture.assert_unchanged(self)
+
+    def test_normal_identity_needs_scope_and_positive_scoped_identity_passes(self):
+        def neutral_recipe(name):
+            fixture = self.bokeh(name)
+            alias = fixture.manifest["alternatives"][0]
+            alias.update(id="normal-branch", input="input.png", recipe="normal-recipe.json", output="normal-output.png")
+            recipe = {"version": 1, "size": alias["expected"]["size"], "layers": [{"type": "image", "path": "input.png",
+                "operations": [{"op": "flagship.bokeh.depth", "version": 1, "depth": "depth.png",
+                    "focus": 1.0, "depth_scale": 0.6, "max_radius": 0,
+                    "aperture": "quadratic", "depth_tolerance": 0.025}]}]}
+            (fixture.case / "normal-recipe.json").write_text(json.dumps(recipe))
+            (fixture.case / "normal-output.png").write_bytes((fixture.case / "input.png").read_bytes())
+            actual, _ = luma.render(recipe, fixture.case, "cpu")
+            np.testing.assert_array_equal(luma.load(fixture.case / "input.png"), actual)
+            alias["expected"]["sha256"] = file_sha(fixture.case / "normal-output.png")
+            fixture.save()
+            return fixture
+        fixture = neutral_recipe("ordinary-identity-missing-scope")
+        completed, out = self.cli(fixture.root, "bokeh", "BOK-02")
+        self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
+        data = json.loads((out / "manifest.json").read_text())
+        self.assertTrue(any("identity_declaration" in fail for fail in data["failing_checks"]), data["failing_checks"])
+        fixture.assert_unchanged(self)
+        fixture = neutral_recipe("ordinary-identity-with-scope")
+        fixture.manifest["declared_no_op"] = {"reason": "Explicit neutral duplicate; not an independent effect.",
+                                              "scope": "alternative:normal-branch"}
+        fixture.save()
+        completed = fixture.cli(script=self.executable)
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+        self.assertTrue(json.loads((fixture.output / "manifest.json").read_text())["valid"])
+        fixture.assert_unchanged(self)
+
+    def test_rendered_review_control_cannot_be_an_effect_source(self):
+        fixture = self.bokeh("review-contact-sheet-as-source")
+        recipe_file = fixture.case / "recipe.json"
+        recipe = json.loads(recipe_file.read_text())
+        recipe["layers"][0]["path"] = "review/contact-sheet.png"
+        recipe_file.write_text(json.dumps(recipe))
+        fixture.save()
+        completed, out = self.cli(fixture.root, "bokeh", "BOK-02")
+        self.assertEqual(completed.returncode, 2, completed.stdout + completed.stderr)
+        self.assertIn("cannot become a new effect source", completed.stderr)
+        self.assertIn("review/contact-sheet.png", completed.stderr)
+        self.assertFalse((out / "manifest.json").exists())
+        self.assertFalse(any(out.rglob("*.json")))
+        fixture.assert_unchanged(self)
 
 
 if __name__ == "__main__":
