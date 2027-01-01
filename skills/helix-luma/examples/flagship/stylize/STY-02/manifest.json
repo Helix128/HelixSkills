@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "STY-02",
+  "family": "stylize",
+  "title": "Striped fabric, curved product and protected lettering",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Striped fabric, curved product and protected lettering; newly authored vector/analytic regions, seeded materials, masks and set",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Authors' CC0 dedication in generate.py; no stock photograph, third-party artwork, model or network source",
+    "evidence": "../generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Striped fabric, curved product and protected lettering (CC0-1.0)",
+  "generator": {
+    "entry": "generate.py",
+    "variant": "STY-02",
+    "command": "python -B generate.py --fixture STY-02 --seed 702 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "a7bcaa06e957839481ddb9c64ac8ba19993bdc448279588f78f045929fca6d38"
+  },
+  "seed": 702,
+  "input": "input.png",
+  "input_sha256": "00b4bb739f23e359381eff3f2a9ac5cd1483f3cdeafc93e6d929f0bad614b8b0",
+  "source_sha256": {
+    "input.png": "00b4bb739f23e359381eff3f2a9ac5cd1483f3cdeafc93e6d929f0bad614b8b0",
+    "mask.png": "6edfcc28e7d3316744328880f895055c5f9f66fae47c0c489aa0772240b29fa4",
+    "edit-mask.png": "00c32c2d8d71d2bb209a24af0ea4822978ee6ce2bf3a6d3796f7f0639d0879f2",
+    "edge-control-input.png": "8c84ed64aacba88ef2a57f5d3424e035f35d8fa0cb84a8b6c3278597a09a7f95",
+    "edge-control-output.png": "c0ced8536cb956ade5ec8d0cc404e788ed51c0063b671fcc2620251a4865e62b"
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      320,
+      224
+    ],
+    "sha256": "a768bb57862ef3534e6fc622514af161cd66a6fdbdf8dcbe52b1c5aa01895964",
+    "numeric": [
+      "mask-zero-glyphs-complete-previous-rgba-exact",
+      "textured-roi-meaningful-change",
+      "wide-original-edge-control-bidirectional-f1-at-least-0.90-one-pixel-tolerance",
+      "no-finite-rgb-palette-lightness-only-quantization",
+      "source-installed-repeat-png-byte-exact"
+    ],
+    "visual_evidence": [
+      "dense striped fabric simplifies measurably without oversized false contours or halftone dots",
+      "curved product silhouette and authored specular-like painted marks remain coherent",
+      "zero-mask original lettering is exact with no neighborhood spill",
+      "simplification is inspected at native scale and at the actual CLI delivery preview"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "delivery_contact_sheet": "review/delivery-contact-sheet.png",
+    "native_crops": [
+      "review/critical-product-painted-marks.png",
+      "review/critical-protected-lettering.png"
+    ],
+    "crop_boxes_native": {
+      "review/critical-product-painted-marks.png": [
+        50,
+        35,
+        211,
+        213
+      ],
+      "review/critical-protected-lettering.png": [
+        203,
+        140,
+        316,
+        221
+      ]
+    },
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "previous_delivery": "previous-delivery.png",
+    "delivery": "output-delivery.png",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json",
+    "regions": "regions.json",
+    "edge_control": "edge-control.json",
+    "edge_control_recipe": "edge-control-recipe.json",
+    "edge_control_output": "edge-control-output.png"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "River Pilot T406 implementation-worker self-review",
+    "date": "2027-01-01",
+    "notes": "SelfQA, not acceptance: inspected original, immediate previous, primary/edited results, delivery previews, native product and protected-letter crops, mask overlay, and wide-edge control. The selected 10-level/0.25 mix avoids the earlier coarse product split; both painted marks remain coherent, fabric simplifies, lettering is exact, and no oversized false texture contours were seen. The separate control metric remains fixture-local, not a universality guarantee.",
+    "required": [
+      "dense striped fabric simplifies measurably without oversized false contours or halftone dots",
+      "curved product silhouette and authored specular-like painted marks remain coherent",
+      "zero-mask original lettering is exact with no neighborhood spill",
+      "simplification is inspected at native scale and at the actual CLI delivery preview"
+    ],
+    "limitations": "Implementation-worker self-review is not independent QA or acceptance; no editor parity, neural style or universal structure-identity claim.",
+    "evidence_opened": [
+      "previous.png",
+      "output.png",
+      "edited.png",
+      "review/contact-sheet.png",
+      "review/delivery-contact-sheet.png",
+      "review/mask-overlay.png",
+      "review/critical-product-painted-marks.png",
+      "review/critical-protected-lettering.png"
+    ],
+    "record_command": "python -B record_review.py",
+    "acceptance": "independent evaluator still required; this SelfQA is not acceptance"
+  },
+  "performance": {
+    "status": "expensive-stress-opt-in-not-run-by-default",
+    "complexity": "O(HW*iterations*(2*radius+1)^2), two complete OKLab buffers plus 16-row neighborhood tiles",
+    "opt_in": "LUMA_STYLIZE_STRESS=1 python -B -m unittest tests.test_luma_flagship_stylize.StylizationStressTest -v",
+    "strategy": "2 MP deterministic source at radius 6 and four iterations; report actual elapsed time and runtime only when explicitly requested; no universal speed guarantee"
+  }
+}

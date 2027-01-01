@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "size": [
+    256,
+    192
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "input.png",
+      "operations": [
+        {
+          "op": "exposure",
+          "version": 1,
+          "ev": 0.025
+        },
+        {
+          "op": "flagship.stylize.paint",
+          "version": 1,
+          "radius": 2,
+          "spatial_sigma": 1.4,
+          "range_sigma": 0.06,
+          "iterations": 2,
+          "levels": 6,
+          "quantize": 0.65,
+          "edge_amount": 0.3,
+          "edge_threshold": 0.08,
+          "edge_softness": 0.06
+        }
+      ]
+    }
+  ]
+}

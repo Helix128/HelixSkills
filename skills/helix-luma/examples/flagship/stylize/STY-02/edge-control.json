@@ -1,0 +1,50 @@
+{
+  "size": [
+    112,
+    80
+  ],
+  "authored_minimum_stroke_width": 5,
+  "source": "edge-control-input.png",
+  "result": "edge-control-output.png",
+  "recipe": "edge-control-recipe.json",
+  "edge_threshold": 0.05,
+  "matching_tolerance_pixels": 1,
+  "formula": "F1=2TP/(2TP+FP+FN), with symmetric one-pixel matching",
+  "scope": "fixture-local statistic, not a universal structure-preservation guarantee",
+  "event": {
+    "recipe": "edge-control-recipe.json",
+    "output": "edge-control-output.png",
+    "backend_requested": "cpu",
+    "preview": null,
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T406/skills/helix-luma/scripts/luma.py",
+      "render",
+      "STY-02/edge-control-recipe.json",
+      "STY-02/edge-control-output.png",
+      "--backend",
+      "cpu"
+    ],
+    "repository_equivalent": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/stylize/STY-02/edge-control-recipe.json skills/helix-luma/examples/flagship/stylize/STY-02/edge-control-output.png --backend cpu",
+    "result": {
+      "output": "STY-02/edge-control-output.png",
+      "size": [
+        112,
+        80
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.stylize.paint",
+          "cpu_ms": 142.47220600373112,
+          "total_ms": 142.47220600373112,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": "",
+    "sha256": "c0ced8536cb956ade5ec8d0cc404e788ed51c0063b671fcc2620251a4865e62b"
+  }
+}
