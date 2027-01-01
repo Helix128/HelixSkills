@@ -12,7 +12,7 @@ import sys
 import tempfile
 import unittest
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
@@ -52,8 +52,9 @@ def assert_complete_crop(case, outdir, source_path, artifact):
     case.assertEqual(artifact["body_size"], expected_body)
     body_y = artifact["header_height"]
     case.assertGreaterEqual(body_y, 52)
-    case.assertEqual(artifact["canvas_size"], [expected_body[0] + 32, expected_body[1] + body_y + 20])
-    case.assertEqual(artifact["body_padding"], [16, body_y, 16, 20])
+    footer_height = artifact["canvas_size"][1] - body_y - expected_body[1]
+    assert_footer_fits(case, produced, artifact, body_y)
+    case.assertEqual(artifact["body_padding"], [16, body_y, 16, footer_height])
     case.assertEqual(artifact["body_position"], [16, body_y])
     case.assertEqual(artifact["body_range"], {"x": [16, 16 + expected_body[0]], "y": [body_y, body_y + expected_body[1]]})
     case.assertEqual(artifact["visible_source_span"], [width, height])
@@ -70,6 +71,23 @@ def assert_complete_crop(case, outdir, source_path, artifact):
             case.assertEqual(produced.getpixel((16 + source_x * scale + dx, body_y + source_y * scale + dy)), expected_pixel)
     np.testing.assert_array_equal(np.asarray(produced)[body_y:body_y + expected_body[1], 16:16 + expected_body[0], 3],
                                   np.asarray(scaled)[..., 3])
+
+
+def assert_footer_fits(case, image, artifact, body_y):
+    """Independent Pillow glyph bounds for the preserved footer, including descenders."""
+    footer = "Stored reference is separate evidence; current/previous stage pixels above are freshly loaded and complete."
+    draw = ImageDraw.Draw(image)
+    font = review._font(10)
+    lines = review._wrap(draw, footer, font, image.width - 16)
+    text_y = body_y + artifact["body_size"][1] + 4
+    boxes = [draw.textbbox((8, text_y + index * 22), line, font=font)
+             for index, line in enumerate(lines)]
+    case.assertTrue(all(box[0] >= 0 and box[1] >= body_y + artifact["body_size"][1]
+                        and box[2] <= image.width and box[3] <= image.height for box in boxes),
+                    f"footer glyphs escaped canvas: boxes={boxes}, canvas={image.size}")
+    case.assertEqual(artifact["footer_height"], image.height - (body_y + artifact["body_size"][1]))
+    case.assertEqual(artifact["footer_text"], footer)
+    case.assertEqual(len(artifact["footer_line_boxes"]), len(lines))
 
 
 def source_digests(root):
@@ -89,7 +107,17 @@ class TemporaryFixture:
         generator.write_text(
             "#!/usr/bin/env python3\n"
             "# CC0-1.0 dedication: HelixSkills contributors waive these original test pixels.\n"
-            "print('not executed; fixture establishes provenance only')\n",
+            "from pathlib import Path\nimport sys\n"
+            "HERE=Path(__file__).resolve().parent\n"
+            "sys.path.insert(0,str(HERE.parents[2]/'scripts'))\nimport luma\n"
+            "root=HERE/'OPT-01'; root.mkdir(exist_ok=True)\n"
+            "for name,color in (('input.png',(42,80,130,255)),('previous.png',(40,82,130,255))):\n"
+            "    image=luma.Image.new('RGBA',(8,6),color); image.putpixel((3,3),(250,123,77,0)); image.putpixel((4,4),(34,155,187,128)); image.save(root/name,icc_profile=luma.SRGB)\n"
+            "lumas=[{'version':1,'size':[8,6],'layers':[{'type':'image','path':'input.png','operations':[{'op':'flagship.optics.bloom','version':1,'sigma':sigma,'amount':.3,'threshold':0,'source_chroma':.75}]}]} for sigma in (0,.5)]\n"
+            "import json\n"
+            "for name,spec in zip(('recipe.json','baseline-recipe.json'),lumas):\n"
+            "    (root/name).write_text(json.dumps(spec)); luma.main(['render',str(root/name),str(root/('output.png' if name=='recipe.json' else 'baseline.png')),'--backend','cpu'])\n"
+            "prev=dict(lumas[0]); prev['layers']=[{'type':'image','path':'previous.png','operations':[]}]; (root/'previous-recipe.json').write_text(json.dumps(prev))\n",
             encoding="utf-8")
         for name, color in (("input.png", (42, 80, 130, 255)),
                             ("previous.png", (40, 82, 130, 255))):
@@ -241,6 +269,56 @@ class TemporaryContractTest(unittest.TestCase):
         self.assertNotEqual(completed.returncode, 0)
         self.assertIn("nonempty", completed.stderr)
         self.assertEqual(before, source_digests(fixture.root))
+
+    def test_complete_wrapped_footer_and_descenders_fit_eight_regressions(self):
+        declarations = [("color", "COL-02", 0), ("color", "COL-03", 1),
+                        ("bokeh", "BOK-01", 0), ("bokeh", "BOK-02", 2),
+                        ("bokeh", "BOK-03", 2), ("bokeh", "BOK-03", 3),
+                        ("print", "PRI-01", 2), ("print", "PRI-03", 1)]
+        root = self.root / "footer cases"
+        root.mkdir()
+        for family, name, index in declarations:
+            base = SKILL / "examples" / "flagship" / family / name
+            manifest = json.loads((base / "manifest.json").read_text())
+            reference, box = list(manifest["evidence"]["crop_boxes_native"].items())[index]
+            for role, stage in (("previous", manifest["previous"]), ("current", manifest["output"])):
+                image, artifact = review._make_review_crop(base / stage, box, name, role, reference)
+                self.assertGreaterEqual(len(artifact["footer_line_boxes"]), 2, name)
+                path = root / (family + "-" + name + "-" + role + ".png")
+                image.save(path)
+                assert_complete_crop(self, root, base / stage, artifact | {"path": path.name})
+
+    def test_zero_content_or_long_footer_uses_measured_bounds_without_body_changes(self):
+        root = self.root / "footer metrics"
+        root.mkdir()
+        source = root / "input.png"
+        image = Image.new("RGBA", (98, 310))
+        for y in range(image.height):
+            image.putpixel((0, y), (255, 0, 0, y % 256))
+            image.putpixel((image.width - 1, y), (0, 255, 0, (y + 128) % 256))
+        image.save(source, icc_profile=luma.SRGB)
+        for box, case in (([0, 0, 1, 1], "x"), ([0, 309, 31, 310], "long-region-ᚠġgg"),
+                          ([0, 0, 98, 310], "g"), ([0, 0, 98, 1], "wide-glyph-y")):
+            image, artifact = review._make_review_crop(source, box, case, "current", "glyph-probe")
+            path = root / ("-".join(map(str, box)) + ".png")
+            image.save(path)
+            assert_complete_crop(self, root, source, artifact | {"path": path.name})
+            draw = ImageDraw.Draw(image)
+            font = review._font(10)
+            last = len(artifact["footer_line_boxes"]) - 1
+            y = artifact["header_height"] + artifact["body_size"][1] + 4 + 22 * last
+            descender = draw.textbbox((8, y), "Agjypqgg", font=font)
+            self.assertGreater(descender[3], descender[1])
+            self.assertLessEqual(descender[3], image.height)
+        probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+        font = review._font(10)
+        for empty in ("", "   ", "\n"):
+            self.assertEqual(review._wrapped_text_bounds(probe, (8, 0), empty, 1, font)["ink_bounds"], None)
+        long_text = "tiny-case-long-glyph " + "Agjypqgg" * 100
+        metrics = review._wrapped_text_bounds(probe, (8, 0), long_text, 34, font)
+        self.assertGreater(metrics["ink_bounds"][3], 22)
+        self.assertEqual(metrics["ink_bounds"], draw_bounds := review._wrapped_text_bounds(ImageDraw.Draw(image), (8, 0), long_text, 34, font)["ink_bounds"])
+        self.assertGreaterEqual(metrics["reserved_bottom"], draw_bounds[3])
 
     def test_wide_high_narrow_and_partial_alpha_crops_map_every_pixel(self):
         root = self.root / "pixel evidence"
@@ -482,10 +560,10 @@ class RealInventoryTest(unittest.TestCase):
             for item in manifest["artifacts"]:
                 if item["kind"] == "native-crop" and item["case"] == "PRI-01" and item["stored_reference"] == "review/critical-wedge.png":
                     self.assertEqual(item["body_size"], [218 * 8, 27 * 8])
-                    self.assertEqual(item["canvas_size"], [218 * 8 + 32, 27 * 8 + item["header_height"] + 20])
+                    self.assertEqual(item["canvas_size"], [218 * 8 + 32, 27 * 8 + item["header_height"] + item["footer_height"]])
                 if item["kind"] == "native-crop" and item["case"] == "BOK-01" and item["stored_reference"] == "review/critical-ramp-line.png":
                     self.assertEqual(item["body_size"], [161 * 8, 42 * 8])
-                    self.assertEqual(item["canvas_size"], [161 * 8 + 32, 42 * 8 + item["header_height"] + 20])
+                    self.assertEqual(item["canvas_size"], [161 * 8 + 32, 42 * 8 + item["header_height"] + item["footer_height"]])
 
 
 class AdversarialInventoryTest(unittest.TestCase):
@@ -621,10 +699,11 @@ class AdversarialInventoryTest(unittest.TestCase):
         fixture.assert_unchanged(self)
 
     def test_documented_identity_scope_is_narrow(self):
-        self.assertTrue(review._documented_identity({"declared_no_op": {"reason": "explicit identical control"}}, {"layers": []}))
+        self.assertFalse(review._documented_identity({}, {"layers": []}, Path("unused"), "edited-output:unrelated.png", "input.png"))
         self.assertFalse(review._documented_identity({"declared_no_op": {"reason": "documentation alone must not hide operations"}},
-                                                      {"layers": [{"operations": [{"op": "exposure"}]}]}))
-        self.assertFalse(review._documented_identity({}, {"layers": []}))
+                                                     {"layers": [{"operations": [{"op": "exposure"}]}]}, Path("unused"),
+                                                     "edited-output:edited.png", "input.png"))
+        self.assertFalse(review._documented_identity({}, {"layers": []}, Path("unused"), "alternative:x", "input.png"))
 
     def test_audited_output_hash_mismatch_has_exit1(self):
         fixture = self.fixture("audited-bad-digest")
@@ -637,6 +716,195 @@ class AdversarialInventoryTest(unittest.TestCase):
         self.assertTrue(any("output.sha256" in item for item in result["failing_checks"]))
         self.assertNotIn("Traceback (most recent call last)", completed.stderr)
         fixture.assert_unchanged(self)
+
+
+class SemanticInventoryTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="t408 semantic evidence ")
+        self.root = Path(self.temp.name)
+        self.package = self.root / "installed skill with spaces"
+        shutil.copytree(SKILL, self.package, ignore=shutil.ignore_patterns("__pycache__"))
+        self.executable = self.package / "scripts" / "visual_review.py"
+        self.output_index = 0
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def bokeh(self, name):
+        return AdversarialFixture(self.root / name)
+
+    def fixture_family(self, name, family, case):
+        root = self.root / name / "fixtures with spaces"
+        shutil.copytree(SKILL / "examples" / "flagship" / family, root / family)
+        return root, root / family / case / "manifest.json"
+
+    def cli(self, root, family, case, render=False):
+        self.output_index += 1
+        out = self.root / f"semantic output {self.output_index}"
+        return subprocess.run([sys.executable, "-B", str(self.executable),
+                               "--fixtures", str(root if root.name == "fixtures with spaces" else root / "fixtures with spaces"),
+                               "--family", family, "--case", case, "--outdir", str(out),
+                               *(["--no-render"] if not render else [])], capture_output=True, text=True, timeout=300), out
+
+    def assert_failure(self, fixture, text, code=1):
+        fixture.save()
+        completed = fixture.cli(script=self.executable)
+        out = fixture.output
+        self.assertEqual(completed.returncode, code, completed.stdout + completed.stderr)
+        self.assertIn(text, completed.stdout + completed.stderr)
+        self.assertNotIn("Traceback (most recent call last)", completed.stderr)
+        report = json.loads((out / "manifest.json").read_text())
+        self.assertFalse(report["valid"])
+        self.assertTrue(any(text in value for value in report["failing_checks"]), text)
+        fixture.assert_unchanged(self)
+
+    def test_baseline_content_alias_and_branch_source_are_rejected(self):
+        for key in ("input", "previous"):
+            def duplicate(f, key=key):
+                alternative = f.manifest["alternatives"][0]
+                f.case.joinpath(alternative["output"]).write_bytes(f.case.joinpath(key + ".png").read_bytes())
+                alternative["expected"]["sha256"] = file_sha(f.case / alternative["output"])
+            fixture = self.bokeh("baseline-semantic-" + key)
+            duplicate(fixture)
+            self.assert_failure(fixture, "content_contrast")
+        fixture = self.bokeh("literal-baseline-effect-input")
+        fixture.manifest["alternatives"][0]["id"] = "normal-branch"
+        fixture.manifest["alternatives"][0]["input"] = "baseline.png"
+        fixture.save()
+        completed = fixture.cli(script=self.executable)
+        out = fixture.output
+        self.assertEqual(completed.returncode, 2, completed.stderr)
+        self.assertIn("baseline cannot be promoted", completed.stderr)
+        self.assertFalse((out / "manifest.json").exists())
+        fixture.assert_unchanged(self)
+
+    def test_real_identity_zero_and_empty_ops_proven_but_changed_output_rejected(self):
+        for node_count in (0, 1):
+            fixture = self.bokeh("real-neutral-identity-" + str(node_count))
+            fixture.case.joinpath("edited.png").write_bytes(fixture.case.joinpath("input.png").read_bytes())
+            fixture.manifest["declared_no_op"] = {
+                "reason": "Explicit zero-effect control; no new effect or baseline contrast is claimed.",
+                "scope": "edited-output:edited.png"}
+            recipe = json.loads((fixture.case / "edit-recipe.json").read_text())
+            recipe["layers"][0]["path"] = "input.png"
+            if node_count:
+                recipe["layers"][0]["operations"] = [{"op": "flagship.bokeh.depth", "version": 1,
+                    "depth": "depth.png", "focus": 1.0, "depth_scale": 0.6,
+                    "max_radius": 0, "aperture": "quadratic", "depth_tolerance": 0.025}]
+                actual, _ = luma.render(recipe, fixture.case, "cpu")
+                np.testing.assert_array_equal(luma.load(fixture.case / "input.png"), actual)
+            else:
+                recipe["layers"][0]["operations"] = []
+            (fixture.case / "edit-recipe.json").write_text(json.dumps(recipe))
+            fixture.manifest["evidence"]["edited_sha256"] = file_sha(fixture.case / "edited.png")
+            fixture.save()
+            completed = fixture.cli(script=self.executable)
+            out = fixture.output
+            self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+            report = json.loads((out / "manifest.json").read_text())
+            self.assertTrue(report["valid"], report["failing_checks"])
+            fixture.assert_unchanged(self)
+        fixture = self.bokeh("declared-noop-actually-changed")
+        fixture.manifest["declared_no_op"] = {"reason": "Deliberately false declaration.", "scope": "edited-output:edited.png"}
+        fixture.save()
+        completed = fixture.cli(script=self.executable)
+        out = fixture.output
+        self.assertEqual(completed.returncode, 2, completed.stdout + completed.stderr)
+        self.assertIn("not CPU/bitwise identity", completed.stderr)
+        self.assertFalse((out / "manifest.json").exists())
+        fixture.assert_unchanged(self)
+
+    def test_backings_list_is_audited_and_shape_is_not_silently_dropped(self):
+        root, metadata = self.fixture_family("backings-list-real", "procedural", "PRO-01")
+        data = json.loads(metadata.read_text())
+        self.assertIsInstance(data["evidence"]["backings"], list)
+        completed, out = self.cli(root, "procedural", "PRO-01")
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+        report = json.loads((out / "manifest.json").read_text())
+        paths = data["evidence"]["backings"]
+        controls = [check for check in report["families"][0]["checks"]
+                    if str(check["name"]).startswith("backings[") and check["name"].endswith(".decodes")]
+        self.assertEqual(len(controls), len(paths))
+        root2, _ = self.fixture_family("backings-list-corrupt", "procedural", "PRO-01")
+        root2.joinpath("procedural", "PRO-01", paths[0]).write_bytes(b"broken raster, not a missing path")
+        completed, out = self.cli(root2, "procedural", "PRO-01")
+        self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
+        report = json.loads((out / "manifest.json").read_text())
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("decodes" in fail and paths[0] in fail for fail in report["failing_checks"]))
+        root3, metadata = self.fixture_family("backings-list-shape", "procedural", "PRO-01")
+        data = json.loads(metadata.read_text())
+        data["evidence"]["backings"] = 99
+        metadata.write_text(json.dumps(data))
+        completed, out = self.cli(root3, "procedural", "PRO-01")
+        self.assertEqual(completed.returncode, 2, completed.stdout + completed.stderr)
+        self.assertFalse((out / "manifest.json").exists())
+
+    def test_raw_natural_dimensions_typed_evidence_and_reviews(self):
+        root, metadata = self.fixture_family("raw-dimensions", "print", "PRI-01")
+        data = json.loads(metadata.read_text())
+        axes = next(value["dimensions"] for value in data["auxiliary_inputs"].values() if "dimensions" in value)
+        axes["raw"] = [value + 1 for value in axes["raw"]]
+        metadata.write_text(json.dumps(data))
+        completed, out = self.cli(root, "print", "PRI-01")
+        self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
+        report = json.loads((out / "manifest.json").read_text())
+        self.assertTrue(any("raw_dimensions" in item and "natural" in item for item in report["failing_checks"]))
+        mutations = [("mask_overlay", {"bad": True}), ("delivery", ["review/contact-sheet.png"]),
+                     ("previous_delivery", 42), ("delivery_dimensions", {"width": 240})]
+        for index, (field, value) in enumerate(mutations):
+            fixture = self.bokeh("typed-evidence-" + str(index))
+            fixture.manifest["evidence"][field] = value
+            fixture.save()
+            completed = fixture.cli(script=self.executable)
+            out = fixture.output
+            self.assertEqual(completed.returncode, 2, completed.stdout + completed.stderr)
+            self.assertNotIn("Traceback", completed.stderr)
+            self.assertFalse((out / "manifest.json").exists())
+        fixture = self.bokeh("typed-reviewer")
+        fixture.manifest["review"]["reviewer"] = []
+        fixture.save()
+        completed = fixture.cli(script=self.executable)
+        out = fixture.output
+        self.assertEqual(completed.returncode, 2, completed.stderr)
+        self.assertIn("review.reviewer", completed.stderr)
+        fixture.assert_unchanged(self)
+
+    def test_missing_output_and_generator_hash_rewrites_are_audit_failures(self):
+        fixture = self.bokeh("output-image-missing-not-metadata")
+        (fixture.case / "output.png").unlink()
+        fixture.save()
+        completed = fixture.cli(script=self.executable)
+        out = fixture.output
+        self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
+        report = json.loads((out / "manifest.json").read_text())
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("output.exists" in item and "output.png" in item for item in report["failing_checks"]))
+        fixture.assert_unchanged(self)
+        root, metadata = self.fixture_family("forged-generator-siblings", "bokeh", "BOK-02")
+        generator = root / "bokeh" / "generate.py"
+        generator.write_text("#!/usr/bin/env python3\n# CC0-1.0 dedication: fake\nprint('not a generator')\n")
+        data = json.loads(metadata.read_text())
+        data["generator"]["sha256"] = file_sha(generator)
+        metadata.write_text(json.dumps(data))
+        completed, out = self.cli(root, "bokeh", "BOK-02")
+        self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
+        report = json.loads((out / "manifest.json").read_text())
+        self.assertTrue(any("generator.artifact_anchor" in fail for fail in report["failing_checks"]))
+        self.assertTrue(any("generator.sibling_anchor" in fail for fail in report["failing_checks"]))
+
+    def test_alternative_criteria_and_absence(self):
+        fixture = self.bokeh("typed-alternative-evidence")
+        fixture.manifest["alternatives"][0]["expected"]["numeric"] = "valid-looking-string"
+        fixture.save()
+        completed = fixture.cli(script=self.executable)
+        out = fixture.output
+        self.assertEqual(completed.returncode, 2, completed.stderr)
+        self.assertIn("expected.numeric", completed.stderr)
+        fixture.assert_unchanged(self)
+        report = review.build(families=["procedural"], cases=["PRO-03"], outdir=self.root / "missing-alt-criteria", render=False)
+        self.assertTrue(report["valid"])
+        self.assertTrue(any("worley-gated.numeric.available" in item for item in report["unavailable"]))
 
 
 if __name__ == "__main__":
