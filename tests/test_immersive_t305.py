@@ -2,6 +2,8 @@
 
 import json
 import os
+import signal
+import time
 from pathlib import Path
 import shutil
 import subprocess
@@ -16,11 +18,122 @@ BROWSER_CHECK = EXECUTABLE / "immersive-progressive/demo/browser_check.py"
 NATIVE_CHECK = EXECUTABLE / "immersive-controller/demo/native_check.py"
 
 
-def execute_report(command, output, timeout=240, environment=None):
-    completed = subprocess.run(command, cwd=output, capture_output=True, text=True, timeout=timeout, check=False, env=environment)
-    if completed.returncode:
-        raise AssertionError(f"real directed check failed ({completed.returncode}):\nSTDOUT:\n{completed.stdout}\nSTDERR:\n{completed.stderr}")
-    return completed
+def process_group_members(pgid):
+    """Inspect only our own process group; zombies are not live work."""
+    completed = subprocess.run(
+        ["ps", "--no-headers", "--sid", str(pgid), "-o", "pid=,pgid=,stat=,args="],
+        capture_output=True, text=True, timeout=3, check=False,
+    )
+    if completed.returncode != 0 and (completed.stdout.strip() or completed.stderr.strip()):
+        raise RuntimeError(f"unable to inspect process group {pgid}: {completed.stderr}")
+    members = []
+    for line in completed.stdout.splitlines():
+        fields = line.strip().split(None, 3)
+        if len(fields) == 4:
+            # `--sid` selects the private session; verify PGID defensively too.
+            if int(fields[1]) == pgid:
+                members.append({"pid": int(fields[0]), "state": fields[2], "args": fields[3]})
+    return members
+
+
+def live_process_group_members(pgid):
+    return [member for member in process_group_members(pgid) if not member["state"].startswith("Z")]
+
+
+def execute_report(command, output, timeout=240, environment=None, observer=None, cleanup_wait=1.0):
+    """Run a report command and reap its complete fresh process session on every exit."""
+    if timeout <= 0 or cleanup_wait <= 0:
+        raise ValueError("timeout and cleanup_wait must be positive")
+    process = subprocess.Popen(
+        command, cwd=output, env=environment,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        start_new_session=True,
+    )
+    pgid = process.pid  # start_new_session guarantees a private PGID/SID owned by this call.
+    launch = {"pid": process.pid, "pgid": pgid, "sid": os.getsid(process.pid)}
+    if launch["pgid"] != process.pid or launch["sid"] != process.pid:
+        os.kill(process.pid, signal.SIGKILL)
+        process.wait(timeout=cleanup_wait)
+        raise RuntimeError(f"fresh subprocess did not own its session: {launch}")
+    def signal_and_wait(signum):
+        # The session was created here and cannot be a caller/shared GUI group.
+        if process.poll() is None:
+            try:
+                actual_pgid = os.getpgid(process.pid)
+            except ProcessLookupError:
+                actual_pgid = None
+            if actual_pgid is not None and actual_pgid != pgid:
+                raise RuntimeError(f"child PGID changed unexpectedly: {process.pid}/{pgid}")
+        try:
+            os.killpg(pgid, signum)
+        except ProcessLookupError:
+            pass
+        deadline = time.monotonic() + cleanup_wait
+        while time.monotonic() < deadline:
+            if not live_process_group_members(pgid):
+                return True
+            time.sleep(0.01)
+        return not live_process_group_members(pgid)
+
+    def reap_group():
+        cleanup = {"event": "reaped", **launch, "signals": [], "live_before": live_process_group_members(pgid)}
+        if process.poll() is not None and not cleanup["live_before"]:
+            cleanup["members"] = []
+            if observer:
+                observer(cleanup)
+            return
+        if signal_and_wait(signal.SIGTERM):
+            cleanup["signals"].append("SIGTERM")
+        elif signal_and_wait(signal.SIGKILL):
+            cleanup["signals"].append("SIGKILL")
+        else:
+            raise RuntimeError(f"process group still alive after bounded SIGTERM/SIGKILL: {live_process_group_members(pgid)}")
+        cleanup["members"] = live_process_group_members(pgid)
+        if observer:
+            observer(cleanup)
+        if cleanup["members"]:
+            raise RuntimeError(f"active process group remains: {cleanup['members']}")
+
+    def close_streams():
+        for stream in (process.stdout, process.stderr):
+            if stream and not stream.closed:
+                stream.close()
+        if process.poll() is None:
+            try:
+                process.wait(timeout=cleanup_wait)
+            except subprocess.TimeoutExpired:
+                try:
+                    os.kill(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                process.wait(timeout=cleanup_wait)
+
+    try:
+        if observer:
+            observer({"event": "started", **launch})
+        stdout, stderr = process.communicate(timeout=timeout)
+        # A normal wrapper exit is not sufficient: descendants may retain fds or live on.
+        reap_group()
+        close_streams()
+        if process.returncode:
+            raise AssertionError(f"real directed check failed ({process.returncode}):\nSTDOUT:\n{stdout}\nSTDERR:\n{stderr}")
+        return subprocess.CompletedProcess(process.args, process.returncode, stdout, stderr)
+    except subprocess.TimeoutExpired as expired:
+        # Preserve TimeoutExpired, but only after the entire fresh session is dead.
+        try:
+            reap_group()
+        finally:
+            close_streams()
+        expired.add_note(f"Complete private session reaped: pid/pgid/sid={process.pid}.")
+        raise
+    except BaseException:
+        # Missing binaries, startup errors, assertions and every other failure also reap.
+        try:
+            if process.poll() is None:
+                reap_group()
+        finally:
+            close_streams()
+        raise
 
 
 @unittest.skipUnless(shutil.which("chromium") and shutil.which("chromedriver"), "REAL WEBGL REGRESSION SKIP: matching local Chromium/ChromeDriver and real WebGL2 are required")
@@ -29,10 +142,14 @@ class BrowserRegressionTests(unittest.TestCase):
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory(prefix="t305-browser-regression-")
         cls.output = Path(cls.temp.name)
-        cls.completed = execute_report([
-            sys.executable, "-B", str(BROWSER_CHECK), "--regressions-only", "--output-root", str(cls.output)
-        ], cls.output)
-        cls.report = json.loads((cls.output / "regression.json").read_text(encoding="utf-8"))
+        try:
+            cls.completed = execute_report([
+                sys.executable, "-B", str(BROWSER_CHECK), "--regressions-only", "--output-root", str(cls.output)
+            ], cls.output)
+            cls.report = json.loads((cls.output / "regression.json").read_text(encoding="utf-8"))
+        except BaseException:
+            cls.temp.cleanup()
+            raise
 
     @classmethod
     def tearDownClass(cls):
@@ -100,14 +217,18 @@ class NativeEntryRegressionTests(unittest.TestCase):
         environment["HOME"] = str(home)
         environment["XAUTHORITY"] = str(authority)
         # Preserve the caller's DISPLAY. Only xvfb-run assigns a fresh display to its child.
-        cls.completed = execute_report([
-            "xvfb-run", "-d", "-w", "1",
-            "-e", str(cls.output / "xvfb-native.log"),
-            "-f", str(authority),
-            "-s", "-screen 0 1920x1200x24",
-            sys.executable, "-B", str(NATIVE_CHECK), "--output-root", str(cls.output),
-        ], cls.output, timeout=180, environment=environment)
-        cls.report = json.loads((cls.output / "native-runtime.json").read_text(encoding="utf-8"))
+        try:
+            cls.completed = execute_report([
+                "xvfb-run", "-d", "-w", "1",
+                "-e", str(cls.output / "xvfb-native.log"),
+                "-f", str(authority),
+                "-s", "-screen 0 1920x1200x24",
+                sys.executable, "-B", str(NATIVE_CHECK), "--output-root", str(cls.output),
+            ], cls.output, timeout=180, environment=environment)
+            cls.report = json.loads((cls.output / "native-runtime.json").read_text(encoding="utf-8"))
+        except BaseException:
+            cls.temp.cleanup()
+            raise
 
     @classmethod
     def tearDownClass(cls):
@@ -140,6 +261,97 @@ class NativeEntryRegressionTests(unittest.TestCase):
         self.assertTrue(self.report["recorded_trace_equivalence"]["identical_normalized_states"])
         self.assertEqual(3, len(self.report["captures"]))
         self.assertTrue((self.output / regression["directed_capture"]).is_file())
+
+
+@unittest.skipUnless(shutil.which("xvfb-run") and shutil.which("import"), "REAL PROCESS LIFECYCLE SKIP: installed Xvfb and ImageMagick are required")
+class LifecycleCleanupTests(unittest.TestCase):
+    start_timeout = 0.45
+    reap_timeout = 0.2
+
+    def lifecycle_launch(self, root, child, startup_wait=1):
+        root = Path(root)
+        home = root / "home"
+        home.mkdir()
+        authority = root / "Xauthority.lifecycle"
+        authority.touch(mode=0o600)
+        environment = dict(os.environ)
+        environment["HOME"] = str(home)
+        environment["XAUTHORITY"] = str(authority)
+        environment["PYTHONDONTWRITEBYTECODE"] = "1"
+        command = [
+            "xvfb-run", "-d", "-w", str(startup_wait),
+            "-e", str(root / "xvfb-lifecycle.log"), "-f", str(authority),
+            "-s", "-screen 0 1920x1200x24",
+            sys.executable, "-B", "-c", child,
+        ]
+        return command, environment, authority
+
+    def assert_group_reaped(self, events, expected_signals):
+        self.assertGreaterEqual(len(events), 2, events)
+        start, reaped = events[0], events[-1]
+        self.assertEqual("started", start["event"])
+        self.assertEqual("reaped", reaped["event"])
+        self.assertEqual(start["pid"], start["pgid"])
+        self.assertEqual(start["pid"], start["sid"])
+        self.assertEqual(reaped["pgid"], start["pgid"])
+        self.assertTrue(live_process_group_members(start["pgid"]) == [], reaped)
+        for field in expected_signals:
+            self.assertIn(field, reaped["signals"], reaped)
+        return reaped
+
+    def test_timeout_after_real_tk_child_reaps_whole_group(self):
+        events = []
+        with tempfile.TemporaryDirectory(prefix="t305-lifecycle-child-") as directory:
+            ready = Path(directory) / "tk-child-ready.json"
+            command, environment, authority = self.lifecycle_launch(
+                directory,
+                "import json,pathlib,tkinter as tk,time;root=tk.Tk();root.update();pathlib.Path(" + repr(str(ready)) + ").write_text(json.dumps({'ready':True}));time.sleep(600)",
+            )
+
+            def observe_child(event):
+                events.append(event)
+                if event["event"] != "started":
+                    return
+                deadline = time.monotonic() + 4
+                while time.monotonic() < deadline and not ready.exists():
+                    time.sleep(0.01)
+                if not ready.exists():
+                    raise subprocess.TimeoutExpired(command, 4)
+
+            with self.assertRaises(subprocess.TimeoutExpired):
+                execute_report(command, directory, timeout=self.start_timeout,
+                               environment=environment, observer=observe_child,
+                               cleanup_wait=self.reap_timeout)
+            self.assert_group_reaped(events, ["SIGTERM"])
+            self.assertTrue(any("time.sleep(600)" in member["args"] for event in events for member in event.get("live_before", [])), events)
+        self.assertFalse(Path(directory).exists(), "temporary/auth directory was removed only after process-group reap")
+
+    def test_pre_start_timeout_reaps_wrapper_and_any_server(self):
+        events = []
+        with tempfile.TemporaryDirectory(prefix="t305-lifecycle-prestart-") as directory:
+            # Long wrapper wait creates the pre-start phase without holding the test open.
+            command, environment, authority = self.lifecycle_launch(directory, "pass", startup_wait=600)
+            with self.assertRaises(subprocess.TimeoutExpired):
+                execute_report(command, directory, timeout=self.start_timeout,
+                               environment=environment, observer=events.append,
+                               cleanup_wait=self.reap_timeout)
+            reaped = self.assert_group_reaped(events, ["SIGTERM"])
+            self.assertTrue(reaped["live_before"], events)
+        self.assertFalse(Path(directory).exists(), "pre-start auth directory remains after the bounded group reap")
+
+    def test_normal_exit_still_cleans_group_and_temporary_state(self):
+        events = []
+        with tempfile.TemporaryDirectory(prefix="t305-lifecycle-normal-") as directory:
+            command, environment, authority = self.lifecycle_launch(directory, "print('normal-exit')")
+            completed = execute_report(command, directory, timeout=15,
+                                       environment=environment, observer=events.append,
+                                       cleanup_wait=self.reap_timeout)
+            self.assertEqual(0, completed.returncode)
+            self.assertEqual("normal-exit\n", completed.stdout)
+            self.assertEqual("", completed.stderr)
+            reaped = self.assert_group_reaped(events, [])
+            self.assertTrue(reaped["members"] == [], reaped)
+        self.assertFalse(Path(directory).exists())
 
 
 if __name__ == "__main__":
