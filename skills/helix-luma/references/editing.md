@@ -17,6 +17,8 @@ Decide what the edit should change in the scene and what detail must survive. Fo
 
 Protected-pixel checks and reproducible recipes verify the render. Record the visual changes you checked separately and disclose any visual check you could not perform.
 
+For a brief-to-output flagship workflow, including editable case copies and the handoff manifest, read [Executable flagship workflow](flagship.md). It connects the visual review above to actual CPU cases and real single-image outputs without suggesting implicit semantic masks, artistic approval or extra outports.
+
 ## Depth-assisted editing
 
 Use relative depth when an effect depends on distance. A GrabCut or wand mask answers what belongs to a subject or color region. A depth map helps describe how focus or atmosphere falls off through the rest of the scene. Combine them when a predicted boundary crosses an edge that should stay sharp.

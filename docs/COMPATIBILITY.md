@@ -71,6 +71,56 @@ The worked examples include static visual previews. Target runtime and client be
 
 ## HelixLuma
 
+The [executable flagship workflow](../skills/helix-luma/references/flagship.md) is an independent `scripts/flagship/` registry: its eight families and original cases use local `luma.py render`; they neither alter nor reclassify the external-effect `scripts/catalog.json` inventory or its migration policy.
+
+### Installed flagship end-to-end check
+
+This offline check exercises the copied installed package, paths containing spaces and an editable original recipe. It does not run a family generator or change fixture source/output files. Required dependencies are the same ordinary Python 3.10+, Pillow 10.1+ (with LittleCMS) and NumPy used by the local CLI; they must already be available, or be deliberately installed in a chosen environment with its package manager. No optional OpenCV, wgpu, Photoshop, GIMP, browser, network access or GPU is needed for this path. A missing dependency or uninstalled new environment is an explicit unavailable check, not a successful optional test.
+
+Set an **empty** installation root (`HELIX_INSTALL_HOME` is respected by the installer as a test/test-home override). Answer the installer honestly if it later asks to replace a different copy. Python `-B` is the script's byte-code suppression flag, not `-b`:
+
+```sh
+scratch=$(mktemp -d)
+HELIX_INSTALL_HOME="$scratch/skills home" sh install.sh --all
+package="$scratch/skills home/.agents/skills/helix-luma"
+cp -R "$package/examples/flagship/optics/OPT-01" "$scratch/work with spaces"
+mkdir "$scratch/results with spaces"
+sha256sum "$scratch/work with spaces/input.png" "$scratch/work with spaces/recipe.json"
+python -B "$package/scripts/luma.py" inspect "$scratch/work with spaces/input.png"
+```
+
+Read [`OPT-01/recipe.json`](../skills/helix-luma/examples/flagship/optics/OPT-01/recipe.json). Copy it to an editable file **outside the installed fixture** if you want the installed fixture unchanged: `cp "$scratch/work with spaces/recipe.json" "$scratch/work with spaces/recipe-edited.json"`. Verify source identity and preserve top-level/layer fields. Change only `flagship.optics.halation.amount` from `0.6` to `0.45`, close the JSON and reopen it. Use the [full editable example](../skills/helix-luma/references/flagship.md#a-real-installed-command-and-editable-example) if an editor is unavailable; the copy of the whole case already supplies the other operations and relative dependencies. The changed reference should name `recipe-edited.json`, not pretend the canonical hash belongs to the edited graph.
+
+Now choose **new** destinations and render from the installed path (the skipped output directory is not optional):
+
+```sh
+sha256sum "$scratch/work with spaces/input.png" "$scratch/work with spaces/recipe-edited.json"
+python -B "$package/scripts/luma.py" render \
+  "$scratch/work with spaces/recipe-edited.json" \
+  "$scratch/results with spaces/preview.png" --preview 720 --backend cpu
+python -B "$package/scripts/luma.py" render \
+  "$scratch/work with spaces/recipe-edited.json" \
+  "$scratch/results with spaces/final.png" --backend cpu
+sha256sum "$scratch/work with spaces/input.png" "$scratch/work with spaces/recipe-edited.json" \
+  "$scratch/results with spaces/preview.png" "$scratch/results with spaces/final.png"
+```
+
+Because `OPT-01` is 65×65, `--preview 720` does not upscale it. Repeating a smaller preview bound such as 40 produces a 40×40 resized derivative; the full result remains 65×65. Inspect the PNGs and source at native scale against the brief, and record their exact dimensions and hashes. Editing a recipe does not change the original manifest's output or source. Normal renderer/output errors exit 2 and do not emit a PNG; a repeat output refuses to overwrite. Do not redirect an experimental recipe or shell error onto the fixture.
+
+For one bounded installed review, first check `python -B "$package/scripts/visual_review.py" --help`, then use a fresh directory outside `examples/flagship/`:
+
+```sh
+mkdir "$scratch/review parent"
+python -B "$package/scripts/visual_review.py" \
+  --fixtures "$package/examples/flagship" \
+  --outdir "$scratch/review parent/OPT-03 sheet" \
+  --family optics --case OPT-03
+```
+
+The real flags are repeatable `--family` and `--case`, `--fixtures`, required safe `--outdir` and opt-in `--no-render`. Omit `--no-render` for fresh repeat renders. `visual_review.py` does not run unknown/external generators. The review root rejects symlinks (including in its existing parent chain), the filesystem root, fixture-contained destinations and nonempty directories. Empty directories are intentional. Its generated contact sheets are evidence, not visual acceptance or a conversion of `GRA-01`, `GRA-02` and `GRA-03` from their original `unreviewed` state. Valid data with no independent inspection can still have `visual_inspection_complete:false`; an absent review coordinate remains unavailable rather than an invented crop. Include the exact branch, full recipe, parameters, relative inputs and SHA-256, runtime/backend events, dimensioned previews/output and review boundaries in the handoff. Auxiliary raw-depth/normal data and masks are separate files, not additional operation outports.
+
+Run `python -B -m unittest tests.test_install tests.test_luma_workflow -v` from the checkout as a bounded package/installed smoke suite. When the full offline suite is warranted, put it under the shared repository lock: `flock "$(git rev-parse --path-format=absolute --git-common-dir)/helixskills-full-validation.lock" -c 'python -B -m unittest discover -s tests -v'`. Do not run overlapping site/workflow pipelines. `flock` is a Linux utility; other hosts need their own compatible serialization and optional writable site cases may skill-skip if Playwright/Chromium is absent. A site build uses `python -B site/scripts/build_site.py --help` first and `--out` to an isolated temporary directory. These machine-installed tests do not establish client discovery, independent visual approval, universal pixel identity or benchmark performance.
+
 Run `sh install.sh` and select **helix-luma → Todos** to install it in the three supported clients. HelixDesign is optional. The installer copies the skill folder and examples. The local recipe CLI uses Python, Pillow and NumPy. Install them in a disposable virtual environment for package testing. The historical mask shell example uses ImageMagick. Photoshop, GIMP and wgpu are optional.
 
 | Client | Manual discovery and activation |
