@@ -3,19 +3,23 @@ import http.client
 import importlib.util
 import json
 import os
+import re
 import socket
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import unittest
 from unittest import mock
+from urllib.parse import unquote
 
 
 ROOT = Path(__file__).resolve().parents[1]
 EXECUTABLE = ROOT / "skills/helix-design/references/executable"
+INDEX = EXECUTABLE / "INDEX.md"
 PACKAGE = EXECUTABLE / "swiss-availability"
 VALIDATOR_PATH = ROOT / "skills/helix-design/scripts/validate_references.py"
 SPEC = importlib.util.spec_from_file_location("validate_references", VALIDATOR_PATH)
@@ -142,7 +146,7 @@ class RealPackageTests(ReferenceFixture):
         self.assertEqual(2, report["runs"])
         self.assertEqual(4, len(report["checks"]))
 
-    def test_complete_reports_discovered_ready_corpus_without_index(self):
+    def test_complete_reports_discovered_ready_corpus_without_changing_index(self):
         reference_paths = sorted(EXECUTABLE.rglob("reference.json"))
         discovered_ids = set()
         declared_ready_ids = set()
@@ -151,8 +155,8 @@ class RealPackageTests(ReferenceFixture):
             discovered_ids.add(data["id"])
             if data["status"] == "ready":
                 declared_ready_ids.add(data["id"])
-        index = EXECUTABLE / "INDEX.md"
-        self.assertFalse(index.exists())
+        self.assertTrue(INDEX.is_file())
+        original_index = INDEX.read_bytes()
         report = validator.validate_root(EXECUTABLE, complete=True, exact_initial=True, run_checks=True)
         self.assertEqual("pass", report["state"])
         self.assertEqual("pass", report["coverage"]["state"])
@@ -168,7 +172,7 @@ class RealPackageTests(ReferenceFixture):
         self.assertEqual(set(validator.NATIVE_IDS), set(report["coverage"]["native_shell_headless_pairs"]))
         self.assertEqual([], report["coverage"]["errors"])
         self.assertEqual([], report["initial_corpus"]["errors"])
-        self.assertFalse(index.exists())
+        self.assertEqual(original_index, INDEX.read_bytes(), "validation alone must not generate or rewrite INDEX.md")
 
     def test_complete_isolated_single_package_stays_incomplete_without_index(self):
         root = self.temp / "single-package-executable"
@@ -176,6 +180,7 @@ class RealPackageTests(ReferenceFixture):
         shutil.copytree(PACKAGE, root / "swiss-availability", ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copy2(EXECUTABLE / "schema.json", root / "schema.json")
         self.assertFalse((root / "INDEX.md").exists())
+        real_index_before = INDEX.read_bytes()
         report = validator.validate_root(root, complete=True, run_checks=True)
         self.assertEqual("fail", report["state"])
         self.assertEqual("fail", report["coverage"]["state"])
@@ -184,9 +189,10 @@ class RealPackageTests(ReferenceFixture):
         self.assertLess(report["coverage"]["ready"], 12)
         self.assertIn("invalid_ready_total", {error["code"] for error in report["coverage"]["errors"]})
         self.assertFalse((root / "INDEX.md").exists())
-        self.assertFalse((EXECUTABLE / "INDEX.md").exists())
+        self.assertEqual(real_index_before, INDEX.read_bytes())
 
     def test_index_writer_is_opt_in_and_outputs_only_temp_fixture(self):
+        real_index_before = INDEX.read_bytes()
         root = self.temp / "executable"
         root.mkdir()
         shutil.copytree(PACKAGE, root / "swiss-availability", ignore=shutil.ignore_patterns("__pycache__"))
@@ -195,9 +201,10 @@ class RealPackageTests(ReferenceFixture):
         content = validator.generate_index(root, report["_internal_references"], write=False)
         self.assertIn("swiss-availability", content)
         self.assertFalse((root / "INDEX.md").exists())
+        self.assertEqual(real_index_before, INDEX.read_bytes())
         validator.generate_index(root, report["_internal_references"], write=True)
         self.assertTrue((root / "INDEX.md").is_file())
-        self.assertFalse((EXECUTABLE / "INDEX.md").exists())
+        self.assertEqual(real_index_before, INDEX.read_bytes())
         (root / "INDEX.md").unlink()
         completed = validator.GroupExecutor(timing_report=self.temp / "cli-index-timing.jsonl").run(
             [sys.executable, "-B", str(VALIDATOR_PATH), "--root", str(root), "--generate-index"],
@@ -205,9 +212,10 @@ class RealPackageTests(ReferenceFixture):
         )
         self.assertEqual(0, completed.returncode, completed.stderr)
         self.assertTrue((root / "INDEX.md").is_file())
-        self.assertFalse((EXECUTABLE / "INDEX.md").exists())
+        self.assertEqual(real_index_before, INDEX.read_bytes())
 
-    def test_cli_complete_corpus_pass_without_creating_index(self):
+    def test_cli_complete_corpus_pass_without_changing_index(self):
+        real_index_before = INDEX.read_bytes()
         report_path = self.temp / "report.json"
         completed = validator.GroupExecutor(timing_report=self.temp / "cli-corpus-timing.jsonl").run(
             [sys.executable, "-B", str(VALIDATOR_PATH), "--root", str(EXECUTABLE), "--complete", "--initial-corpus", "--report", str(report_path)],
@@ -222,7 +230,218 @@ class RealPackageTests(ReferenceFixture):
         self.assertEqual({"web": 4, "native-gui": 4, "static": 4}, report["coverage"]["by_medium"])
         self.assertEqual(set(validator.INITIAL_IDS), set(report["coverage"]["ready_ids"]))
         self.assertEqual(set(validator.NATIVE_IDS), set(report["coverage"]["native_shell_headless_pairs"]))
-        self.assertFalse((EXECUTABLE / "INDEX.md").exists())
+        self.assertEqual(real_index_before, INDEX.read_bytes())
+
+
+class ReferenceIndexTests(unittest.TestCase):
+    def setUp(self):
+        self.references = []
+        for reference_path in sorted(EXECUTABLE.rglob("reference.json")):
+            data = json.loads(reference_path.read_text(encoding="utf-8"))
+            package = reference_path.parent.relative_to(EXECUTABLE).as_posix()
+            self.references.append((data, package))
+        self.index_text = INDEX.read_text(encoding="utf-8")
+
+    def assert_generated_row(self, data, package, content):
+        entrypoint = data["demo"]["entrypoint"]
+        problems = ", ".join(data["design_problems"])
+        route = data["route"]["when"].replace("|", "\\|")
+        expected = (
+            f"| `{data['id']}` | {data['atlas_base']} | {data['medium']} | {problems} | {route} | "
+            f"[{entrypoint}]({package}/{entrypoint}) | {data['verification']['check_id']} |"
+        )
+        self.assertIn(expected, content, data["id"])
+
+    def assert_navigation_card(self, data, package):
+        heading = f"### `{data['id']}` — {data['title']}"
+        self.assertIn(heading, self.index_text)
+        card = self.index_text.split(heading, 1)[1].split("\n### `", 1)[0].split("\n## ", 1)[0]
+        self.assertIn(f"[reference metadata]({package}/reference.json)", card)
+        self.assertIn(f"[DEMO.md]({package}/DEMO.md)", card)
+        fixture = data["demo"]["fixture_path"]
+        self.assertIn(f"[fixture]({package}/{fixture})", card)
+        self.assertIn(data["route"]["not_when"][-1], card)
+        for record in data["terminology"]:
+            self.assertIn(f"`{record['term']}`", card)
+            self.assertTrue(record["observable_implementation"])
+            self.assertTrue(record["verification"])
+            for evidence_id in record["evidence_ids"]:
+                self.assertIn(f"`{evidence_id}`", card, f"{data['id']}: {record['term']}: {evidence_id}")
+        self.assertIn("observable_implementation", card)
+        self.assertIn("verification", card)
+
+    @staticmethod
+    def anchors(document):
+        counts = {}
+        result = set()
+        text = document.read_text(encoding="utf-8")
+        for heading in re.findall(r"^#{1,6}\s+(.+?)\s*#*\s*$", text, re.MULTILINE):
+            base = re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
+            count = counts.get(base, 0)
+            counts[base] = count + 1
+            result.add(base if count == 0 else f"{base}-{count}")
+        return result
+
+    def assert_markdown_links_resolve(self, document):
+        text = document.read_text(encoding="utf-8")
+        for match in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", text):
+            target = match.group(1).strip()
+            self.assertTrue(target, str(document))
+            target = target.split(maxsplit=1)[0].strip("<>")
+            if target.startswith("#") or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
+                if target.startswith("#"):
+                    self.assertIn(target[1:], self.anchors(document), str(document))
+                continue
+            path_text, separator, anchor = target.partition("#")
+            resolved = (document.parent / unquote(path_text)).resolve()
+            self.assertTrue(resolved.exists(), f"broken link in {document}: {target}")
+            if separator and anchor and resolved.is_file() and resolved.suffix == ".md":
+                self.assertIn(anchor, self.anchors(resolved), f"broken anchor in {document}: {target}")
+
+    def test_shipped_index_is_complete_problem_led_and_installable(self):
+        self.assertTrue(INDEX.is_file())
+        self.assertEqual(set(validator.INITIAL_IDS), {data["id"] for data, _ in self.references})
+        self.assertEqual(12, len(self.references))
+        for data, package in self.references:
+            self.assert_generated_row(data, package, self.index_text)
+            self.assert_navigation_card(data, package)
+            for alternative in data["alternatives"]:
+                self.assertIn(f"`{alternative['alternative_id']}`", self.index_text)
+                self.assertIn(alternative["comparison_question"], self.index_text)
+                alternative_link = f"[{alternative['entrypoint']}]({package}/{alternative['entrypoint']})"
+                self.assertIn(alternative_link, self.index_text)
+        for route in ("[Web](#web)", "[Native GUI](#native-gui)", "[Static](#static)"):
+            self.assertIn(route, self.index_text)
+        for approved_term in ("referencia ejecutable", "familia insignia", "puerta final"):
+            self.assertIn(approved_term, self.index_text)
+        known_evidence_ids = {
+            evidence["evidence_id"] for data, _ in self.references for evidence in data["evidence"]
+        }
+        for cited_evidence_id in set(re.findall(r"`ev-[a-z0-9-]+`", self.index_text)):
+            self.assertIn(cited_evidence_id.strip("`"), known_evidence_ids)
+        for field in ("observable_implementation", "verification", "route.design_problem", "route.medium"):
+            self.assertIn(field, self.index_text)
+        for document in (
+            ROOT / "skills/helix-design/SKILL.md",
+            ROOT / "skills/helix-design/references/workflow.md",
+            ROOT / "skills/helix-design/references/examples.md",
+            INDEX,
+        ):
+            self.assert_markdown_links_resolve(document)
+        workflow = (ROOT / "skills/helix-design/references/workflow.md").read_text(encoding="utf-8")
+        for field in (
+            "route.design_problem", "route.medium", "selected and rejected reference IDs",
+            "inspected `evidence`", "`observations`", "`decisions`",
+            "`same_content_alternatives`", "`render_critiques`", "`verification`",
+        ):
+            self.assertIn(field, workflow)
+        examples = (ROOT / "skills/helix-design/references/examples.md").read_text(encoding="utf-8")
+        for reference_path in ("swiss-availability", "craft-restraint/craft-annotation", "swiss-measure"):
+            reference_id = reference_path.rsplit("/", 1)[-1]
+            self.assertIn(f"[`{reference_id}`](executable/{reference_path}/DEMO.md)", examples)
+
+    def test_explicit_generation_rebuilds_twelve_rows_only_in_private_installed_copy(self):
+        with tempfile.TemporaryDirectory(prefix="design-index-private-") as temporary:
+            scratch = Path(temporary)
+            archive_path = scratch / "helix-design archive.tar"
+            # The authored index is untracked until this task commits. Add that
+            # real file to the archive rather than seeding it after extraction.
+            # Once tracked, HEAD already supplies exactly the committed bytes.
+            archive_command = ["git", "archive", "--format=tar", "--output", str(archive_path)]
+            if subprocess.run(
+                ["git", "cat-file", "-e", "HEAD:skills/helix-design/references/executable/INDEX.md"],
+                cwd=ROOT, capture_output=True, timeout=15, check=False,
+            ).returncode:
+                # --add-file uses the basename. The positional prefixes give it
+                # the installed-kit path without affecting the HEAD subtree.
+                archive_command.extend([
+                    f"--prefix={EXECUTABLE.relative_to(ROOT).as_posix()}/",
+                    f"--add-file={INDEX}", "--prefix=",
+                ])
+            archive_command.extend(["HEAD", "--", "skills/helix-design"])
+            archived = subprocess.run(
+                archive_command, cwd=ROOT, capture_output=True, text=True, timeout=15, check=False,
+            )
+            self.assertEqual(0, archived.returncode, archived.stderr)
+            installed = scratch / "private installed kit with spaces"
+            installed.mkdir()
+            with tarfile.open(archive_path) as archive:
+                archive.extractall(installed)
+            private_index = installed / "skills/helix-design/references/executable/INDEX.md"
+            original_index = INDEX.read_bytes()
+            archived_index_path = installed / INDEX.relative_to(ROOT)
+            self.assertTrue(archived_index_path.is_file(), "git archive must include the authored index")
+            self.assertEqual(private_index, archived_index_path)
+            archived_index = archived_index_path.read_bytes()
+            self.assertEqual(original_index, archived_index)
+            private_validator = installed / "skills/helix-design/scripts/validate_references.py"
+            private_root = installed / "skills/helix-design/references/executable"
+            private_report = scratch / "private index report.json"
+            unrelated_cwd = scratch / "unrelated working directory"
+            unrelated_cwd.mkdir()
+            private_index.unlink()
+            self.assertFalse(private_index.exists())
+            try:
+                completed = validator.GroupExecutor(timing_report=scratch / "private-index-timing.jsonl").run(
+                    [
+                        sys.executable, "-B", str(private_validator), "--root", str(private_root),
+                        "--generate-index", "--report", str(private_report),
+                    ],
+                    cwd=unrelated_cwd, capture_output=True, text=True, timeout=90, check=False,
+                    phase="private-installed-index-generation",
+                )
+                self.assertTrue(private_index.is_file(), completed.stdout + completed.stderr)
+                generated = private_index.read_text(encoding="utf-8")
+                self.assert_markdown_links_resolve(private_index)
+                # Coverage gating is a separate normal validation; generation above
+                # validates discovered packages without deriving --complete coverage.
+                coverage = validator.GroupExecutor(timing_report=scratch / "private-corpus-timing.jsonl").run(
+                    [
+                        sys.executable, "-B", str(private_validator), "--root", str(private_root),
+                        "--complete", "--initial-corpus", "--report", str(private_report),
+                    ],
+                    cwd=unrelated_cwd, capture_output=True, text=True, timeout=90, check=False,
+                    phase="private-installed-complete-corpus",
+                )
+                self.assertEqual(generated, private_index.read_text(encoding="utf-8"))
+            finally:
+                # Erase/regenerate/restore never targets the shared checkout.
+                private_index.write_bytes(archived_index)
+            self.assertEqual(original_index, INDEX.read_bytes())
+            self.assertEqual(0, completed.returncode, completed.stdout + completed.stderr)
+            self.assertEqual(archived_index, private_index.read_bytes())
+            # Prove restoration from the archived bytes alone, ensuring that a
+            # failed remove/re-extract still restores the index in that private kit.
+            archived_copy = scratch / "restored archive index.md"
+            shutil.copy2(archived_index_path, archived_copy)
+            private_index.unlink()
+            try:
+                shutil.copy2(archived_copy, private_index)
+                self.assertEqual(archived_copy.read_bytes(), private_index.read_bytes())
+                restored = private_index.read_text(encoding="utf-8")
+                for data, _ in self.references:
+                    for alternative in data["alternatives"]:
+                        self.assertIn(f"`{alternative['alternative_id']}`", restored)
+            finally:
+                private_index.write_bytes(archived_copy.read_bytes())
+            summary = json.loads(completed.stdout.splitlines()[-1])
+            self.assertEqual({"state": "pass", "references": 12, "errors": 0}, {
+                key: summary[key] for key in ("state", "references", "errors")
+            })
+            for data, package in self.references:
+                self.assert_generated_row(data, package, generated)
+            self.assertEqual(0, coverage.returncode, coverage.stdout + coverage.stderr)
+            complete_summary = json.loads(coverage.stdout.splitlines()[-1])
+            self.assertEqual({"state": "pass", "coverage": "pass", "ready": 12}, {
+                key: complete_summary[key] for key in ("state", "coverage", "ready")
+            })
+            report = json.loads(private_report.read_text(encoding="utf-8"))
+            self.assertEqual("pass", report["initial_corpus"]["state"])
+            self.assertEqual("pass", report["coverage"]["state"])
+            self.assertEqual(12, report["coverage"]["ready"])
+            self.assertEqual(set(validator.INITIAL_IDS), set(report["coverage"]["ready_ids"]))
+            self.assertEqual({base: 2 for base in validator.BASES}, report["coverage"]["by_base"])
+            self.assertEqual({"web": 4, "native-gui": 4, "static": 4}, report["coverage"]["by_medium"])
 
 
 class NegativePackageTests(ReferenceFixture):
