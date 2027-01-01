@@ -2,10 +2,10 @@
   "trace_id": "trace-t303-brutalist-diagnostic",
   "run_id": "run-t303-brutalist-diagnostic-inspection",
   "brief_sha256": "c973336cb16ab74d62b169b02e1ed4d3e9ecdf5a1ef5fe1d9b0aa892a5ca289e",
-  "created_at": "2027-01-01T00:19:03Z",
+  "created_at": "2027-01-01T06:16:29Z",
   "reference_id": "brutalist-diagnostic",
   "reference_schema_version": 1,
-  "reference_package_sha256": "8c08185baa8655ea060bac23500a313a4676fd57d0f0f6b2fb36d95f731dc6d8",
+  "reference_package_sha256": "722108168b9f8d5bb3726c1ab2d901b79029da8be4fcdbb0612956c4e246153d",
   "route": {
     "design_problem": "diagnostic-inspection",
     "medium": "native-gui",
@@ -33,9 +33,9 @@
       "label": "observed",
       "source_id": "original-t303-work",
       "package_locator": "expected/shell-structure.json",
-      "artifact_sha256": "3786c8d5924bd26d811dd66e927610acdc79d4a2602f7ab4effef051dd71e6dd",
+      "artifact_sha256": "60243764fc50c8a22809b7322a7009e7b8875248de812987e198503cf917ae50",
       "inspection_scope": "source",
-      "opened_at": "2027-01-01T00:19:03Z",
+      "opened_at": "2027-01-01T06:14:44Z",
       "inspection_tool": "Direct source/AST inspection and packaged structural assertion runner"
     },
     {
@@ -45,7 +45,7 @@
       "package_locator": "expected/raw-flow.json",
       "artifact_sha256": "83124f320aedf7e5210091456abd108695366fd583714cb65df054a323395021",
       "inspection_scope": "runtime",
-      "opened_at": "2027-01-01T00:19:03Z",
+      "opened_at": "2027-01-01T06:14:44Z",
       "inspection_tool": "python -B verify; normalized runtime/model assertions"
     },
     {
@@ -55,7 +55,7 @@
       "package_locator": "expected/grouped-disclosure.json",
       "artifact_sha256": "2cac76841eba44a0f8dee74c6594642689ec4cf1859a2134f2b4fbc93fbd7c93",
       "inspection_scope": "export",
-      "opened_at": "2027-01-01T00:19:03Z",
+      "opened_at": "2027-01-01T06:14:44Z",
       "inspection_tool": "python -B verify; normalized XML/JSON parsing and direct geometry assertions"
     },
     {
@@ -63,9 +63,9 @@
       "label": "observed",
       "source_id": "original-t303-work",
       "package_locator": "expected/native-smoke.json",
-      "artifact_sha256": "ead53d46d0d0f2f587f870e19fb29c9febb9776dfe9b764b97b9cb42f950ff1e",
+      "artifact_sha256": "df96902c2cc988237482cdb43e75ca5da8d0e97888083b85d028d83709e815e9",
       "inspection_scope": "interaction",
-      "opened_at": "2027-01-01T00:19:03Z",
+      "opened_at": "2027-01-01T06:14:44Z",
       "inspection_tool": "Real Tk 8.6.16 widget smoke with generated native keyboard events"
     },
     {
@@ -73,9 +73,9 @@
       "label": "observed",
       "source_id": "original-t303-work",
       "package_locator": "expected/native-smoke.png",
-      "artifact_sha256": "bf6c0c634d34432cce44a9a426e5f80fab1b8a33a2cd1765b6a2428ce6aeb9ae",
+      "artifact_sha256": "b17359d73cf7ff5e9225dcca564786ccc4bb4c687a1c8950b4dcf7bf61c84c7c",
       "inspection_scope": "render",
-      "opened_at": "2027-01-01T00:19:03Z",
+      "opened_at": "2027-01-01T06:14:44Z",
       "inspection_tool": "Direct view_image inspection of the packaged original capture"
     },
     {
@@ -93,9 +93,9 @@
       "label": "observed",
       "source_id": "original-t303-work",
       "package_locator": "expected/native-grouped-smoke.json",
-      "artifact_sha256": "f081ef1684252c0403e9d4809b87fe6f3e79088166f280595c578fdf2d0d01d8",
+      "artifact_sha256": "4a069c04891fef737998852736b39b20e866f69012039d85ee792d1a5fcbfefa",
       "inspection_scope": "interaction",
-      "opened_at": "2027-01-01T00:19:03Z",
+      "opened_at": "2027-01-01T06:14:44Z",
       "inspection_tool": "Real Tk 8.6.16 widget smoke with generated native keyboard events"
     },
     {
@@ -103,9 +103,9 @@
       "label": "observed",
       "source_id": "original-t303-work",
       "package_locator": "expected/native-grouped-smoke.png",
-      "artifact_sha256": "73a8d2f6b89df8feef68fae7bd837aacd0ffe2f33c0deea7f9f534d9d1f25fb3",
+      "artifact_sha256": "358f2f413c4db441a8d8d23cea08d234ece084e2691f098789df04733f27033d",
       "inspection_scope": "render",
-      "opened_at": "2027-01-01T00:19:03Z",
+      "opened_at": "2027-01-01T06:14:44Z",
       "inspection_tool": "Direct view_image inspection of the packaged original capture"
     }
   ],
@@ -116,7 +116,7 @@
         "ev-native-shell-structure-observed",
         "ev-diagnostic-alternative-observed"
       ],
-      "statement": "A real original Tk shell, exact dependency lock and shared-model import coexist with five flat versus two-parent/five-child structural exports; neither is substituted by JSON.",
+      "statement": "Original real Tk widgets preserve the five-event model and two structural views; structural checks now require logical named font preparation, real Map/wait_variable readiness and bounded per-key focus before event_generate. No literal alias or headless fallback replaces that shell.",
       "locator": "expected/shell-structure.json",
       "measured_value": "5 flat / 7 nodes",
       "measured_unit": "raw versus grouped topology"
@@ -128,10 +128,10 @@
         "ev-native-grouped-keyboard-observed",
         "ev-native-keyboard-observed"
       ],
-      "statement": "Both initial variants now traverse to the opposite structure and execute 19 real key/focus routes: Return on Acknowledge, Alt actions, no-op collision/recovery, actual Home/End, Tab and F6 following independent FocusIn/focus_get observations.",
+      "statement": "The real mapped shell initializes event-tree focus, accepts first Return only after root and model both show acknowledge, reaches open→acknowledged with root/model focus recheck, then preserves all 19 original routes/collisions in both directions.",
       "locator": "expected/native-smoke.json",
-      "measured_value": "2 collisions / 19 steps per direction / 7 targets",
-      "measured_unit": "model plus real Tk observations in both directions"
+      "measured_value": "19 routes per direction; Return open→acknowledged; 2 expected collisions",
+      "measured_unit": "actual root.focus_get + FocusIn/model observations under private Xvfb"
     },
     {
       "observation_id": "observed-native-visible-content",
@@ -141,10 +141,10 @@
         "ev-native-keyboard-observed",
         "ev-native-render-observed"
       ],
-      "statement": "Both corrected own-window captures are inspected after every state transition: ACKNOWLEDGED is 148px, the required margin is 10px, and the resulting 158px fits the actual 170px state column. Selected full source detail remains visible.",
+      "statement": "Both directly inspected sources use the observed named TkFixedFont alias resolved as Noto Sans Mono 10. ACKNOWLEDGED is the maximum measured state (96px here), with a 16px two-space guard in a 170px state column; no universal pixel constant is accepted and selected inspector final characters remain visible.",
       "locator": "expected/native-smoke.png",
-      "measured_value": "1560x940; 148 + 10 = 158 <= 170",
-      "measured_unit": "two directly inspected directions / dynamic pixel widths"
+      "measured_value": "96 + 16 = 112 <= 170",
+      "measured_unit": "this private-Xvfb root/font profile only"
     },
     {
       "observation_id": "observed-native-reverse-hierarchy",
@@ -152,7 +152,7 @@
         "ev-native-grouped-keyboard-observed",
         "ev-native-grouped-render-observed"
       ],
-      "statement": "The grouped.py entrypoint begins grouped-disclosure and exits 0 after Alt+G reaches raw-flow, while native.py --variant grouped-disclosure produces the same successful result and post-transition width assertion.",
+      "statement": "grouped.py and native.py --variant grouped-disclosure both use bounded real Xvfb mapping/init, actual first Return and 19 real keys before reversing from grouped-disclosure to raw-flow with exit 0 and source/font checks intact.",
       "locator": "expected/native-grouped-smoke.json",
       "measured_value": "grouped-disclosure -> raw-flow",
       "measured_unit": "actual alternate entrypoint and native option directions"
@@ -198,7 +198,7 @@
         "accessible-focus-route"
       ],
       "output_locator": "expected/native-smoke.json",
-      "implementation_change": "Implement explicit native button Return and Treeview Home/End, synchronize FocusIn/focus_get before F6, test Tab and independent focus in both directions, and measure dynamic acknowledged width + 10px after all states before capture.",
+      "implementation_change": "Resolve named font before widgets, map root/tree/button under real Tk wait_variable with a 2s deadline, initialize event-tree focus, then verify actual/model focus before each real event_generate. Record first Return and 19 routes plus root-derived font/width guard over 40s with literal-font-family and clipping negatives.",
       "rationale": "Raw native functionality needs keyboard/focus proof and capture-led content correction, not assumptions from source.",
       "hypothesis_label": "inferred"
     },
@@ -227,7 +227,7 @@
       ],
       "output_locator": "expected/grouped-disclosure.json",
       "structural_delta": "Add attention and ledger disclosure parents around the same five native event children and one level of indentation instead of five flat raw-flow rows; the full event text, states, transitions, collisions, selection and seven-stop focus route remain identical.",
-      "comparison_result": "Both native hierarchy directions execute successfully with the same five event IDs and 19 measured routes each. Raw-flow reaches grouped-disclosure; grouped-disclosure reaches raw-flow through grouped.py and native.py --variant grouped-disclosure with exit 0. No usability-winner claim follows.",
+      "comparison_result": "Both original hierarchy directions now use real mapped private-Xvfb windows with proper first-Return, all 19 key/focus routes, shared logical font resolution and complete source copy. A single profile is measured rather than a universal font or usability result.",
       "content_fixture_path": "demo/fixture.json",
       "content_fixture_sha256": "015c2315122f67f4ba85d37234e181009ea0891f0a25f92d5d790d8beb96a719"
     }
@@ -245,16 +245,20 @@
         "grouped-disclosure"
       ],
       "capture_manifest_id": "expected/native-smoke.json + expected/native-grouped-smoke.json",
-      "observed_result": "Directly inspected both 1560x940 corrected own-window PNGs after 19 real key/focus routes per direction. Full ACKNOWLEDGED is visible: post-transition measurement reports 148px + 10px margin =158px within 170px. Both grouped-start invocations exited 0 and reached raw-flow; primary reached grouped-disclosure. Return/Home/End/Tab/F6 behavior is recorded in the interaction JSON.",
-      "source_observation_comparison": "NN/g supplies no runtime observation. The corrections directly address independent QA-identified width, native key and alternate-start defects, without establishing assistive technology, every platform or general safety.",
+      "observed_result": "Both regenerated 1560x940 own-window PNGs were opened directly after real Xvfb/Tk execution. ACKNOWLEDGED is complete and source detail remains visible with logical Noto Sans Mono 10. The first Return is observed open→acknowledged/recheck, all 19 routes are checked, and a copied 1px state-column clipping mutation still fails with real computed content+margin and no PNG.",
+      "source_observation_comparison": "NN/g provides no native runtime evidence. T413 directly reproduces and corrects logical-font and map/init failures, removing the unsupported 148 invariant rather than choosing 100/96 universally. This single private profile and direct review are not independent QA or general accessibility proof.",
       "defect_ids": [
         "broad-resize-not-run",
         "cell-and-detail-clipping-corrected",
         "grouped-start-direction-corrected",
         "initial-only-width-corrected",
+        "literal-universal-width-removed",
+        "logical-alias-family-corrected",
+        "real-clipping-negative-retained",
         "return-home-end-focus-routes-corrected",
         "screen-reader-not-run",
-        "selection-reentry-corrected"
+        "selection-reentry-corrected",
+        "window-map-init-bounded"
       ],
       "revision_decision_ids": [
         "decision-keyboard-route"

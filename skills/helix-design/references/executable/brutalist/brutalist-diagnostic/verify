@@ -69,10 +69,17 @@ def shell_violations(source, grouped_source, lock):
         "ttk.Button", "takefocus=1", "bind_all", "selection_set", "focus_set", "core.DiagnosticSession",
         '"event-tree"', '"event-detail"', '"acknowledge"', '"recheck"', '"next-open"', '"toggle-layout"', '"cycle-focus"', '"announce"',
         'sys.dont_write_bytecode = True', '"<Return>"', '"<Home>"', '"<End>"', '"<FocusIn>"', "self.focused_target()", "measure_layout(shell)",
+        'tkfont.nametofont("TkFixedFont")', "font=self.tree_font.name", "master.wait_variable(readiness)",
+        'master.after(2000, readiness.set, "map-deadline")', "prepare_native_window(shell)", "event_generate(sequence)", "_native_smoke_deadline",
+        'state_text_widths["ACKNOWLEDGED"] != max(state_text_widths.values())',
     ]
     for token in required_source:
         if token not in source:
             errors.append(f"native-linkage-or-widget:{token}")
+    if 'font=("TkFixedFont"' in source:
+        errors.append("native-literal-font-family")
+    if ".invoke(" in source or 'state_text_widths["ACKNOWLEDGED"] != 148' in source:
+        errors.append("native-input-or-font-regression")
     if "import native" not in grouped_source or "grouped-disclosure" not in grouped_source or "native.main" not in grouped_source or "sys.dont_write_bytecode = True" not in grouped_source:
         errors.append("grouped-native-entrypoint")
     deps = lock.get("dependencies")
@@ -107,6 +114,9 @@ def structural_shell_record():
     missing_tree = source.replace("ttk.Treeview", "None")
     if "native-linkage-or-widget:ttk.Treeview" not in shell_violations(missing_tree, grouped, lock):
         raise AssertionError("negative native widget check was not exercised")
+    wrong_font = source.replace('font=self.tree_font.name', 'font=("TkFixedFont", 9)')
+    if "native-literal-font-family" not in shell_violations(wrong_font, grouped, lock):
+        raise AssertionError("negative literal-font-family check was not exercised")
     bad_lock = copy.deepcopy(lock)
     bad_lock["dependencies"][0]["version"] = ">=3.10"
     if "native-exact-dependency-lock" not in shell_violations(source, grouped, bad_lock):
@@ -126,8 +136,10 @@ def structural_shell_record():
         "class": "DiagnosticShell(tk.Frame)",
         "actual_widgets": ["ttk.Treeview", "tk.Text[event-detail]", "ttk.Button[acknowledge]", "ttk.Button[recheck]", "ttk.Button[next-open]", "ttk.Button[toggle-layout]", "tk.Text[announce]"],
         "keyboard_routes": ["Alt+A", "Alt+R", "Alt+N", "Alt+G", "F6 from focus_get/FocusIn", "Return on focused button", "Treeview Up/Down/Left/Right", "Home/End explicit selection", "Tab with synchronized FocusIn"],
-        "dynamic_measurement_guard": "Required real-display smoke measures OPEN/RESOLVED and the 148px ACKNOWLEDGED string after all transitions, with measured width + 10px <= actual column width before capture.",
-        "negative_structure_paths": ["missing-core-linkage", "missing-tree-widget", "nonexact-dependency-pin"],
+        "font_resolution": "TkFixedFont is used through nametofont and its logical .name without replacing it with a literal family or changing user preference; root actual family/size are observed by the optional real run.",
+        "input_readiness": "Root, event tree and button must map under Tk wait_variable with a 2000ms deadline before input focus and a 40000ms smoke deadline; actual/model focus is checked before every event_generate, never invoke().",
+        "dynamic_measurement_guard": "After all states and focus routes, every cell requires measured content + max(10px, measured two spaces) <= actual column width. ACKNOWLEDGED must be the maximum measured state but its pixel count is resolved from the real named font, not a 148/100/96 constant.",
+        "negative_structure_paths": ["missing-core-linkage", "missing-tree-widget", "nonexact-dependency-pin", "literal-font-family-misuse"],
         "execution_status": "not_run_by_required_headless_check; optional real-display evidence is separate",
         "installed_copy_import_safety": "Both native entrypoints disable bytecode before importing package modules; the separate installed-copy check compares package bytes around optional and required runs.",
     }

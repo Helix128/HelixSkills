@@ -51,20 +51,30 @@ class DiagnosticShell(tk.Frame):
         self._bind_keyboard()
         self._populate_tree()
         self.select_event("air-feed", move_focus=False)
-        self.event_tree.focus_set()
+        # Wait for actual window mapping before requesting input focus. A widget
+        # focus_set here is not a real X11 focus transition in every display.
 
     def _style_widgets(self):
+        # A named font is a Tk resource, not a literal font family. Keep the alias
+        # intact for text measurement and rendering, without changing desktop
+        # preferences or the global TkFixedFont definition.
+        self.tree_font = tkfont.nametofont("TkFixedFont")
+        self.default_font = tkfont.nametofont("TkDefaultFont")
+        self.column_heading_font = tkfont.Font(root=self, font=self.tree_font.name)
+        self.column_heading_font.configure(weight="bold")
+        self.heading_font = tkfont.Font(root=self, font=self.tree_font.name)
+        self.heading_font.configure(size=16, weight="bold")
         style = ttk.Style(self)
         # The built-in clam theme is a Tk adapter resource, not a borrowed asset.
         if "clam" in style.theme_names():
             style.theme_use("clam")
-        style.configure("Treeview", font=("TkFixedFont", 9), rowheight=26, borderwidth=1)
-        style.configure("Treeview.Heading", font=("TkFixedFont", 10, "bold"), borderwidth=1)
-        style.configure("TButton", font=("TkDefaultFont", 11), padding=7)
+        style.configure("Treeview", font=self.tree_font.name, rowheight=26, borderwidth=1)
+        style.configure("Treeview.Heading", font=self.column_heading_font, borderwidth=1)
+        style.configure("TButton", font=self.default_font.name, padding=7)
         style.map("TButton", foreground=[("disabled", "#555555")])
         style.configure("TLabel", background="#f4f4f0", foreground="#161616")
-        style.configure("Heading.TLabel", font=("TkFixedFont", 16, "bold"))
-        style.configure("State.TLabel", font=("TkFixedFont", 11))
+        style.configure("Heading.TLabel", font=self.heading_font)
+        style.configure("State.TLabel", font=self.tree_font.name)
 
     def _build_widgets(self):
         heading = ttk.Label(self, text="BENCH 04 / AIR LOOP", style="Heading.TLabel")
@@ -86,7 +96,8 @@ class DiagnosticShell(tk.Frame):
         self.event_tree.heading("reading", text="READING")
         self.event_tree.heading("expected", text="EXPECTED")
         self.event_tree.column("#0", width=240, minwidth=210, stretch=True)
-        self.event_tree.column("state", width=170, minwidth=158, stretch=False)
+        state_min = self.tree_font.measure("ACKNOWLEDGED") + max(10, self.tree_font.measure("  "))
+        self.event_tree.column("state", width=max(170, state_min), minwidth=state_min, stretch=False)
         self.event_tree.column("reading", width=160, minwidth=150, stretch=False)
         self.event_tree.column("expected", width=184, minwidth=170, stretch=True)
         self.event_tree.grid(row=2, column=0, rowspan=3, sticky="nsew", padx=(0, 10))
@@ -101,7 +112,7 @@ class DiagnosticShell(tk.Frame):
         inspector.grid(row=2, column=1, sticky="nsew")
         self.event_detail = tk.Text(
             inspector, width=52, height=17, wrap="word", takefocus=1,
-            font=("TkFixedFont", 11), background="white", foreground="#161616",
+            font=self.tree_font.name, background="white", foreground="#161616",
             relief="solid", borderwidth=1, padx=8, pady=8,
         )
         self.event_detail.pack(fill="both", expand=True)
@@ -131,7 +142,7 @@ class DiagnosticShell(tk.Frame):
         announce_frame.grid(row=4, column=1, sticky="nsew", pady=(10, 0))
         self.announce = tk.Text(
             announce_frame, width=52, height=7, wrap="word", takefocus=1,
-            font=("TkFixedFont", 11), background="white", foreground="#161616",
+            font=self.tree_font.name, background="white", foreground="#161616",
             relief="solid", borderwidth=1, padx=8, pady=8,
         )
         self.announce.pack(fill="both", expand=True)
@@ -330,27 +341,131 @@ class DiagnosticShell(tk.Frame):
         return mapping.get(str(focused)), str(focused)
 
 
+def prepare_native_window(shell):
+    """Map the real window before input focus, with an event-driven deadline."""
+    master = shell.master
+    required = {
+        "root": master,
+        "event_tree": shell.event_tree,
+        "acknowledge_button": shell.acknowledge_button,
+    }
+    readiness = tk.StringVar(master=master, value="waiting-for-map")
+
+    def check_mapped(_event=None):
+        if all(widget.winfo_ismapped() for widget in required.values()):
+            readiness.set("mapped")
+
+    master.bind("<Map>", check_mapped, add="+")
+    for widget in (shell.event_tree, shell.acknowledge_button):
+        widget.bind("<Map>", check_mapped, add="+")
+    deadline = master.after(2000, readiness.set, "map-deadline")
+    check_mapped()
+    if readiness.get() != "mapped":
+        # wait_variable runs the actual Tk event loop; after() is a deadline,
+        # not a sleep or an assertion that an unmapped window is ready.
+        master.wait_variable(readiness)
+    if readiness.get() != "mapped":
+        raise AssertionError("native map readiness deadline before focus/key events: root or required widgets remained unmapped")
+    master.after_cancel(deadline)
+    master.update_idletasks()
+    master.update()
+    master.focus_force()
+    shell._set_focus(shell.session.focus)
+    master.update_idletasks()
+    master.update()
+    actual, widget = shell.focused_target()
+    if actual != shell.session.focus:
+        raise AssertionError(f"native input focus not initialized after map: expected {shell.session.focus}, actual {actual}, widget {widget}")
+    return {
+        "root_mapped": True,
+        "event_tree_mapped": True,
+        "acknowledge_button_mapped": True,
+        "event_loop": "Tk wait_variable driven by Map events plus a 2000ms after deadline; no sleep",
+        "focus_before_first_generated_key": actual,
+        "model_focus_before_first_generated_key": shell.session.focus,
+    }
+
+
+def _assert_runtime_active(shell):
+    if getattr(shell.master, "_native_smoke_deadline", False):
+        raise AssertionError("native smoke deadline exceeded; this is a failed real runtime check, not unavailable evidence")
+
+
 def _focus_independent(shell, target):
-    """Move native focus directly, independently of session.apply, to exercise FocusIn."""
+    """Move native focus independently and verify it before any generated key."""
+    _assert_runtime_active(shell)
     shell.master.focus_force()
     shell._focus_widgets()[target].focus_set()
     shell.master.update_idletasks()
     shell.master.update()
-
-
+    _assert_runtime_active(shell)
+    actual, widget = shell.focused_target()
+    if actual != target or shell.session.focus != target:
+        raise AssertionError(
+            f"focus before generated key: target={target}, actual={actual}, "
+            f"model={shell.session.focus}, widget={widget}; key was not generated"
+        )
 def _key(shell, target, sequence):
-    """Generate a native Tk key event and let the real event dispatcher run it."""
+    """Generate a native key after proving focus; never substitute invoke()."""
     _focus_independent(shell, target)
+    _assert_runtime_active(shell)
+    before_focus, before_widget = shell.focused_target()
+    before_model_focus = shell.session.focus
+    before_selected_id = shell.session.selected
+    before_state = shell.session.events[before_selected_id]["state"] if before_selected_id else None
     shell._focus_widgets()[target].event_generate(sequence)
     shell.master.update_idletasks()
     shell.master.update()
+    _assert_runtime_active(shell)
+    after_focus, after_widget = shell.focused_target()
+    shell.key_events.append({
+        "keysym": sequence[1:-1],
+        "target": target,
+        "before_actual_focus": before_focus,
+        "before_model_focus": before_model_focus,
+        "before_widget": before_widget,
+        "before_selected_event_id": before_selected_id,
+        "before_event_state": before_state,
+        "after_actual_focus": after_focus,
+        "after_model_focus": shell.session.focus,
+        "after_widget": after_widget,
+        "after_selected_event_id": shell.session.selected,
+        "after_event_state": shell.session.events[shell.session.selected]["state"] if shell.session.selected else None,
+        "actual_event_generate": True,
+        "invoke_fallback_used": False,
+    })
 
 
 def measure_layout(shell):
-    """Measure after dynamic states and focus routes, immediately before capture."""
-    tree_font = tkfont.Font(root=shell.master, font=ttk.Style(shell).lookup("Treeview", "font"))
+    """Derive fit from actual text and the resolved named font, never a pixel target."""
+    _assert_runtime_active(shell)
+    declaration = ttk.Style(shell).lookup("Treeview", "font")
+    tree_font = tkfont.nametofont(declaration)
+    source_actual = shell.tree_font.actual()
+    resolved_actual = tree_font.actual()
+    for key in ("family", "size", "weight", "slant"):
+        if resolved_actual[key] != source_actual[key]:
+            raise AssertionError(f"tree font does not preserve logical named font {key}: source={source_actual}, resolved={resolved_actual}")
+    if declaration == resolved_actual["family"]:
+        raise AssertionError(f"TkFixedFont was treated as a literal family instead of the resolved named font: {resolved_actual}")
+    font_record = {
+        "logical_named_font": shell.tree_font.name,
+        "style_declaration": declaration,
+        "actual_family": resolved_actual["family"],
+        "actual_size": resolved_actual["size"],
+        "source_actual": source_actual,
+        "resolved_actual": resolved_actual,
+        "source_is_tk_named_resource": True,
+        "preferences_overwritten": False,
+    }
     column_measurements = {}
+    margin = max(10, tree_font.measure("  "))
+    actual_states = {event["state"].upper() for event in shell.session.events.values()}
+    if actual_states != {"OPEN", "ACKNOWLEDGED", "RESOLVED"}:
+        raise AssertionError(f"layout must inspect every dynamic state, not an initial subset: {actual_states}")
     state_text_widths = {state.upper(): tree_font.measure(state.upper()) for state in core.STATES}
+    if state_text_widths["ACKNOWLEDGED"] != max(state_text_widths.values()):
+        raise AssertionError(f"ACKNOWLEDGED is not the measured maximum dynamic state: {state_text_widths}")
     for column in ("#0", "state", "reading", "expected"):
         values = [
             shell.event_tree.set(item, column) if column != "#0" else shell.event_tree.item(item, "text")
@@ -358,13 +473,16 @@ def measure_layout(shell):
         ]
         measured = max(tree_font.measure(value) for value in values)
         allotted = int(shell.event_tree.column(column, "width"))
-        if measured + 10 > allotted:
-            raise AssertionError(f"native {column} cells cannot contain source text after transitions: measured {measured}, padding 10, allotted {allotted}")
-        column_measurements[column] = {"widest_source_px": measured, "column_px": allotted, "padding_guard_px": 10, "required_with_margin_px": measured + 10}
-    if state_text_widths["ACKNOWLEDGED"] != 148 or column_measurements["state"]["widest_source_px"] != 148:
-        raise AssertionError(f"dynamic ACKNOWLEDGED regression width not exercised: {state_text_widths}; {column_measurements['state']}")
-    if state_text_widths["ACKNOWLEDGED"] + 10 != column_measurements["state"]["required_with_margin_px"]:
-        raise AssertionError("the state margin was not calculated from the dynamic maximum")
+        if measured + margin > allotted:
+            raise AssertionError(
+                f"native {column} cells cannot contain source text after transitions: "
+                f"measured {measured}, padding {margin}, allotted {allotted}; "
+                f"font={resolved_actual['family']} {resolved_actual['size']}"
+            )
+        column_measurements[column] = {
+            "widest_source_px": measured, "column_px": allotted,
+            "padding_guard_px": margin, "required_with_margin_px": measured + margin,
+        }
     selected = shell.session.events[shell.session.selected]
     detail_text = shell.event_detail.get("1.0", "end-1c")
     for field in ("title", "reading", "expected", "detail", "next_action"):
@@ -374,11 +492,14 @@ def measure_layout(shell):
         raise AssertionError("native inspector's final source character is not visible at the capture size")
     return {
         "measurement_point": "after all scripted state transitions and independent keyboard/focus routes, before capture",
-        "actual_states": sorted({event["state"].upper() for event in shell.session.events.values()}),
+        "actual_states": sorted(actual_states),
         "state_text_widths_px": state_text_widths,
+        "maximum_state_text": "ACKNOWLEDGED",
+        "font": font_record,
+        "margin_basis": "max(10 px, actual font measurement of two spaces); no universal state-width constant",
         "tree_columns": column_measurements,
         "selected_detail_source_fully_visible": True,
-        "scope": "Tk font measurements after dynamic state transitions and Text dlineinfo at the explicitly sized real window, not general responsive or assistive-technology evidence.",
+        "scope": "Actual root Tk logical-font resolution, text measurements after all states, and Text dlineinfo at this mapped window. This is one runtime profile, not a general font size, DPI or accessibility claim.",
     }
 
 
@@ -392,8 +513,8 @@ def _png_size(path):
 def run_smoke(root, variant, output_root):
     output_root.mkdir(parents=True, exist_ok=True)
     shell = DiagnosticShell(root, variant=variant)
-    root.update_idletasks()
-    root.update()
+    shell.key_events = []
+    readiness = prepare_native_window(shell)
     records = []
     expected_variant = "grouped-disclosure" if variant == "raw-flow" else "raw-flow"
 
@@ -498,7 +619,9 @@ def run_smoke(root, variant, output_root):
         "check_id": "native-grouped-real-display-interaction" if variant == "grouped-disclosure" else "native-real-display-interaction",
         "state": "pass",
         "scope": "Real Tk widget construction and generated keyboard events, plus optional own-window PNG capture; not assistive-technology, device-control, universal visual-quality or independent-QA evidence.",
-        "runtime": {"python": ".".join(map(str, sys.version_info[:3])), "tcl_tk_patchlevel": patchlevel, "windowing_system": root.tk.call("tk", "windowingsystem")},
+        "runtime": {"python": ".".join(map(str, sys.version_info[:3])), "tcl_tk_patchlevel": patchlevel, "windowing_system": root.tk.call("tk", "windowingsystem"), "DISPLAY": os.environ.get("DISPLAY"), "xvfb": bool(shutil.which("xvfb-run"))},
+        "readiness": readiness,
+        "key_events": shell.key_events,
         "initial_variant": variant,
         "final_variant": shell.variant,
         "steps": records,
@@ -543,13 +666,22 @@ def main(argv=None):
     except (tk.TclError, OSError) as exc:
         parser.exit(3, f"native display unavailable: {type(exc).__name__}: {exc}\n")
     if args.smoke:
+        def deadline():
+            root._native_smoke_deadline = True
+        timer = root.after(40000, deadline)
         try:
             report = run_smoke(root, args.variant, args.output_root)
             print(core.canonical_json(report), end="")
         finally:
-            root.destroy()
+            try:
+                root.after_cancel(timer)
+            except tk.TclError:
+                pass
+            finally:
+                root.destroy()
         return
     shell = DiagnosticShell(root, variant=args.variant)
+    prepare_native_window(shell)
     root.mainloop()
 
 

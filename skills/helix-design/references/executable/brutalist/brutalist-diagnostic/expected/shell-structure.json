@@ -28,10 +28,12 @@
   ],
   "dependency_lock": "demo/dependencies.lock.json",
   "dependency_lock_sha256": "2a29d305384fa78b5ba9268ab16389d4651360f6055da3b3dcc32dbcdb5c7534",
-  "dynamic_measurement_guard": "Required real-display smoke measures OPEN/RESOLVED and the 148px ACKNOWLEDGED string after all transitions, with measured width + 10px <= actual column width before capture.",
+  "dynamic_measurement_guard": "After all states and focus routes, every cell requires measured content + max(10px, measured two spaces) <= actual column width. ACKNOWLEDGED must be the maximum measured state but its pixel count is resolved from the real named font, not a 148/100/96 constant.",
   "entrypoint": "demo/native.py",
-  "entrypoint_sha256": "63db9b4ce92ff3e63379c218fd0626392a479b85e47c8ddf2ab4a7a46d5d082b",
+  "entrypoint_sha256": "08290f69387cad0e94ab83d918fbee9290939fd16df22ff9436fc2151b0b880d",
   "execution_status": "not_run_by_required_headless_check; optional real-display evidence is separate",
+  "font_resolution": "TkFixedFont is used through nametofont and its logical .name without replacing it with a literal family or changing user preference; root actual family/size are observed by the optional real run.",
+  "input_readiness": "Root, event tree and button must map under Tk wait_variable with a 2000ms deadline before input focus and a 40000ms smoke deadline; actual/model focus is checked before every event_generate, never invoke().",
   "installed_copy_import_safety": "Both native entrypoints disable bytecode before importing package modules; the separate installed-copy check compares package bytes around optional and required runs.",
   "keyboard_routes": [
     "Alt+A",
@@ -47,7 +49,8 @@
   "negative_structure_paths": [
     "missing-core-linkage",
     "missing-tree-widget",
-    "nonexact-dependency-pin"
+    "nonexact-dependency-pin",
+    "literal-font-family-misuse"
   ],
   "schema_version": 1,
   "scope": "AST and original source structure only: real widget/action declarations, core linkage, keyboard focus, alternate native entrypoint and exact dependency lock. This is not a display execution or capture claim.",
