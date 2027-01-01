@@ -1,0 +1,11 @@
+K3 contact interval analyzer — original inspection brief
+
+Audience: a bench technician reviewing a synthetic normally-open contact acquisition during a fitting experiment.
+Task: inspect exact time/voltage samples, threshold state, selection and zoom without rewriting the acquired waveform or mistaking a visual role for a free decorative shape.
+Owned subject: the instrument name, channel label, 250 microsecond sampling rule, millivolt samples, thresholds, sample states and one-to-one visual-role table in fixture.json are original synthetic content. No file is a physical oscilloscope capture or a claim about marketed hardware.
+Native shell: an original Python/Tkinter desktop window with a real Canvas waveform, numeric readout, sample selector/table, previous/next controls, zoom controls, layout switch, status and role table. It calls the shared model and is structurally checked even when display execution is unavailable.
+Headless core: deterministic state traces plus original normalized SVG evidence. It is additional evidence and never a native-shell substitute.
+Primary structure: waveform-first inspection keeps the trace first and numeric/sample inspection beside it.
+Structural alternative: number-first inspection places the selected reading and sample table before the same waveform; the event sequence and canonical waveform are unchanged.
+Required constraints: integer microsecond/millivolt source values, two-decimal millisecond readout, 200% zoom by an exact 16-to-8 sample window change, selection continuity, no canonical point mutation, stable roles and complete long labels.
+Evidence boundary: deterministic model/SVG and any actual Tk smoke are reported separately. Neither establishes electrical accuracy, a physical measurement, screen-reader behavior or independent usability quality.

@@ -1,0 +1,729 @@
+{
+  "schema_version": 1,
+  "id": "product-geometry-spec",
+  "title": "Measured K3 key-module limits and original section geometry",
+  "atlas_base": "product-geometry",
+  "medium": "web",
+  "status": "ready",
+  "design_problems": [
+    "product-configurator",
+    "spec-comparison"
+  ],
+  "route": {
+    "when": "A fitting or configuration task supplies owned part dimensions, tolerances, datums and variant rules that must drive both specification tables and measured geometry.",
+    "prefer_with": [
+      "engineering-variant-comparison",
+      "dimension-limits",
+      "section-inspection",
+      "responsive-spec-tables"
+    ],
+    "not_when": [
+      "Stop when no subject-owned measurable part or rule exists; do not add cosmetic geometric primitives to a generic product card.",
+      "Do not treat synthetic model dimensions as manufacturing certification or use this reference as a general configurator without dimension, unit and tolerance data.",
+      "Do not carry fixed values, projection or scale into a different part without regenerating and inspecting its physical meaning."
+    ],
+    "complements": [
+      "product-geometry-instrument"
+    ],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "figma-config-2024-account",
+      "title": "Config 2024: a shape-based identity account",
+      "creators": [
+        "Figma"
+      ],
+      "publisher": "Figma",
+      "kind": "primary-account",
+      "locators": [
+        "https://www.figma.com/blog/config-2024-branding/"
+      ],
+      "publication_date": "2024-07-11",
+      "version": null,
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "Live publication facts are carried only from the T200 research excerpt; no Figma page code, supergraphics, fonts, logos or imagery are bundled or newly claimed observed."
+    },
+    {
+      "source_id": "original-k3-part-module",
+      "title": "Original K3 part fixture, measured model, browser views and expected artifacts",
+      "creators": [
+        "HelixSkills project contributors"
+      ],
+      "publisher": "HelixSkills",
+      "kind": "repository-artifact",
+      "locators": [
+        "demo/brief.txt",
+        "demo/fixture.json"
+      ],
+      "publication_date": "2027-01-01",
+      "version": "1.0.0",
+      "revision_or_commit": null,
+      "accessed_at": "2027-01-01T00:30:08Z",
+      "version_note": "New original synthetic part and code pinned by file and artifact hashes; a repository revision is assigned only at commit. Values are interface fixtures, not production-certified measurements."
+    }
+  ],
+  "provenance": {
+    "research_chain": [
+      ".hypercoop/artifacts/T200.md at d5b9036 sections 1 through 4 and Product Geometry spec candidate",
+      "T200 published Figma product-truth route; no Figma supergraphic or branded source asset was bundled",
+      "T304 original synthetic K3 dimensions, role map, decimal limit model, no-build browser views and repeatable SVG/XML/JSON verification"
+    ],
+    "inspected_at": "2027-01-01T00:30:08Z",
+    "inspector": "T304 implementation worker",
+    "local_evidence": [
+      {
+        "path": "demo/fixture.json",
+        "sha256": "ac8a08bbd1001493035414f38dd0735258934cca8c9e1df74655f3bf54483cbd",
+        "inspection_tool": "python -B JSON parser and Decimal validation",
+        "scope": "Three original variants, seven dimensions, datums and explicit unequal/symmetric tolerances"
+      },
+      {
+        "path": "demo/core.py",
+        "sha256": "2431cd8c4b94ea47277f9a71c8e20bd014c63a416456c05d75fc94e06d15fcef",
+        "inspection_tool": "python -B plus direct source inspection",
+        "scope": "Original measured section, long-label wrap, exact 4:1 transform, limits and resize model"
+      },
+      {
+        "path": "expected/report.json",
+        "sha256": "6e136114db883a7cd6ded5931cbfb74be121803a6100f5b33654b65c86a3cd2e",
+        "inspection_tool": "python -B verify; normalized JSON and mutation assertions",
+        "scope": "Six deterministic variant/layout states and physical resize; not rendered evidence"
+      },
+      {
+        "path": "expected/spec-led.normalized.xml",
+        "sha256": "94e34578aa38d10c419621ba1475da56f82b66fca263ac6b6858a11784e3e9ed",
+        "inspection_tool": "python -B verify; normalized XML geometry",
+        "scope": "Owned primitive bindings, two-decimal values and 180 x 120 sheet/viewBox"
+      },
+      {
+        "path": "expected/browser-report.json",
+        "sha256": "7abaa69600cd6af405f043381731e337a9eeabeecdab6c7d8977f7cf985a64b5",
+        "inspection_tool": "ChromeDriver/Chromium 159.0.8154.112 plus direct capture inspection",
+        "scope": "Real DOM interaction, 390/1440 layouts, 200% pan and four captures; no screen reader or independent QA"
+      }
+    ],
+    "transformations": [
+      "No source quotation, code or branded geometry was imported; the published account was re-expressed as an inferred derive-form-from-product-truth principle.",
+      "Original part names, seven dimensions, three variants, datums and tolerance records were authored for this package; Decimal values produce all displayed limits and section coordinates.",
+      "Browser geometry-data.js is generated from expected/report.json; verification compares its exact embedded bytes. SVG namespaces use the repository's offline-safe entity encoding without changing the parsed namespace.",
+      "Physical and display scaling are deliberately separate: 1.25 changes only SVG physical width/height, while browser 200% changes only a pan viewport."
+    ],
+    "fixture_origin": {
+      "generator": "T304 authored JSON and helix-product-geometry-spec-core",
+      "version": "1.0.0",
+      "seed": null,
+      "source_inputs": [
+        "Original inspection brief in demo/brief.txt"
+      ],
+      "modifications": "Original synthetic engineering content; deterministic Decimal limits, wrapping, JSON serialization and normalized XML. Initial browser capture issues were corrected by setting SVG text scale, stacking dense spec labels and constraining text bounds before recapture.",
+      "omitted_assets": [
+        "Figma Config supergraphics, logos, custom type and brand marks",
+        "all third-party screenshots and source compositions",
+        "remote fonts, scripts, analytics and CDN assets",
+        "physical part, metrology and production-certification evidence"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-figma-product-truth-published",
+      "label": "published",
+      "claim": "T200 records Figma's account as starting its Config identity from a shape language tied to its own product concepts; that is a published rationale, not a reusable visual asset or independent quality result.",
+      "source_ids": [
+        "figma-config-2024-account"
+      ],
+      "locator": "https://www.figma.com/blog/config-2024-branding/",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "The T200 excerpt is the source route used here; the package does not reobserve the live page or claim that Figma endorses this K3 design."
+      ]
+    },
+    {
+      "evidence_id": "ev-spec-model-observed",
+      "label": "observed",
+      "claim": "The original model maps seven dimensions to seven distinct owned primitives, emits low/standard/extended heights 6/8/10 mm and travel 2.40/3.20/4.00 mm with two-decimal limits and exact 4:1 section geometry.",
+      "source_ids": [
+        "original-k3-part-module"
+      ],
+      "locator": "expected/report.json",
+      "observation_scope": "export",
+      "artifact_sha256": "6e136114db883a7cd6ded5931cbfb74be121803a6100f5b33654b65c86a3cd2e",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "tool": "python -B product-geometry-spec/verify; normalized JSON and geometry assertions",
+      "limitations": [
+        "Generated model geometry is not a manufactured-part measurement, raster view or usability result."
+      ]
+    },
+    {
+      "evidence_id": "ev-spec-alternative-observed",
+      "label": "observed",
+      "claim": "The geometry-led state and SVG preserve the standard variant's semantic dimensions and notes while changing hierarchy, spec placement and part transform; color-only, role, precision, unit and viewBox mutations fail.",
+      "source_ids": [
+        "original-k3-part-module"
+      ],
+      "locator": "expected/geometry-led.normalized.xml",
+      "observation_scope": "export",
+      "artifact_sha256": "082e6edc25e54e94fafbe7ab46cc0ddb1f9dd5ea49ddce48b6c567babfeee27d",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "tool": "python -B verify; canonical XML and negative geometry assertions",
+      "limitations": [
+        "Structural difference does not establish which layout is easier or more attractive to a user."
+      ]
+    },
+    {
+      "evidence_id": "ev-spec-browser-interaction-observed",
+      "label": "observed",
+      "claim": "Matching ChromeDriver/Chromium executed 10 checks across two layouts: all three variants, exact text/geometry changes, tabular numeral styles, long-note identity, 1440/390 px layouts, keyboard-focusable pan regions and unchanged source markup at built-in 200% zoom.",
+      "source_ids": [
+        "original-k3-part-module"
+      ],
+      "locator": "expected/browser-report.json",
+      "observation_scope": "interaction",
+      "artifact_sha256": "7abaa69600cd6af405f043381731e337a9eeabeecdab6c7d8977f7cf985a64b5",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "tool": "ChromeDriver/Chromium 159.0.8154.112; local file URLs over a local WebDriver control connection",
+      "limitations": [
+        "This is one browser/runtime and a built-in application zoom control, not screen-reader, all-browser, OS 200% text-scaling or independent accessibility evidence."
+      ]
+    },
+    {
+      "evidence_id": "ev-spec-browser-render-observed",
+      "label": "observed",
+      "claim": "Direct inspection of the packaged original browser captures found the corrected numeral/geometry spec rails readable without the earlier font-scale and annotation collisions; narrow views retain their horizontal pan paths.",
+      "source_ids": [
+        "original-k3-part-module"
+      ],
+      "locator": "expected/index-1440-standard.png",
+      "observation_scope": "render",
+      "artifact_sha256": "a6d364b6bfd63251829728b535cc51fb0b1b95d280f3ad7be996793266cccbe1",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "tool": "direct image inspection of real Chromium captures, including both structures and 390 px 200% pan states",
+      "limitations": [
+        "Scoped visual inspection is not independent visual QA, a physical drawing proof or a claim that every viewport has been inspected."
+      ]
+    },
+    {
+      "evidence_id": "ev-spec-transfer-inferred",
+      "label": "inferred",
+      "claim": "For a measured part configurator, deriving section primitives and spec comparison from owned dimensions, datum roles and tolerance rules is a HelixSkills transfer hypothesis informed by the published product-truth account.",
+      "source_ids": [
+        "figma-config-2024-account",
+        "original-k3-part-module"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "The hypothesis does not promote local implementation to a Figma recommendation or proof of general design quality."
+      ]
+    },
+    {
+      "evidence_id": "ev-spec-unresolved",
+      "label": "unresolved",
+      "claim": "Screen-reader announcements, other browser engines, OS text scaling, manufacturing accuracy and physical/metrology inspection remain unestablished.",
+      "source_ids": [
+        "original-k3-part-module"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "No one of these unobserved areas is implied by deterministic geometry or the scoped Chromium/Tk-independent checks."
+      ]
+    }
+  ],
+  "terminology": [
+    {
+      "term": "owned-part-section",
+      "definition": "Every section rectangle/rule derives from a named K3 dimension and the documented 4:1 drawing transform rather than decorative shape confetti.",
+      "observable_implementation": "demo/core.py derives cap, stem, offset blade, datum and dimension geometry from fixture.json; each carries data-role and measurement IDs.",
+      "verification": "verify-product-geometry-spec checks all seven primitive bindings and rejects removal of an owned dimension association.",
+      "evidence_ids": [
+        "ev-spec-model-observed"
+      ]
+    },
+    {
+      "term": "dimension-limit-precision",
+      "definition": "Nominal, asymmetric/symmetric tolerances and limits use millimetres and two-decimal presentation while Decimal arithmetic determines physical lower/upper values.",
+      "observable_implementation": "Seven spec rows and SVG values display exact values such as 3.20 +0.15/−0.05 mm and limits 3.15…3.35 mm.",
+      "verification": "Every variant's limits are recomputed; precision, unit and negative-tolerance negative paths fail closed.",
+      "evidence_ids": [
+        "ev-spec-model-observed",
+        "ev-spec-browser-interaction-observed"
+      ]
+    },
+    {
+      "term": "role-fidelity",
+      "definition": "A structural alternative may reorder drawing and table regions but cannot change dimension IDs, roles, selected values, notes or canonical fixture.",
+      "observable_implementation": "index.html places specification before drawing; geometry-led.html places drawing first; core compares semantic state independently of layout.",
+      "verification": "Same-semantic-content and structural-transform assertions run in both required repetitions; role/copy mutations fail.",
+      "evidence_ids": [
+        "ev-spec-alternative-observed",
+        "ev-spec-browser-interaction-observed"
+      ]
+    },
+    {
+      "term": "physical-scale-invariance",
+      "definition": "A 1.25 physical resize changes only 180 x 120 mm physical dimensions to 225 x 150 mm while viewBox and measured section stay fixed.",
+      "observable_implementation": "expected/resized.normalized.xml differs from the primary only in root width/height after normalization.",
+      "verification": "Recursive normalized XML comparison rejects a changed viewBox or any content/geometry change.",
+      "evidence_ids": [
+        "ev-spec-alternative-observed"
+      ]
+    },
+    {
+      "term": "display-zoom-continuity",
+      "definition": "Built-in 200% zoom enlarges a keyboard-focusable pan viewport without rewriting the part SVG or source dimensions.",
+      "observable_implementation": "browser.js switches only data-zoom and CSS canvas width; browser_check.py compares part markup before/after and pans at 390 px.",
+      "verification": "Real Chromium asserts 200% overflow, unchanged viewBox/markup, end controls and no page-level horizontal overflow.",
+      "evidence_ids": [
+        "ev-spec-browser-interaction-observed",
+        "ev-spec-browser-render-observed"
+      ]
+    }
+  ],
+  "observed_choices": [
+    {
+      "choice_id": "choice-seven-measured-roles",
+      "statement": "Seven dimensions have distinct primitives, tolerances, datum roles and two-decimal millimetre values in both layouts.",
+      "source_locator": "expected/report.json",
+      "evidence_ids": [
+        "ev-spec-model-observed"
+      ],
+      "measurement": {
+        "value": 7,
+        "unit": "dimension-role-primitive bindings",
+        "method": "Count distinct role/primitive IDs in normalized report and reject an unbound mutation."
+      }
+    },
+    {
+      "choice_id": "choice-variant-physical-values",
+      "statement": "Variant selection changes cap height through 6, 8 and 10 mm and travel through 2.40, 3.20 and 4.00 mm while shared dimensions retain their original values.",
+      "source_locator": "expected/report.json",
+      "evidence_ids": [
+        "ev-spec-model-observed",
+        "ev-spec-browser-interaction-observed"
+      ],
+      "measurement": {
+        "value": "6/8/10 and 2.40/3.20/4.00",
+        "unit": "cap height mm / travel mm",
+        "method": "Read Decimal values in all six states and compare real browser text and cap-height geometry after click actions."
+      }
+    },
+    {
+      "choice_id": "choice-physical-resize",
+      "statement": "The 1.25 physical resize produces 225 x 150 mm without changing the 0 0 180 120 viewBox, content or geometry.",
+      "source_locator": "expected/resized.normalized.xml",
+      "evidence_ids": [
+        "ev-spec-alternative-observed"
+      ],
+      "measurement": {
+        "value": 1.25,
+        "unit": "uniform physical scale",
+        "method": "Normalize away only root width and height, compare recursively, and reject a viewBox mutation."
+      }
+    },
+    {
+      "choice_id": "choice-real-browser-pan",
+      "statement": "Real Chromium completed 10 checks over two structures and captured both 1440 px and 390 px states; at built-in 200% the 390 px drawing and table use explicit internal pan regions.",
+      "source_locator": "expected/browser-report.json",
+      "evidence_ids": [
+        "ev-spec-browser-interaction-observed",
+        "ev-spec-browser-render-observed"
+      ],
+      "measurement": {
+        "value": "10 checks / 390 px / 200%",
+        "unit": "browser assertions / CSS viewport / application zoom",
+        "method": "Inspect browser report metrics, pan end visibility and original captures; do not generalize to untested browsers or assistive technology."
+      }
+    }
+  ],
+  "transfer": {
+    "principle_id": "derive-form-from-owned-measurement",
+    "statement": "Let a subject's owned dimensions, tolerances, waveform or control rules determine repeatable geometry and hierarchy; compare structures only while preserving those semantics.",
+    "design_problem_slugs": [
+      "product-configurator",
+      "spec-comparison"
+    ],
+    "evidence_ids": [
+      "ev-figma-product-truth-published",
+      "ev-spec-transfer-inferred",
+      "ev-spec-model-observed",
+      "ev-spec-browser-interaction-observed"
+    ],
+    "decisions": [
+      {
+        "decision_id": "decision-bind-geometry-to-dimensions",
+        "terminology_terms": [
+          "owned-part-section",
+          "dimension-limit-precision"
+        ],
+        "implementation_instruction": "Inventory owned dimensions, units, datums and tolerances first; derive every part primitive and displayed limit from those values and reject any unit, role or precision drift.",
+        "verification_ids": [
+          "verify-product-geometry-spec"
+        ]
+      },
+      {
+        "decision_id": "decision-compare-real-structures",
+        "terminology_terms": [
+          "role-fidelity"
+        ],
+        "implementation_instruction": "Offer numeral-led comparison when limits drive the decision and geometry-led inspection when section relationship leads; use the same fixture and variant rather than reskinning a card.",
+        "verification_ids": [
+          "verify-product-geometry-spec",
+          "browser-product-geometry-spec"
+        ]
+      },
+      {
+        "decision_id": "decision-separate-physical-display-scale",
+        "terminology_terms": [
+          "physical-scale-invariance",
+          "display-zoom-continuity"
+        ],
+        "implementation_instruction": "Document the drawing's physical scale separately from browser/application zoom; preserve viewBox/data under zoom and give enlarged content a keyboard-usable pan region.",
+        "verification_ids": [
+          "verify-product-geometry-spec",
+          "browser-product-geometry-spec"
+        ]
+      }
+    ],
+    "limits": [
+      "The published Figma rationale is not a license, a reusable composition or proof that this original mechanical interpretation is effective.",
+      "Deterministic geometry and one Chromium smoke cannot establish manufacturing correctness, accessibility across assistive technologies, other engines or universal visual quality.",
+      "Fixed K3 numbers, 4:1 and 180 x 120 mm are subject-specific rules, not constants to apply to unrelated products."
+    ]
+  },
+  "exclusions": [
+    {
+      "do_not_copy": "Do not copy Figma Config supergraphics, shift/transform/amplify/activate vocabulary as decoration, logos, custom type, page code or branded trade dress.",
+      "reason": "The source contributes a published product-truth rationale only; no branded asset or implementation was cleared or needed.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "Do not add polygons, keyboard silhouettes, connector motifs or product-style cards when the subject has no owned measurable part primitive and dimension role.",
+      "reason": "Cosmetic geometry would violate the measured-content route and obscure a missing subject asset.",
+      "category": "aesthetic"
+    },
+    {
+      "do_not_copy": "Do not silently round limits, swap millimetres for pixels, flip a unilateral tolerance into symmetric form, change datum roles between variants, or claim a color-only alternate structure.",
+      "reason": "These changes destroy the numeric and semantic specification being compared.",
+      "category": "functional"
+    },
+    {
+      "do_not_copy": "Do not present synthetic K3 data, generated coordinates or screenshots as metrology, production certification, a physical print proof or independent QA.",
+      "reason": "Those outcomes require physical devices, scoped capture and independent review not supplied here.",
+      "category": "ethical"
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "geometry-led-section",
+      "entrypoint": "demo/geometry-led.html",
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "ac8a08bbd1001493035414f38dd0735258934cca8c9e1df74655f3bf54483cbd",
+      "structural_delta": "Move the measured section from the second/right region to the first/full-width region, place the same seven-row table after it, and change SVG spec placement and part-section transform; selection, values, notes and fixture remain identical.",
+      "comparison_question": "Does the technician decide from numeric limits first, or inspect the asymmetric shoulder and section before consulting those limits?",
+      "expected_artifact_ids": [
+        "expected-geometry-json",
+        "expected-geometry-svg",
+        "expected-geometry-xml",
+        "expected-browser-geometry-desktop",
+        "expected-browser-geometry-narrow"
+      ]
+    }
+  ],
+  "demo": {
+    "entrypoint": "demo/index.html",
+    "fixture_path": "demo/fixture.json",
+    "content_fixture_sha256": "ac8a08bbd1001493035414f38dd0735258934cca8c9e1df74655f3bf54483cbd",
+    "core_runtime": "Python standard library plus browser built-in DOM/SVG APIs; no build or server",
+    "runtime_version_floor": "3.10",
+    "dependencies": [],
+    "core_open_command": "python3 demo/core.py --layout spec-led --variant standard --format json",
+    "network_required": false,
+    "writes": [
+      "spec-led.json",
+      "geometry-led.json",
+      "spec-led.svg",
+      "geometry-led.svg",
+      "spec-led.normalized.xml",
+      "geometry-led.normalized.xml",
+      "resized.normalized.xml",
+      "report.json"
+    ]
+  },
+  "expected": [
+    {
+      "expected_id": "expected-spec-json",
+      "path": "expected/spec-led.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original numeral-led standard state with dimension, limit, datum, role and generated SVG data.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "c74af56b11fb493c18bf32ee38cb9610941f9a4d6b946429db2d5a09c82d7745",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-geometry-json",
+      "path": "expected/geometry-led.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original geometry-led standard state over the identical fixture and semantic dimensions.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "6eda1ebc72a0cb390451c1f5e4a0b05a8d668a5c8889ed0550c5b52897761262",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-spec-svg",
+      "path": "expected/spec-led.svg",
+      "kind": "deterministic",
+      "media_type": "image/svg+xml",
+      "origin": "Original standard 180 x 120 mm numeral-led section SVG, generated without external assets.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "b18bb70eb9a99bf80b25302cfed447e43004117b657425ebbb3790fe9d12c008",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-geometry-svg",
+      "path": "expected/geometry-led.svg",
+      "kind": "deterministic",
+      "media_type": "image/svg+xml",
+      "origin": "Original standard 180 x 120 mm geometry-led section SVG with a different hierarchy and part transform.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "7b6f32197ba923963ecbb2f51bb1d1365918be913bcf08567d4b39be321698fc",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-spec-xml",
+      "path": "expected/spec-led.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Canonical namespace, sorted attributes and whitespace for the numeral-led section.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "94e34578aa38d10c419621ba1475da56f82b66fca263ac6b6858a11784e3e9ed",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-geometry-xml",
+      "path": "expected/geometry-led.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Canonical namespace, sorted attributes and whitespace for the geometry-led section.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "082e6edc25e54e94fafbe7ab46cc0ddb1f9dd5ea49ddce48b6c567babfeee27d",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-resized-xml",
+      "path": "expected/resized.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "origin": "Physical-only 1.25 resize to 225 x 150 mm with unchanged viewBox and geometry.",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "662f25e97e83ffae26fe3dcb7257ea7a4a4f9b4f8afb09867ea3ef8c0ee740bc",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-spec-report",
+      "path": "expected/report.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "All six original variant/layout states plus physical resize and canonical fixture hash.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "6e136114db883a7cd6ded5931cbfb74be121803a6100f5b33654b65c86a3cd2e",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-browser-report",
+      "path": "expected/browser-report.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Original report from the matching local ChromeDriver/Chromium run: 10 interaction/responsive checks and four real captures, not independent QA.",
+      "comparison": "assertion-set",
+      "sha256_or_assertions": {
+        "state": "pass",
+        "check_count": 10,
+        "capture_count": 4
+      },
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-browser-spec-desktop",
+      "path": "expected/index-1440-standard.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Real Chromium 159 viewport capture of the numeral-led standard state at 1440 x 757 px from a 1440 x 900 window rectangle; directly inspected for measured section and spec-rail collisions.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "a6d364b6bfd63251829728b535cc51fb0b1b95d280f3ad7be996793266cccbe1",
+      "tolerance": "Original host capture only; no cross-rasterizer byte-equality claim."
+    },
+    {
+      "expected_id": "expected-browser-geometry-desktop",
+      "path": "expected/geometry-led-1440-standard.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Real Chromium 159 viewport capture of the geometry-led standard state at 1440 x 757 px from a 1440 x 900 window rectangle; directly inspected for geometry/text collisions.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "f348605e61971f8a576c668096d581d45c3012d320cea17e227d25e6340813ee",
+      "tolerance": "Original host capture only; no cross-rasterizer byte-equality claim."
+    },
+    {
+      "expected_id": "expected-browser-spec-narrow",
+      "path": "expected/index-390-extended-200.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Real Chromium 159 viewport capture of the numeral-led extended variant at 390 x 701 px and the built-in 200% pan mode.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "072e2d8fa987e6bc3c95a5649cd0edaccbd34f3a9ed50043a69d32cfe4f9dee8",
+      "tolerance": "Original host capture only; no cross-rasterizer byte-equality claim."
+    },
+    {
+      "expected_id": "expected-browser-geometry-narrow",
+      "path": "expected/geometry-led-390-extended-200.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Real Chromium 159 viewport capture of the geometry-led extended variant at 390 x 701 px and the built-in 200% pan mode.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "c28b4dcdb73f469579ccfa4157efb389d23e84fec454f1d8cc7c64393f4fbd23",
+      "tolerance": "Original host capture only; no cross-rasterizer byte-equality claim."
+    }
+  ],
+  "verification": {
+    "check_id": "verify-product-geometry-spec",
+    "entrypoint": "verify",
+    "command_argv": [
+      "python3",
+      "verify",
+      "--output-root",
+      "{scratch}"
+    ],
+    "working_directory": ".",
+    "expected_artifact_ids": [
+      "expected-spec-json",
+      "expected-geometry-json",
+      "expected-spec-svg",
+      "expected-geometry-svg",
+      "expected-spec-xml",
+      "expected-geometry-xml",
+      "expected-resized-xml",
+      "expected-spec-report"
+    ],
+    "assertions": [
+      "all deterministic JSON, raw SVG and normalized XML match expected bytes in two internal runs and both validator runs",
+      "seven dimension/tolerance/datum roles bind to distinct owned primitives and recompute physical lower/upper limits",
+      "low, standard and extended selection changes exact millimetre values and 4:1 cap/travel geometry without shared-data drift",
+      "both structures preserve semantic content while hierarchy and measured-section transform differ",
+      "two-decimal/unit/role/copy/primitive/negative-tolerance and unbroken-label mutations fail closed",
+      "1.25 resize changes only physical dimensions to 225 x 150 mm and preserves viewBox and geometry",
+      "browser geometry-data.js embeds the freshly generated report bytes and canonical fixture hash exactly",
+      "required verification never opens a display or overwrites package expected evidence"
+    ],
+    "timeout_seconds": 45,
+    "required": true,
+    "offline_safe": true,
+    "repeatability": {
+      "runs": 2,
+      "comparison": "raw-sha256 canonical-xml normalized-json numeric-geometry-and-negative-assertions",
+      "deterministic": true
+    },
+    "temporary_output_root": "{scratch}"
+  },
+  "optional_checks": [
+    {
+      "check_id": "browser-product-geometry-spec",
+      "runtime": "Matching ChromeDriver/Chromium 159.0.8154.112 on the original inspection host; separately unavailable without both binaries",
+      "probe_argv": [
+        "python3",
+        "demo/browser_check.py",
+        "--probe"
+      ],
+      "command_argv": [
+        "python3",
+        "demo/browser_check.py",
+        "--output-root",
+        "{scratch}/browser"
+      ],
+      "expected_artifact_ids": [
+        "expected-browser-report",
+        "expected-browser-spec-desktop",
+        "expected-browser-geometry-desktop",
+        "expected-browser-spec-narrow",
+        "expected-browser-geometry-narrow"
+      ],
+      "fallback_check_id": "verify-product-geometry-spec",
+      "unavailable_is_not_pass": true
+    }
+  ],
+  "license_reuse": {
+    "source_reuse_status": "reference-only",
+    "demo_reuse_status": "original",
+    "components": [
+      {
+        "path_glob": "demo/**",
+        "origin": "Original T304 implementation, K3 fixture, measured SVG and browser model",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution; no separate open-source license is invented by this package and external references remain reference-only.",
+        "modifications": "No third-party source asset is bundled; published rationale was independently re-expressed.",
+        "asset_scope": "All original HTML, CSS, JavaScript, Python, brief, JSON and generated section SVG under demo/."
+      },
+      {
+        "path_glob": "expected/**",
+        "origin": "Original deterministic T304 artifacts and original Chromium/X-free browser captures",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "Generated/captured solely from this original package on the recorded host; no third-party screenshots or branded assets.",
+        "modifications": "Deterministic normalization and real browser capture only; initial visual defects were corrected before final capture.",
+        "asset_scope": "Deterministic JSON/SVG/XML and original Chromium browser report/PNG captures."
+      },
+      {
+        "path_glob": "verify",
+        "origin": "Original T304 package verification runner",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original standard-library verification code with no third-party runner.",
+        "modifications": "Not applicable.",
+        "asset_scope": "The package-local executable verifier and mutation checks."
+      }
+    ],
+    "notices": [
+      "Figma is named only to attribute the research route; no review, endorsement, code/asset reuse or license is claimed.",
+      "Original synthetic engineering content is not manufacturing, metrology or safety certification."
+    ]
+  },
+  "unknowns": [
+    {
+      "question": "Do other browser engines, OS-level text scaling and actual screen readers preserve the intended comparison and announcements?",
+      "attempted_route": "Matching ChromeDriver/Chromium 159 ran 10 checks and four captures; direct capture inspection found final rails legible after corrections. No screen reader, Firefox/WebKit run or OS text-scaling pass was performed. The built-in 200% application zoom is not represented as OS/browser zoom coverage.",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "resolution_required": "Exercise target browsers, actual browser zoom/text preferences and screen readers, and record their distinct interactive/render findings before broader accessibility claims.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Do the synthetic dimensions and printed drawing correspond to a physically valid manufacturable part?",
+      "attempted_route": "Decimal limit, unit and SVG geometry checks passed. No manufactured part, engineering review, metrology device, PDF or physical print was used; all values are explicitly fixtures.",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "resolution_required": "Obtain qualified engineering review and physical measurement/print proof before any manufacturing, metrology or physical-legibility claim.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Does the aggregate executable-reference corpus satisfy its 12-package completeness target?",
+      "attempted_route": "T304 adds only its two assigned packages. No INDEX.md is authored and the aggregate --complete gate is expected to fail below 12 even if both package checks pass.",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "resolution_required": "Wait for the other assigned references and independent aggregate validation; do not infer corpus completion from this package result.",
+      "blocks_ready": false
+    }
+  ]
+}

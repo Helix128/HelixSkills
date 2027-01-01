@@ -1,0 +1,9 @@
+K3 bench calibration key module — original inspection brief
+
+Audience: a bench technician comparing three fictitious calibration-key variants before a fitting experiment.
+Task: compare measured dimensions, datums, limits and section geometry without losing the selected variant or confusing drawing scale with display zoom.
+Owned subject: the part dimensions, connector shoulder, section profile, datums, tolerances, projection and variant names in fixture.json are original synthetic engineering content authored for this reference. They are not production-certified measurements and do not describe a marketed product.
+Primary structure: numeral-led comparison places the specification table before/alongside the measured drawing.
+Structural alternative: geometry-led inspection places the measured drawing before the same table and uses the same selected variant, fixture, dimension roles and values.
+Required constraints: millimetres, two-decimal dimensions, explicit unequal tolerances, a 4:1 drawing transform, 180 x 120 mm sheet, stable viewBox during physical resizing, tabular figures, long-note wrapping and a keyboard-operable 200% pan/zoom mode.
+Evidence boundary: deterministic SVG/XML/JSON proves model geometry only. Browser interaction and captures are separate runtime/render observations; no manufacturing, metrology, physical-print or independent-usability pass is implied.

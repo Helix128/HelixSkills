@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "lock_id": "product-geometry-instrument-native-host",
+  "adapter": "tkinter",
+  "adapter_version": "8.6.16",
+  "runtime_floor": "3.10",
+  "dependencies": [
+    {
+      "name": "CPython",
+      "version": "3.14.10",
+      "source": "System CPython runtime used for the observed Tk shell smoke",
+      "integrity_or_local_evidence": "demo/dependencies.lock.json"
+    },
+    {
+      "name": "Tkinter/Tcl-Tk",
+      "version": "8.6.16",
+      "source": "System tkinter adapter and Tcl/Tk patchlevel reported by the observed runtime",
+      "integrity_or_local_evidence": "demo/dependencies.lock.json"
+    }
+  ],
+  "third_party_runtime_assets": [],
+  "evidence_scope": "Exact host pins for the original native shell smoke; the standard-library headless core separately accepts Python 3.10 or newer. No dependency is downloaded by the package."
+}

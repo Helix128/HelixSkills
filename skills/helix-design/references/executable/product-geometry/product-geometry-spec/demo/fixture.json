@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "subject": {
+    "part_id": "k3-bench-key-module",
+    "part_name": "K3 bench calibration key module",
+    "revision": "R3",
+    "description": "Original synthetic three-variant key module for a bench fitting experiment; not a certified manufacturing drawing.",
+    "section_note": "Section A—A follows the guided shoulder and leaves the offset contact blade visible.",
+    "inspection_note": "Clean datum A before comparison. The extended guided shoulder is intentionally asymmetric; do not mirror it to make the drawing appear balanced. These synthetic values support interface verification only and are not toolmaking instructions or a production certification."
+  },
+  "drawing": {
+    "units": "mm",
+    "projection": "third-angle",
+    "scale_numerator": 4,
+    "scale_denominator": 1,
+    "sheet_width_mm": 180,
+    "sheet_height_mm": 120,
+    "safe_margin_mm": 6,
+    "dimension_precision": 2
+  },
+  "datums": [
+    {
+      "id": "A",
+      "role": "mounting-face",
+      "definition": "Lower guided-shoulder seating face"
+    },
+    {
+      "id": "B",
+      "role": "centre-plane",
+      "definition": "Vertical plane through the cap and stem centres"
+    }
+  ],
+  "measurement_roles": [
+    {
+      "dimension_id": "cap-width",
+      "role": "overall-width",
+      "symbol": "W",
+      "primitive": "cap-section-width",
+      "datum": "B"
+    },
+    {
+      "dimension_id": "cap-height",
+      "role": "selected-height",
+      "symbol": "H",
+      "primitive": "cap-section-height",
+      "datum": "A"
+    },
+    {
+      "dimension_id": "stem-width",
+      "role": "guided-stem-width",
+      "symbol": "S",
+      "primitive": "stem-guide",
+      "datum": "B"
+    },
+    {
+      "dimension_id": "stem-travel",
+      "role": "selected-travel",
+      "symbol": "T",
+      "primitive": "travel-rule",
+      "datum": "A"
+    },
+    {
+      "dimension_id": "key-pitch",
+      "role": "repeated-spacing",
+      "symbol": "P",
+      "primitive": "pitch-rule",
+      "datum": "B"
+    },
+    {
+      "dimension_id": "shoulder-offset",
+      "role": "connector-location",
+      "symbol": "O",
+      "primitive": "shoulder-guide",
+      "datum": "B"
+    },
+    {
+      "dimension_id": "blade-thickness",
+      "role": "contact-thickness",
+      "symbol": "B",
+      "primitive": "contact-blade",
+      "datum": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "id": "general-linear",
+      "label": "General linear",
+      "minus_mm": 0.1,
+      "plus_mm": 0.1
+    },
+    {
+      "id": "guided-height",
+      "label": "Guided height",
+      "minus_mm": 0,
+      "plus_mm": 0.1
+    },
+    {
+      "id": "travel-limit",
+      "label": "Travel limit",
+      "minus_mm": 0.05,
+      "plus_mm": 0.15
+    },
+    {
+      "id": "pitch-registry",
+      "label": "Pitch registry",
+      "minus_mm": 0.05,
+      "plus_mm": 0.05
+    },
+    {
+      "id": "shoulder-location",
+      "label": "Shoulder location",
+      "minus_mm": 0.02,
+      "plus_mm": 0.08
+    },
+    {
+      "id": "blade-stock",
+      "label": "Blade stock",
+      "minus_mm": 0.02,
+      "plus_mm": 0.02
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "cap-width",
+      "label": "Cap section width",
+      "nominal_mm": 14,
+      "tolerance_id": "general-linear"
+    },
+    {
+      "id": "cap-height",
+      "label": "Selected cap height above datum A",
+      "nominal_mm": 8,
+      "tolerance_id": "guided-height",
+      "variant_values_mm": {
+        "low": 6,
+        "standard": 8,
+        "extended": 10
+      }
+    },
+    {
+      "id": "stem-width",
+      "label": "Guided stem width",
+      "nominal_mm": 4,
+      "tolerance_id": "general-linear"
+    },
+    {
+      "id": "stem-travel",
+      "label": "Stem travel to guided stop",
+      "nominal_mm": 3.2,
+      "tolerance_id": "travel-limit",
+      "variant_values_mm": {
+        "low": 2.4,
+        "standard": 3.2,
+        "extended": 4
+      }
+    },
+    {
+      "id": "key-pitch",
+      "label": "Adjacent key centre pitch",
+      "nominal_mm": 19.05,
+      "tolerance_id": "pitch-registry"
+    },
+    {
+      "id": "shoulder-offset",
+      "label": "Connector shoulder offset from datum B",
+      "nominal_mm": 2.75,
+      "tolerance_id": "shoulder-location"
+    },
+    {
+      "id": "blade-thickness",
+      "label": "Offset contact blade thickness",
+      "nominal_mm": 0.3,
+      "tolerance_id": "blade-stock"
+    }
+  ],
+  "variants": [
+    {
+      "id": "low",
+      "label": "Low / 6 mm cap",
+      "fitting_intent": "Short cap and reduced travel for the low bench stop"
+    },
+    {
+      "id": "standard",
+      "label": "Standard / 8 mm cap",
+      "fitting_intent": "Middle cap and nominal travel for the reference stop"
+    },
+    {
+      "id": "extended",
+      "label": "Extended / 10 mm guided cap",
+      "fitting_intent": "Tall asymmetric shoulder and full travel for the deep bench stop"
+    }
+  ]
+}

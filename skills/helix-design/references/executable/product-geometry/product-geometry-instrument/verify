@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Verify instrument core, expected geometry and native shell structure twice."""
+from __future__ import annotations
+
+import argparse
+import ast
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import platform
+import re
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+DEMO = HERE / "demo"
+EXPECTED = HERE / "expected"
+SPEC = importlib.util.spec_from_file_location("helix_product_geometry_instrument_core", DEMO / "core.py")
+core = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = core
+SPEC.loader.exec_module(core)
+EXPECTED_FILES = (
+    "waveform-first.json", "number-first.json", "waveform-first.svg", "number-first.svg",
+    "waveform-first.normalized.xml", "number-first.normalized.xml",
+    "zoomed-200.json", "zoomed-200.normalized.xml", "trace.json",
+)
+FLOWS = {"waveform", "readout", "select-sample", "zoom-in", "zoom-out", "switch-layout", "role-table", "sample-table", "previous-sample", "next-sample"}
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run_core(output, layout="waveform-first", fmt="json", fixture=None, select=None, zoom=False):
+    command = [sys.executable, "-B", str(DEMO / "core.py"), "--fixture", str(fixture or DEMO / "fixture.json"), "--layout", layout, "--format", fmt, "--output", str(output)]
+    if select is not None:
+        command.extend(("--select", str(select)))
+    if zoom:
+        command.append("--zoom-in")
+    return subprocess.run(command, capture_output=True, text=True, timeout=20, check=False)
+
+
+def success(completed, label):
+    if completed.returncode:
+        raise AssertionError(f"{label}: exit {completed.returncode}: {completed.stderr[-800:]}")
+
+
+def expect_geometry_error(check_id, callback, phrase=None):
+    try:
+        callback()
+    except core.GeometryError as exc:
+        if phrase and phrase not in str(exc):
+            raise AssertionError(f"{check_id}: unexpected error {exc}") from exc
+        return {"check_id": check_id, "state": "pass", "observed_error": str(exc)}
+    raise AssertionError(f"negative path accepted: {check_id}")
+
+
+def check_shell_structure(source=None, lock_data=None):
+    source = source if source is not None else (DEMO / "native.py").read_text(encoding="utf-8")
+    tree = ast.parse(source)
+    if "InstrumentShell" not in {item.name for item in tree.body if isinstance(item, ast.ClassDef)}:
+        raise core.GeometryError("native shell class is missing")
+    required_tokens = ("import core", "import tkinter as tk", "tk.Canvas", "ttk.Treeview", "ttk.Button", "ttk.Combobox", "core.InstrumentModel", "mainloop", "smoke_report")
+    for token in required_tokens:
+        if token not in source:
+            raise core.GeometryError(f"native structural linkage/widget missing: {token}")
+    match = re.search(r"WIDGET_ROLES\s*=\s*\((.*?)\)\n\n", source, re.S)
+    if not match or set(re.findall(r'"([a-z-]+)"', match.group(1))) != FLOWS:
+        raise core.GeometryError("native main-flow inventory is missing a real widget/action")
+    lock_data = lock_data if lock_data is not None else json.loads((DEMO / "dependencies.lock.json").read_text(encoding="utf-8"))
+    dependencies = lock_data.get("dependencies", [])
+    if {(item.get("name"), item.get("version")) for item in dependencies} != {("CPython", "3.14.10"), ("Tkinter/Tcl-Tk", "8.6.16")}:
+        raise core.GeometryError("native dependency lock does not pin observed Python/Tk")
+    if lock_data.get("adapter") != "tkinter" or lock_data.get("adapter_version") != "8.6.16" or lock_data.get("third_party_runtime_assets") != []:
+        raise core.GeometryError("native adapter lock or original-asset boundary differs")
+    for dependency in dependencies:
+        if not re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z.+_-]*", dependency["version"]) or re.search(r"[~^*<>=]", dependency["version"]):
+            raise core.GeometryError("native dependency is not exactly pinned")
+    return {
+        "state": "pass", "shell_kind": "desktop", "adapter": "tkinter",
+        "widgets": sorted(FLOWS), "dependency_lock": "demo/dependencies.lock.json",
+        "structural_only": True, "native_execution_performed_by_this_check": False,
+    }
+
+
+def check_trace(report, fixture):
+    canonical = report["canonical_waveform"]
+    observed = {}
+    for layout in core.LAYOUTS:
+        model = core.InstrumentModel(fixture, layout)
+        states = [model.snapshot("initial")]
+        records = [None]
+        for event in fixture["trace_actions"]:
+            action = event["action"]
+            if action == "select":
+                model.select_sample(event["index"])
+            elif action == "next_sample":
+                model.next_sample()
+            elif action == "zoom_in":
+                model.zoom_in()
+            elif action == "zoom_out":
+                model.zoom_out()
+            label = action + (":" + str(event["index"]) if action == "select" else "")
+            states.append(model.snapshot(label))
+            records.append(event)
+        if states != report["state_trace"][layout]:
+            raise AssertionError(f"{layout}: regenerated state trace differs")
+        observed[layout] = states
+        for state in states:
+            if state["canonical_waveform"] != canonical or core.sha256_bytes(state["canonical_waveform"]["path"].encode("ascii")) != state["svg"]["attrs"]["data-canonical-path-sha256"]:
+                raise AssertionError("action changed canonical waveform or path identity")
+            if state["selected_sample"]["state"] != core.sample_state(fixture, state["selected_sample"]["voltage_mv"]):
+                raise AssertionError("threshold/state role mismatch")
+            if len(state["selected_sample"]["reading"]["time_ms"].split(".")[1]) != 2:
+                raise AssertionError("two-decimal millisecond precision was lost")
+        if states[0]["selected_index"] != 7 or states[1]["selected_index"] != 10 or states[2]["window_samples"] != 8 or states[2]["zoom_percent"] != "200":
+            raise AssertionError("selection or exact 200% zoom trace mismatch")
+        if states[2]["visible_sample_indices"] != list(range(6, 14)):
+            raise AssertionError("zoomed visible-window membership differs from six through thirteen")
+        if states[2]["selected_sample"] != states[1]["selected_sample"]:
+            raise AssertionError("zoom changed the selected measurement")
+        scale_before = core.D(states[1]["view_transform"]["scale_x"])
+        scale_after = core.D(states[2]["view_transform"]["scale_x"])
+        if scale_before != 2 or scale_after != 4 or scale_after / scale_before != 2:
+            raise AssertionError("viewport transform is not an exact two-times scale")
+        if states[3]["selected_index"] != 11 or states[4]["start_index"] != 3 or states[5]["selected_index"] != 20 or states[5]["start_index"] != 5:
+            raise AssertionError("next/zoom-out/pan continuity differs")
+        native = core.native_canvas_geometry(core.InstrumentModel(fixture, layout).select_sample(10).zoom_in())
+        if native["visible_sample_indices"] != list(range(6, 14)) or len(native["waveform_points"]) != 8:
+            raise AssertionError("native and headless visible-sample models disagree")
+    for first, second in zip(observed["waveform-first"], observed["number-first"]):
+        if core.semantic_content(first) != core.semantic_content(second) or first["event"] != second["event"]:
+            raise AssertionError("structural alternatives changed measured content or event order")
+    zoomed = report["zoomed_200"]
+    if zoomed["window_samples"] != 8 or zoomed["zoom_percent"] != "200" or zoomed["selected_sample"]["reading"] != {"time_ms": "2.50", "voltage_mv": "650", "state": "low"}:
+        raise AssertionError("zoomed expected state has wrong physical reading")
+    if canonical["high_threshold_y"] != core.fmt(core.D(48) - core.D(2000) * core.D(48) / core.D(3300)) or canonical["low_threshold_y"] != core.fmt(core.D(48) - core.D(800) * core.D(48) / core.D(3300)):
+        raise AssertionError("threshold rules do not equal their millivolt values")
+    return observed
+
+
+def negative_checks(primary_xml, resized_xml, fixture, scratch):
+    checks = []
+    primary_model = core.InstrumentModel(fixture, "waveform-first")
+    alternative_model = core.InstrumentModel(fixture, "number-first")
+    primary = core.inspect_svg(primary_xml, fixture, primary_model)
+    alternative = core.inspect_svg(resized_xml, fixture, alternative_model)
+
+    path_mutation = copy.deepcopy(primary["root"])
+    trace = next(element for element in path_mutation.iter() if element.attrib.get("data-role") == "sample-trace")
+    trace.set("d-alternative", "M 0 0 L 1 1")
+    checks.append(expect_geometry_error("waveform-rewrite-rejected", lambda: core.inspect_svg(ET.tostring(path_mutation), fixture, core.InstrumentModel(fixture)), "canonical waveform"))
+
+    unit = copy.deepcopy(primary["root"])
+    unit.set("data-voltage-unit", "V")
+    checks.append(expect_geometry_error("voltage-unit-rejected", lambda: core.inspect_svg(ET.tostring(unit), fixture, core.InstrumentModel(fixture)), "data-voltage-unit"))
+
+    reading = copy.deepcopy(primary["root"])
+    selected_time = next(element for element in reading.iter() if element.attrib.get("data-content-id") == "selected-time")
+    selected_time.text = "1.25 ms"
+    checks.append(expect_geometry_error("selected-reading-mismatch-rejected", lambda: core.inspect_svg(ET.tostring(reading), fixture, core.InstrumentModel(fixture)), "selected-time"))
+
+    role = copy.deepcopy(primary["root"])
+    for element in role.iter():
+        if element.attrib.get("data-primitive") == "selection-rule-and-marker":
+            element.attrib.pop("data-primitive")
+    checks.append(expect_geometry_error("selection-role-unbound-rejected", lambda: core.inspect_svg(ET.tostring(role), fixture, core.InstrumentModel(fixture)), "selection-cursor"))
+
+    clipped = copy.deepcopy(primary["root"])
+    note = next(element for element in clipped.iter() if element.attrib.get("data-content-id") == "inspection-note")
+    note[-1].text = "truncated"
+    checks.append(expect_geometry_error("instrument-label-clipping-rejected", lambda: core.inspect_svg(ET.tostring(clipped), fixture, core.InstrumentModel(fixture)), "clipped"))
+
+    same = copy.deepcopy(primary)
+    checks.append(expect_geometry_error("nonstructural-instrument-alternative-rejected", lambda: core.assert_alternative(primary, same), "non-structural"))
+
+    negative = scratch / "negative"
+    negative.mkdir(parents=True, exist_ok=True)
+    invalid = copy.deepcopy(fixture)
+    invalid["samples_mv"][7] = 1.25
+    invalid_path = negative / "fractional-mv.json"
+    invalid_path.write_text(core.dump_json(invalid), encoding="utf-8")
+    result = run_core(negative / "invalid.json", fixture=invalid_path)
+    if result.returncode != 2 or "33 integer millivolt" not in result.stderr:
+        raise AssertionError("fractional source millivolts were accepted")
+    checks.append({"check_id": "fractional-source-millivolts-rejected", "state": "pass", "observed_error": result.stderr.strip()})
+
+    bad_interval = copy.deepcopy(fixture)
+    bad_interval["acquisition"]["sample_interval_us"] = 200
+    interval_path = negative / "interval.json"
+    interval_path.write_text(core.dump_json(bad_interval), encoding="utf-8")
+    result = run_core(negative / "interval.json", fixture=interval_path)
+    if result.returncode != 2 or "precision/interval" not in result.stderr:
+        raise AssertionError("wrong acquisition interval was accepted")
+    checks.append({"check_id": "acquisition-interval-rejected", "state": "pass", "observed_error": result.stderr.strip()})
+
+    result = run_core(negative / "out-of-range.json", select=99)
+    if result.returncode != 2 or "outside acquisition" not in result.stderr:
+        raise AssertionError("out-of-range native/core selection was accepted")
+    checks.append({"check_id": "out-of-range-selection-rejected", "state": "pass", "observed_error": result.stderr.strip()})
+
+    shell_source = (DEMO / "native.py").read_text(encoding="utf-8").replace("tk.Canvas", "tk.Label")
+    checks.append(expect_geometry_error("native-canvas-removal-rejected", lambda: check_shell_structure(shell_source), "tk.Canvas"))
+    broken_lock = json.loads((DEMO / "dependencies.lock.json").read_text(encoding="utf-8"))
+    broken_lock["dependencies"][0]["version"] = ">=3.14"
+    checks.append(expect_geometry_error("open-native-dependency-range-rejected", lambda: check_shell_structure(lock_data=broken_lock), "lock"))
+    return checks
+
+
+def generate_run(output_root, run, all_checks, all_negative, shell_records):
+    run_root = output_root / f"run-{run}"
+    run_root.mkdir(parents=True, exist_ok=True)
+    paths = {}
+    for layout in core.LAYOUTS:
+        for fmt, suffix in (("json", ".json"), ("svg", ".svg"), ("normalized-svg", ".normalized.xml")):
+            name = layout + suffix
+            output = run_root / name
+            success(run_core(output, layout=layout, fmt=fmt), name)
+            paths[name] = output
+        if core.canonical_xml(paths[layout + ".svg"].read_bytes()) != paths[layout + ".normalized.xml"].read_bytes():
+            raise AssertionError(f"{layout}: normalized XML differs from canonical raw SVG")
+        if (DEMO / (layout + ".svg")).read_bytes() != paths[layout + ".svg"].read_bytes():
+            raise AssertionError(f"demo/{layout}.svg differs from freshly generated original proof")
+    for name, fmt in (("zoomed-200.json", "json"), ("zoomed-200.normalized.xml", "normalized-svg")):
+        output = run_root / name
+        success(run_core(output, fmt=fmt, select=10, zoom=True), name)
+        paths[name] = output
+    paths["trace.json"] = run_root / "trace.json"
+    success(run_core(paths["trace.json"], fmt="report"), "trace report")
+    fixture_hash = sha256(DEMO / "fixture.json")
+    fingerprints = {}
+    for name in EXPECTED_FILES:
+        actual, expected = sha256(paths[name]), sha256(EXPECTED / name)
+        if actual != expected:
+            raise AssertionError(f"{name} run {run}: actual {actual}, expected {expected}")
+        fingerprints[name] = actual
+        all_checks.append({"run": run, "artifact": name, "state": "pass", "actual_sha256": actual, "expected_sha256": expected})
+    fixture = core.load_fixture(DEMO / "fixture.json")
+    report = json.loads(paths["trace.json"].read_text(encoding="utf-8"))
+    if report["content_fixture_sha256"] != fixture_hash:
+        raise AssertionError("instrument report pins different fixture bytes")
+    observed = check_trace(report, fixture)
+    primary = core.inspect_svg(paths["waveform-first.svg"].read_bytes(), fixture, core.InstrumentModel(fixture))
+    alternative = core.inspect_svg(paths["number-first.svg"].read_bytes(), fixture, core.InstrumentModel(fixture, "number-first"))
+    core.assert_alternative(primary, alternative)
+    zoomed_model = core.InstrumentModel(fixture).select_sample(10).zoom_in()
+    core.inspect_svg((EXPECTED / "zoomed-200.normalized.xml").read_bytes(), fixture, zoomed_model)
+    all_negative.append({"run": run, "checks": negative_checks(paths["waveform-first.svg"].read_bytes(), paths["number-first.svg"].read_bytes(), fixture, run_root)})
+    shell_records.append({"run": run, **check_shell_structure()})
+    return fingerprints
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path)
+    args = parser.parse_args(argv)
+    with tempfile.TemporaryDirectory(prefix="product-geometry-instrument-") as automatic:
+        root = args.output_root or Path(automatic)
+        root.mkdir(parents=True, exist_ok=True)
+        checks, negative, shell_records, fingerprints = [], [], [], []
+        for run in (1, 2):
+            fingerprints.append(generate_run(root, run, checks, negative, shell_records))
+        if fingerprints[0] != fingerprints[1]:
+            raise AssertionError("instrument output is nondeterministic")
+        report = {
+            "check_id": "verify-product-geometry-instrument", "state": "pass", "runs": 2,
+            "comparison": "raw-sha256 canonical-xml normalized-json state-trace geometry-roles-negative-assertions",
+            "checks": checks, "negative_checks": negative, "native_shell_structure": shell_records,
+            "native_execution_status": "separate optional real Tk check; this required runner neither opened a display nor substituted JSON/SVG for the shell",
+            "capture_status": "not_run by required core; no fake native screenshot or physical evidence",
+            "physical_measurement_status": "unavailable; the 33 samples are original synthetic data, not an electrical measurement",
+            "evidence_limit": "Headless deterministic behavior supplements the real native shell and does not establish screen-reader, physical-electrical or independent-usability quality.",
+        }
+        print(json.dumps(report, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

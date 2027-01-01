@@ -1,0 +1,59 @@
+{
+  "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+  "capture_status": "not_run; native execution and widget measurements are not a screenshot or assistive-technology review",
+  "check_id": "native-product-geometry-instrument-smoke",
+  "final": {
+    "canvas_size": [
+      322,
+      162
+    ],
+    "layout": "number-first",
+    "readout": "5.00 ms / 3300 mV",
+    "role_rows": 5,
+    "root_size": [
+      900,
+      900
+    ],
+    "sample_rows": 33,
+    "selected_index": 20,
+    "selected_state": "high",
+    "start_index": 5
+  },
+  "initial": {
+    "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+    "canvas_size": [
+      666,
+      158
+    ],
+    "root_size": [
+      1180,
+      900
+    ],
+    "selected_index": 7
+  },
+  "native_execution": "executed real Tk root, Canvas, Combobox/Treeview and Button inputs on the host display",
+  "physical_measurement_status": "unavailable; no electrical device or physical acquisition was exercised",
+  "runtime": {
+    "adapter": "tkinter",
+    "python": "3.14.10",
+    "tk": "8.6.16"
+  },
+  "state": "pass",
+  "zoomed": {
+    "readout": "2.50 ms / 650 mV",
+    "selected_index": 10,
+    "visible_sample_indices": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "waveform_point_count": 8,
+    "window_samples": 8,
+    "zoom_percent": "200"
+  }
+}

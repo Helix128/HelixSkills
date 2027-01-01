@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "id": "product-geometry-instrument",
+  "title": "Original K3 waveform instrument with native and headless measurement roles",
+  "atlas_base": "product-geometry",
+  "medium": "native-gui",
+  "status": "ready",
+  "design_problems": [
+    "instrument-readout",
+    "numeric-monitoring"
+  ],
+  "route": {
+    "when": "Repeated time-series inspection supplies an owned waveform, sampling law, numeric units, thresholds and stable selection/visual roles that a native instrument must preserve under action and zoom.",
+    "prefer_with": [
+      "waveform-inspection",
+      "sample-selection",
+      "threshold-monitoring",
+      "numeric-readouts",
+      "native-desktop-instruments"
+    ],
+    "not_when": [
+      "Stop when waveform/shape mappings have no measurement role or are added only to make a generic dashboard look technical.",
+      "Do not use the deterministic JSON/SVG core as a substitute for the included native Tk shell or native-medium coverage.",
+      "Do not treat this synthetic acquisition as electrical calibration, physical oscilloscope data or proof of safe real-time behavior."
+    ],
+    "complements": [
+      "product-geometry-spec"
+    ],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "pentagram-rivian-account",
+      "title": "Rivian identity and dashboard numerals account",
+      "creators": [
+        "Pentagram"
+      ],
+      "publisher": "Pentagram",
+      "kind": "primary-account",
+      "locators": [
+        "https://www.pentagram.com/work/rivian"
+      ],
+      "publication_date": null,
+      "version": null,
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "T200's live-page research records the custom dashboard numeral rationale. No compatible reuse license was identified; this package uses no Rivian glyphs, headlight geometry, brand shapes, colors or other assets."
+    },
+    {
+      "source_id": "original-k3-contact-acquisition",
+      "title": "Original K3 sampled contact fixture, Tk shell, headless model and expected artifacts",
+      "creators": [
+        "HelixSkills project contributors"
+      ],
+      "publisher": "HelixSkills",
+      "kind": "repository-artifact",
+      "locators": [
+        "demo/brief.txt",
+        "demo/fixture.json",
+        "demo/native.py"
+      ],
+      "publication_date": "2027-01-01",
+      "version": "1.0.0",
+      "revision_or_commit": null,
+      "accessed_at": "2027-01-01T00:30:08Z",
+      "version_note": "New original synthetic acquisition and native code pinned by file/artifact hashes. These 33 samples are an interface fixture, not a physical measurement or claim about marketed hardware."
+    }
+  ],
+  "provenance": {
+    "research_chain": [
+      ".hypercoop/artifacts/T200.md at d5b9036 sections 1 through 4 and Product Geometry instrument candidate",
+      "T200 published Rivian dashboard numeral rationale; no Rivian or Teenage Engineering custom assets were reused",
+      "T304 original 250 us / millivolt fixture, immutable canonical geometry, pure Python model, real Tk adapter and separate deterministic verification"
+    ],
+    "inspected_at": "2027-01-01T00:30:08Z",
+    "inspector": "T304 implementation worker",
+    "local_evidence": [
+      {
+        "path": "demo/fixture.json",
+        "sha256": "7b71c1ca461628daaca7c7e5849d80e5f4c87a3f971e9188a378e2cdead9bba8",
+        "inspection_tool": "python -B JSON, integer-unit, threshold and role validation",
+        "scope": "Original 33 integer mV samples at 250 us, five measurement roles, long channel/note and identical trace actions"
+      },
+      {
+        "path": "demo/core.py",
+        "sha256": "cef027d7bd1f775d815acacd5926088c040fd572b1cf3e42dadc81db3d6f7be1",
+        "inspection_tool": "python -B and direct source inspection",
+        "scope": "Selection, exact two-times zoom, immutable canonical path, native canvas coordinates and deterministic SVG model"
+      },
+      {
+        "path": "demo/native.py",
+        "sha256": "33a16ccf9d81a575299c6e34cf17a889001865637da03468e804795719916a3a",
+        "inspection_tool": "AST/source structural validation and real Tk 8.6.16 execution",
+        "scope": "Original native Canvas, readout, Combobox, two Treeviews, buttons, role access, keyboard actions and responsive two-structure shell"
+      },
+      {
+        "path": "expected/trace.json",
+        "sha256": "38a1b64424134f39406a09e1f2a6b8123e2952863fe75bf2850997958376a988",
+        "inspection_tool": "python -B verify; normalized state/geometry comparison",
+        "scope": "Twelve deterministic action states across two structures; immutable canonical samples and exact 200% zoom"
+      },
+      {
+        "path": "expected/native-smoke.json",
+        "sha256": "5751440b2b07322f3c62c931886cb26ada2e37d688c9340281348819275f8c23",
+        "inspection_tool": "Real Tk 8.6.16 / CPython 3.14.10 native execution",
+        "scope": "Actual Button/Treeview interaction and 900 x 900 panel/text/canvas assertions; separate from required headless core"
+      },
+      {
+        "path": "expected/native-waveform-first.png",
+        "sha256": "32f4059a812f719b5c363a3434c2c8c6cfcce2b9323ea46e909a77ba8d13c9bd",
+        "inspection_tool": "ImageMagick 7.1.2-39 X-window capture and direct image inspection",
+        "scope": "Original Tk primary capture at 1180 x 900; no other application or third-party UI is the depicted instrument"
+      }
+    ],
+    "transformations": [
+      "No Rivian/Teenage Engineering source quotation, numeral outlines, headlight shapes, signature palette or product assets were imported; only a general numeral-first/system-rule hypothesis was retained.",
+      "The original model keeps integer microseconds/millivolts separate from two-decimal millisecond readouts and derives threshold/selection roles from fixture values.",
+      "Native Canvas geometry and SVG canonical points share InstrumentModel; 16-to-8 zoom uses an exact 2-to-4 spatial transform rather than only changing a label.",
+      "Real native event recursion, clipped alternative panels and label collisions found during inspection were corrected before the final smoke/captures. SVG namespaces use offline-safe entity encoding without changing their parsed value."
+    ],
+    "fixture_origin": {
+      "generator": "T304 authored JSON and helix-product-geometry-instrument-core",
+      "version": "1.0.0",
+      "seed": null,
+      "source_inputs": [
+        "Original inspection brief in demo/brief.txt"
+      ],
+      "modifications": "Original 33 values and role definitions; deterministic Decimal time/voltage conversion, canonical point serialization, native smoke and actual X-window capture. No waveform smoothing or inserted extrema.",
+      "omitted_assets": [
+        "Rivian custom glyphs, elongated headlight geometry and branded assets",
+        "Teenage Engineering signature palette, industrial-design trade dress and product media",
+        "third-party screenshots, oscilloscope recordings, fonts and icon packs",
+        "remote packages, telemetry, scripts and services",
+        "physical electrical measurement and safety-certification evidence"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-rivian-numerals-published",
+      "label": "published",
+      "claim": "T200 records Pentagram's published Rivian account as describing dashboard display numerals before the full alphabet and a monospace speedometer variant with equal visual width.",
+      "source_ids": [
+        "pentagram-rivian-account"
+      ],
+      "locator": "https://www.pentagram.com/work/rivian",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "This is a source rationale only, not audience research for K3, permission to reuse custom glyphs/trade dress or an independently measured design result."
+      ]
+    },
+    {
+      "evidence_id": "ev-instrument-model-observed",
+      "label": "observed",
+      "claim": "The deterministic model retains the same 33 canonical points across all 12 layout/action states, emits exact 250 us integer timing and mV states, selects 2.50 ms / 650 mV, and changes spatial scale from 2 to 4 for a measured exact two-times zoom.",
+      "source_ids": [
+        "original-k3-contact-acquisition"
+      ],
+      "locator": "expected/trace.json",
+      "observation_scope": "export",
+      "artifact_sha256": "38a1b64424134f39406a09e1f2a6b8123e2952863fe75bf2850997958376a988",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "tool": "python -B product-geometry-instrument/verify; normalized JSON, XML and mutation assertions",
+      "limitations": [
+        "Deterministic samples are synthetic; SVG/JSON exports do not establish physical acquisition, native interaction or visual quality."
+      ]
+    },
+    {
+      "evidence_id": "ev-instrument-alternative-observed",
+      "label": "observed",
+      "claim": "Waveform-first and number-first exports preserve identical sample events, canonical path, selected source row, threshold states and five role bindings while changing hierarchy and waveform placement.",
+      "source_ids": [
+        "original-k3-contact-acquisition"
+      ],
+      "locator": "expected/number-first.normalized.xml",
+      "observation_scope": "export",
+      "artifact_sha256": "2dc3e98f75a4d06f7aea9cef3fb5ef1bc64ab4e1da532f443b01526115c0f296",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "tool": "python -B verify; canonical XML and same-semantic-content assertions",
+      "limitations": [
+        "Structural difference does not declare a usability or aesthetic winner."
+      ]
+    },
+    {
+      "evidence_id": "ev-native-structure-observed",
+      "label": "observed",
+      "claim": "The included original Tkinter source defines InstrumentShell with a real Canvas, readout labels, Combobox, Button actions and sample/role Treeviews calling core.InstrumentModel, with exact CPython/Tk lock records required independently of native execution.",
+      "source_ids": [
+        "original-k3-contact-acquisition"
+      ],
+      "locator": "demo/native.py",
+      "observation_scope": "source",
+      "artifact_sha256": "33a16ccf9d81a575299c6e34cf17a889001865637da03468e804795719916a3a",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "tool": "AST/source and dependency-lock checks in two required verifier runs",
+      "limitations": [
+        "Source presence is not itself native execution or native-medium visual evidence; the optional real smoke and captures are separate records."
+      ]
+    },
+    {
+      "evidence_id": "ev-native-interaction-observed",
+      "label": "observed",
+      "claim": "Real Tk 8.6.16 execution drove three Next-button actions, 200% zoom, zoom-out, structural switch and Treeview selection to sample 20; it verified exact 6..13 zoom samples, 2.50 ms / 650 mV then 5.00 ms / 3300 mV, 33 sample rows, five role rows and all panels/text inside a 900 x 900 window.",
+      "source_ids": [
+        "original-k3-contact-acquisition"
+      ],
+      "locator": "expected/native-smoke.json",
+      "observation_scope": "interaction",
+      "artifact_sha256": "5751440b2b07322f3c62c931886cb26ada2e37d688c9340281348819275f8c23",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "tool": "python -B demo/native.py --smoke on the host display; real Tk widgets and measured widget bounds",
+      "limitations": [
+        "One host/Tk run is not proof of other platforms, high-contrast modes, screen readers, electrical accuracy or independent usability."
+      ]
+    },
+    {
+      "evidence_id": "ev-native-render-observed",
+      "label": "observed",
+      "claim": "Direct inspection of original X-window captures at 1180 x 900 and 900 x 900 found the final waveform, both readout metadata lines, 33-row scrollable sample table, role table with horizontal access and full long notes visible; labeled threshold/status roles stay separate after the final corrections.",
+      "source_ids": [
+        "original-k3-contact-acquisition"
+      ],
+      "locator": "expected/native-number-first.png",
+      "observation_scope": "render",
+      "artifact_sha256": "89cda1c90facbdc2443963dca98ebad91b43e3a11d338e6200c9b38e6d36530a",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "tool": "ImageMagick 7.1.2-39 import -window plus direct image inspection of both final native captures",
+      "limitations": [
+        "The images establish only those captured states on this host; they are not all-resolution, accessibility, physical-device or independent-quality approval."
+      ]
+    },
+    {
+      "evidence_id": "ev-instrument-transfer-inferred",
+      "label": "inferred",
+      "claim": "For a repeated-readings instrument, numerals and shapes should form one documented measurement system: canonical samples, exact tabular readouts, explicit threshold/selection roles and native actions should agree instead of borrowing a product's styling.",
+      "source_ids": [
+        "pentagram-rivian-account",
+        "original-k3-contact-acquisition"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Local implementation does not promote this transfer to a Pentagram recommendation or proof of cross-product effectiveness."
+      ]
+    },
+    {
+      "evidence_id": "ev-instrument-unresolved",
+      "label": "unresolved",
+      "claim": "Other native platforms/themes, actual assistive technology, display scaling beyond the tested 900 x 900 and 1180 x 900 windows, sustained real-time input, and physical electrical behavior remain unobserved.",
+      "source_ids": [
+        "original-k3-contact-acquisition"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "The available headless and single-host native evidence does not close these questions."
+      ]
+    }
+  ],
+  "terminology": [
+    {
+      "term": "canonical-waveform",
+      "definition": "The 33 source samples and their unsimplified point/path serialization are immutable while selection, zoom, pan and layout change.",
+      "observable_implementation": "Every state repeats canonical_waveform and the SVG root/path hash; only view transform, cursor and readout roles change.",
+      "verification": "Cross-state/layout canonical comparisons plus path-rewrite and fractional-millivolt negative tests.",
+      "evidence_ids": [
+        "ev-instrument-model-observed",
+        "ev-instrument-alternative-observed"
+      ]
+    },
+    {
+      "term": "exact-measure-zoom",
+      "definition": "Changing from 16 to 8 visible sample cells changes the internal spatial transform from 2 to 4, an exact two-times scale with deterministic pan.",
+      "observable_implementation": "InstrumentModel.view_transform_exact retains Decimal precision internally; SVG rounds only serialization, and native canvas accepts exactly samples 6..13 after selecting 10.",
+      "verification": "2/4 ratio, 200% label, selected-reading continuity, eight native points and final pan to start 5 after selecting 20.",
+      "evidence_ids": [
+        "ev-instrument-model-observed",
+        "ev-native-interaction-observed"
+      ]
+    },
+    {
+      "term": "measurement-role-binding",
+      "definition": "Trace, selection cursor, high/low thresholds and textual sample state each bind a subject-owned primitive to a numeric role, not a decorative style.",
+      "observable_implementation": "Five fixture roles appear in SVG and native role table; readout and sample table repeat the selected time, voltage and threshold state.",
+      "verification": "Primitive removal, wrong readout and role/content mutations fail; native smoke counts five role rows and 33 sample rows.",
+      "evidence_ids": [
+        "ev-instrument-model-observed",
+        "ev-native-interaction-observed"
+      ]
+    },
+    {
+      "term": "native-headless-separation",
+      "definition": "The original Tk shell is mandatory native structure; JSON/SVG is additional deterministic evidence and can never replace shell presence or be mislabeled as a native run.",
+      "observable_implementation": "demo/native.py constructs real widgets; required verify checks AST/linkage/lock without importing a display; optional --smoke executes them on a real display.",
+      "verification": "Required native structural records report native_execution_performed_by_this_check=false; original real smoke/captures are separate evidence IDs.",
+      "evidence_ids": [
+        "ev-native-structure-observed",
+        "ev-native-interaction-observed"
+      ]
+    },
+    {
+      "term": "selection-and-layout-continuity",
+      "definition": "Actions change selected source sample, visible window or information priority while acquired values and canonical geometry remain exact.",
+      "observable_implementation": "Native buttons/Treeview call the same model as core traces; switching layout re-grids existing widgets instead of replacing data.",
+      "verification": "Both layouts replay equal action semantics and real Tk checks selected index 20, start 5, exact readout and unchanged canonical path hash.",
+      "evidence_ids": [
+        "ev-instrument-alternative-observed",
+        "ev-native-interaction-observed"
+      ]
+    }
+  ],
+  "observed_choices": [
+    {
+      "choice_id": "choice-33-owned-samples",
+      "statement": "The original acquisition contains 33 integer millivolt samples spaced by 250 us, with an exact canonical path and five measurement roles in both structures.",
+      "source_locator": "expected/trace.json",
+      "evidence_ids": [
+        "ev-instrument-model-observed"
+      ],
+      "measurement": {
+        "value": "33 samples / 250 us / 5 roles",
+        "unit": "source acquisition",
+        "method": "Count and regenerate every integer source point; compare canonical hash and role inventory across all 12 states."
+      }
+    },
+    {
+      "choice_id": "choice-exact-two-times-zoom",
+      "statement": "Selecting sample 10 and zooming preserves 2.50 ms / 650 mV while visible indices become exactly 6..13 and spatial scale doubles from 2 to 4.",
+      "source_locator": "expected/zoomed-200.json",
+      "evidence_ids": [
+        "ev-instrument-model-observed",
+        "ev-native-interaction-observed"
+      ],
+      "measurement": {
+        "value": 2,
+        "unit": "spatial zoom factor",
+        "method": "Compare full-precision transforms and selected reading, then execute actual Tk Next/zoom controls and inspect eight native source points."
+      }
+    },
+    {
+      "choice_id": "choice-native-real-controls",
+      "statement": "The real native shell completed Button/Treeview actions, resized to 900 x 900, displayed both readout metadata lines and provided horizontal role access without placing panels outside the root.",
+      "source_locator": "expected/native-smoke.json",
+      "evidence_ids": [
+        "ev-native-interaction-observed",
+        "ev-native-render-observed"
+      ],
+      "measurement": {
+        "value": "900 x 900 / 33 / 5",
+        "unit": "minimum tested root / sample rows / role rows",
+        "method": "Read actual Tk widget bounds and row counts, then directly inspect both X-window captures; do not infer other platforms."
+      }
+    },
+    {
+      "choice_id": "choice-same-content-hierarchy",
+      "statement": "Waveform-first and number-first layouts replay the same five actions and source samples while changing numeric/waveform priority and SVG/native hierarchy.",
+      "source_locator": "expected/trace.json",
+      "evidence_ids": [
+        "ev-instrument-alternative-observed",
+        "ev-native-interaction-observed"
+      ],
+      "measurement": {
+        "value": 6,
+        "unit": "semantic states per structure",
+        "method": "Compare semantic content for paired initial/action states and inspect the native structural switch."
+      }
+    }
+  ],
+  "transfer": {
+    "principle_id": "numerals-and-geometry-as-measurement-system",
+    "statement": "Derive numerals, geometry and interaction from an instrument's owned acquisition and control law so every visual role has an exact source value and every action preserves it.",
+    "design_problem_slugs": [
+      "instrument-readout",
+      "numeric-monitoring"
+    ],
+    "evidence_ids": [
+      "ev-rivian-numerals-published",
+      "ev-instrument-transfer-inferred",
+      "ev-instrument-model-observed",
+      "ev-native-interaction-observed"
+    ],
+    "decisions": [
+      {
+        "decision_id": "decision-canonical-acquisition-first",
+        "terminology_terms": [
+          "canonical-waveform",
+          "measurement-role-binding"
+        ],
+        "implementation_instruction": "Start with exact samples, acquisition interval, thresholds and unit/precision rules; bind each trace/cursor/rule state to those values and never retouch the waveform to fit a motif.",
+        "verification_ids": [
+          "verify-product-geometry-instrument"
+        ]
+      },
+      {
+        "decision_id": "decision-measure-actions-not-labels",
+        "terminology_terms": [
+          "exact-measure-zoom",
+          "selection-and-layout-continuity"
+        ],
+        "implementation_instruction": "Define zoom by numeric domain and transform ratios, keep source points immutable and carry selected reading through native buttons, tables, layout switch and pan.",
+        "verification_ids": [
+          "verify-product-geometry-instrument",
+          "native-product-geometry-instrument-smoke"
+        ]
+      },
+      {
+        "decision_id": "decision-native-shell-is-not-json",
+        "terminology_terms": [
+          "native-headless-separation"
+        ],
+        "implementation_instruction": "Ship and structurally check the real native entrypoint/widgets/lock; run optional native execution only when a display exists and report headless JSON/SVG separately instead of as native proof.",
+        "verification_ids": [
+          "verify-product-geometry-instrument",
+          "native-product-geometry-instrument-smoke"
+        ]
+      }
+    ],
+    "limits": [
+      "Rivian's published account is not a source license, a K3 usability study or instruction to copy custom numerals, headlight forms or branded palettes.",
+      "The synthetic waveform cannot validate electrical calibration, safe real-time monitoring or a physical instrument.",
+      "One Tk host and deterministic core do not establish other native platforms, assistive-technology support or universal visual quality."
+    ]
+  },
+  "exclusions": [
+    {
+      "do_not_copy": "Do not copy Rivian headlights, custom dashboard glyph outlines, logo geometry, brand colors, vehicle interface layouts or other branded trade dress.",
+      "reason": "No compatible asset reuse license was identified and the original K3 acquisition supplies its own sufficient visual primitives.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "Do not copy Teenage Engineering's signature palette, lowercase styling, product silhouettes or fixed shape/color motifs as decorative instrument styling.",
+      "reason": "T200 does not establish a reusable asset license and those motifs have no K3 measurement meaning.",
+      "category": "aesthetic"
+    },
+    {
+      "do_not_copy": "Do not replace demo/native.py with a JSON reader, SVG viewer, screenshot or headless script while retaining native-gui coverage.",
+      "reason": "The native shell, actual controls and native-to-core linkage are mandatory independent of deterministic headless evidence.",
+      "category": "functional"
+    },
+    {
+      "do_not_copy": "Do not smooth waveform discontinuities, invent extrema, change source units, confuse 200% with an unmeasured label, mutate selected values during zoom or claim synthetic data is a physical oscilloscope capture.",
+      "reason": "Those actions destroy acquisition continuity and misrepresent the measured content/evidence.",
+      "category": "ethical"
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "number-first-readout",
+      "entrypoint": "demo/number-first.svg",
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "7b71c1ca461628daaca7c7e5849d80e5f4c87a3f971e9188a378e2cdead9bba8",
+      "structural_delta": "Place numeric reading and role rows before a relocated waveform in the SVG alternative and swap readout/waveform columns in the actual Tk switch; all six paired states keep the same source samples, thresholds, action order and canonical path.",
+      "comparison_question": "Is the immediate task to read the selected time/voltage first, or to inspect threshold-transition shape before reading the exact sample?",
+      "expected_artifact_ids": [
+        "expected-number-json",
+        "expected-number-svg",
+        "expected-number-xml",
+        "expected-native-number-capture"
+      ]
+    }
+  ],
+  "demo": {
+    "entrypoint": "demo/native.py",
+    "fixture_path": "demo/fixture.json",
+    "content_fixture_sha256": "7b71c1ca461628daaca7c7e5849d80e5f4c87a3f971e9188a378e2cdead9bba8",
+    "core_runtime": "Original Python/Tkinter desktop shell; separate Python standard-library headless model",
+    "runtime_version_floor": "3.10",
+    "dependencies": [
+      {
+        "name": "CPython",
+        "version": "3.14.10",
+        "source": "System CPython runtime used for the observed Tk shell smoke",
+        "integrity_or_local_evidence": "demo/dependencies.lock.json"
+      },
+      {
+        "name": "Tkinter/Tcl-Tk",
+        "version": "8.6.16",
+        "source": "System tkinter adapter and Tcl/Tk patchlevel reported by the observed runtime",
+        "integrity_or_local_evidence": "demo/dependencies.lock.json"
+      }
+    ],
+    "core_open_command": "python3 demo/native.py",
+    "network_required": false,
+    "writes": [
+      "waveform-first.json",
+      "number-first.json",
+      "waveform-first.svg",
+      "number-first.svg",
+      "waveform-first.normalized.xml",
+      "number-first.normalized.xml",
+      "zoomed-200.json",
+      "zoomed-200.normalized.xml",
+      "trace.json"
+    ]
+  },
+  "native_shell": {
+    "implementation": "original",
+    "shell_kind": "desktop",
+    "adapter": "tkinter",
+    "adapter_version": "8.6.16",
+    "entrypoint": "demo/native.py",
+    "runtime": "Python/Tk original desktop shell with optional real-display smoke",
+    "runtime_version_floor": "3.10",
+    "dependencies": [
+      {
+        "name": "CPython",
+        "version": "3.14.10",
+        "source": "System CPython runtime used for the observed Tk shell smoke",
+        "integrity_or_local_evidence": "demo/dependencies.lock.json"
+      },
+      {
+        "name": "Tkinter/Tcl-Tk",
+        "version": "8.6.16",
+        "source": "System tkinter adapter and Tcl/Tk patchlevel reported by the observed runtime",
+        "integrity_or_local_evidence": "demo/dependencies.lock.json"
+      }
+    ],
+    "dependency_lock": "demo/dependencies.lock.json",
+    "core_model_entrypoint": "demo/core.py",
+    "main_flow": [
+      "waveform",
+      "readout",
+      "select-sample",
+      "zoom-in",
+      "zoom-out",
+      "switch-layout",
+      "role-table",
+      "sample-table",
+      "previous-sample",
+      "next-sample"
+    ],
+    "shell_check_id": "verify-product-geometry-instrument"
+  },
+  "headless_core": {
+    "entrypoint": "demo/core.py",
+    "expected_artifact_ids": [
+      "expected-waveform-json",
+      "expected-number-json",
+      "expected-waveform-svg",
+      "expected-number-svg",
+      "expected-waveform-xml",
+      "expected-number-xml",
+      "expected-zoom-json",
+      "expected-zoom-xml",
+      "expected-trace"
+    ],
+    "verification_check_id": "verify-product-geometry-instrument"
+  },
+  "expected": [
+    {
+      "expected_id": "expected-waveform-json",
+      "path": "expected/waveform-first.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "4b53697f011fa963362d553b3d89f1e0ac2bee22bb277f438b9ed5bdfb72beac",
+      "tolerance": null,
+      "origin": "Original deterministic output of helix-product-geometry-instrument-core 1.0.0 from the bundled original fixture; no third-party asset, capture or measurement."
+    },
+    {
+      "expected_id": "expected-number-json",
+      "path": "expected/number-first.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "bda1334778f728f70333233cd4cdff94126bacc13f0c575e19fa39085c0dd984",
+      "tolerance": null,
+      "origin": "Original deterministic output of helix-product-geometry-instrument-core 1.0.0 from the bundled original fixture; no third-party asset, capture or measurement."
+    },
+    {
+      "expected_id": "expected-waveform-svg",
+      "path": "expected/waveform-first.svg",
+      "kind": "deterministic",
+      "media_type": "image/svg+xml",
+      "comparison": "sha256",
+      "sha256_or_assertions": "b5e4a8f4f8debb773e4b0d9de2889ce2a4d691b84fed5b89ce1ae6bd2856689c",
+      "tolerance": null,
+      "origin": "Original deterministic output of helix-product-geometry-instrument-core 1.0.0 from the bundled original fixture; no third-party asset, capture or measurement."
+    },
+    {
+      "expected_id": "expected-number-svg",
+      "path": "expected/number-first.svg",
+      "kind": "deterministic",
+      "media_type": "image/svg+xml",
+      "comparison": "sha256",
+      "sha256_or_assertions": "657caadc9ced7a1b428b7d5cc2ea2daee4b26a410f2cb50fa04350b8bb8721b0",
+      "tolerance": null,
+      "origin": "Original deterministic output of helix-product-geometry-instrument-core 1.0.0 from the bundled original fixture; no third-party asset, capture or measurement."
+    },
+    {
+      "expected_id": "expected-waveform-xml",
+      "path": "expected/waveform-first.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "35c8132b6ad8159eb66e5e8e63214d6ab00c6335c5187a03351c83c0db1ce5c5",
+      "tolerance": null,
+      "origin": "Original deterministic output of helix-product-geometry-instrument-core 1.0.0 from the bundled original fixture; no third-party asset, capture or measurement."
+    },
+    {
+      "expected_id": "expected-number-xml",
+      "path": "expected/number-first.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "2dc3e98f75a4d06f7aea9cef3fb5ef1bc64ab4e1da532f443b01526115c0f296",
+      "tolerance": null,
+      "origin": "Original deterministic output of helix-product-geometry-instrument-core 1.0.0 from the bundled original fixture; no third-party asset, capture or measurement."
+    },
+    {
+      "expected_id": "expected-zoom-json",
+      "path": "expected/zoomed-200.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "c4f81ed90f11be247d318970bc1b28bd38ded3476dba4c8121b6fd2a2b6ca9d1",
+      "tolerance": null,
+      "origin": "Original deterministic output of helix-product-geometry-instrument-core 1.0.0 from the bundled original fixture; no third-party asset, capture or measurement."
+    },
+    {
+      "expected_id": "expected-zoom-xml",
+      "path": "expected/zoomed-200.normalized.xml",
+      "kind": "deterministic",
+      "media_type": "application/xml",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "e4681f54174e65e613930c82d269c223bd7196db1f1f06cd54bdc9c351ca243e",
+      "tolerance": null,
+      "origin": "Original deterministic output of helix-product-geometry-instrument-core 1.0.0 from the bundled original fixture; no third-party asset, capture or measurement."
+    },
+    {
+      "expected_id": "expected-trace",
+      "path": "expected/trace.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "38a1b64424134f39406a09e1f2a6b8123e2952863fe75bf2850997958376a988",
+      "tolerance": null,
+      "origin": "Original deterministic output of helix-product-geometry-instrument-core 1.0.0 from the bundled original fixture; no third-party asset, capture or measurement."
+    },
+    {
+      "expected_id": "expected-native-smoke",
+      "path": "expected/native-smoke.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Original real Tk 8.6.16 / CPython 3.14.10 execution report: real Button/Treeview actions, exact 200% window, layout switch and 900 x 900 visible-panel checks.",
+      "comparison": "assertion-set",
+      "sha256_or_assertions": "5751440b2b07322f3c62c931886cb26ada2e37d688c9340281348819275f8c23",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-native-waveform-capture",
+      "path": "expected/native-waveform-first.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original real Tk X-window capture at 1180 x 900 before action trace; inspected directly for waveform, readout and table visibility.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "32f4059a812f719b5c363a3434c2c8c6cfcce2b9323ea46e909a77ba8d13c9bd",
+      "tolerance": "Original host capture only, not a portable rendering baseline."
+    },
+    {
+      "expected_id": "expected-native-number-capture",
+      "path": "expected/native-number-first.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original real Tk X-window capture at the minimum 900 x 900 size after zoom-out/layout/sample actions; inspected directly for panel and long-label visibility.",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "89cda1c90facbdc2443963dca98ebad91b43e3a11d338e6200c9b38e6d36530a",
+      "tolerance": "Original host capture only, not a portable rendering baseline."
+    }
+  ],
+  "verification": {
+    "check_id": "verify-product-geometry-instrument",
+    "entrypoint": "verify",
+    "command_argv": [
+      "python3",
+      "verify",
+      "--output-root",
+      "{scratch}"
+    ],
+    "working_directory": ".",
+    "expected_artifact_ids": [
+      "expected-waveform-json",
+      "expected-number-json",
+      "expected-waveform-svg",
+      "expected-number-svg",
+      "expected-waveform-xml",
+      "expected-number-xml",
+      "expected-zoom-json",
+      "expected-zoom-xml",
+      "expected-trace"
+    ],
+    "assertions": [
+      "nine deterministic JSON/raw-SVG/normalized-XML artifacts match expected bytes in two internal runs and two validator runs",
+      "33 integer millivolt samples at 250 us retain canonical point/path identity across all 12 state/layout combinations",
+      "selection 10 remains 2.50 ms / 650 mV under exact 2-to-4 spatial zoom with visible indices 6..13 and eight native canvas source points",
+      "next, zoom-out and selection 20 preserve exact timing, voltages, threshold states and start-5 pan continuity",
+      "waveform-first and number-first structures keep identical semantic content and event order",
+      "canonical path/unit/readout/primitive/long-label/noninteger/interval/out-of-range mutations fail closed",
+      "native shell presence, Canvas/Treeview/Button/Combobox widgets, main flow, shared-model linkage and exact CPython/Tk lock pass mandatory structural checks without opening a display",
+      "required verification never substitutes headless behavior for native execution and never overwrites package expected evidence"
+    ],
+    "timeout_seconds": 45,
+    "required": true,
+    "offline_safe": true,
+    "repeatability": {
+      "runs": 2,
+      "comparison": "raw-sha256 canonical-xml normalized-json state-trace-and-native-structure",
+      "deterministic": true
+    },
+    "temporary_output_root": "{scratch}"
+  },
+  "optional_checks": [
+    {
+      "check_id": "native-product-geometry-instrument-smoke",
+      "runtime": "Real Tk 8.6.16 / CPython 3.14.10 desktop on an available display; unavailable display is not a pass",
+      "probe_argv": [
+        "python3",
+        "-B",
+        "demo/native.py",
+        "--probe"
+      ],
+      "command_argv": [
+        "python3",
+        "-B",
+        "demo/native.py",
+        "--smoke",
+        "--output",
+        "{scratch}/native-smoke.json"
+      ],
+      "expected_artifact_ids": [
+        "expected-native-smoke"
+      ],
+      "fallback_check_id": "verify-product-geometry-instrument",
+      "unavailable_is_not_pass": true
+    }
+  ],
+  "license_reuse": {
+    "source_reuse_status": "reference-only",
+    "demo_reuse_status": "original",
+    "components": [
+      {
+        "path_glob": "demo/**",
+        "origin": "Original T304 Python/Tk shell, headless model, fixture, lock and generated SVG",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution. No separate open-source license is invented; no external branded code/assets are bundled.",
+        "modifications": "External numeral-first rationale was independently re-expressed as original acquisition roles and native controls.",
+        "asset_scope": "All original Python, JSON, brief, lock and generated SVG under demo/."
+      },
+      {
+        "path_glob": "expected/**",
+        "origin": "Original deterministic T304 artifacts, real Tk smoke and X-window captures",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "Generated/captured solely from this original package on the recorded host; no third-party screenshots or physical acquisition.",
+        "modifications": "Normalization, real control execution, host capture and correction of native layout defects before final evidence.",
+        "asset_scope": "Deterministic JSON/SVG/XML plus original native JSON report and two Tk PNG captures."
+      },
+      {
+        "path_glob": "verify",
+        "origin": "Original T304 structural and headless verification runner",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original standard-library verification code; structural native checks are mandatory and separate from optional display execution.",
+        "modifications": "Not applicable.",
+        "asset_scope": "The packaged executable verifier and mutation checks."
+      }
+    ],
+    "notices": [
+      "Pentagram/Rivian and Teenage Engineering are named only to delimit research/exclusions; no endorsement, asset reuse or license is claimed.",
+      "No new open-source license is asserted for original contribution; synthetic data is not physical or electrical certification."
+    ]
+  },
+  "unknowns": [
+    {
+      "question": "Do other native platforms, themes, display scaling and actual assistive technologies preserve instrument operation and role meaning?",
+      "attempted_route": "Real CPython 3.14.10 / Tk 8.6.16 on the available host executed controls and 1180 x 900 + 900 x 900 states. Original X-window captures were directly inspected after layout/label fixes. No other OS, mobile shell, high-contrast mode, OS text-scaling profile, screen reader or VoiceOver/Tk interaction was tested.",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "resolution_required": "Run target-native input, assistive technology, display scaling and theme checks, preserving selection and role text; report each runtime separately rather than generalizing this Tk host result.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Does the instrument remain responsive and correct for sustained real-time electrical acquisition?",
+      "attempted_route": "Only the deterministic 33-sample synthetic sequence and finite UI action trace were exercised. No physical electrical device, live acquisition, real-time scheduling, latency measurement or safety test was performed.",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "resolution_required": "Use a separately authorized device and characterize timing, input, safety and acquisition before any real-time/electrical claim.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Does the complete 12-reference corpus pass aggregate coverage?",
+      "attempted_route": "T304 adds only product-geometry-spec and product-geometry-instrument. No INDEX.md is created and no independent aggregate completion is claimed; --complete must fail below 12 despite ready packages.",
+      "observed_at": "2027-01-01T00:30:08Z",
+      "resolution_required": "Wait for the remaining assigned references and independent aggregate validation.",
+      "blocks_ready": false
+    }
+  ]
+}
