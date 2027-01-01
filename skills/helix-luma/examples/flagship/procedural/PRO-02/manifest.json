@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "id": "PRO-02",
+  "family": "procedural",
+  "title": "Seeded stream-function contour plate",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Seeded stream-function contour plate; all canvas, geometry, palette and panel content authored locally by generate.py with no borrowed asset, network or model",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Dedicated by the generator author header",
+    "evidence": "../generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Seeded stream-function contour plate (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "PRO-02",
+    "command": "python -B ../generate.py --fixture PRO-02 --seed 802 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "a7cf280fabbb194d70e3c845f777f8c01568acf4d0b9b25bbb5cc6a7661cba66"
+  },
+  "seed": 802,
+  "input": "input.png",
+  "input_sha256": "ee3d5f3228d9f679a3c2bc3c383d27f9b45e47358b703fbd5ea769d73915a6b6",
+  "source_sha256": {
+    "input.png": "ee3d5f3228d9f679a3c2bc3c383d27f9b45e47358b703fbd5ea769d73915a6b6",
+    "panel.png": "4df495c9112f3d7aafd3c75dd9f426c72f1c9ec699865f92a8301ad6dbf373b7",
+    "edit-mask.png": "51c7da190fbf06d874aecc96555b15e7322bc2c2e32250e4fc1e3998c2100b05"
+  },
+  "previous": "previous.png",
+  "previous_sha256": "ee3d5f3228d9f679a3c2bc3c383d27f9b45e47358b703fbd5ea769d73915a6b6",
+  "previous_link": {
+    "event_sequence": 1,
+    "actual_cli_render": true,
+    "changed_by_procedural_output": false
+  },
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      384,
+      256
+    ],
+    "sha256": "8096605361cae75ce787d8b8dd9c375bb8deada4f4bdacda751ad8e752fff187",
+    "numeric": [
+      "independent-wave-bank-normalized-hash-and-negative-k",
+      "velocity-dot-gradient-2e-6",
+      "integer-UV-period-2e-6",
+      "same-seed-phase-exact-and-phase-zero-differs",
+      "small-full-field-reference-2e-5",
+      "opaque-palette-and-panel-dimensions",
+      "default-canonical-byte-identity",
+      "independent-3x3-subpixel-premultiplied-average",
+      "typed-EXIF6-flow-pixel-orientation",
+      "actual-compositor-mask-zero-and-partial",
+      "pixel_samples-validation-before-allocation-and-cli-exit-2"
+    ],
+    "visual_evidence": [
+      "at native 384x256, AA4 contour spacing is legible without the original dense moire",
+      "ordinary separate dark panel preserves a quiet text-safe region",
+      "top-left orientation matches authored coordinates; no seamless finite-crop or universal alias-free claim"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-interference.png",
+      "review/critical-panel.png",
+      "review/critical-original-aa4.png",
+      "review/critical-aa4-aa8.png",
+      "review/original-vs-aa4-native.png"
+    ],
+    "crop_boxes_native": {
+      "review/critical-interference.png": [
+        183,
+        12,
+        376,
+        244
+      ],
+      "review/critical-panel.png": [
+        13,
+        48,
+        177,
+        221
+      ],
+      "review/critical-original-aa4.png": [
+        183,
+        12,
+        376,
+        244
+      ],
+      "review/critical-aa4-aa8.png": [
+        183,
+        12,
+        376,
+        244
+      ],
+      "review/original-vs-aa4-native.png": [
+        0,
+        0,
+        384,
+        256
+      ]
+    },
+    "delivery_dimensions": [
+      384,
+      256
+    ],
+    "mask_overlay": null,
+    "previous_recipe": "previous-recipe.json",
+    "events": "render-events.json",
+    "render_command": "python -B luma.py render PRO-02/recipe.json PRO-02/output.png --backend cpu",
+    "limitations": "CPU analytic v1 only. The finite crop is not claimed seamless, temporally coherent, GLSL/WGSL-compatible or connected to a live editor. Current --backend gpu requests return the real CPU result and record unsupported GPU operation or format; no flagship shader execution or parity is claimed.",
+    "pre_recipe": "pre-recipe.json",
+    "pre_output": "pre.png",
+    "canonical_recipe": "canonical-recipe.json",
+    "canonical_output": "canonical-output.png",
+    "samples_8_recipe": "samples-8-recipe.json",
+    "samples_8_output": "samples-8.png",
+    "aa_comparison": "aa-comparison.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "edit_mask": "edit-mask.png",
+    "phase_zero_recipe": "phase-zero-recipe.json",
+    "phase_zero_output": "phase-zero.png",
+    "panel_layer": "panel.png"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Kimi implementation self-review (_observed; fresh independent visual QA still required)",
+    "date": "2027-01-01T04:21:40Z",
+    "notes": "Inspected the QA softness comparison and native original/AA2/AA4/AA8 experiments, then actual previous, canonical, pre, AA4 primary, AA8 control, phase-zero and edited-mask renders plus native contact/crops. The prior mandatory-visual failure was real: default N1 formed a dense interference field. Regular subpixel AA4 preserves the canonical field and panel but restores legible contour spacing and removes that dense block at native 384x256. AA8 was also inspected and retained as a control; AA4 was sufficient for this scene. This is observed implementation-local evidence, not an independent acceptance or universal alias-free guarantee.",
+    "observed_raster_health": "Native AA4: coherent, legible contours and quiet panel; original N1 preserved in canonical-output.png for direct comparison. In the current generation AA4 costs 263.547 ms of renderer CPU (8.6x canonical 30.595 ms), AA8 1029.904 ms (33.7x); arithmetic grows N^2 and scalar-field chunks are capped at 65536 points. Independent visual QA must decide final acceptance.",
+    "previous_required_visual_failure": "The pre-AA output at canonical SHA 74f31f27f9c2b9a8884049b5e0d11dfeba117108f7cf04dfebb5c18c8917babb did not meet spacing/legibility without dense moire; changing softness alone did not repair it.",
+    "extreme_alias_limit": "At waves=8, frequency=16, contours=128, line_width=.005 and softness=.001 on 32x32, N4/N8 differ by max 0.0311555867 and 269 pixels beyond one encoded code; no convergence or universal alias-free claim."
+  }
+}

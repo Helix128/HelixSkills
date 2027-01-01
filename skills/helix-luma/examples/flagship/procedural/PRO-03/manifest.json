@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "id": "PRO-03",
+  "family": "procedural",
+  "title": "Independent fBm and Worley material branches",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Independent fBm and Worley material branches; all canvas, geometry, palette and panel content authored locally by generate.py with no borrowed asset, network or model",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Dedicated by the generator author header",
+    "evidence": "../generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Independent fBm and Worley material branches (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "PRO-03",
+    "command": "python -B ../generate.py --fixture PRO-03 --seed 803 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "a7cf280fabbb194d70e3c845f777f8c01568acf4d0b9b25bbb5cc6a7661cba66"
+  },
+  "seed": 803,
+  "input": "input.png",
+  "input_sha256": "61e102e87b8ac95eeaba6b946bfdc84729cc5cd1425c1bafa837f1a9eb54d94f",
+  "source_sha256": {
+    "input.png": "61e102e87b8ac95eeaba6b946bfdc84729cc5cd1425c1bafa837f1a9eb54d94f"
+  },
+  "previous": "previous.png",
+  "previous_sha256": "61e102e87b8ac95eeaba6b946bfdc84729cc5cd1425c1bafa837f1a9eb54d94f",
+  "previous_link": {
+    "event_sequence": 1,
+    "actual_cli_render": true,
+    "changed_by_procedural_output": false,
+    "shared_with_alternative": true
+  },
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [
+    {
+      "id": "worley-gated",
+      "input": "input.png",
+      "input_sha256": "61e102e87b8ac95eeaba6b946bfdc84729cc5cd1425c1bafa837f1a9eb54d94f",
+      "previous": "previous.png",
+      "previous_sha256": "61e102e87b8ac95eeaba6b946bfdc84729cc5cd1425c1bafa837f1a9eb54d94f",
+      "previous_link": {
+        "event_sequence": 1,
+        "shared_with_primary": true,
+        "same_canvas_render": true,
+        "consumes_primary_output": false
+      },
+      "recipe": "worley-recipe.json",
+      "output": "worley-output.png",
+      "expected": {
+        "size": [
+          320,
+          320
+        ],
+        "sha256": "6005ec118bda12b0a3c69b9ced9a158173e628307bb55ecb39bfb218592fd857",
+        "field_stats": "field-stats.json#worley"
+      },
+      "runtime": {
+        "python": "3.14.10",
+        "pillow": "13.0.0",
+        "numpy": "2.6.0",
+        "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+      },
+      "evidence": {
+        "events": "render-events.json",
+        "event_sequence": 3
+      },
+      "review": {
+        "status": "reviewed-local",
+        "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
+        "date": "2027-01-01T03:27:39Z",
+        "notes": "Inspected this independent Worley render from the exact same previous.png as fBm, on the same contact-sheet backing and in its native-coordinate gate crop. Cellular/gated regions are clean at delivery size; no primary-output pixels act as this branch's input or previous stage.",
+        "observed_raster_health": "Soft cellular gate and matching transparent exterior observed; independent T408 review remains required."
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      320,
+      320
+    ],
+    "sha256": "cfacd649850f57a98b26630aa1b0e91ecd2d0765e64ad54ae272eaf3c2636012",
+    "numeric": [
+      "independent-four-corner-value-noise-and-nine-neighbor-Worley-2e-6",
+      "nonendpoint-stop-clamping-without-extrapolation",
+      "gate-values-0.48-0.50-0.52-before-palette-alpha",
+      "independent-frozen-fbm-worley-histograms",
+      "changed-seed-rejects-all-translation-equivalence",
+      "gpu-request-records-actual-cpu-unsupported-operation-fallback"
+    ],
+    "visual_evidence": [
+      "six-octave fBm has no obvious square-cell blocks or disconnected broad bands",
+      "Worley cellular boundaries and explicit soft alpha gate remain clean at delivery size",
+      "both branches review from the identical previous.png on matching backings"
+    ],
+    "field_stats": "field-stats.json#fbm"
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-fbm.png",
+      "review/critical-worley-gate.png"
+    ],
+    "crop_boxes_native": {
+      "review/critical-fbm.png": [
+        31,
+        31,
+        193,
+        193
+      ],
+      "review/critical-worley-gate.png": [
+        127,
+        62,
+        289,
+        225
+      ]
+    },
+    "delivery_dimensions": [
+      320,
+      320
+    ],
+    "mask_overlay": null,
+    "previous_recipe": "previous-recipe.json",
+    "events": "render-events.json",
+    "render_command": "python -B luma.py render PRO-03/recipe.json PRO-03/output.png --backend cpu",
+    "limitations": "CPU analytic v1 only. The finite crop is not claimed seamless, temporally coherent, GLSL/WGSL-compatible or connected to a live editor. Current --backend gpu requests return the real CPU result and record unsupported GPU operation or format; no flagship shader execution or parity is claimed.",
+    "field_stats": "field-stats.json",
+    "alternative_previous": "previous.png",
+    "gpu_fallback_output": "gpu-fallback.png",
+    "gpu_backend_status": {
+      "backend": "cpu",
+      "op": "flagship.procedural.noise",
+      "cpu_ms": 68.16915100353071,
+      "total_ms": 68.16915100353071,
+      "reason": "unsupported GPU operation or format",
+      "algorithm_version": 1
+    },
+    "gpu_shader_execution": false,
+    "gpu_parity_claim": false
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
+    "date": "2027-01-01T03:27:39Z",
+    "notes": "Inspected common source/previous, native six-octave fBm, independent Worley-gated branch, actual GPU-request CPU fallback, contact sheet and both native-coordinate crops. The fBm reads as continuous stone-like material without obvious square-cell blocks or disconnected broad bands; Worley cell/gate boundaries are clean at the recorded size. The fallback PNG is byte-identical to the real CPU Worley result and is not evidence of shader execution or parity.",
+    "observed_raster_health": "Both material branches and their explicitly shared previous stage are visually coherent on matching backings; no GPU/visual-equivalence claim and independent T408 review remains required."
+  }
+}

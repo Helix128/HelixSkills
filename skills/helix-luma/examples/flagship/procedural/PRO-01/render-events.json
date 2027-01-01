@@ -1,0 +1,73 @@
+[
+  {
+    "sequence": 1,
+    "recipe": "previous-recipe.json",
+    "output": "previous.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-01/previous-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-01/previous.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      256,
+      256
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-01/previous.png",
+      "size": [
+        256,
+        256
+      ],
+      "events": []
+    },
+    "stdout_newlines": 1,
+    "stderr": "",
+    "output_sha256": "dc5228b13d71c414f9e85e3f76ee900e2af3f0f070219da5c0cb2965e9f9f83f"
+  },
+  {
+    "sequence": 2,
+    "recipe": "recipe.json",
+    "output": "output.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-01/recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-01/output.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      256,
+      256
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-01/output.png",
+      "size": [
+        256,
+        256
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.procedural.sdf",
+          "cpu_ms": 44.90950299805263,
+          "total_ms": 44.90950299805263,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stdout_newlines": 1,
+    "stderr": "",
+    "output_sha256": "7d56b673d4ae748de2041aa258b6b0fbb0f2a0d0046dac1c3904a971ceaf9bcc"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "convention": "p=((x+0.5-W/2)/m,(y+0.5-H/2)/m), top-left and Y down",
+  "size": [
+    256,
+    256
+  ],
+  "seed_recorded_not_consumed": 801,
+  "samples": [
+    {
+      "pixel_xy": [
+        0,
+        0
+      ],
+      "area_center": [
+        0.5,
+        0.5
+      ],
+      "p": [
+        -0.498046875,
+        -0.498046875
+      ]
+    },
+    {
+      "pixel_xy": [
+        128,
+        128
+      ],
+      "area_center": [
+        128.5,
+        128.5
+      ],
+      "p": [
+        0.001953125,
+        0.001953125
+      ]
+    },
+    {
+      "pixel_xy": [
+        255,
+        0
+      ],
+      "area_center": [
+        255.5,
+        0.5
+      ],
+      "p": [
+        0.498046875,
+        -0.498046875
+      ]
+    }
+  ],
+  "note": "Signed primitive distances are independently asserted in tests; these coordinates detect row/column and origin swaps."
+}
