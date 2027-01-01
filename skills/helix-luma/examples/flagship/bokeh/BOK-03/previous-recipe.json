@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "size": [
+    192,
+    128
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "white-receiver.jpg"
+    },
+    {
+      "type": "image",
+      "path": "background.png",
+      "operations": []
+    },
+    {
+      "type": "image",
+      "path": "cutout.png",
+      "operations": []
+    }
+  ]
+}

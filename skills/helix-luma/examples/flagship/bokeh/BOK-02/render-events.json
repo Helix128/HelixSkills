@@ -1,0 +1,126 @@
+[
+  {
+    "recipe": "previous-recipe.json",
+    "output": "previous.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-02/previous-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-02/previous.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      240,
+      160
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-02/previous.png",
+      "size": [
+        240,
+        160
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "brightness_contrast",
+          "cpu_ms": 1.0255080051138066,
+          "total_ms": 1.0255080051138066,
+          "reason": "CPU requested"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "recipe": "recipe.json",
+    "output": "output.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-02/recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-02/output.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      240,
+      160
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-02/output.png",
+      "size": [
+        240,
+        160
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "brightness_contrast",
+          "cpu_ms": 1.0099339997395873,
+          "total_ms": 1.0099339997395873,
+          "reason": "CPU requested"
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.bokeh.depth",
+          "cpu_ms": 400.2659739999217,
+          "total_ms": 400.2659739999217,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "recipe": "edit-recipe.json",
+    "output": "edited.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-02/edit-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-02/edited.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      240,
+      160
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-02/edited.png",
+      "size": [
+        240,
+        160
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "brightness_contrast",
+          "cpu_ms": 1.0879490000661463,
+          "total_ms": 1.0879490000661463,
+          "reason": "CPU requested"
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.bokeh.depth",
+          "cpu_ms": 521.2423319972004,
+          "total_ms": 521.2423319972004,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "recipe": "previous-recipe.json",
+    "output": "previous.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-01/previous-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-01/previous.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      161,
+      161
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-01/previous.png",
+      "size": [
+        161,
+        161
+      ],
+      "events": []
+    },
+    "stderr": ""
+  },
+  {
+    "recipe": "recipe.json",
+    "output": "output.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-01/recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-01/output.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      161,
+      161
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-01/output.png",
+      "size": [
+        161,
+        161
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.bokeh.lens",
+          "cpu_ms": 345.98541100422153,
+          "total_ms": 345.98541100422153,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "recipe": "edit-recipe.json",
+    "output": "edited.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-01/edit-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-01/edited.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      161,
+      161
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-01/edited.png",
+      "size": [
+        161,
+        161
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.bokeh.lens",
+          "cpu_ms": 427.93900599644985,
+          "total_ms": 427.93900599644985,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  }
+]

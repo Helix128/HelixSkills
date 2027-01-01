@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "id": "BOK-03",
+  "family": "bokeh",
+  "title": "Transparent near/far boundary on two backings",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Transparent near/far boundary on two backings; every source pixel, map and mask is authored locally by generate.py; no borrowed asset, network or depth model",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Dedicated by the generator author header",
+    "evidence": "generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Transparent near/far boundary on two backings (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "BOK-03",
+    "command": "python -B generate.py --fixture BOK-03 --seed 303 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "17fb773e964257bd143873a341822e3bdea5a32d66a8d0d45d955f71e2656900"
+  },
+  "seed": 303,
+  "input": "cutout.png",
+  "input_sha256": "3483929e03bdd844b484743da8746e94bc104f636e24db9f0e21d709b38a208c",
+  "source_sha256": {
+    "cutout.png": "3483929e03bdd844b484743da8746e94bc104f636e24db9f0e21d709b38a208c",
+    "background.png": "8ae91c51d34a1cf1d12197fe06eb711bd0d7d696f05023fb54713b8895cd01df",
+    "white-receiver.jpg": "40f1850088c58f2e5ad6f6276bb7e9d63918b433fa152e909acebb9fc7cc8765",
+    "charcoal-receiver.jpg": "5db3a1ccdf01ed3beb010ee251435d384796e1b2b2392373bdd606e30d7f22fa",
+    "depth-cutout.png": "6e244387f6a490d72c6f0cf09891e521967cc5f98df2549b022bfd8650635132",
+    "depth-background.png": "ce9a04f8b792e5022c6d9df68cb7c92a7708a6d220a73512823d13f0d68355a2",
+    "mask.png": "04df064123ac0bd13a56de9f0ffa92f90b99c722a6168ab88662b13c6b2b8e8c",
+    "edit-mask.png": "8b24427a8b0e6075546327cb4c24e58b96ed0436d8016a6780dcda09f4bd211b"
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [
+    {
+      "id": "BOK-03-charcoal",
+      "input": "cutout.png",
+      "previous": "charcoal-previous.png",
+      "recipe": "charcoal-recipe.json",
+      "output": "charcoal-output.png",
+      "alternative_branch": true,
+      "expected": {
+        "size": [
+          192,
+          128
+        ],
+        "sha256": "d877f7a31d8c279e723c3a3da00778bbb1a212dae2e525f3aa1443ac4d384124",
+        "numeric": [
+          "independent-same-tap-premultiplied-rgba-2e-5",
+          "transparent-output-rgb-zero",
+          "zero-and-partial-mask-current-compositor",
+          "hidden-123-45-67-exact-at-zero-mask",
+          "white-and-charcoal-independent-branches",
+          "source-sha-no-overwrite"
+        ],
+        "visual_evidence": [
+          "the sharp teal near silhouette does not acquire an obvious background-colored hole",
+          "antialiased edges show neither magenta hidden-RGB fringe nor a straight-RGB dark halo on white or charcoal",
+          "one-pixel layer/depth boundaries and independently filtered emissive details remain inspectable on both backings"
+        ]
+      },
+      "review": {
+        "status": "reviewed-local",
+        "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
+        "date": "2027-01-01T03:01:15Z",
+        "notes": "Inspected this independent charcoal source-over previous/result branch at matching coordinates, its native boundary crop, and the separately filtered layer images. Sharp near pixels and the semitransparent focal inset remain unchanged; blurred emissive details and transparent edges show no magenta or straight-RGB dark halo. One-pixel depth/layer edges have visible sampled transition structure without a physical-occlusion claim.",
+        "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/bokeh/BOK-03/charcoal-recipe.json skills/helix-luma/examples/flagship/bokeh/BOK-03/charcoal-output.png --backend cpu",
+        "limitations": "Implementation self-review only; independent QA remains pending. This is an independent receiving-background branch, not a previous stage for the white result."
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      192,
+      128
+    ],
+    "sha256": "f9d0f7a818ee44c8d0375411ea89ed8cb2ca61f34b04d6de5ded15c5ae97041b",
+    "numeric": [
+      "independent-same-tap-premultiplied-rgba-2e-5",
+      "transparent-output-rgb-zero",
+      "zero-and-partial-mask-current-compositor",
+      "hidden-123-45-67-exact-at-zero-mask",
+      "white-and-charcoal-independent-branches",
+      "source-sha-no-overwrite"
+    ],
+    "visual_evidence": [
+      "the sharp teal near silhouette does not acquire an obvious background-colored hole",
+      "antialiased edges show neither magenta hidden-RGB fringe nor a straight-RGB dark halo on white or charcoal",
+      "one-pixel layer/depth boundaries and independently filtered emissive details remain inspectable on both backings"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-white-boundary.png",
+      "review/critical-charcoal-boundary.png",
+      "review/critical-hidden-control.png",
+      "review/critical-emissive-detail.png"
+    ],
+    "crop_boxes_native": {
+      "review/critical-white-boundary.png": [
+        38,
+        10,
+        150,
+        116
+      ],
+      "review/critical-charcoal-boundary.png": [
+        38,
+        10,
+        150,
+        116
+      ],
+      "review/critical-hidden-control.png": [
+        0,
+        89,
+        43,
+        128
+      ],
+      "review/critical-emissive-detail.png": [
+        4,
+        7,
+        48,
+        52
+      ]
+    },
+    "delivery_dimensions": [
+      192,
+      128
+    ],
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json",
+    "render_command": "python -B luma.py render BOK-03/recipe.json BOK-03/output.png --backend cpu",
+    "limitations": "Screen-space sampled scatter-as-gather only: no measured lens PSF, physical optics, occlusion/disocclusion recovery or transparent-optics simulation. Depth-map edges can retain spill and aperture aliases; one-pixel layer boundaries are not semantic geometry."
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
+    "date": "2027-01-01T03:01:15Z",
+    "notes": "Inspected cutout/background sources, raw one-pixel depth step, profiled EXIF receiving layer, white previous/result, edited branch, independently filtered layers, mask overlay and native boundary/hidden/detail crops after applying PCG64 seed 303 to emitter gain only. The sharp near silhouette has no background-colored hole, all depth-255 pixels are byte-identical to previous including the semitransparent inset, and white-backed transparent edges show no magenta or dark fringe. Residual sampled edge structure is documented rather than called optical occlusion.",
+    "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/bokeh/BOK-03/recipe.json skills/helix-luma/examples/flagship/bokeh/BOK-03/output.png --backend cpu",
+    "limitations": "Implementation self-review only; independent numeric/visual QA remains pending. Hidden-RGB assertion is numerical because transparent pixels display only the checker."
+  }
+}

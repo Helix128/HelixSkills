@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "family": "bokeh",
+  "command": "TMPDIR=/home/usuario/t402-stress.1x6zRr HELIX_BOKEH_STRESS=1 python -B -m unittest tests.test_luma_flagship_bokeh.InstalledFixtureTest.test_two_megapixel_default_and_maximum_aperture_smoke -v",
+  "result": "pass; one opt-in test ran directly, separate from unittest discovery",
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44",
+    "backend": "cpu"
+  },
+  "input": {
+    "dimensions": [1920, 1080],
+    "pixels": 2073600,
+    "content": "opaque black canvas with an opaque white center rectangle; depth code 255 inside and 25 outside",
+    "source": "created in-memory by the opt-in test; depth PNG in home-backed TemporaryDirectory"
+  },
+  "strategy": "64-row tiles; premultiplied straight-linear RGB converted once to float64; fixed-order gathers; independent float64 RGB and alpha accumulation; float32 output",
+  "cases": [
+    {"operation": "flagship.bokeh.lens", "radius": 8, "samples": 24, "gather_count": 101606400, "seconds": 15.784, "process_peak_rss_mib": 202.9},
+    {"operation": "flagship.bokeh.lens", "radius": 32, "samples": 64, "gather_count": 267494400, "seconds": 54.190, "process_peak_rss_mib": 233.9},
+    {"operation": "flagship.bokeh.depth", "focus": 1.0, "depth_scale": 0.60, "max_radius": 12, "samples": 24, "gather_count": 101606400, "seconds": 28.386, "process_peak_rss_mib": 280.4},
+    {"operation": "flagship.bokeh.depth", "focus": 1.0, "depth_scale": 0.60, "max_radius": 32, "samples": 64, "gather_count": 267494400, "seconds": 50.539, "process_peak_rss_mib": 280.4}
+  ],
+  "notes": [
+    "Measurements are observed on this host only; no universal latency target or interactive-performance claim.",
+    "process_peak_rss_mib is resource.RUSAGE_SELF after each case and is cumulative/non-decreasing, not an isolated allocator peak per case.",
+    "Other worktree validators were observed on the shared host during the session; timings are not a dedicated-machine benchmark.",
+    "No GPU backend, depth model, network access or compiled flagship shader was used."
+  ]
+}

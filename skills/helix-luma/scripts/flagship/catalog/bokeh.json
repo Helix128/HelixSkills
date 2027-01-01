@@ -1,0 +1,50 @@
+[
+  {
+    "schema_version": 1,
+    "id": "flagship.bokeh.lens",
+    "algorithm_version": 1,
+    "family": "bokeh",
+    "module": "bokeh.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "radius": {"type": "number", "default": 8, "min": 0, "max": 32, "units": "native-layer pixels; zero is exact identity"},
+      "samples": {"type": "integer", "default": 24, "min": 4, "max": 64, "meaning": "opposite offset pairs plus one center tap"},
+      "rotation": {"type": "number", "default": 0, "min": -360, "max": 360, "units": "degrees; sampling orientation only"},
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB; straight input; uniform circular-aperture convolution of premultiplied RGBA with float64 accumulation and straight output",
+    "alpha_behavior": "filter",
+    "edge_behavior": "fixed sum of all 2*samples+1 aperture weights; bilinear integer-pixel-center gathers at pixel-offset; transparent-black RGBA outside with deliberate coverage/energy loss; fully transparent output RGB is zero",
+    "determinism": "none",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.00002, "png_code_max": 1},
+    "limits": "same-shape finite float32 RGBA; radius <= 32; 4-64 opposite pairs; deterministic golden-angle pairs with no jitter seed; O(HW*(2*samples+1)), fixed 64-row tiles; not Gaussian or a physical lens PSF",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  },
+  {
+    "schema_version": 1,
+    "id": "flagship.bokeh.depth",
+    "algorithm_version": 1,
+    "family": "bokeh",
+    "module": "bokeh.py",
+    "parameters": {
+      "version": {"type": "integer", "default": 1, "enum": [1]},
+      "depth": {"type": "relative-data-PNG-path", "required": true, "format": "untagged 8-bit grayscale L PNG; raw code/255; white near; EXIF transpose only"},
+      "focus": {"type": "number", "default": 0.75, "min": 0, "max": 1, "units": "raw relative depth"},
+      "depth_scale": {"type": "number", "default": 0.35, "min": 0.001, "max": 1},
+      "max_radius": {"type": "number", "default": 12, "min": 0, "max": 32, "units": "native-layer pixels; zero is exact identity"},
+      "samples": {"type": "integer", "default": 24, "min": 4, "max": 64, "meaning": "opposite offset pairs plus one center tap"},
+      "rotation": {"type": "number", "default": 0, "min": -360, "max": 360, "units": "degrees"},
+      "depth_tolerance": {"type": "number", "default": 0.025, "min": 0.001, "max": 1, "meaning": "unrelated-depth guard for outputs with r_o < 1"},
+      "mask": {"type": "existing-compositor-mask", "required": false}
+    },
+    "working_color_space": "linear-sRGB; straight input; normalized premultiplied RGBA gather; authored raw depth is non-color data loaded by common.load_data_png with no ICC or sRGB decode",
+    "alpha_behavior": "filter",
+    "edge_behavior": "depth nearest floor(coordinate+0.5) clamped to the valid map; RGBA bilinear with transparent outside; outside geometry retains denominator weight; exact source-center identity for max_radius=0 or r_o=0; screen-space scatter-as-gather with possible contour spill",
+    "determinism": "none",
+    "cpu_tolerance": {"rtol": 0, "atol": 0.00002, "png_code_max": 1},
+    "limits": "same-shape finite float32 RGBA; depth dimensions must match the oriented cropped layer; max_radius <= 32; 4-64 opposite pairs; O(HW*(2*samples+1)), fixed 64-row tiles; no depth model, real PSF, occlusion/disocclusion recovery or transparent-optics claim",
+    "dependencies": ["Pillow>=10.1", "numpy>=1.24"],
+    "visual_review_required": true
+  }
+]
