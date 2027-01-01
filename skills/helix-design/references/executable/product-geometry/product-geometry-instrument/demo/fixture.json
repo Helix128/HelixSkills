@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "instrument": {
+    "id": "k3-contact-interval-analyzer",
+    "name": "K3 contact interval analyzer",
+    "revision": "A2",
+    "channel_id": "contact-a",
+    "channel_label": "Normally-open guided contact — extended-shoulder bench fixture",
+    "description": "Original synthetic contact acquisition for inspecting sample continuity and threshold transitions; not a physical oscilloscope recording.",
+    "inspection_note": "The three low millivolt interruptions are retained as acquired samples rather than smoothed into a generic pulse. Selection and zoom change only the inspection state. These values are an original deterministic interface fixture, not an electrical-characterization or production-test result."
+  },
+  "acquisition": {
+    "sample_interval_us": 250,
+    "time_unit": "us",
+    "voltage_unit": "mV",
+    "time_precision_ms": 2,
+    "voltage_precision_mv": 0,
+    "high_threshold_mv": 2000,
+    "low_threshold_mv": 800,
+    "supply_mv": 3300,
+    "initial_window_samples": 16,
+    "zoomed_window_samples": 8,
+    "initial_selected_index": 7
+  },
+  "measurement_roles": [
+    {
+      "id": "sample-trace",
+      "primitive": "voltage-polyline",
+      "meaning": "Each point is one owned time/millivolt sample; no smoothing or inserted extrema.",
+      "numeric_role": "sample-time-and-voltage"
+    },
+    {
+      "id": "selection-cursor",
+      "primitive": "selection-rule-and-marker",
+      "meaning": "The vertical rule and circle identify the same selected sample shown in the readout and table.",
+      "numeric_role": "selected-index-time-and-voltage"
+    },
+    {
+      "id": "high-threshold",
+      "primitive": "high-threshold-rule",
+      "meaning": "The upper dashed rule is exactly 2000 mV and carries a redundant text label.",
+      "numeric_role": "high-threshold-millivolts"
+    },
+    {
+      "id": "low-threshold",
+      "primitive": "low-threshold-rule",
+      "meaning": "The lower dashed rule is exactly 800 mV and carries a redundant text label.",
+      "numeric_role": "low-threshold-millivolts"
+    },
+    {
+      "id": "sample-state",
+      "primitive": "state-band",
+      "meaning": "Low, transition and high states are computed from the owned thresholds and repeated as text.",
+      "numeric_role": "sample-state-text"
+    }
+  ],
+  "samples_mv": [
+    0, 0, 0, 0, 0, 3300, 700, 3100, 900, 3050, 650, 3000, 780, 3200, 3300, 3300,
+    3300, 3300, 3300, 3300, 3300, 3300, 3300, 3300, 3300, 3300, 3300, 3300, 3300, 3300,
+    3300, 3300, 3300
+  ],
+  "trace_actions": [
+    {"action": "select", "index": 10},
+    {"action": "zoom_in"},
+    {"action": "next_sample"},
+    {"action": "zoom_out"},
+    {"action": "select", "index": 20}
+  ]
+}

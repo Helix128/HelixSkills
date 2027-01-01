@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K3 key module — numeral-led specification</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="geometry-data.js" defer></script>
+  <script src="browser.js" defer></script>
+</head>
+<body data-layout="spec-led">
+  <header class="masthead">
+    <p class="registration">K3 / R3 / ORIGINAL SYNTHETIC FIXTURE / MM</p>
+    <h1>Fit the key by its limits, not its silhouette.</h1>
+    <p id="subject-description"></p>
+  </header>
+  <section class="variant-control" aria-labelledby="variant-heading">
+    <h2 id="variant-heading">Select fitting variant</h2>
+    <div id="variant-buttons" class="button-row" role="group" aria-label="Cap and travel variant"></div>
+    <p id="selection-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+  <main id="comparison" class="comparison-layout">
+    <section id="specification" class="specification" aria-labelledby="spec-heading">
+      <div class="section-heading">
+        <p class="section-index">01 / SPECIFICATION</p>
+        <h2 id="spec-heading">Dimensions, limits and measurement roles</h2>
+      </div>
+      <p id="table-scroll-note" class="scroll-note">The table has seven measured rows. At narrow widths, scroll this region horizontally; no value or unit is truncated.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="spec-heading" aria-describedby="table-scroll-note">
+        <table id="spec-table">
+          <caption id="spec-caption"></caption>
+          <thead><tr><th scope="col">Dimension / role</th><th scope="col">Nominal + tolerance</th><th scope="col">Lower</th><th scope="col">Upper</th><th scope="col">Datum</th><th scope="col">Owned primitive</th></tr></thead>
+          <tbody id="spec-rows"></tbody>
+        </table>
+      </div>
+      <p id="inspection-note" class="inspection-note"></p>
+    </section>
+    <section id="drawing" class="drawing" aria-labelledby="drawing-heading">
+      <div class="section-heading">
+        <p class="section-index">02 / MEASURED SECTION</p>
+        <h2 id="drawing-heading">4:1 third-angle section A—A</h2>
+      </div>
+      <div class="zoom-controls">
+        <div class="button-row" role="group" aria-label="Drawing zoom">
+          <button type="button" data-zoom="100" aria-pressed="true">100%</button>
+          <button type="button" data-zoom="200" aria-pressed="false">200% + pan</button>
+        </div>
+        <a href="geometry-led.html">Geometry-led structure ↗</a>
+      </div>
+      <p id="zoom-help" class="scroll-note">Zoom is a display operation only. At 200%, use Shift+mouse wheel, a trackpad, or arrow keys after focusing the drawing region. ViewBox and source dimensions stay fixed.</p>
+      <div id="drawing-viewport" class="drawing-viewport" data-zoom="100" tabindex="0" role="region" aria-labelledby="drawing-heading" aria-describedby="zoom-help">
+        <div id="drawing-canvas" class="drawing-canvas"></div>
+      </div>
+      <noscript><img src="spec-led.svg" alt="Standard K3 section; enable JavaScript for variant controls. The specification table is generated from the same bundled fixture."><p>JavaScript is unavailable. The static standard section remains viewable; run the Python core for all variants and table data.</p></noscript>
+    </section>
+  </main>
+  <footer><p>4:1 applies to the drawing model, not browser zoom. Values are original synthetic millimetre data, not a production certification.</p></footer>
+</body>
+</html>

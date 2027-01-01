@@ -1,0 +1,232 @@
+{
+  "captures": [
+    {
+      "bytes": 93651,
+      "height": 757,
+      "path": "geometry-led-1440-standard.png",
+      "sha256": "f348605e61971f8a576c668096d581d45c3012d320cea17e227d25e6340813ee",
+      "width": 1440
+    },
+    {
+      "bytes": 39656,
+      "height": 701,
+      "path": "geometry-led-390-extended-200.png",
+      "sha256": "c28b4dcdb73f469579ccfa4157efb389d23e84fec454f1d8cc7c64393f4fbd23",
+      "width": 390
+    },
+    {
+      "bytes": 172492,
+      "height": 757,
+      "path": "index-1440-standard.png",
+      "sha256": "a6d364b6bfd63251829728b535cc51fb0b1b95d280f3ad7be996793266cccbe1",
+      "width": 1440
+    },
+    {
+      "bytes": 38590,
+      "height": 701,
+      "path": "index-390-extended-200.png",
+      "sha256": "072e2d8fa987e6bc3c95a5649cd0edaccbd34f3a9ed50043a69d32cfe4f9dee8",
+      "width": 390
+    }
+  ],
+  "check_id": "browser-product-geometry-spec",
+  "checks": [
+    {
+      "check": "index-wide-semantics",
+      "metrics": {
+        "capHeight": "32",
+        "drawingScale": "4:1",
+        "expectedNoteLength": 270,
+        "figureStyle": "lining-nums tabular-nums",
+        "horizontalRegions": [
+          "0",
+          "0"
+        ],
+        "innerHeight": 757,
+        "innerWidth": 1440,
+        "noteLength": 270,
+        "order": [
+          "specification",
+          "drawing"
+        ],
+        "pageWidth": 1425,
+        "rows": 7,
+        "svgVariant": "standard",
+        "tableOverflow": true,
+        "variant": "standard",
+        "viewBox": "0 0 180 120",
+        "zoom": "100",
+        "zoomOverflow": false
+      },
+      "state": "pass"
+    },
+    {
+      "check": "index-low-selection",
+      "observed": {
+        "h": "6.00 +0.10/\u22120.00 mm",
+        "pressed": "true",
+        "status": "Short cap and reduced travel for the low bench stop. Height 6.00 +0.10/\u22120.00 mm; travel 2.40 +0.15/\u22120.05 mm.",
+        "svgHeight": "24",
+        "t": "2.40 +0.15/\u22120.05 mm"
+      },
+      "state": "pass"
+    },
+    {
+      "access": {
+        "drawingEndVisible": true,
+        "drawingScroll": 341,
+        "lastRoleVisible": true,
+        "tableScroll": 347
+      },
+      "check": "index-390px-200-zoom-and-long-content",
+      "metrics": {
+        "capHeight": "24",
+        "drawingScale": "4:1",
+        "expectedNoteLength": 270,
+        "figureStyle": "lining-nums tabular-nums",
+        "horizontalRegions": [
+          "0",
+          "0"
+        ],
+        "innerHeight": 701,
+        "innerWidth": 390,
+        "noteLength": 270,
+        "order": [
+          "specification",
+          "drawing"
+        ],
+        "pageWidth": 375,
+        "rows": 7,
+        "svgVariant": "low",
+        "tableOverflow": true,
+        "variant": "low",
+        "viewBox": "0 0 180 120",
+        "zoom": "200",
+        "zoomOverflow": true
+      },
+      "state": "pass"
+    },
+    {
+      "check": "index-extended-selection",
+      "observed": {
+        "h": "10.00 +0.10/\u22120.00 mm",
+        "svgHeight": "40"
+      },
+      "state": "pass"
+    },
+    {
+      "capture": {
+        "bytes": 172492,
+        "height": 757,
+        "path": "index-1440-standard.png",
+        "sha256": "a6d364b6bfd63251829728b535cc51fb0b1b95d280f3ad7be996793266cccbe1",
+        "width": 1440
+      },
+      "check": "index-real-capture",
+      "evidence_limit": "A capture exists; independent visual quality requires direct image inspection.",
+      "state": "pass"
+    },
+    {
+      "check": "geometry-led-wide-semantics",
+      "metrics": {
+        "capHeight": "32",
+        "drawingScale": "4:1",
+        "expectedNoteLength": 270,
+        "figureStyle": "lining-nums tabular-nums",
+        "horizontalRegions": [
+          "0",
+          "0"
+        ],
+        "innerHeight": 757,
+        "innerWidth": 1440,
+        "noteLength": 270,
+        "order": [
+          "drawing",
+          "specification"
+        ],
+        "pageWidth": 1425,
+        "rows": 7,
+        "svgVariant": "standard",
+        "tableOverflow": false,
+        "variant": "standard",
+        "viewBox": "0 0 180 120",
+        "zoom": "100",
+        "zoomOverflow": false
+      },
+      "state": "pass"
+    },
+    {
+      "check": "geometry-led-low-selection",
+      "observed": {
+        "h": "6.00 +0.10/\u22120.00 mm",
+        "pressed": "true",
+        "status": "Short cap and reduced travel for the low bench stop. Height 6.00 +0.10/\u22120.00 mm; travel 2.40 +0.15/\u22120.05 mm.",
+        "svgHeight": "24",
+        "t": "2.40 +0.15/\u22120.05 mm"
+      },
+      "state": "pass"
+    },
+    {
+      "access": {
+        "drawingEndVisible": true,
+        "drawingScroll": 341,
+        "lastRoleVisible": true,
+        "tableScroll": 347
+      },
+      "check": "geometry-led-390px-200-zoom-and-long-content",
+      "metrics": {
+        "capHeight": "24",
+        "drawingScale": "4:1",
+        "expectedNoteLength": 270,
+        "figureStyle": "lining-nums tabular-nums",
+        "horizontalRegions": [
+          "0",
+          "0"
+        ],
+        "innerHeight": 701,
+        "innerWidth": 390,
+        "noteLength": 270,
+        "order": [
+          "drawing",
+          "specification"
+        ],
+        "pageWidth": 375,
+        "rows": 7,
+        "svgVariant": "low",
+        "tableOverflow": true,
+        "variant": "low",
+        "viewBox": "0 0 180 120",
+        "zoom": "200",
+        "zoomOverflow": true
+      },
+      "state": "pass"
+    },
+    {
+      "check": "geometry-led-extended-selection",
+      "observed": {
+        "h": "10.00 +0.10/\u22120.00 mm",
+        "svgHeight": "40"
+      },
+      "state": "pass"
+    },
+    {
+      "capture": {
+        "bytes": 93651,
+        "height": 757,
+        "path": "geometry-led-1440-standard.png",
+        "sha256": "f348605e61971f8a576c668096d581d45c3012d320cea17e227d25e6340813ee",
+        "width": 1440
+      },
+      "check": "geometry-led-real-capture",
+      "evidence_limit": "A capture exists; independent visual quality requires direct image inspection.",
+      "state": "pass"
+    }
+  ],
+  "runtime": {
+    "chromium": "/usr/bin/chromium",
+    "driver": "/usr/bin/chromedriver"
+  },
+  "screen_reader_status": "not_run; DOM semantics and keyboard/click actions are not screen-reader evidence",
+  "state": "pass",
+  "visual_status": "captured_not_independently_reviewed; generated PNGs are real browser output, not manufactured evidence"
+}

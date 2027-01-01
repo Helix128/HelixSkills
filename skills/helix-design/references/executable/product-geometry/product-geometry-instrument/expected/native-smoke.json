@@ -1,0 +1,775 @@
+{
+  "both_layout_metadata_verified": true,
+  "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+  "capture_status": "not_run by smoke; actual X-window captures are separate original artifacts",
+  "check_id": "native-product-geometry-instrument-smoke",
+  "final": {
+    "canvas_size": [
+      322,
+      250
+    ],
+    "layout": "number-first",
+    "readout": "5.00 ms / 3300 mV",
+    "role_rows": 5,
+    "root_size": [
+      900,
+      900
+    ],
+    "sample_rows": 33,
+    "selected_index": 20,
+    "selected_state": "high",
+    "start_index": 5
+  },
+  "initial": {
+    "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+    "canvas_size": [
+      666,
+      260
+    ],
+    "root_size": [
+      1180,
+      900
+    ],
+    "selected_index": 7
+  },
+  "native_execution": "real Tk controls in 8 matrix states plus terminal pan; no headless substitution; runtime screen and WM state are measured above",
+  "physical_measurement_status": "unavailable; no electrical device or physical acquisition was exercised",
+  "runtime": {
+    "adapter": "tkinter",
+    "python": "3.14.10",
+    "screen": ":99.0",
+    "screen_pixels": [
+      1600,
+      1000
+    ],
+    "tk": "8.6.16",
+    "wm_state": "normal"
+  },
+  "state": "pass",
+  "state_measurements": [
+    {
+      "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+      "canvas_size": [
+        666,
+        260
+      ],
+      "layout": "waveform-first",
+      "plot_bounds": [
+        96.0,
+        44.0,
+        654.0,
+        240.0
+      ],
+      "root_size": [
+        1180,
+        900
+      ],
+      "segment_count": 15,
+      "selected_index": 7,
+      "selection_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "Sample 07 / high / source 1750 us"
+      },
+      "start_index": 0,
+      "state_id": "waveform-first-1180x900-sample7-16samples",
+      "text_bboxes": {
+        "high-label": [
+          19,
+          112,
+          77,
+          131
+        ],
+        "low-label": [
+          23,
+          183,
+          73,
+          202
+        ],
+        "wave-status": [
+          241,
+          13,
+          426,
+          32
+        ]
+      },
+      "threshold_center_distance_px": {
+        "high-label": 0.2878,
+        "low-label": 0.0153
+      },
+      "time_text": "1.75 ms",
+      "trace_text_segment_collisions": [],
+      "visible_sample_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "voltage_text": "3100 mV",
+      "waveform_point_count": 16,
+      "window_samples": 16,
+      "zoom_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "16 samples / 100% / start 0"
+      },
+      "zoom_percent": "100"
+    },
+    {
+      "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+      "canvas_size": [
+        666,
+        260
+      ],
+      "layout": "waveform-first",
+      "plot_bounds": [
+        96.0,
+        44.0,
+        654.0,
+        240.0
+      ],
+      "root_size": [
+        1180,
+        900
+      ],
+      "segment_count": 7,
+      "selected_index": 10,
+      "selection_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "Sample 10 / low / source 2500 us"
+      },
+      "start_index": 6,
+      "state_id": "waveform-first-1180x900-sample10-8samples",
+      "text_bboxes": {
+        "high-label": [
+          19,
+          112,
+          77,
+          131
+        ],
+        "low-label": [
+          23,
+          183,
+          73,
+          202
+        ],
+        "wave-status": [
+          245,
+          13,
+          422,
+          32
+        ]
+      },
+      "threshold_center_distance_px": {
+        "high-label": 0.2878,
+        "low-label": 0.0153
+      },
+      "time_text": "2.50 ms",
+      "trace_text_segment_collisions": [],
+      "visible_sample_indices": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "voltage_text": "650 mV",
+      "waveform_point_count": 8,
+      "window_samples": 8,
+      "zoom_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "8 samples / 200% / start 6"
+      },
+      "zoom_percent": "200"
+    },
+    {
+      "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+      "canvas_size": [
+        498,
+        250
+      ],
+      "layout": "waveform-first",
+      "plot_bounds": [
+        96.0,
+        44.0,
+        486.0,
+        230.0
+      ],
+      "root_size": [
+        900,
+        900
+      ],
+      "segment_count": 15,
+      "selected_index": 7,
+      "selection_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "Sample 07 / high / source 1750 us"
+      },
+      "start_index": 0,
+      "state_id": "waveform-first-900x900-sample7-16samples",
+      "text_bboxes": {
+        "high-label": [
+          19,
+          108,
+          77,
+          127
+        ],
+        "low-label": [
+          23,
+          176,
+          73,
+          195
+        ],
+        "wave-status": [
+          157,
+          13,
+          342,
+          32
+        ]
+      },
+      "threshold_center_distance_px": {
+        "high-label": 0.2272,
+        "low-label": 0.591
+      },
+      "time_text": "1.75 ms",
+      "trace_text_segment_collisions": [],
+      "visible_sample_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "voltage_text": "3100 mV",
+      "waveform_point_count": 16,
+      "window_samples": 16,
+      "zoom_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "16 samples / 100% / start 0"
+      },
+      "zoom_percent": "100"
+    },
+    {
+      "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+      "canvas_size": [
+        498,
+        250
+      ],
+      "layout": "waveform-first",
+      "plot_bounds": [
+        96.0,
+        44.0,
+        486.0,
+        230.0
+      ],
+      "root_size": [
+        900,
+        900
+      ],
+      "segment_count": 7,
+      "selected_index": 10,
+      "selection_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "Sample 10 / low / source 2500 us"
+      },
+      "start_index": 6,
+      "state_id": "waveform-first-900x900-sample10-8samples",
+      "text_bboxes": {
+        "high-label": [
+          19,
+          108,
+          77,
+          127
+        ],
+        "low-label": [
+          23,
+          176,
+          73,
+          195
+        ],
+        "wave-status": [
+          161,
+          13,
+          338,
+          32
+        ]
+      },
+      "threshold_center_distance_px": {
+        "high-label": 0.2272,
+        "low-label": 0.591
+      },
+      "time_text": "2.50 ms",
+      "trace_text_segment_collisions": [],
+      "visible_sample_indices": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "voltage_text": "650 mV",
+      "waveform_point_count": 8,
+      "window_samples": 8,
+      "zoom_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "8 samples / 200% / start 6"
+      },
+      "zoom_percent": "200"
+    },
+    {
+      "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+      "canvas_size": [
+        434,
+        260
+      ],
+      "layout": "number-first",
+      "plot_bounds": [
+        96.0,
+        44.0,
+        422.0,
+        240.0
+      ],
+      "root_size": [
+        1180,
+        900
+      ],
+      "segment_count": 15,
+      "selected_index": 7,
+      "selection_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "Sample 07 / high / source 1750 us"
+      },
+      "start_index": 0,
+      "state_id": "number-first-1180x900-sample7-16samples",
+      "text_bboxes": {
+        "high-label": [
+          19,
+          112,
+          77,
+          131
+        ],
+        "low-label": [
+          23,
+          183,
+          73,
+          202
+        ],
+        "wave-status": [
+          125,
+          13,
+          310,
+          32
+        ]
+      },
+      "threshold_center_distance_px": {
+        "high-label": 0.2878,
+        "low-label": 0.0153
+      },
+      "time_text": "1.75 ms",
+      "trace_text_segment_collisions": [],
+      "visible_sample_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "voltage_text": "3100 mV",
+      "waveform_point_count": 16,
+      "window_samples": 16,
+      "zoom_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "16 samples / 100% / start 0"
+      },
+      "zoom_percent": "100"
+    },
+    {
+      "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+      "canvas_size": [
+        434,
+        260
+      ],
+      "layout": "number-first",
+      "plot_bounds": [
+        96.0,
+        44.0,
+        422.0,
+        240.0
+      ],
+      "root_size": [
+        1180,
+        900
+      ],
+      "segment_count": 7,
+      "selected_index": 10,
+      "selection_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "Sample 10 / low / source 2500 us"
+      },
+      "start_index": 6,
+      "state_id": "number-first-1180x900-sample10-8samples",
+      "text_bboxes": {
+        "high-label": [
+          19,
+          112,
+          77,
+          131
+        ],
+        "low-label": [
+          23,
+          183,
+          73,
+          202
+        ],
+        "wave-status": [
+          129,
+          13,
+          306,
+          32
+        ]
+      },
+      "threshold_center_distance_px": {
+        "high-label": 0.2878,
+        "low-label": 0.0153
+      },
+      "time_text": "2.50 ms",
+      "trace_text_segment_collisions": [],
+      "visible_sample_indices": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "voltage_text": "650 mV",
+      "waveform_point_count": 8,
+      "window_samples": 8,
+      "zoom_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "8 samples / 200% / start 6"
+      },
+      "zoom_percent": "200"
+    },
+    {
+      "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+      "canvas_size": [
+        322,
+        250
+      ],
+      "layout": "number-first",
+      "plot_bounds": [
+        96.0,
+        44.0,
+        310.0,
+        230.0
+      ],
+      "root_size": [
+        900,
+        900
+      ],
+      "segment_count": 15,
+      "selected_index": 7,
+      "selection_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "Sample 07 / high / source 1750 us"
+      },
+      "start_index": 0,
+      "state_id": "number-first-900x900-sample7-16samples",
+      "text_bboxes": {
+        "high-label": [
+          19,
+          108,
+          77,
+          127
+        ],
+        "low-label": [
+          23,
+          176,
+          73,
+          195
+        ],
+        "wave-status": [
+          69,
+          13,
+          254,
+          32
+        ]
+      },
+      "threshold_center_distance_px": {
+        "high-label": 0.2272,
+        "low-label": 0.591
+      },
+      "time_text": "1.75 ms",
+      "trace_text_segment_collisions": [],
+      "visible_sample_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "voltage_text": "3100 mV",
+      "waveform_point_count": 16,
+      "window_samples": 16,
+      "zoom_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "16 samples / 100% / start 0"
+      },
+      "zoom_percent": "100"
+    },
+    {
+      "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+      "canvas_size": [
+        322,
+        250
+      ],
+      "layout": "number-first",
+      "plot_bounds": [
+        96.0,
+        44.0,
+        310.0,
+        230.0
+      ],
+      "root_size": [
+        900,
+        900
+      ],
+      "segment_count": 7,
+      "selected_index": 10,
+      "selection_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "Sample 10 / low / source 2500 us"
+      },
+      "start_index": 6,
+      "state_id": "number-first-900x900-sample10-8samples",
+      "text_bboxes": {
+        "high-label": [
+          19,
+          108,
+          77,
+          127
+        ],
+        "low-label": [
+          23,
+          176,
+          73,
+          195
+        ],
+        "wave-status": [
+          73,
+          13,
+          250,
+          32
+        ]
+      },
+      "threshold_center_distance_px": {
+        "high-label": 0.2272,
+        "low-label": 0.591
+      },
+      "time_text": "2.50 ms",
+      "trace_text_segment_collisions": [],
+      "visible_sample_indices": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "voltage_text": "650 mV",
+      "waveform_point_count": 8,
+      "window_samples": 8,
+      "zoom_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "8 samples / 200% / start 6"
+      },
+      "zoom_percent": "200"
+    },
+    {
+      "canonical_path_sha256": "afbd21d2d85a7e6e9f6b433a8fc63122bf9ce0a83cbf56ec2c2d91650747a839",
+      "canvas_size": [
+        322,
+        250
+      ],
+      "layout": "number-first",
+      "plot_bounds": [
+        96.0,
+        44.0,
+        310.0,
+        230.0
+      ],
+      "root_size": [
+        900,
+        900
+      ],
+      "segment_count": 15,
+      "selected_index": 20,
+      "selection_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "Sample 20 / high / source 5000 us"
+      },
+      "start_index": 5,
+      "state_id": "number-first-900x900-sample20-pan",
+      "text_bboxes": {
+        "high-label": [
+          19,
+          108,
+          77,
+          127
+        ],
+        "low-label": [
+          23,
+          176,
+          73,
+          195
+        ],
+        "wave-status": [
+          69,
+          13,
+          254,
+          32
+        ]
+      },
+      "threshold_center_distance_px": {
+        "high-label": 0.2272,
+        "low-label": 0.591
+      },
+      "time_text": "5.00 ms",
+      "trace_text_segment_collisions": [],
+      "visible_sample_indices": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "voltage_text": "3300 mV",
+      "waveform_point_count": 16,
+      "window_samples": 16,
+      "zoom_label": {
+        "allocated_height": 19,
+        "mapped": true,
+        "required_height": 19,
+        "text": "16 samples / 100% / start 5"
+      },
+      "zoom_percent": "100"
+    }
+  ],
+  "trace_text_segment_collisions": 0,
+  "zoomed": {
+    "readout": "2.50 ms / 650 mV",
+    "selected_index": 10,
+    "visible_sample_indices": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "waveform_point_count": 8,
+    "window_samples": 8,
+    "zoom_percent": "200"
+  }
+}

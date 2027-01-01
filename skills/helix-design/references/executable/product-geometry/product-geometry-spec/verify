@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Regenerate Product Geometry spec evidence twice and fail closed on mutations."""
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+DEMO = HERE / "demo"
+EXPECTED = HERE / "expected"
+SPEC = importlib.util.spec_from_file_location("helix_product_geometry_spec_core", DEMO / "core.py")
+core = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = core
+SPEC.loader.exec_module(core)
+EXPECTED_FILES = (
+    "spec-led.json", "geometry-led.json", "spec-led.svg", "geometry-led.svg",
+    "spec-led.normalized.xml", "geometry-led.normalized.xml", "resized.normalized.xml", "report.json",
+)
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run_core(output, layout="spec-led", variant="standard", fmt="json", scale="1", fixture=None):
+    completed = subprocess.run([
+        sys.executable, "-B", str(DEMO / "core.py"), "--fixture", str(fixture or DEMO / "fixture.json"),
+        "--layout", layout, "--variant", variant, "--format", fmt, "--scale", scale, "--output", str(output),
+    ], capture_output=True, text=True, timeout=20, check=False)
+    return completed
+
+
+def success(completed, label):
+    if completed.returncode:
+        raise AssertionError(f"{label}: exit {completed.returncode}: {completed.stderr[-800:]}")
+
+
+def expect_geometry_error(check_id, callback, phrase=None):
+    try:
+        callback()
+    except core.GeometryError as exc:
+        if phrase and phrase not in str(exc):
+            raise AssertionError(f"{check_id}: unexpected error {exc}") from exc
+        return {"check_id": check_id, "state": "pass", "observed_error": str(exc)}
+    raise AssertionError(f"negative path was accepted: {check_id}")
+
+
+def element_by_id(root, content_id):
+    matches = [e for e in root.iter() if e.attrib.get("data-content-id") == content_id]
+    if len(matches) != 1:
+        raise AssertionError(f"mutation setup missing {content_id}")
+    return matches[0]
+
+
+def semantic_checks(primary_xml, alternative_xml, resized_xml, report, fixture):
+    primary = core.inspect_svg(primary_xml, fixture, "standard", "spec-led")
+    alternative = core.inspect_svg(alternative_xml, fixture, "standard", "geometry-led")
+    core.assert_structural_alternatives(primary, alternative)
+    core.assert_resize(primary_xml, resized_xml)
+    for layout in core.LAYOUTS:
+        for variant_id in ("low", "standard", "extended"):
+            state = report["states"][layout][variant_id]
+            core.inspect_svg(core.xml_bytes(state["svg"]), fixture, variant_id, layout)
+            values = {item["id"]: item for item in state["dimensions"]}
+            expected_height = {"low": "6.00", "standard": "8.00", "extended": "10.00"}[variant_id]
+            expected_travel = {"low": "2.40", "standard": "3.20", "extended": "4.00"}[variant_id]
+            if values["cap-height"]["nominal_mm"] != expected_height or values["stem-travel"]["nominal_mm"] != expected_travel:
+                raise AssertionError(f"{variant_id}: selected dimensions are not physical variant data")
+            expected_svg_height = core.fmt(core.D(expected_height) * 4)
+            cap = next(child for child in state["svg"]["children"] if child["tag"] == "g")
+            cap_rect = next(child for child in cap["children"] if child["attrs"].get("data-primitive") == "cap-section-width")
+            if cap_rect["attrs"]["height"] != expected_svg_height:
+                raise AssertionError(f"{variant_id}: cap geometry does not implement 4:1 height scale")
+            for item in state["dimensions"]:
+                nominal = core.D(item["nominal_mm"])
+                tolerance = next(t for t in fixture["tolerances"] if t["id"] == item["tolerance_id"])
+                if core.D(item["lower_mm"]) != nominal - core.D(str(tolerance["minus_mm"])) or core.D(item["upper_mm"]) != nominal + core.D(str(tolerance["plus_mm"])):
+                    raise AssertionError(f"{item['id']}: numeric limits do not match nominal/tolerance")
+                if not item["display"].endswith(" mm") or len(item["nominal_mm"].split(".")[1]) != 2:
+                    raise AssertionError(f"{item['id']}: unit or format precision drift")
+    if report["resized"]["physical_sheet_mm"] != {"height": "150", "width": "225"} or report["resized"]["view_box"] != "0 0 180 120":
+        raise AssertionError("physical resize must produce 225 x 150 mm with the original viewBox")
+    if len({item["primitive"] for item in report["states"]["spec-led"]["standard"]["dimensions"]}) != 7:
+        raise AssertionError("measurement roles do not have seven distinct owned primitive bindings")
+    return primary, alternative
+
+
+def negative_checks(primary_xml, alternative_xml, resized_xml, fixture, scratch):
+    checks = []
+    primary = core.inspect_svg(primary_xml, fixture, "standard", "spec-led")
+    alternative = core.inspect_svg(alternative_xml, fixture, "standard", "geometry-led")
+    color_only = copy.deepcopy(primary)
+    sheet = next(e for e in color_only["root"].iter() if e.attrib.get("data-role") == "sheet-boundary")
+    sheet.set("fill", "#eeeeee")
+    checks.append(expect_geometry_error("color-only-structure-rejected", lambda: core.assert_structural_alternatives(primary, color_only), "non-structural"))
+
+    precision = copy.deepcopy(primary["root"])
+    element_by_id(precision, "spec-value-cap-height").text = "8.0 +0.10/−0.00 mm"
+    checks.append(expect_geometry_error("precision-mutation-rejected", lambda: core.inspect_svg(ET.tostring(precision), fixture, "standard", "spec-led"), "precision"))
+
+    unit = copy.deepcopy(primary["root"])
+    unit.set("data-units", "px")
+    checks.append(expect_geometry_error("unit-mutation-rejected", lambda: core.inspect_svg(ET.tostring(unit), fixture, "standard", "spec-led"), "data-units"))
+
+    role = copy.deepcopy(primary["root"])
+    for element in role.iter():
+        if element.attrib.get("data-dimension-id") == "cap-width":
+            element.attrib.pop("data-dimension-id")
+    checks.append(expect_geometry_error("missing-owned-primitive-rejected", lambda: core.inspect_svg(ET.tostring(role), fixture, "standard", "spec-led"), "no owned SVG primitive"))
+
+    clipped = copy.deepcopy(primary["root"])
+    note = element_by_id(clipped, "inspection-note")
+    note[-1].text = "truncated"
+    checks.append(expect_geometry_error("long-label-clipping-rejected", lambda: core.inspect_svg(ET.tostring(clipped), fixture, "standard", "spec-led"), "clipped"))
+
+    resized = ET.fromstring(resized_xml)
+    resized.set("viewBox", "0 0 181 120")
+    checks.append(expect_geometry_error("resize-viewbox-mutation-rejected", lambda: core.assert_resize(primary_xml, ET.tostring(resized)), "physical resize"))
+
+    negative = scratch / "negative"
+    negative.mkdir(parents=True, exist_ok=True)
+    unbroken = copy.deepcopy(fixture)
+    unbroken["subject"]["inspection_note"] = "X" * 280 + " " + unbroken["subject"]["inspection_note"]
+    unbroken_path = negative / "unbroken.json"
+    unbroken_path.write_text(core.dump_json(unbroken), encoding="utf-8")
+    result = run_core(negative / "must-not-exist.svg", fmt="svg", fixture=unbroken_path)
+    if result.returncode != 2 or "unbroken token exceeds" not in result.stderr or (negative / "must-not-exist.svg").exists():
+        raise AssertionError(f"unbroken long label was not rejected cleanly: {result.stderr}")
+    checks.append({"check_id": "unbroken-label-rejected", "state": "pass", "observed_error": result.stderr.strip()})
+
+    invalid = copy.deepcopy(fixture)
+    invalid["tolerances"][0]["minus_mm"] = -0.1
+    invalid_path = negative / "invalid-tolerance.json"
+    invalid_path.write_text(core.dump_json(invalid), encoding="utf-8")
+    result = run_core(negative / "invalid.json", fixture=invalid_path)
+    if result.returncode != 2 or "invalid physical limits" not in result.stderr:
+        raise AssertionError("negative tolerance was accepted")
+    checks.append({"check_id": "negative-tolerance-rejected", "state": "pass", "observed_error": result.stderr.strip()})
+
+    result = run_core(negative / "bad-scale.svg", fmt="svg", scale="0")
+    if result.returncode != 2 or "physical scale must be positive" not in result.stderr:
+        raise AssertionError("zero physical scale was accepted")
+    checks.append({"check_id": "zero-scale-rejected", "state": "pass", "observed_error": result.stderr.strip()})
+    return checks
+
+
+def browser_fixture_check(report_bytes):
+    prefix = "window.PRODUCT_SPEC_REPORT = "
+    text = (DEMO / "geometry-data.js").read_text(encoding="utf-8")
+    if not text.startswith(prefix) or not text.endswith(";\n"):
+        raise AssertionError("geometry-data.js wrapper drift")
+    embedded = text[len(prefix):-2]
+    if embedded.encode("utf-8") != report_bytes:
+        raise AssertionError("browser geometry report differs from freshly generated canonical bytes")
+    parsed = json.loads(embedded)
+    if parsed["content_fixture_sha256"] != sha256(DEMO / "fixture.json"):
+        raise AssertionError("browser report pins a different canonical fixture")
+
+
+def generate_run(output_root, run, all_checks, all_negative):
+    run_root = output_root / f"run-{run}"
+    run_root.mkdir(parents=True, exist_ok=True)
+    paths = {}
+    for layout in core.LAYOUTS:
+        for fmt, suffix in (("json", ".json"), ("svg", ".svg"), ("normalized-svg", ".normalized.xml")):
+            name = layout + suffix
+            output = run_root / name
+            success(run_core(output, layout=layout, fmt=fmt), name)
+            paths[name] = output
+        if core.canonical_xml(paths[layout + ".svg"].read_bytes()) != paths[layout + ".normalized.xml"].read_bytes():
+            raise AssertionError(f"{layout}: normalized XML differs from canonical raw SVG")
+        if (DEMO / (layout + ".svg")).read_bytes() != paths[layout + ".svg"].read_bytes():
+            raise AssertionError(f"demo/{layout}.svg differs from generated standard state")
+    for name, layout, fmt, scale in (("resized.normalized.xml", "spec-led", "normalized-svg", "1.25"), ("report.json", "spec-led", "report", "1")):
+        output = run_root / name
+        success(run_core(output, layout=layout, fmt=fmt, scale=scale), name)
+        paths[name] = output
+    fingerprints = {}
+    for name in EXPECTED_FILES:
+        actual, expected = sha256(paths[name]), sha256(EXPECTED / name)
+        if actual != expected:
+            raise AssertionError(f"{name} run {run}: actual {actual}, expected {expected}")
+        fingerprints[name] = actual
+        all_checks.append({"run": run, "artifact": name, "state": "pass", "actual_sha256": actual, "expected_sha256": expected})
+    fixture = core.load_fixture(DEMO / "fixture.json")
+    report_bytes = paths["report.json"].read_bytes()
+    report = json.loads(report_bytes)
+    primary_xml = paths["spec-led.svg"].read_bytes()
+    alternative_xml = paths["geometry-led.svg"].read_bytes()
+    semantic_checks(primary_xml, alternative_xml, paths["resized.normalized.xml"].read_bytes(), report, fixture)
+    all_negative.append({"run": run, "checks": negative_checks(primary_xml, alternative_xml, paths["resized.normalized.xml"].read_bytes(), fixture, run_root)})
+    browser_fixture_check(report_bytes)
+    return fingerprints
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path)
+    args = parser.parse_args(argv)
+    with tempfile.TemporaryDirectory(prefix="product-geometry-spec-") as automatic:
+        root = args.output_root or Path(automatic)
+        root.mkdir(parents=True, exist_ok=True)
+        checks, negative, fingerprints = [], [], []
+        for run in (1, 2):
+            fingerprints.append(generate_run(root, run, checks, negative))
+        if fingerprints[0] != fingerprints[1]:
+            raise AssertionError("Product Geometry spec output is nondeterministic")
+        report = {
+            "check_id": "verify-product-geometry-spec", "state": "pass", "runs": 2,
+            "comparison": "raw-sha256 canonical-xml normalized-json geometry-roles-and-negative-assertions",
+            "checks": checks, "negative_checks": negative,
+            "browser_status": "separate optional real Chromium/WebDriver check; deterministic JSON/SVG is not browser evidence",
+            "physical_status": "unavailable; no manufactured part, metrology device or physical print was measured",
+            "evidence_limit": "Generated coordinates, tolerances and fit data are synthetic model assertions, not production certification or independent visual QA.",
+        }
+        print(json.dumps(report, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
