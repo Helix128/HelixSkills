@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "BOK-02",
+  "family": "bokeh",
+  "title": "Three authored raw-depth planes",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Three authored raw-depth planes; every source pixel, map and mask is authored locally by generate.py; no borrowed asset, network or depth model",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Dedicated by the generator author header",
+    "evidence": "generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Three authored raw-depth planes (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "BOK-02",
+    "command": "python -B generate.py --fixture BOK-02 --seed 302 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "276f2dd8d018e1835fe160417da1814a5cc23e4cb93e242a26d40a438dc5901a"
+  },
+  "seed": 302,
+  "input": "input.png",
+  "input_sha256": "1093adb3ab2b2aba08c402fcd69a8b5982e62576cb30ced952f6149995953c51",
+  "source_sha256": {
+    "input.png": "1093adb3ab2b2aba08c402fcd69a8b5982e62576cb30ced952f6149995953c51",
+    "depth.png": "b3924ee5c4c83a4e334bba71543b281b7824b08cdf43f28aa9059d4ae9f24152",
+    "mask.png": "4913420629bb69a0d2838c9aced43f640a648700216166327754384be28c5803",
+    "edit-mask.png": "64cff90fa012541a28294c527766365b7d812501902f68f8d8391da14462a7a1"
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [
+    {
+      "id": "BOK-02-sampled-baseline",
+      "input": "input.png",
+      "previous": "previous.png",
+      "recipe": "baseline-recipe.json",
+      "output": "baseline.png",
+      "alternative_branch": true,
+      "expected": {
+        "size": [
+          240,
+          160
+        ],
+        "sha256": "af917d1e5d2415ecdfcadc810db6f31d46379e1193cec666a4dc5acdc39cd4d8",
+        "numeric": [
+          "literal-raw-codes-255-140-25-no-gamma",
+          "focus-plane-r-o-zero-exact",
+          "r255-zero-r140-1495/153-r25-13",
+          "independent-normalized-depth-gather-2e-5",
+          "exact-code-focus-hidden-rgb-and-nonzero-radius-neighbors",
+          "quadratic-depth-scalar-reference",
+          "background-variance-and-mean",
+          "mask-zero-exact",
+          "bad-map-cli-exit-2-no-output"
+        ],
+        "visual_evidence": [
+          "the white-depth near silhouette remains sharp at focus 1 while far point lights defocus",
+          "the code-140 middle panel has intermediate blur and the raw three-plane layout remains legible",
+          "the protected checker is exact; residual contour spill is inspected without claiming correct occlusion"
+        ]
+      },
+      "review": {
+        "status": "reviewed-local",
+        "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
+        "date": "2027-01-01T06:16:35Z",
+        "notes": "Compared raw-code source, preparation previous, sampled baseline, quadratic output and native focus/panel/protected crops. Exact-focus pixels remain preserved while middle/far repeated streaks and rosettes become continuous; code 255 stays sharp and the zero-mask checker is intact. Self-review only; independent QA, residual depth spill and sampling-boundary review remain open."
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      240,
+      160
+    ],
+    "sha256": "07bda042a6740e2e9ce9b737966efe2617843ece5e690bf88083f57d9ffb5e42",
+    "numeric": [
+      "literal-raw-codes-255-140-25-no-gamma",
+      "focus-plane-r-o-zero-exact",
+      "r255-zero-r140-1495/153-r25-13",
+      "independent-normalized-depth-gather-2e-5",
+      "exact-code-focus-hidden-rgb-and-nonzero-radius-neighbors",
+      "quadratic-depth-scalar-reference",
+      "background-variance-and-mean",
+      "mask-zero-exact",
+      "bad-map-cli-exit-2-no-output"
+    ],
+    "visual_evidence": [
+      "the white-depth near silhouette remains sharp at focus 1 while far point lights defocus",
+      "the code-140 middle panel has intermediate blur and the raw three-plane layout remains legible",
+      "the protected checker is exact; residual contour spill is inspected without claiming correct occlusion"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-focus-contour.png",
+      "review/critical-mid-far.png",
+      "review/critical-protected-control.png"
+    ],
+    "crop_boxes_native": {
+      "review/critical-focus-contour.png": [
+        35,
+        8,
+        116,
+        158
+      ],
+      "review/critical-mid-far.png": [
+        112,
+        8,
+        237,
+        145
+      ],
+      "review/critical-protected-control.png": [
+        6,
+        130,
+        42,
+        160
+      ]
+    },
+    "delivery_dimensions": [
+      240,
+      160
+    ],
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json",
+    "render_command": "python -B luma.py render BOK-02/recipe.json BOK-02/output.png --backend cpu",
+    "limitations": "Screen-space sampled scatter-as-gather only: no measured lens PSF, physical optics, occlusion/disocclusion recovery or transparent-optics simulation. Depth-map edges can retain spill and aperture aliases; one-pixel layer boundaries are not semantic geometry."
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
+    "date": "2027-01-01T06:16:35Z",
+    "notes": "Compared raw-code source, preparation previous, sampled baseline, quadratic output and native focus/panel/protected crops. Exact-focus pixels remain preserved while middle/far repeated streaks and rosettes become continuous; code 255 stays sharp and the zero-mask checker is intact. Self-review only; independent QA, residual depth spill and sampling-boundary review remain open."
+  }
+}

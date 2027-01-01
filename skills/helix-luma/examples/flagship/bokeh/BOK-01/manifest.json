@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "id": "BOK-01",
+  "family": "bokeh",
+  "title": "Aperture highlights and calibration",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Aperture highlights and calibration; every source pixel, map and mask is authored locally by generate.py; no borrowed asset, network or depth model",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Dedicated by the generator author header",
+    "evidence": "generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Aperture highlights and calibration (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "BOK-01",
+    "command": "python -B generate.py --fixture BOK-01 --seed 301 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "276f2dd8d018e1835fe160417da1814a5cc23e4cb93e242a26d40a438dc5901a"
+  },
+  "seed": 301,
+  "input": "input.png",
+  "input_sha256": "2a0e9122bb3969cc8c36042cbdcb965667dc563a4a31082b63ae31023bf56738",
+  "source_sha256": {
+    "input.png": "2a0e9122bb3969cc8c36042cbdcb965667dc563a4a31082b63ae31023bf56738",
+    "mask.png": "9576bf5da8d471dc3c255c43f2ba08a7ccf49590573181dc67c7c7115caa78e4"
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [
+    {
+      "id": "BOK-01-sampled-baseline",
+      "input": "input.png",
+      "previous": "previous.png",
+      "recipe": "baseline-recipe.json",
+      "output": "baseline.png",
+      "alternative_branch": true,
+      "expected": {
+        "size": [
+          161,
+          161
+        ],
+        "sha256": "9a7d68eb923f50afbd0ff26bad6658430b8531f2a13f8df16065de75cc57549d",
+        "numeric": [
+          "independent-73-tap-impulse-reference-2e-6-before-quantization",
+          "flat-opaque-interior-mean-2e-5",
+          "radius-zero-exact",
+          "rotation-energy-invariant",
+          "quadratic-linear-energy-and-lower-continuity-variation",
+          "sampled-compatibility-default",
+          "outside-image-alpha-fixed-denominator",
+          "source-sha-no-overwrite"
+        ],
+        "visual_evidence": [
+          "five warm/cool highlights read as soft sampled circular bokeh, not Gaussian blobs or shifted pairs",
+          "rotation produces no image translation and the aperture remains softly sampled without a faceted-shape claim",
+          "the opaque gray ramp and thin foreground line retain understandable source structure"
+        ]
+      },
+      "review": {
+        "status": "reviewed-local",
+        "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
+        "date": "2027-01-01T06:16:35Z",
+        "notes": "Inspected original input, no-op previous, sampled golden-angle baseline, quadratic result, edited mask/radius and native aperture/ramp crops. Quadratic removes visible rosettes and increases highlight/line continuity while preserving linear premultiplied energy and protected regions. Self-review only; independent QA and no universal alias-free or physical-camera claim remain open."
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      161,
+      161
+    ],
+    "sha256": "ca8b4fadc19a7303f2c3367db286f884d2d91b7af61007a09ee010a5a15fc760",
+    "numeric": [
+      "independent-73-tap-impulse-reference-2e-6-before-quantization",
+      "flat-opaque-interior-mean-2e-5",
+      "radius-zero-exact",
+      "rotation-energy-invariant",
+      "quadratic-linear-energy-and-lower-continuity-variation",
+      "sampled-compatibility-default",
+      "outside-image-alpha-fixed-denominator",
+      "source-sha-no-overwrite"
+    ],
+    "visual_evidence": [
+      "five warm/cool highlights read as soft sampled circular bokeh, not Gaussian blobs or shifted pairs",
+      "rotation produces no image translation and the aperture remains softly sampled without a faceted-shape claim",
+      "the opaque gray ramp and thin foreground line retain understandable source structure"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-aperture.png",
+      "review/critical-ramp-line.png"
+    ],
+    "crop_boxes_native": {
+      "review/critical-aperture.png": [
+        11,
+        11,
+        46,
+        46
+      ],
+      "review/critical-ramp-line.png": [
+        0,
+        68,
+        161,
+        110
+      ]
+    },
+    "delivery_dimensions": [
+      161,
+      161
+    ],
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json",
+    "render_command": "python -B luma.py render BOK-01/recipe.json BOK-01/output.png --backend cpu",
+    "limitations": "Screen-space sampled scatter-as-gather only: no measured lens PSF, physical optics, occlusion/disocclusion recovery or transparent-optics simulation. Depth-map edges can retain spill and aperture aliases; one-pixel layer boundaries are not semantic geometry."
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
+    "date": "2027-01-01T06:16:35Z",
+    "notes": "Inspected original input, no-op previous, sampled golden-angle baseline, quadratic result, edited mask/radius and native aperture/ramp crops. Quadratic removes visible rosettes and increases highlight/line continuity while preserving linear premultiplied energy and protected regions. Self-review only; independent QA and no universal alias-free or physical-camera claim remain open."
+  }
+}

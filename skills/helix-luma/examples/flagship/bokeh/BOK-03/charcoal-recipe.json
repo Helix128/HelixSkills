@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "size": [
+    192,
+    128
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "charcoal-receiver.jpg"
+    },
+    {
+      "type": "image",
+      "path": "background.png",
+      "operations": [
+        {
+          "op": "flagship.bokeh.depth",
+          "version": 1,
+          "depth": "depth-background.png",
+          "focus": 1,
+          "depth_scale": 0.55,
+          "max_radius": 9,
+          "depth_tolerance": 0.025,
+          "aperture": "quadratic"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "path": "cutout.png",
+      "operations": [
+        {
+          "op": "flagship.bokeh.depth",
+          "version": 1,
+          "depth": "depth-cutout.png",
+          "focus": 1,
+          "depth_scale": 0.55,
+          "max_radius": 9,
+          "depth_tolerance": 0.025,
+          "mask": "mask.png",
+          "aperture": "quadratic"
+        }
+      ]
+    }
+  ]
+}

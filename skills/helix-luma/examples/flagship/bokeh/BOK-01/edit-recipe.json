@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "size": [
+    161,
+    161
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "input.png",
+      "operations": [
+        {
+          "op": "flagship.bokeh.lens",
+          "version": 1,
+          "radius": 14,
+          "aperture": "quadratic",
+          "mask": "mask.png"
+        }
+      ]
+    }
+  ]
+}

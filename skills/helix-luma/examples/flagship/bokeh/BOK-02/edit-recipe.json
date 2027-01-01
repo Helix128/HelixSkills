@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "size": [
+    240,
+    160
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "input.png",
+      "operations": [
+        {
+          "op": "brightness_contrast",
+          "version": 1,
+          "brightness": 0.01,
+          "contrast": 1.03
+        },
+        {
+          "op": "flagship.bokeh.depth",
+          "version": 1,
+          "depth": "depth.png",
+          "focus": 1.0,
+          "depth_scale": 0.6,
+          "max_radius": 17,
+          "aperture": "quadratic",
+          "depth_tolerance": 0.025,
+          "mask": "edit-mask.png"
+        }
+      ]
+    }
+  ]
+}
