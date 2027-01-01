@@ -24,7 +24,7 @@ import effects as _effects
 import luma
 from flagship import common, registry as _registry
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 SCHEMA_VERSION = 1
 FAMILIES = tuple(_registry.FAMILY_MODULES)
 REQUIRED_OPERATIONS = {name for names in _registry.FAMILY_MODULES.values() for name in names}
@@ -124,8 +124,8 @@ def _resource(family_root, fixture_root, value, field="path", allow_generator=Fa
         if not (value == "generate.py" or
                 (len(base.parts) == 2 and base.parts[0] == ".." and base.parts[1] == "generate.py")):
             raise ReviewError(f"unsafe generator entry: {value!r}")
-        local_generator = fixture_root / value
-        candidate = fixture_root.parent / "generate.py" if (value.startswith("../") or not local_generator.is_file()) else local_generator
+        # Only the reviewed family generator, never an unbound clone inside a fixture.
+        candidate = fixture_root.parent / "generate.py"
     else:
         candidate = fixture_root.joinpath(*_safe_name(value, field).parts)
     resolved = candidate.resolve()
@@ -251,6 +251,89 @@ def _text(draw, xy, text, width, font=None, fill=FOREGROUND, max_lines=None):
     return len(lines) * HEIGHT
 
 
+CROP_MARGIN_X = 16
+CROP_MAX_ZOOM = 8
+CROP_MAX_BODY_WIDTH = 2400
+CROP_MAX_BODY_HEIGHT = 1200
+
+
+def _load_stage_rgba(path):
+    """Load alpha-preserving sRGB RGBA without changing file bytes or skipping EXIF/ICC."""
+    try:
+        return luma.png_image(luma.load(path)).convert("RGBA"), _file_sha(path)
+    except (OSError, SyntaxError, ValueError, TypeError) as exc:
+        raise ReviewError(f"cannot read native crop stage {path.name}: {exc}") from exc
+
+
+def _validate_crop_box(box, size, filename, role):
+    if not isinstance(size, (tuple, list)) or len(size) != 2:
+        raise ReviewError(f"invalid {role} stage dimensions for {filename}")
+    width, height = size
+    if (not isinstance(box, (list, tuple)) or len(box) != 4 or
+            any(isinstance(value, bool) or not isinstance(value, int) for value in box)):
+        raise ReviewError(f"{filename}: native crop box must be four integer [left,top,right,bottom] coordinates")
+    left, top, right, bottom = box
+    if left < 0 or top < 0 or right <= left or bottom <= top:
+        raise ReviewError(f"{filename}: native crop has negative/empty extent {box}")
+    if right > width or bottom > height:
+        raise ReviewError(f"{filename}: native crop {box} exceeds oriented {role} stage {width}x{height}")
+    return tuple(box)
+
+
+def _review_crop_scale(width, height):
+    """Choose integer zoom from geometry, not from a clipping viewport."""
+    if width <= 0 or height <= 0:
+        raise ReviewError("native crop region must have positive dimensions")
+    return min(CROP_MAX_ZOOM, max(1, min(CROP_MAX_BODY_WIDTH // width,
+                                        CROP_MAX_BODY_HEIGHT // height)))
+
+
+def _make_review_crop(base_path, box, case, base_role, stored_reference):
+    """Return a complete scaled RGBA region, exact layout and explicit provenance.
+
+    Every source pixel maps to a scale-by-scale rectangle in the returned canvas;
+    no viewport or integer coordinate clamp is allowed to discard part of ``box``.
+    """
+    stage, stage_sha = _load_stage_rgba(base_path)
+    box = _validate_crop_box(box, stage.size, stored_reference, base_role)
+    width, height = box[2] - box[0], box[3] - box[1]
+    scale = _review_crop_scale(width, height)
+    crop = stage.crop(box)
+    body = crop.resize((width * scale, height * scale), Image.Resampling.NEAREST)
+    canvas_width = body.width + 2 * CROP_MARGIN_X
+    caption = (f"{case} | {base_role} | source {base_path.name} | declared native box {box} | zoom x{scale}; "
+               f"RGBA; complete declared extent; delivery-native sampling not guaranteed; exact body placement is recorded in the review manifest")
+    caption_width = canvas_width - 16
+    caption_lines = _wrap(ImageDraw.Draw(Image.new("RGB", (1, 1))), caption, _font(11), caption_width)
+    body_y = max(52, 12 + HEIGHT * len(caption_lines))
+    footer_height = 20
+    body_x = CROP_MARGIN_X
+    canvas_height = body_y + body.height + footer_height
+    labeled = Image.new("RGBA", (canvas_width, canvas_height), (*BACKGROUND, 255))
+    # Preserve stage RGBA exactly: transparency is not flattened onto the checker.
+    labeled.paste(body, (body_x, body_y))
+    draw = ImageDraw.Draw(labeled)
+    _text(draw, (8, 3), caption, caption_width, _font(11))
+    footer = "Stored reference is separate evidence; current/previous stage pixels above are freshly loaded and complete."
+    _text(draw, (8, body_y + body.height + 4), footer, caption_width, _font(10), MUTED)
+    metadata = {
+        "crop_box": list(box), "source_stage": base_role, "source_path": base_path.name,
+        "source_sha256": stage_sha, "stored_reference": stored_reference,
+        "coordinate_space": "oriented native stage pixels [left,top,right,bottom]",
+        "zoom_integer": scale, "sampling": "nearest-neighbor",
+        "canvas_size": list(labeled.size), "body_size": list(body.size),
+        "body_position": [body_x, body_y], "header_height": body_y, "footer_height": footer_height,
+        "body_padding": [CROP_MARGIN_X, body_y, CROP_MARGIN_X, footer_height],
+        "body_range": {"x": [body_x, body_x + body.width], "y": [body_y, body_y + body.height]},
+        "visible_source_span": [width, height], "visible_source_pixel_count": width * height,
+        "mode": "RGBA", "region_complete": True, "lost_columns": 0,
+        "color_provenance": "existing luma.load ICC/EXIF then luma.png_image; no effect-stage substitution",
+        "alpha_preservation": "stage RGBA retained; no checker compositing within body",
+        "delivery_native_guaranteed": False,
+    }
+    return labeled, metadata
+
+
 def _caption_params(recipe):
     """Flatten editable params, keeping effect identity and hex color cells explicit."""
     result = []
@@ -290,12 +373,21 @@ def _write_new(path, data):
     return path
 
 
-def _new_output_root(value):
+def _new_output_root(value, fixtures_root=None):
     if value is None:
         raise ReviewError("--outdir is required")
-    root = Path(value).expanduser().resolve()
+    # abspath normalizes dot components without hiding existing symlink parents
+    # behind resolve(), which would make is_symlink() useless on the candidate.
+    root = Path(os.path.abspath(os.path.expanduser(value)))
     if root == Path(root.anchor):
         raise ReviewError("filesystem root cannot be an output directory")
+    for candidate in (root, *root.parents):
+        if candidate.is_symlink():
+            raise ReviewError(f"outdir and its existing parents must not be symlinks: {candidate}")
+    if fixtures_root is not None:
+        inventory = Path(fixtures_root).resolve()
+        if root == inventory or root.is_relative_to(inventory):
+            raise ReviewError(f"outdir must be outside read-only fixture inventory: {root}")
     if root.exists():
         if root.is_symlink() or not root.is_dir():
             raise ReviewError("outdir must be a real directory")
@@ -332,7 +424,7 @@ def _discover(fixtures_root, families, cases):
     return paths
 
 
-def _reference_hash(reporter, family, case, role, path, expected, inventory_name=None):
+def _reference_hash(reporter, family, case, role, path, expected, inventory_name=None, required=False):
     label = inventory_name or path.name
     info = _image_info(path) if path.suffix.lower() in (".png", ".jpg", ".jpeg") else None
     file_exists = path.is_file()
@@ -344,6 +436,8 @@ def _reference_hash(reporter, family, case, role, path, expected, inventory_name
     if expected is not None:
         reporter.check(f"{role}.sha256", isinstance(expected, str) and HEX64.fullmatch(expected) and actual == expected,
                        f"{label}: expected {expected!r}, actual {actual}")
+    elif required:
+        reporter.fail(f"{role}.sha256", f"missing required SHA-256: {label}")
     if info is not None:
         reporter.check(f"{role}.decodes", not info.get("error"), f"{label}: {info.get('error', 'complete raster decode')}")
     reporter.asset(family, case, role, label, info or {"exists": True, "sha256": actual})
@@ -384,7 +478,7 @@ def _audit_provenance(manifest, path, reporter):
                 entry = _resource(path.parent.parent, path.parent, generator["entry"], "generator.entry", True)
                 dedication = entry.is_file() and "CC0-1.0 dedication:" in entry.read_text(encoding="utf-8")
                 generator_link = Path(os.path.relpath(entry, start=path.parent)).as_posix()
-                _reference_hash(reporter, family, case, "generator", entry, generator.get("sha256"), generator_link)
+                _reference_hash(reporter, family, case, "generator", entry, generator.get("sha256"), generator_link, required=True)
                 reporter.check("license.dedication", dedication,
                                f"{generator['entry']}: matching generator lacks literal CC0-1.0 dedication")
             except (ReviewError, OSError, UnicodeError) as exc:
@@ -414,12 +508,12 @@ def _audit_recipe(manifest, path, reporter):
         reporter.fail("recipe.parse", str(exc))
     input_path = _resource(path.parent.parent, path.parent, manifest["input"], "input")
     _reference_hash(reporter, family, case, "input", input_path,
-                    manifest.get("input_sha256", manifest.get("source_sha256", {}).get(manifest["input"])), manifest["input"])
+                    manifest.get("input_sha256", (manifest.get("source_sha256") or {}).get(manifest["input"])), manifest["input"], required=True)
     previous_path = _resource(path.parent.parent, path.parent, manifest["previous"], "previous")
     _reference_hash(reporter, family, case, "previous", previous_path, manifest.get("previous_sha256"), manifest["previous"])
     output_path = _resource(path.parent.parent, path.parent, manifest["output"], "output")
     expected_output = manifest.get("expected", {})
-    _reference_hash(reporter, family, case, "output", output_path, expected_output.get("sha256"), manifest["output"])
+    _reference_hash(reporter, family, case, "output", output_path, expected_output.get("sha256"), manifest["output"], required=True)
     output_info = _image_info(output_path)
     size = output_info.get("oriented_width"), output_info.get("oriented_height")
     reporter.check("output.dimensions", list(size) == expected_output.get("size"),
@@ -428,13 +522,13 @@ def _audit_recipe(manifest, path, reporter):
     for name, digest in manifest.get("source_sha256", {}).items():
         try:
             source = _resource(path.parent.parent, path.parent, name, "source_sha256 key")
-            _reference_hash(reporter, family, case, "source", source, digest, name)
+            _reference_hash(reporter, family, case, "source", source, digest, name, required=True)
         except ReviewError as exc:
             reporter.fail("source.path", str(exc))
     for role, record in manifest.get("protection", {}).items():
         try:
             protected = _resource(path.parent.parent, path.parent, role, "protection key")
-            _reference_hash(reporter, family, case, "mask-protected-control", protected, record.get("sha256"), role)
+            _reference_hash(reporter, family, case, "mask-protected-control", protected, record.get("sha256"), role, required=True)
         except (ReviewError, AttributeError) as exc:
             reporter.fail("protection.schema", str(exc))
     for role, record in manifest.get("auxiliary_inputs", {}).items():
@@ -443,7 +537,7 @@ def _audit_recipe(manifest, path, reporter):
             continue
         try:
             auxiliary = _resource(path.parent.parent, path.parent, record["path"], f"auxiliary.{role}")
-            _reference_hash(reporter, family, case, "auxiliary", auxiliary, record.get("sha256"), record["path"])
+            _reference_hash(reporter, family, case, "auxiliary", auxiliary, record.get("sha256"), record["path"], required=True)
             dimensions = record.get("dimensions")
             if dimensions:
                 info = _image_info(auxiliary)
@@ -467,10 +561,13 @@ def _audit_recipe(manifest, path, reporter):
         if isinstance(evidence.get(role), str):
             controls.append((role, evidence[role]))
     for role in ("backings", "light_dark_backings"):
-        if isinstance(evidence.get(role), dict):
-            for label, value in evidence[role].items():
-                if isinstance(value, str) and PurePosixPath(value).suffix.lower() in (".png", ".jpg", ".jpeg"):
-                    controls.append((f"{role}.{label}", value))
+        value = evidence.get(role)
+        if isinstance(value, dict):
+            for label, filename in value.items():
+                if isinstance(filename, str) and PurePosixPath(filename).suffix.lower() in (".png", ".jpg", ".jpeg"):
+                    controls.append((f"{role}.{label}", filename))
+        elif isinstance(value, str) and PurePosixPath(value).suffix.lower() in (".png", ".jpg", ".jpeg"):
+            controls.append((role, value))
     for role, value in list(evidence.items()):
         if role.endswith("_output") and isinstance(value, str) and (role, value) not in controls:
             controls.append((role, value))
@@ -668,7 +765,7 @@ def _audit_branches(manifest, path, reporter):
                 target = _resource(path.parent.parent, path.parent, alternate[field], f"alternative.{role}.{field}")
                 expected = alternate.get("expected", {}).get("sha256") if field == "output" else None
                 _reference_hash(reporter, family=path.parent.parent.name, case=path.parent.name, role=f"{label}.{role}.{field}",
-                                path=target, expected=expected, inventory_name=alternate[field])
+                                path=target, expected=expected, inventory_name=alternate[field], required=(field == "output"))
             recipe_path = _resource(path.parent.parent, path.parent, alternate["recipe"], f"alternative.{role}.recipe")
             _reference_hash(reporter, path.parent.parent.name, path.parent.name, f"{label}.{role}.recipe", recipe_path, None, alternate["recipe"])
             recipe = _load_json(recipe_path)
@@ -703,6 +800,252 @@ def _audit_branches(manifest, path, reporter):
         except ReviewError as exc:
             reporter.fail("edited.recipe", str(exc))
     return records
+
+
+def _validate_manifest_shape(manifest, path):
+    """Validate nested metadata types before any access can produce a traceback."""
+    def fail(field, expected):
+        value = manifest.get(field) if isinstance(manifest, dict) else manifest
+        raise ReviewError(f"{path.parent.parent.name}/{path.parent.name}/manifest.json: {field}: expected {expected}; observed {value!r}")
+
+    def mapping(field, optional=False):
+        if field not in manifest and optional:
+            return {}
+        if not isinstance(manifest.get(field), dict):
+            fail(field, "a JSON object")
+        return manifest[field]
+
+    def text(field, owner=None, optional=False):
+        record = manifest if owner is None else owner
+        value = record.get(field)
+        if value is None and optional:
+            return None
+        if not isinstance(value, str) or not value.strip():
+            fail(field, "a nonempty string")
+        return value
+
+    def sha(value, field):
+        if not isinstance(value, str) or not HEX64.fullmatch(value):
+            raise ReviewError(f"{path.parent.parent.name}/{path.parent.name}/manifest.json: {field}: required 64 lowercase hexadecimal SHA-256, observed {value!r}")
+        return value
+
+    def size(value, field):
+        if (not isinstance(value, (list, tuple)) or len(value) != 2 or
+                any(isinstance(item, bool) or not isinstance(item, int) or item <= 0 for item in value)):
+            raise ReviewError(f"{path.parent.parent.name}/{path.parent.name}/manifest.json: {field}: expected two positive integer dimensions")
+        return list(value)
+
+    if not isinstance(manifest, dict):
+        raise ReviewError(f"{path.name}: expected a JSON object manifest")
+    for field in ("schema_version", "id", "family", "title", "origin", "license_permission",
+                  "attribution", "generator", "seed", "input", "previous", "recipe", "output",
+                  "expected", "evidence", "review", "alternatives"):
+        if field not in manifest:
+            fail(field, "required metadata, not a missing/optional field")
+    if manifest["schema_version"] != 1 or isinstance(manifest["schema_version"], bool):
+        fail("schema_version", "integer 1")
+    if manifest["id"] != path.parent.name or not isinstance(manifest["id"], str) or not SAFE_ID.fullmatch(manifest["id"]):
+        fail("id", f"the real fixture ID {path.parent.name!r}")
+    if manifest["family"] != path.parent.parent.name or manifest["family"] not in FAMILIES:
+        fail("family", f"the real family {path.parent.parent.name!r}")
+    text("title"); text("attribution")
+    origin = mapping("origin")
+    for field in ("kind", "creator", "description"):
+        if not isinstance(origin.get(field), str) or not origin[field].strip():
+            fail(f"origin.{field}", "a nonempty string")
+    license_info = mapping("license_permission")
+    for field in ("spdx", "permission", "evidence"):
+        if not isinstance(license_info.get(field), str) or not license_info[field].strip():
+            fail(f"license_permission.{field}", "a nonempty string")
+    generator = mapping("generator")
+    if generator.get("entry") not in ("generate.py", "../generate.py"):
+        fail("generator.entry", "trusted family ../generate.py (generate.py alias is allowed)")
+    if generator.get("variant") != path.parent.name:
+        fail("generator.variant", path.parent.name)
+    if not isinstance(generator.get("command"), str) or not generator["command"].strip():
+        fail("generator.command", "a reproducible generation command")
+    if generator.get("algorithm_version") != 1 or isinstance(generator.get("algorithm_version"), bool):
+        fail("generator.algorithm_version", "integer algorithm version 1")
+    sha(generator.get("sha256"), "generator.sha256")
+    if (not isinstance(manifest["seed"], int) or isinstance(manifest["seed"], bool) or
+            not 0 <= manifest["seed"] <= 2**32 - 1):
+        fail("seed", "an unsigned uint32 integer seed")
+    for field in ("input", "previous", "recipe", "output"):
+        _safe_name(text(field), field)
+    expected = mapping("expected")
+    size(expected.get("size"), "expected.size")
+    sha(expected.get("sha256"), "expected.sha256")
+    for field in ("numeric", "visual_evidence"):
+        if not isinstance(expected.get(field), list):
+            fail(f"expected.{field}", "an explicit assertion/criteria list")
+    source_hashes = mapping("source_sha256", optional=True)
+    for filename in source_hashes:
+        _safe_name(filename, "source_sha256.filename")
+    if "input_sha256" in manifest:
+        sha(manifest["input_sha256"], "input_sha256")
+    elif manifest["input"] not in source_hashes:
+        fail("input_sha256", "a digest for the real primary input")
+    if "input_sha256" in manifest and manifest["input"] in source_hashes:
+        if source_hashes[manifest["input"]] != manifest["input_sha256"]:
+            fail("source_sha256[input]", "the same real input digest as input_sha256")
+    for filename, digest in source_hashes.items():
+        sha(digest, f"source_sha256[{filename!r}]")
+    if "previous_sha256" in manifest:
+        sha(manifest["previous_sha256"], "previous_sha256")
+    evidence = mapping("evidence")
+    for field in ("previous_recipe", "original_recipe", "edited_recipe", "edited_output", "original", "contact_sheet"):
+        if field in evidence and evidence[field] is not None:
+            _safe_name(text(field, evidence), f"evidence.{field}")
+    if "delivery_dimensions" in evidence and evidence["delivery_dimensions"] is not None:
+        size(evidence["delivery_dimensions"], "evidence.delivery_dimensions")
+    for field in ("backings", "light_dark_backings"):
+        value = evidence.get(field)
+        if isinstance(value, str):
+            _safe_name(value, f"evidence.{field}")
+        elif value is not None and not isinstance(value, (list, dict)):
+            fail(f"evidence.{field}", "a backing raster path, object/list, or null when absent")
+    native = evidence.get("native_crops")
+    if not isinstance(native, list) or any(not isinstance(name, str) or not name.strip() for name in native):
+        fail("evidence.native_crops", "a list of raster path strings")
+    for name in native:
+        _safe_name(name, "evidence.native_crops entry")
+    if "crop_boxes_native" in evidence:
+        boxes = evidence["crop_boxes_native"]
+        if not isinstance(boxes, dict):
+            fail("evidence.crop_boxes_native", "an object keyed by declared review crop, not a wrong/null type")
+        for name, box in boxes.items():
+            if name not in native:
+                fail(f"evidence.crop_boxes_native[{name!r}]", "a matching declared native crop")
+            if (not isinstance(box, (list, tuple)) or len(box) != 4 or
+                    any(isinstance(value, bool) or not isinstance(value, int) or value < 0 for value in box)):
+                fail(f"evidence.crop_boxes_native[{name!r}]", "four nonnegative integer coordinates; ABSENT metadata is not malformed")
+            if box[2] <= box[0] or box[3] <= box[1]:
+                fail(f"evidence.crop_boxes_native[{name!r}]", "positive width and height; present-but-inverted is invalid")
+    protection = mapping("protection", optional=True)
+    for name, record in protection.items():
+        _safe_name(name, "protection filename")
+        if not isinstance(record, dict):
+            fail(f"protection[{name!r}]", "a mask/provenance object")
+        sha(record.get("sha256"), f"protection[{name!r}].sha256")
+    auxiliaries = mapping("auxiliary_inputs", optional=True)
+    for name, record in auxiliaries.items():
+        if not isinstance(record, dict):
+            fail(f"auxiliary_inputs.{name}", "an object with real path/digest")
+        _safe_name(record.get("path"), f"auxiliary_inputs.{name}.path")
+        sha(record.get("sha256"), f"auxiliary_inputs.{name}.sha256")
+        if "dimensions" in record:
+            dimensions = record["dimensions"]
+            if not isinstance(dimensions, dict):
+                fail(f"auxiliary_inputs.{name}.dimensions", "oriented/raw dimensions object")
+            for kind in ("raw", "oriented"):
+                if kind in dimensions:
+                    size(dimensions[kind], f"auxiliary_inputs.{name}.dimensions.{kind}")
+            if "exif_orientation" in dimensions and (isinstance(dimensions["exif_orientation"], bool) or
+                    not isinstance(dimensions["exif_orientation"], int) or not 1 <= dimensions["exif_orientation"] <= 8):
+                fail(f"auxiliary_inputs.{name}.dimensions.exif_orientation", "integer EXIF orientation 1..8")
+            if "icc" in dimensions and (not isinstance(dimensions["icc"], str) or not dimensions["icc"].strip()):
+                fail(f"auxiliary_inputs.{name}.dimensions.icc", "a documented ICC/color-tag description")
+    review = mapping("review")
+    if not isinstance(review.get("status"), str) or not review["status"].strip():
+        fail("review.status", "an explicit source review status string")
+    alternatives = manifest["alternatives"]
+    if not isinstance(alternatives, list):
+        fail("alternatives", "a list, including an empty list")
+    for index, alternative in enumerate(alternatives):
+        if not isinstance(alternative, dict):
+            fail(f"alternatives[{index}]", "an alternative branch object")
+        prefix = f"alternatives[{index}]"
+        if not isinstance(alternative.get("id"), str) or not alternative["id"].strip():
+            fail(prefix + ".id", "a stable branch identifier")
+        for field in ("input", "previous", "recipe", "output"):
+            if not isinstance(alternative.get(field), str) or not alternative[field].strip():
+                fail(prefix + "." + field, "a nonempty relative path")
+            _safe_name(alternative[field], prefix + "." + field)
+        alternate_expected = alternative.get("expected")
+        if not isinstance(alternate_expected, dict):
+            fail(prefix + ".expected", "expected size/hash metadata")
+        size(alternate_expected.get("size"), prefix + ".expected.size")
+        sha(alternate_expected.get("sha256"), prefix + ".expected.sha256")
+        if "alternative_branch" in alternative and not isinstance(alternative["alternative_branch"], bool):
+            fail(prefix + ".alternative_branch", "a real boolean, not a string flag")
+        is_baseline = "baseline" in alternative["id"].lower() or "baseline" in alternative["output"].lower() or "baseline" in alternative["recipe"].lower()
+        if is_baseline and alternative.get("alternative_branch") is not True:
+            fail(prefix + ".alternative_branch", "true for a truthful baseline alias")
+        if not alternative.get("alternative_branch") and alternative["input"] != manifest["input"] and "baseline" in alternative["input"].lower():
+            fail(prefix + ".input", "input/source, never a baseline substituted as primary input")
+    noop = manifest.get("declared_no_op")
+    if noop is not None and (not isinstance(noop, dict) or
+                             not isinstance(noop.get("reason"), str) or not noop["reason"].strip()):
+        fail("declared_no_op.reason", "an explicit real declaration, not an alias hiding comparison")
+
+
+def _validate_recipe_contract(recipe, family, input_name, allowed_sources):
+    """Validate editable layers and declared effect-source bindings.
+
+    Flagship operations can act on a previous stage or a declared auxiliary
+    input. Their filenames may not introduce an undocumented baseline/control
+    as a substitute for the original source or for the root SHA-protected data.
+    """
+    if recipe.get("version") != 1 or isinstance(recipe.get("version"), bool):
+        raise ReviewError("editable recipe requires integer version 1")
+    if (not isinstance(recipe.get("size"), (list, tuple)) or len(recipe["size"]) != 2 or
+            any(isinstance(value, bool) or not isinstance(value, int) or value <= 0 for value in recipe["size"])):
+        raise ReviewError("editable recipe.size must contain two positive dimensions")
+    layers = recipe.get("layers")
+    if not isinstance(layers, list) or not layers or any(not isinstance(layer, dict) for layer in layers):
+        raise ReviewError("editable recipe.layers must be a nonempty list of objects")
+    declarations = set(allowed_sources)
+    if input_name not in declarations:
+        raise ReviewError(f"{input_name!r}: primary manifest input must be declared in this stage DAG")
+    operations = []
+    for index, layer in enumerate(layers):
+        if layer.get("type") not in ("image", "graphic"):
+            raise ReviewError(f"recipe.layers[{index}]: expected image/graphic stage, not {layer.get('type')!r}")
+        _safe_name(layer.get("path"), f"recipe.layers[{index}].path")
+        if not isinstance(layer.get("operations", []), list):
+            raise ReviewError("recipe layer.operations must be a list")
+        for operation in layer.get("operations", []):
+            if not isinstance(operation, dict) or not isinstance(operation.get("op"), str):
+                raise ReviewError("recipe operations must be objects with string IDs")
+            operations.append((index, layer, operation))
+    effect_operations = [entry for entry in operations if entry[2]["op"].startswith("flagship.")]
+    if not any(entry[2]["op"].startswith(f"flagship.{family}.") for entry in effect_operations):
+        raise ReviewError(f"recipe must expose an editable flagship.{family} operation rather than a substituted stage")
+    for index, layer, operation in effect_operations:
+        source = layer.get("path")
+        if source not in declarations:
+            raise ReviewError(f"undeclared effect source at layer {index}: {source!r}; allowed paths are {sorted(declarations)!r}")
+        if "baseline" in PurePosixPath(source).name.lower() and source != input_name:
+            raise ReviewError(f"layer {index}: baseline cannot substitute the new effect's real source")
+        _registry.validate(operation)
+    return recipe
+
+
+def _validate_declared_crop_boxes(manifest, path):
+    """Reject malformed or out-of-stage boxes before producing any review output."""
+    evidence = manifest.get("evidence", {}) if isinstance(manifest.get("evidence"), dict) else {}
+    boxes = evidence.get("crop_boxes_native", {})
+    if boxes is None:
+        return
+    if not isinstance(boxes, dict):
+        raise ReviewError(f"{path.name}: crop_boxes_native must be an object keyed by review image")
+    for filename, box in boxes.items():
+        if filename not in evidence.get("native_crops", []):
+            raise ReviewError(f"{path.name}: crop box has no declared native_crops entry: {filename}")
+        for role, field in (("current", "output"), ("previous", "previous")):
+            stage_path = _resource(path.parent.parent, path.parent, manifest[field], field)
+            info = _image_info(stage_path)
+            if not info.get("exists") or info.get("error"):
+                # Do not turn a corrupt required image into a geometry exception.
+                # The mandatory exists/decodes/hash checks in _audit_recipe reject it
+                # explicitly; no replacement stream or partial crop is used here.
+                continue
+            # Dimensions are checked from the actual streamed image, cropped only
+            # after this entire declaration set has passed without clamping.
+            with Image.open(stage_path) as source:
+                size = ImageOps.exif_transpose(source).size
+            _validate_crop_box(box, size, filename, role)
+            _review_crop_scale(box[2] - box[0], box[3] - box[1])
 
 
 def _adapt_evidence(manifest, path, reporter, branches, outdir, repo):
@@ -747,6 +1090,9 @@ def _adapt_evidence(manifest, path, reporter, branches, outdir, repo):
             add("non-color data (EXIF only): " + name, name, data_png=True, kind="data-map")
     if isinstance(evidence.get("mask_overlay"), str):
         add("mask-protected overlay", evidence["mask_overlay"], kind="mask-control")
+    for role in ("backings", "light_dark_backings"):
+        if isinstance(evidence.get(role), str):
+            add(f"{role} / declared background control", evidence[role], kind="backing-control")
     for role, kind in (("delivery", "delivery"), ("delivery_preview", "delivery"),
                        ("delivery_size", "delivery"), ("previous_delivery", "previous-delivery")):
         if isinstance(evidence.get(role), str):
@@ -776,26 +1122,23 @@ def _adapt_evidence(manifest, path, reporter, branches, outdir, repo):
                     continue
                 with Image.open(output_path) as source:
                     oriented_size = ImageOps.exif_transpose(source).size
-                if not (box[2] <= oriented_size[0] and box[3] <= oriented_size[1]):
-                    reporter.fail(f"crop_box.{filename}", f"box {box} outside oriented output {oriented_size}; crop retained but no shifted substitute")
-                else:
-                    for base_role, base_path in (("previous", previous_path), ("current", output_path)):
-                        base = _load_display(base_path)
-                        crop = base.crop(tuple(box))
-                        target = outdir / "crops" / family / case / f"{index:02d}-box{box[0]}-{box[1]}-{box[2]}-{box[3]}-{base_role}-zoom.png"
-                        scale = min(8, max(1, 320 // crop.width, 280 // crop.height))
-                        zoom = crop.resize((crop.width * scale, crop.height * scale), Image.Resampling.NEAREST)
-                        caption = f"{case} | {base_role} | crop box {box} | ZOOMED REVIEW x{scale}; declared box; delivery-native pixels not guaranteed"
-                        caption_lines = _wrap(ImageDraw.Draw(Image.new("RGB", (1, 1))), caption, _font(11), 304)
-                        caption_height = 12 + len(caption_lines) * 16
-                        labeled = Image.new("RGB", (320, caption_height + 8 + zoom.height), BACKGROUND)
-                        labeled.paste(zoom, ((320 - zoom.width) // 2, caption_height + 4))
-                        draw = ImageDraw.Draw(labeled)
-                        _text(draw, (8, 5), caption, 304, _font(11))
-                        _write_new(target, _png_bytes(labeled))
-                        reporter.asset(family, case, f"native-{base_role}", _relative(target, outdir),
-                                       {"exists": True, "sha256": _file_sha(target), "width": labeled.width, "height": labeled.height})
+                _validate_crop_box(box, oriented_size, filename, "current")
+                for base_role, base_path in (("previous", previous_path), ("current", output_path)):
+                    target = outdir / "crops" / family / case / f"{index:02d}-box{box[0]}-{box[1]}-{box[2]}-{box[3]}-{base_role}-zoom.png"
+                    if target.exists() or target.is_symlink():
+                        raise ReviewError(f"refusing unknown crop destination reuse: {target}")
+                    labeled, crop_metadata = _make_review_crop(base_path, box, case, base_role, filename)
+                    _write_new(target, _png_bytes(labeled))
+                    asset = crop_metadata | {"path": _relative(target, outdir), "path_base": "generated",
+                                             "role": f"native-{base_role}",
+                                             "exists": True, "sha256": _file_sha(target),
+                                             "width": labeled.width, "height": labeled.height}
+                    reporter.assets.append(asset)
             add(label, filename, kind="native-stored")
+    generated_boxes = len([asset for asset in reporter.assets if asset.get("stored_reference")])
+    declared_boxes = len([name for name in native or [] if isinstance(boxes, dict) and boxes.get(name) is not None])
+    reporter.check("evidence.generated_native_crops", generated_boxes == 2 * declared_boxes,
+                   f"generated {generated_boxes}/{2 * declared_boxes} stage PNGs; each of {declared_boxes} declared regions is complete")
     # Zoom-independent original file link (with original digest) is retained in
     # the report; this new sheet must not be mistaken for a previously reviewed file.
     if isinstance(evidence.get("contact_sheet"), str):
@@ -914,10 +1257,53 @@ def _case_report(manifest, path, family, reporter, branches, entries, sheet_path
     }
 
 
+def _validate_case_recipes(manifest, path):
+    """Prove editable recipes and edited/control provenance before producing proof."""
+    def read(field, input_name, previous_name):
+        recipe = _load_json(_resource(path.parent.parent, path.parent, field, "recipe"))
+        declarations = {input_name, previous_name, *(manifest.get("source_sha256") or {}),
+                        *(record["path"] for record in (manifest.get("auxiliary_inputs") or {}).values())}
+        return _validate_recipe_contract(recipe, path.parent.parent.name, input_name, declarations)
+
+    primary = read(manifest["recipe"], manifest["input"], manifest["previous"])
+    if primary["size"] != manifest["expected"]["size"]:
+        raise ReviewError(f"{path.name}: primary recipe.size does not match expected.size")
+    for index, alternate in enumerate(manifest["alternatives"]):
+        branch = read(alternate["recipe"], alternate["input"], alternate["previous"])
+        if branch["size"] != alternate["expected"]["size"]:
+            raise ReviewError(f"{path.name}: alternatives[{index}] recipe.size differs from expected.size")
+    evidence = manifest["evidence"]
+    if "edited_output" in evidence or "edited_recipe" in evidence:
+        if "edited_output" not in evidence or "edited_recipe" not in evidence:
+            raise ReviewError(f"{path.name}: edited output and editable edited recipe must both be declared")
+        edited_recipe = read(evidence["edited_recipe"], manifest["input"], manifest["previous"])
+        edited_path = _resource(path.parent.parent, path.parent, evidence["edited_output"], "evidence.edited_output")
+        edited_digest = _file_sha(edited_path)
+        stages = [manifest["input"], manifest["previous"], manifest["output"],
+                  *[branch["output"] for branch in manifest["alternatives"]]]
+        collisions = [name for name in stages if
+                      _file_sha(_resource(path.parent.parent, path.parent, name, "control comparison")) == edited_digest]
+        if collisions and not _documented_identity(manifest, edited_recipe):
+            raise ReviewError(f"{path.name}: edited output duplicates another stage without a real declared no-op: {collisions}")
+        if "edited_sha256" in evidence:
+            if not isinstance(evidence["edited_sha256"], str) or not HEX64.fullmatch(evidence["edited_sha256"]):
+                raise ReviewError(f"{path.name}: edited_sha256 must be a 64-character hexadecimal string")
+            if _file_sha(edited_path) != evidence["edited_sha256"]:
+                raise ReviewError(f"{path.name}: edited output digest differs from edited_sha256")
+
+
+def _documented_identity(manifest, recipe):
+    """Only an explicit, explained control with no actual operations may alias pixels."""
+    declaration = manifest.get("declared_no_op")
+    if not isinstance(declaration, dict) or not declaration.get("reason", "").strip():
+        return False
+    return all(not layer.get("operations", []) for layer in recipe["layers"])
+
+
 def build(fixtures_root=DEFAULT_FIXTURES, outdir=None, families=None, cases=None, repo=None, render=True):
     """Validate selected real fixtures and generate a reproducible review package."""
-    outdir = _new_output_root(outdir)
     fixtures_root = Path(fixtures_root).resolve()
+    outdir = _new_output_root(outdir, fixtures_root)
     families = list(families or FAMILIES)
     if any(family not in FAMILIES for family in families) or len(set(families)) != len(families):
         raise ReviewError(f"family must be selected from {list(FAMILIES)} without duplicates")
@@ -927,6 +1313,11 @@ def build(fixtures_root=DEFAULT_FIXTURES, outdir=None, families=None, cases=None
     if fixtures_root == outdir or fixtures_root.is_relative_to(outdir):
         raise ReviewError("outdir cannot contain the read-only fixture root")
     paths = _discover(fixtures_root, families, cases)
+    parsed_manifests = {path: _load_json(path) for path in paths}
+    for path, manifest in parsed_manifests.items():
+        _validate_manifest_shape(manifest, path)
+        _validate_declared_crop_boxes(manifest, path)
+        _validate_case_recipes(manifest, path)
     runtime_reporter = Reporter()
     _runtime_contracts(runtime_reporter)
     records = list(_registry.records().values())
@@ -953,7 +1344,7 @@ def build(fixtures_root=DEFAULT_FIXTURES, outdir=None, families=None, cases=None
     all_assets = []
     all_assets.extend(runtime_reporter.assets)
     for path in paths:
-        manifest = _load_json(path)
+        manifest = parsed_manifests[path]
         # An internal non-serialized path lets the header form links on an installed copy.
         manifest["__path"] = path
         family = path.parent.parent.name
@@ -985,6 +1376,7 @@ def build(fixtures_root=DEFAULT_FIXTURES, outdir=None, families=None, cases=None
                 reporter.check("fresh_render.repeat", repeat_exact,
                                "two independent CPU renders of this recipe have exact float32 RGBA arrays")
                 fresh = luma.png_image(data)
+                repeat_png = _png_reference(luma.png_image(repeated_data))
                 # Match the installed Luma encoder exactly instead of comparing
                 # our PNG against unrelated compression or ancillary settings.
                 encoded = _png_reference(fresh)
@@ -1003,7 +1395,9 @@ def build(fixtures_root=DEFAULT_FIXTURES, outdir=None, families=None, cases=None
                             "within_same_runtime_reference": identical_pixels,
                             "actual_events": _stable_events(events),
                             "backend_requested": "cpu", "backend_actual": "cpu",
-                            "repeatability_tolerance": "exact float32 arrays checked on the ACTIVE runtime; registry cpu_tolerance describes supported CPU differences instead"}
+                            "repeatability_tolerance": "exact float32 arrays checked on the ACTIVE runtime; registry cpu_tolerance describes supported CPU differences instead",
+                            "repeat_pixel_arrays_exact": repeat_exact,
+                            "repeat_png_bytes_exact": repeat_png == encoded}
                 if reported["status"] != "pass":
                     reporter.fail("fresh_render.reference", f"encoded max-code delta {pixel_delta}; bytes exact={exact}")
                 reporter.asset(family, case, "fresh-primary-render", reported["fresh_path"],
@@ -1023,8 +1417,9 @@ def build(fixtures_root=DEFAULT_FIXTURES, outdir=None, families=None, cases=None
             _write_new(sheet_path, _png_std(sheet))
             report["artifacts"].append(_artifact_link(sheet_path, outdir) | {"kind": "contact-sheet", "family": family, "case": case})
         for crop in reporter.assets:
-            if crop["role"].startswith("native-"):
-                report["artifacts"].append(_artifact_link(outdir / crop["path"], outdir) | {"kind": "native-crop", "family": family, "case": case})
+            if crop.get("source_stage") in ("previous", "current"):
+                # Keep explicit stage/position/region geometry alongside hashes.
+                report["artifacts"].append(dict(crop, kind="native-crop", family=family, case=case))
         case_report = _case_report(manifest, path, family, reporter, branches, entries, sheet_path, sheet, render_report)
         if sheet_path is not None:
             case_report["new_contact_sheet"].update(_artifact_link(sheet_path, outdir))
@@ -1034,6 +1429,8 @@ def build(fixtures_root=DEFAULT_FIXTURES, outdir=None, families=None, cases=None
     report["counts"] = {"families": len({path.parent.parent.name for path in source_paths}), "cases": len(source_paths),
                         "by_family": {family: sum(path.parent.parent.name == family for path in source_paths) for family in families},
                         "linked_paths": len(all_assets), "artifacts": len(report["artifacts"]),
+                        "native_crop_pngs": sum(item["kind"] == "native-crop" for item in report["artifacts"]),
+                        "declared_native_crop_regions": sum(len([asset for asset in case["linked_paths"] if asset.get("stored_reference")]) // 2 for case in report["families"]),
                         "cases_valid": sum(case["valid"] for case in report["families"]),
                         "cases_complete_evidence": sum(case["complete_evidence"] for case in report["families"]),
                         "excluded": len(report["excluded"])}
@@ -1131,6 +1528,9 @@ def main(argv=None):
         return 0 if report["valid"] else 1
     except (ReviewError, OSError, ValueError) as exc:
         print(f"visual_review: {exc}", file=sys.stderr)
+        return 2
+    except (KeyError, TypeError, AttributeError) as exc:
+        print(f"visual_review: invalid manifest structure: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
 
 
