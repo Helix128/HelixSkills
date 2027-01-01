@@ -6,6 +6,7 @@ import copy
 import hashlib
 import importlib.util
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -68,6 +69,81 @@ def check_responsive_markup(html_text):
     return {"svg_label_user_units": 20, "label_count": len(labels), "identical_tables": 2, "rows_per_table": 9}
 
 
+def rectangles_overlap(first, second):
+    return first["left"] < second["right"] and first["right"] > second["left"] and first["top"] < second["bottom"] and first["bottom"] > second["top"]
+
+
+def vertical_gap(label, tick):
+    if tick["bottom"] <= label["top"]:
+        return label["top"] - tick["bottom"]
+    if label["bottom"] <= tick["top"]:
+        return tick["top"] - label["bottom"]
+    return -min(label["bottom"] - tick["top"], tick["bottom"] - label["top"])
+
+
+def check_chromium_geometry_from_value(export):
+    """Recompute all measured hour/tick pairs from a current HTML-pinned export."""
+    document_paths = {"paced": "index.html", "linear": "linear.html"}
+    if set(export["documents"]) != set(document_paths):
+        raise core.ReadingContractError("Chromium geometry export must include both variants")
+    for variant, filename in document_paths.items():
+        document = export["documents"][variant]
+        if document["path"] != "demo/" + filename or document["html_sha256"] != sha256(DEMO / filename):
+            raise core.ReadingContractError(f"stale Chromium geometry export for {variant}")
+    pairs = export["pairs"]
+    if len(pairs) != 18:
+        raise core.ReadingContractError("Chromium geometry must contain 18 measured hour records")
+    minimum_gaps = []
+    for variant in document_paths:
+        variant_pairs = [pair for pair in pairs if pair["variant"] == variant]
+        if [pair["observation_index"] for pair in variant_pairs] != list(range(9)):
+            raise core.ReadingContractError(f"{variant}: every hour from 0 through 8 must be measured exactly once")
+    for pair in pairs:
+        variant, index = pair["variant"], pair["observation_index"]
+        expected_tick = index != 4
+        if pair["tick_expected"] is not expected_tick:
+            raise core.ReadingContractError(f"{variant}/{index}: tick presence differs from canonical null row")
+        label = pair["label_bbox_css"]
+        tick = pair["tick_bbox_css"]
+        if not expected_tick:
+            if tick is not None:
+                raise core.ReadingContractError(f"{variant}/{index}: intentional null row unexpectedly has a tick")
+            continue
+        if tick is None:
+            raise core.ReadingContractError(f"{variant}/{index}: measured tick is missing")
+        for box in (label, tick):
+            for field in ("left", "top", "right", "bottom"):
+                if not isinstance(box[field], (int, float)) or isinstance(box[field], bool) or not math.isfinite(box[field]):
+                    raise core.ReadingContractError(f"{variant}/{index}: non-finite measured bounding box")
+        if label["width"] <= 0 or label["height"] <= 0:
+            raise core.ReadingContractError(f"{variant}/{index}: time label has no real measured area")
+        horizontal = label["left"] < tick["right"] and label["right"] > tick["left"]
+        if not horizontal or pair["horizontal_overlap"] is not True:
+            raise core.ReadingContractError(f"{variant}/{index}: vertical test requires the real hour/tick horizontal pair")
+        if rectangles_overlap(label, tick):
+            raise core.ReadingContractError(f"measured tick/label overlap at {variant}/{pair['time']}")
+        gap = vertical_gap(label, tick)
+        if gap <= 0 or pair["overlap"] is not False or abs(gap - pair["vertical_gap_css_px"]) > 0.0001:
+            raise core.ReadingContractError(f"measured tick/label gap inconsistent at {variant}/{pair['time']}")
+        minimum_gaps.append(gap)
+    summary = export["summary"]
+    if len(minimum_gaps) != 16 or summary["hour_records"] != 18 or summary["measured_hour_tick_pairs"] != 16 or summary["no_tick_records_for_intentional_null"] != 2:
+        raise core.ReadingContractError("measured hour/tick summary does not contain all required pairs")
+    if summary["overlap_count"] != 0 or abs(summary["min_vertical_gap_css_px"] - min(minimum_gaps)) > 0.0001:
+        raise core.ReadingContractError("measured non-overlap summary disagrees with bounding boxes")
+    return {
+        "state": "pass", "source_html_hashes_match": True,
+        "hour_records": 18, "measured_hour_tick_pairs": 16,
+        "overlap_count": 0, "min_vertical_gap_css_px": min(minimum_gaps),
+        "box_method": export["method"], "browser": export["browser"],
+    }
+
+
+def check_chromium_geometry():
+    export = json.loads((EXPECTED / "chart-geometry.json").read_text(encoding="utf-8"))
+    return check_chromium_geometry_from_value(export)
+
+
 def negative_checks(primary_html, alternative_html, fixture, primary_report, alternative_report):
     checks = []
     checks.append(expect_contract_error(
@@ -121,6 +197,22 @@ def negative_checks(primary_html, alternative_html, fixture, primary_report, alt
         "alternative-content-mutation-rejected",
         lambda: core.assert_structural_alternatives(primary_report, changed),
         "changed semantic content",
+    ))
+    import_geometry = lambda: json.loads((EXPECTED / "chart-geometry.json").read_text(encoding="utf-8"))
+    overlapping = import_geometry()
+    pair = overlapping["pairs"][0]
+    pair["tick_bbox_css"]["bottom"] = pair["label_bbox_css"]["bottom"]
+    checks.append(expect_contract_error(
+        "measured-tick-label-overlap-rejected",
+        lambda: check_chromium_geometry_from_value(overlapping),
+        "measured tick/label overlap",
+    ))
+    stale = import_geometry()
+    stale["documents"]["paced"]["html_sha256"] = "0" * 64
+    checks.append(expect_contract_error(
+        "stale-geometry-export-rejected",
+        lambda: check_chromium_geometry_from_value(stale),
+        "stale Chromium geometry export",
     ))
     return checks
 
@@ -201,6 +293,8 @@ def generate_run(output_root, run, fixture, raw_fixture):
         contract = report["responsive_chart_contract"]
         if contract["desktop_svg_label_user_units"] != 20 or contract["small_screen_breakpoint_rem"] != 48 or contract["alternative_font_size_rem"] != 0.875:
             raise AssertionError("responsive chart font contract drifted")
+        if contract["svg_viewbox_height"] != 340 or contract["time_label_baseline"] != 292 or contract["missing_label_baseline"] != 322 or contract["disturbance_tick_origin_and_max_end"] != [239, 260]:
+            raise AssertionError("tick/label separation geometry contract drifted")
         html_text = (DEMO / ("index.html" if variant == "paced" else "linear.html")).read_text(encoding="utf-8")
         check_responsive_markup(html_text)
     return fingerprints, checks, negative_checks(
@@ -228,6 +322,7 @@ def main(argv=None):
             runs.append(fingerprints)
             all_checks.extend(checks)
             negative.append({"run": run, "checks": negative_checks_for_run})
+            geometry_status = check_chromium_geometry()
         if runs[0] != runs[1]:
             raise AssertionError("editorial-reading HTML or JSON is nondeterministic across two runs")
         report = {
@@ -239,6 +334,7 @@ def main(argv=None):
             "negative_checks": negative,
             "contrast_ratios": {name: round(value, 3) for name, value in check_static_accessibility_contract().items()},
             "responsive_font_and_alternative_status": "pass for both variants in both runs; eleven 20-unit SVG labels per document, two identical nine-row data tables, 48rem alternative breakpoint and .875rem table text; actual CSS px are browser-observed separately",
+            "chromium_non_overlap_checks": geometry_status,
             "browser_status": "not_run_by_required_core; deterministic HTML/JSON checks are not browser, pixel or assistive-technology evidence",
             "screen_reader_status": "unavailable; no screen reader was exercised by this required core",
         }

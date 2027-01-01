@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 
 GENERATOR = "helix-editorial-reading-core"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 VARIANTS = {
     "paced": "composition-spreads",
     "linear": "composition-linear",
@@ -102,7 +102,7 @@ def chart_svg(fixture):
             y = 210 - (row["height_mm"] - low) / (high - low) * 145
             points.append((x, round(y, 3)))
     lines = [
-        '<svg class="wake-chart" viewBox="0 0 860 310" role="img" aria-labelledby="chart-svg-title chart-svg-desc">',
+        '<svg class="wake-chart" viewBox="0 0 860 340" role="img" aria-labelledby="chart-svg-title chart-svg-desc">',
         f'<title id="chart-svg-title">{escape(fixture["chart"]["title"])}</title>',
         f'<desc id="chart-svg-desc" {content_attributes("chart-summary", ROLES["chart-summary"])}>{escape(fixture["chart"]["accessible_summary"])}</desc>',
         '<g aria-hidden="true" fill="none" stroke="#789098" stroke-width="1">',
@@ -120,17 +120,17 @@ def chart_svg(fixture):
             segment.append(point)
     for index, (row, point) in enumerate(zip(observations, points)):
         x = 70 + index * 94
-        lines.append(f'<text class="chart-label chart-time-label" aria-hidden="true" x="{x}" y="263" text-anchor="middle" fill="#172630" font-family="sans-serif" font-size="20">{row["time"]}</text>')
+        lines.append(f'<text class="chart-label chart-time-label" data-observation-index="{index}" aria-hidden="true" x="{x}" y="292" text-anchor="middle" fill="#172630" font-family="sans-serif" font-size="20">{row["time"]}</text>')
         if point is None:
             lines.extend([
                 f'<path aria-hidden="true" d="M{x} 55V220" stroke="#7c4800" stroke-width="2" stroke-dasharray="5 7"/>',
-                f'<text class="chart-label chart-missing-label" aria-hidden="true" x="{x}" y="290" text-anchor="middle" fill="#7c4800" font-family="sans-serif" font-size="20">missing</text>',
+                f'<text class="chart-label chart-missing-label" data-observation-index="{index}" aria-hidden="true" x="{x}" y="322" text-anchor="middle" fill="#7c4800" font-family="sans-serif" font-size="20">missing</text>',
             ])
         else:
             _, y = point
             lines.append(f'<rect aria-hidden="true" x="{x - 5}" y="{y - 5}" width="10" height="10" fill="#155c66"/>')
             disturbance_height = row["disturbance"] * 7
-            lines.append(f'<path aria-hidden="true" d="M{x} 239v{disturbance_height}" stroke="#7c4800" stroke-width="5"/>')
+            lines.append(f'<path class="chart-disturbance-tick" data-observation-index="{index}" aria-hidden="true" d="M{x} 239v{disturbance_height}" stroke="#7c4800" stroke-width="5"/>')
     lines.append('<text class="chart-label chart-axis-label" aria-hidden="true" x="60" y="24" fill="#425760" font-family="sans-serif" font-size="20">LOCAL HEIGHT / MM · SYNTHETIC DATA</text>')
     lines.append('</svg>')
     return "\n".join(lines)
@@ -290,6 +290,10 @@ def semantic_report(fixture, variant, fixture_bytes=None):
         },
         "responsive_chart_contract": {
             "svg_viewbox_width": 860,
+            "svg_viewbox_height": 340,
+            "time_label_baseline": 292,
+            "missing_label_baseline": 322,
+            "disturbance_tick_origin_and_max_end": [239, 260],
             "desktop_svg_label_user_units": 20,
             "small_screen_breakpoint_rem": 48,
             "small_screen_scaled_svg_labels": "hidden; the graphical paths remain",

@@ -1,6 +1,27 @@
 {
   "automation": "Original scratch CDP client; Page/Runtime/Input domains; local file entrypoints only; device scale factor 1",
   "browser": "Chromium 159.0.8154.112 Arch Linux",
+  "chart_geometry_status": {
+    "artifact": "expected/chart-geometry.json",
+    "artifact_sha256": "2986ab235e668ff3616f36dd7e013e345e6fb1bca1b7680e8f7172edeae1445a",
+    "hour_records": 18,
+    "measured_hour_tick_pairs": 16,
+    "min_gap_pairs": [
+      {
+        "gap_css_px": 7.3747799298344034,
+        "time": "06:10",
+        "variant": "paced"
+      },
+      {
+        "gap_css_px": 7.3747799298344034,
+        "time": "06:10",
+        "variant": "linear"
+      }
+    ],
+    "min_vertical_gap_css_px": 7.3747799298344034,
+    "no_tick_records_for_intentional_null": 2,
+    "overlap_count": 0
+  },
   "interaction_ready": true,
   "keyboard": {
     "alternative-display-after-details-open": "none",
@@ -93,19 +114,19 @@
       "sha256": "c0a442870b8666d8de302f1154b870dfd34565f41ca68455e3c27c487420904b"
     },
     {
-      "bytes": 136997,
+      "bytes": 135394,
       "path": "desktop-chart-crop.png",
-      "sha256": "4f31fbc3285bedee0eba224fce2fe7951429988a2975c2cba43c5ac61d2be8e7"
+      "sha256": "b48310b25b85ee07420023362be76ce428d04270dc7b4535afb78648b5372d4d"
     },
     {
-      "bytes": 165297,
+      "bytes": 165356,
       "path": "desktop-dense-crop.png",
-      "sha256": "b67cf8a3bf79d464735fd99177d7fa928911259a851fe006b0062ed18c6b340a"
+      "sha256": "5cff9a9fa40015b0ba5d61c3cd29760c8ab64bd4cbe99241d28da82d6a750cb7"
     },
     {
-      "bytes": 738967,
+      "bytes": 739135,
       "path": "desktop-linear-full.png",
-      "sha256": "c3a065a021a63f29ba9c5ac5f5d72dddaab880101e5fe6a7a83d4355fd125dd7"
+      "sha256": "d3f549bc814aede7569ac340384b9e7e65edf1b0e9bc48f8b012b6288f4e74f8"
     },
     {
       "bytes": 98809,
@@ -113,9 +134,9 @@
       "sha256": "8addabb572def35478645a71276bd8eefe79ab74210642d903b3debc40dd42ce"
     },
     {
-      "bytes": 777805,
+      "bytes": 777615,
       "path": "desktop-primary-full.png",
-      "sha256": "03532349c37425b3c361f36ff557a3290e4730dff47db271b16b4cdacc224c85"
+      "sha256": "e1f8b20c7fc09fb63a1b098d041dfb4ce075c335c05c74dad2e323052e98d89a"
     },
     {
       "bytes": 138966,
@@ -123,19 +144,19 @@
       "sha256": "0eac2448f173ef2baa962d17f5fee2ffb9bcb3bc633385eacd095b7188bcc58d"
     },
     {
-      "bytes": 63413,
+      "bytes": 63368,
       "path": "mobile-chart-crop.png",
-      "sha256": "06d81d7ad4b3b95e460db37d8d21f0d24f895c10cd2ef8ee8b8c52f5dbef0867"
+      "sha256": "aa050f2593171245ed0e3d51f4c8ab5d1d2e0251cfc8c36940b1cb51491674db"
     },
     {
-      "bytes": 59058,
+      "bytes": 57122,
       "path": "mobile-chart-details-focus.png",
-      "sha256": "2dc62f462877b560a22a1571f804446430e070774b8af14582592c21ee6a9f90"
+      "sha256": "414e5da92795e1f4fc64075855e3c0d6c9c344dbdf3842dbd4bcc2287df02807"
     },
     {
-      "bytes": 68848,
+      "bytes": 68714,
       "path": "mobile-footnote-focus.png",
-      "sha256": "fb95f8a25d62581aafa7a2d8891324adf468529cdb7da208a68cbab83122ebbe"
+      "sha256": "131ce1dc7549db45b051d9fd81b3a03bbdaa72cd47a228f36854a25e2df01832"
     },
     {
       "bytes": 68318,
@@ -143,9 +164,9 @@
       "sha256": "da4f0bf81a6bdaf34f9f7cf2bc24aae9a95d7ba7f12f3f601430b703dfbf42e4"
     },
     {
-      "bytes": 725108,
+      "bytes": 724985,
       "path": "mobile-primary-full.png",
-      "sha256": "1d4070d1ff8b2fa896b46dac97229ea2dbe5204e1138be1fda000868df63d567"
+      "sha256": "8cd33567741b8ab85a98769b5d91b6d5efd186993ad8a66370180e92577a0c91"
     },
     {
       "bytes": 72243,
@@ -163,9 +184,9 @@
       "sha256": "6c504b3d354db1c3295ffd279ebb7cd7c283709c0ede61a11ffc4e7acf6fe638"
     },
     {
-      "bytes": 62120,
+      "bytes": 62137,
       "path": "narrow-chart-crop.png",
-      "sha256": "29b52232716ab0468074bbf4aa8601eda46afe42d5dd09165514f9ff5d968f7c"
+      "sha256": "c263752875e118b2ebb5ee6e290f42b337ad75a194ae07a45b014bb1da71886e"
     },
     {
       "bytes": 58107,
@@ -187,7 +208,7 @@
           9,
           9
         ],
-        "svgLabelCssEquivalentPx": 13.813508064516128,
+        "svgLabelCssEquivalentPx": 13.813419117647058,
         "svgLabelUserUnits": 20,
         "svgTickDisplay": "block",
         "svgWidth": 594,
@@ -202,7 +223,7 @@
       "mainMeasure": 594,
       "noteCount": 3,
       "ready": "true",
-      "scrollHeight": 5798,
+      "scrollHeight": 5819,
       "scrollWidth": 1440,
       "sourceIds": [
         "article-publication",
@@ -249,7 +270,7 @@
           9,
           9
         ],
-        "svgLabelCssEquivalentPx": 13.813508064516128,
+        "svgLabelCssEquivalentPx": 13.813419117647058,
         "svgLabelUserUnits": 20,
         "svgTickDisplay": "block",
         "svgWidth": 594,
@@ -264,7 +285,7 @@
       "mainMeasure": 594,
       "noteCount": 3,
       "ready": "true",
-      "scrollHeight": 6100,
+      "scrollHeight": 6121,
       "scrollWidth": 1440,
       "sourceIds": [
         "article-publication",
@@ -311,7 +332,7 @@
           9,
           9
         ],
-        "svgLabelCssEquivalentPx": 8.69758064516129,
+        "svgLabelCssEquivalentPx": 8.697610294117647,
         "svgLabelUserUnits": 20,
         "svgTickDisplay": "none",
         "svgWidth": 374,
@@ -326,7 +347,7 @@
       "mainMeasure": 358,
       "noteCount": 3,
       "ready": "true",
-      "scrollHeight": 7576,
+      "scrollHeight": 7589,
       "scrollWidth": 390,
       "sourceIds": [
         "article-publication",
@@ -373,7 +394,7 @@
           9,
           9
         ],
-        "svgLabelCssEquivalentPx": 8.69758064516129,
+        "svgLabelCssEquivalentPx": 8.697610294117647,
         "svgLabelUserUnits": 20,
         "svgTickDisplay": "none",
         "svgWidth": 374,
@@ -388,7 +409,7 @@
       "mainMeasure": 358,
       "noteCount": 3,
       "ready": "true",
-      "scrollHeight": 7582,
+      "scrollHeight": 7595,
       "scrollWidth": 390,
       "sourceIds": [
         "article-publication",
@@ -435,7 +456,7 @@
           9,
           9
         ],
-        "svgLabelCssEquivalentPx": 7.069556451612903,
+        "svgLabelCssEquivalentPx": 7.068933823529412,
         "svgLabelUserUnits": 20,
         "svgTickDisplay": "none",
         "svgWidth": 304,
@@ -450,7 +471,7 @@
       "mainMeasure": 288,
       "noteCount": 3,
       "ready": "true",
-      "scrollHeight": 8721,
+      "scrollHeight": 8732,
       "scrollWidth": 320,
       "sourceIds": [
         "article-publication",
@@ -486,7 +507,7 @@
     }
   },
   "visual_inspection": {
-    "inspected_at": "2027-01-01T00:04:11Z",
+    "inspected_at": "2027-01-01T00:23:25Z",
     "inspector": "T302 implementation worker; not independent QA",
     "inspection_tool": "River view_image direct PNG review after Chromium capture",
     "reviews": [
@@ -496,7 +517,7 @@
       },
       {
         "path": "desktop-chart-crop.png",
-        "result": "Direct chart crop: eleven 20-unit SVG labels render at 13.81 CSS px, with legible times/missing label and unchanged synthetic gap/caption."
+        "result": "Actual-size desktop chart crop: hour baselines y=292 sit below all y=239..260 ticks, with zero measured overlap and minimum 7.3748 CSS px gap at 06:10; missing-label baseline y=322 remains separate."
       },
       {
         "path": "desktop-dense-crop.png",
@@ -563,6 +584,7 @@
       "Restricted chapter counters to ordered-list links so the alternative link has no phantom 04 marker.",
       "Use hash navigation so the focused endnote receives its target background as well as programmatic focus.",
       "Add explicit keyboard toggling for the observation table details control; final Enter dispatch opens it.",
+      "Point QA geometry correction: maintain existing ticks at y=239..260, move hour baselines to 292 and extend viewBox height to 340. All-pairs Chromium boxes show zero overlap, minimum 7.3747799 CSS px at 06:10 in both variants; no focus or mobile behavior changes.",
       "Refinement: document ordinary chapter navigation separately from after-skip navigation in both variants.",
       "Refinement: raise desktop SVG labels to 20 user units and provide same-data readable mobile tables, avoiding duplicate visible data while details is open."
     ],

@@ -1,11 +1,11 @@
 {
   "trace_id": "trace-t302-editorial-reading-inspection",
   "run_id": "run-t302-editorial-reading-local-inspection",
-  "brief_sha256": "31cafef908cc419c937f731f277ea4a13eae4ff3029149cebb64d5b6e634459d",
-  "created_at": "2027-01-01T00:04:11Z",
+  "brief_sha256": "ad69cf4401ca613d240b1bac94d18fb4e00f1383fc41c435540adca07da49be1",
+  "created_at": "2027-01-01T00:23:25Z",
   "reference_id": "editorial-reading",
   "reference_schema_version": 1,
-  "reference_package_sha256": "207d8fb3a83d7e1c64fab8a0576f9dfa9009350311fe34946de90100ec524f66",
+  "reference_package_sha256": "e0714333e075651fb778a77d5595f99ad659581c505fde4e3735728477768576",
   "route": {
     "design_problem": "long-form-reading",
     "medium": "web",
@@ -25,7 +25,7 @@
       "package_locator": "reference.json",
       "artifact_sha256": null,
       "inspection_scope": "none",
-      "opened_at": "2027-01-01T00:04:11Z",
+      "opened_at": "2027-01-01T00:23:25Z",
       "inspection_tool": "Read the exact T200-inherited/public proposal and package claim boundary; no upgraded source observation."
     },
     {
@@ -33,9 +33,9 @@
       "label": "observed",
       "source_id": "original-bellwater-reading",
       "package_locator": "expected/primary.json",
-      "artifact_sha256": "7cc79199e26ce594e5254781c254698d679d67834cb7b5db228d5e26112e4d68",
+      "artifact_sha256": "4a7ed033900bd3bb438823f56ba714f27325f5f4f5f93a96d1bf3439c5d8f9bd",
       "inspection_scope": "runtime",
-      "opened_at": "2027-01-01T00:04:11Z",
+      "opened_at": "2027-01-01T00:23:25Z",
       "inspection_tool": "python -B verify; normalized JSON, HTML parser and mutation checks"
     },
     {
@@ -43,9 +43,9 @@
       "label": "observed",
       "source_id": "original-bellwater-reading",
       "package_locator": "expected/alternative.json",
-      "artifact_sha256": "5b17c3f1c37bfba7a4df3b24b84b1f597d512e5ae18b58b3534b29689753bcfe",
+      "artifact_sha256": "0a73db3543a6fe4a2626079a67ada61a48efcb1d56f275b60a4803257615c4b7",
       "inspection_scope": "export",
-      "opened_at": "2027-01-01T00:04:11Z",
+      "opened_at": "2027-01-01T00:23:25Z",
       "inspection_tool": "python -B verify; same-content structural assertions"
     },
     {
@@ -53,19 +53,29 @@
       "label": "observed",
       "source_id": "original-bellwater-reading",
       "package_locator": "expected/browser-automation.json",
-      "artifact_sha256": "95d900de2a8ac634f9ba95696bd43b74c3122a33852078aefaf92afaf0defe9a",
+      "artifact_sha256": "d76c6cf0fe7f33b71da66f7672c2f8d21f3b509e1eee6abb8075200b729bbab7",
       "inspection_scope": "DOM",
-      "opened_at": "2027-01-01T00:04:11Z",
+      "opened_at": "2027-01-01T00:23:25Z",
       "inspection_tool": "Chromium 159.0.8154.112 headless CDP DOM measurements"
+    },
+    {
+      "evidence_id": "ev-chart-geometry-observed",
+      "label": "observed",
+      "source_id": "original-bellwater-reading",
+      "package_locator": "expected/chart-geometry.json",
+      "artifact_sha256": "2986ab235e668ff3616f36dd7e013e345e6fb1bca1b7680e8f7172edeae1445a",
+      "inspection_scope": "DOM",
+      "opened_at": "2027-01-01T00:23:25Z",
+      "inspection_tool": "demo/chart-geometry.js in Chromium 159 using getBBox/getScreenCTM; python -B verify all-pairs assertions"
     },
     {
       "evidence_id": "ev-reading-interaction-observed",
       "label": "observed",
       "source_id": "original-bellwater-reading",
       "package_locator": "expected/browser-automation.json",
-      "artifact_sha256": "95d900de2a8ac634f9ba95696bd43b74c3122a33852078aefaf92afaf0defe9a",
+      "artifact_sha256": "d76c6cf0fe7f33b71da66f7672c2f8d21f3b509e1eee6abb8075200b729bbab7",
       "inspection_scope": "interaction",
-      "opened_at": "2027-01-01T00:04:11Z",
+      "opened_at": "2027-01-01T00:23:25Z",
       "inspection_tool": "Chromium 159 headless Input.dispatchKeyEvent, Runtime DOM state and inspected focus PNGs"
     },
     {
@@ -73,9 +83,9 @@
       "label": "observed",
       "source_id": "original-bellwater-reading",
       "package_locator": "expected/browser-automation.json",
-      "artifact_sha256": "95d900de2a8ac634f9ba95696bd43b74c3122a33852078aefaf92afaf0defe9a",
+      "artifact_sha256": "d76c6cf0fe7f33b71da66f7672c2f8d21f3b509e1eee6abb8075200b729bbab7",
       "inspection_scope": "render",
-      "opened_at": "2027-01-01T00:04:11Z",
+      "opened_at": "2027-01-01T00:23:25Z",
       "inspection_tool": "Chromium 159.0.8154.112 PNGs; River view_image direct review"
     },
     {
@@ -85,7 +95,7 @@
       "package_locator": "reference.json",
       "artifact_sha256": null,
       "inspection_scope": "none",
-      "opened_at": "2027-01-01T00:04:11Z",
+      "opened_at": "2027-01-01T00:23:25Z",
       "inspection_tool": "Read the exact T200-inherited/public proposal and package claim boundary; no upgraded source observation."
     }
   ],
@@ -129,6 +139,7 @@
       "evidence_ids": [
         "ev-reading-core-observed",
         "ev-reading-alternative-observed",
+        "ev-chart-geometry-observed",
         "ev-reading-dom-observed",
         "ev-reading-interaction-observed",
         "ev-reading-render-observed"
@@ -137,6 +148,19 @@
       "locator": "expected/narrow-chart-crop.png",
       "measured_value": "13.81 / 14 / 13.6 / 9+9",
       "measured_unit": "desktop SVG px / mobile HTML px / expanded px / synchronized rows"
+    },
+    {
+      "observation_id": "observed-tick-label-geometry",
+      "evidence_ids": [
+        "ev-chart-geometry-observed",
+        "ev-reading-core-observed",
+        "ev-reading-alternative-observed",
+        "ev-reading-render-observed"
+      ],
+      "statement": "Current HTML-pinned Chromium boxes cover all 18 hours and all 16 actual tick pairs across both variants. All pairs have zero overlap, with minimum 7.3747799298344034 CSS px at 06:10. Two intentional-null records explicitly have no tick.",
+      "locator": "expected/chart-geometry.json",
+      "measured_value": "18 / 16 / 0 / 7.3747799298344034",
+      "measured_unit": "hour records / measured tick pairs / overlaps / minimum CSS px"
     },
     {
       "observation_id": "observed-reading-synthetic-provenance",
@@ -184,14 +208,16 @@
       "observation_ids": [
         "observed-reading-responsive-pacing",
         "observed-reading-keyboard-crops",
-        "observed-responsive-chart"
+        "observed-responsive-chart",
+        "observed-tick-label-geometry"
       ],
       "terminology_terms": [
         "narrow-screen-linearity",
-        "responsive-chart-alternative"
+        "responsive-chart-alternative",
+        "tick-label-non-overlap"
       ],
       "output_locator": "demo/style.css",
-      "implementation_change": "Collapse rail/offset/columns at 48rem, hide only undersized SVG text, show synchronized large-text HTML rows and replace the alternative with one table while details is open. Verify ordinary/after-skip focus separately.",
+      "implementation_change": "Collapse rail/offset/columns at 48rem and preserve the readable mobile alternative. On desktop only, move hour/missing labels to 292/322 and expand viewBox height to 340 while retaining tick paths at 239..260; export and verify every real hour/tick pair without changing focus behavior.",
       "rationale": "Mobile reading must preserve legible content and controls without semantic/data drift or duplicate table output.",
       "hypothesis_label": "inferred"
     },
@@ -228,14 +254,15 @@
   "render_critiques": [
     {
       "critique_id": "critique-reading-final-captures",
-      "observed_result": "Inspected all 17 refined Chromium PNGs. First/full reads, alternative structures, 320/390 reflow, enlarged desktop chart labels, 14px mobile alternatives, one-table details state and focus routes were reviewed. Computed labels are 13.81px desktop, 14px mobile alternative and 13.6px expanded. The two reported focus-documentation and tiny-label defects were corrected without changing fixture semantics.",
+      "observed_result": "Inspected all 17 refined Chromium PNGs. First/full reads, alternative structures, 320/390 reflow, enlarged desktop chart labels, 14px mobile alternatives, one-table details state and focus routes were reviewed. Computed labels are 13.81px desktop, 14px mobile alternative and 13.6px expanded. The reported focus-documentation, tiny-label and tick-label collision defects were corrected without changing fixture semantics. Measured all-pairs geometry is 18 hours/16 tick pairs/0 overlap, minimum 7.3747799298344034 CSS px at 06:10; negative overlap and stale-export tests pass. Mobile 14px and one-table 13.6px behavior remains intact.",
       "source_observation_comparison": "T200 supplies published Jen Simmons commentary only. Original local renders do not establish source visuals or a universal editorial effect.",
       "defect_ids": [
         "phantom-chapter-counter-repaired",
         "hash-highlight-repaired",
         "details-keyboard-toggle-repaired",
         "focus-route-documentation-corrected",
-        "tiny-svg-labels-repaired"
+        "tiny-svg-labels-repaired",
+        "tick-label-overlap-repaired"
       ],
       "revision_decision_ids": [
         "decision-semantic-rail",
