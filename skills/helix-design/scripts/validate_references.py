@@ -621,42 +621,55 @@ def probe_optional_checks(result, package):
     required_state = result["state"]
     for optional in data["optional_checks"]:
         probe = _argv(optional["probe_argv"], package, scratch)
+        command = _argv(optional["command_argv"], package, scratch)
+        probe_output = ""
+        command_timeout = False
         try:
             probed = subprocess.run(probe, cwd=package, capture_output=True, text=True, timeout=15, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            state, exit_code, output = "unavailable", None, str(exc)
+            probe_output = output
+        else:
             probe_output = (probed.stdout + probed.stderr)[-1000:]
             if probed.returncode:
                 state, exit_code, output = "unavailable", probed.returncode, probe_output
-                command = _argv(optional["command_argv"], package, scratch)
             else:
-                command = _argv(optional["command_argv"], package, scratch)
-                run = subprocess.run(command, cwd=package, capture_output=True, text=True, timeout=45, check=False)
-                output, exit_code = (run.stdout + run.stderr)[-1000:], run.returncode
-                state = "pass" if run.returncode == 0 else "fail"
-                if run.returncode == 0 and re.search(r"(?:ERR_[A-Z_]+|Page load failed|Traceback \(most recent call last\))", output):
-                    state = "fail"
-                    output += " command reported a runtime/load failure despite exit zero"
-                if run.returncode == 0:
-                    for argument in command:
-                        if argument.startswith("--screenshot="):
-                            capture = Path(argument.split("=", 1)[1])
-                            if not capture.is_file() or capture.stat().st_size == 0:
+                try:
+                    run = subprocess.run(command, cwd=package, capture_output=True, text=True, timeout=45, check=False)
+                except subprocess.TimeoutExpired as exc:
+                    state, exit_code, output = "fail", None, str(exc)
+                    command_timeout = True
+                except OSError as exc:
+                    state, exit_code, output = "fail", None, f"optional command error after successful probe: {exc}"
+                else:
+                    output, exit_code = (run.stdout + run.stderr)[-1000:], run.returncode
+                    state = "pass" if run.returncode == 0 else "fail"
+                    if run.returncode == 0 and re.search(r"(?:ERR_[A-Z_]+|Page load failed|Traceback \(most recent call last\))", output):
+                        state = "fail"
+                        output += " command reported a runtime/load failure despite exit zero"
+                    if run.returncode == 0:
+                        for argument in command:
+                            if argument.startswith("--screenshot="):
+                                capture = Path(argument.split("=", 1)[1])
+                                if not capture.is_file() or capture.stat().st_size == 0:
+                                    state = "fail"
+                                    output += f" missing or empty screenshot output {capture}"
+                        for expected_id in optional["expected_artifact_ids"]:
+                            expected = next(item for item in data["expected"] if item["expected_id"] == expected_id)
+                            if not (package / expected["path"]).exists():
                                 state = "fail"
-                                output += f" missing or empty screenshot output {capture}"
-                    for expected_id in optional["expected_artifact_ids"]:
-                        expected = next(item for item in data["expected"] if item["expected_id"] == expected_id)
-                        if not (package / expected["path"]).exists():
-                            state = "fail"
-                            output += f" missing expected optional artifact {expected_id}"
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            command, state, exit_code, output = probe, "unavailable", None, str(exc)
-        result["optional_checks"].append({
+                                output += f" missing expected optional artifact {expected_id}"
+        record = {
             "check_id": optional["check_id"], "state": state, "runtime": optional["runtime"],
             "probe_argv": probe, "command_argv": command, "exit_code": exit_code,
-            "probe_output": probe_output if "probe_output" in locals() else output,
+            "probe_output": probe_output,
             "output": output, "fallback_check_id": optional["fallback_check_id"],
             "output_hashes": _snapshot(scratch),
             "unavailable_is_not_pass": True,
-        })
+        }
+        if command_timeout:
+            record["timeout"] = True
+        result["optional_checks"].append(record)
         if state == "fail":
             result["errors"].append(_error("optional_check_failed", optional["check_id"], output))
             result["state"] = "fail"
