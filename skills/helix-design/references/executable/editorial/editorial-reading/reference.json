@@ -60,9 +60,9 @@
         "demo/fixture.json"
       ],
       "publication_date": "2026-12-31",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "revision_or_commit": null,
-      "accessed_at": "2026-12-31T23:44:51Z",
+      "accessed_at": "2027-01-01T00:04:11Z",
       "version_note": "Original fictional essay, synthetic observations, SVG chart and code. Working-tree evidence is pinned by file and package hashes; the repository revision is assigned only after commit."
     }
   ],
@@ -72,12 +72,12 @@
       "T200 published Jen Simmons account supplied the layout/white-space account; no source artwork or text became implementation material",
       "T302 original long-form fixture, deterministic semantic generator, same-source linear alternative, mutations and direct Chromium inspection"
     ],
-    "inspected_at": "2026-12-31T23:44:51Z",
+    "inspected_at": "2027-01-01T00:04:11Z",
     "inspector": "T302 implementation worker; independent QA remains separate",
     "local_evidence": [
       {
         "path": "demo/core.py",
-        "sha256": "32bf2753713e9e802f31f896be6b18f7fa1de40b4e8cf504532914a1120a4ac0",
+        "sha256": "f8fa939e36de14e323f977ed8d61ec342d8b4f378078e9506d9c3fa89cd9d972",
         "inspection_tool": "python -B, direct source inspection and two-run verify",
         "scope": "Original deterministic HTML generator, canonical source inventory, anchors and semantic parser"
       },
@@ -89,25 +89,25 @@
       },
       {
         "path": "expected/primary.json",
-        "sha256": "b0cbe8f3e81570a3f3b4a849f0f988b5b1da336cfb0abdf7199d5cb54a1aa345",
+        "sha256": "7cc79199e26ce594e5254781c254698d679d67834cb7b5db228d5e26112e4d68",
         "inspection_tool": "python -B verify; normalized JSON and committed HTML equality",
         "scope": "Paced semantic/source order, anchor interaction contract and explicit structure signature; not a render claim"
       },
       {
         "path": "expected/alternative.json",
-        "sha256": "c7c379a34222ea22885bbed8769f09410c88368f36ee34898a21560fca5e37b3",
+        "sha256": "5b17c3f1c37bfba7a4df3b24b84b1f597d512e5ae18b58b3534b29689753bcfe",
         "inspection_tool": "python -B verify; same-source structural comparison",
         "scope": "Linear same-content alternative with identical IDs, roles, text, observations and targets"
       },
       {
         "path": "expected/browser-automation.json",
-        "sha256": "b85f0f1fdb6db7e0387be5ef6db3cb8d58ac0998ceadfcbfdf7426a7135949e0",
+        "sha256": "95d900de2a8ac634f9ba95696bd43b74c3122a33852078aefaf92afaf0defe9a",
         "inspection_tool": "Chromium 159 CDP plus River view_image",
-        "scope": "Five viewports, actual focus transitions, 15 directly inspected captures, no page network URLs and explicit browser limits"
+        "scope": "Five viewports with computed chart text sizes, separate ordinary/after-skip routes in both variants, 17 directly inspected captures, no page network URLs and explicit limits"
       },
       {
         "path": "expected/mobile-footnote-focus.png",
-        "sha256": "91c9d73d6ce7c64ff883ccb3938955c9ed685ca4c4296843b35614fe4658c5d8",
+        "sha256": "fb95f8a25d62581aafa7a2d8891324adf468529cdb7da208a68cbab83122ebbe",
         "inspection_tool": "Chromium 159 capture and River view_image",
         "scope": "390px focused/targeted endnote with visible focus and return route; no screen-reader inference"
       }
@@ -116,11 +116,12 @@
       "No interview quotation, upstream code, screenshot, branded asset or custom type was imported; the published account was re-expressed as an inferred pacing hypothesis.",
       "Original fictional Bellwater essay, methodological notes and explicit synthetic data replace all external editorial subject matter and artwork.",
       "Two deterministic HTML entrypoints share one canonical fixture; composition, columns, index behavior and pacing change while all canonical semantic IDs and source order remain equal.",
-      "Direct Chromium evidence records repair of an inherited nav counter, hash-target highlighting and keyboard details toggling; it does not upgrade source or core observations."
+      "Direct Chromium evidence records repair of an inherited nav counter, hash-target highlighting and keyboard details toggling; it does not upgrade source or core observations.",
+      "The refinement separates ordinary chapter navigation from after-skip focus and adds 20-unit desktop SVG labels plus a same-data 14px narrow-screen alternative. At 320/390px, scaled SVG labels are hidden; open details replaces the mobile alternative with one 13.6px table. Canonical source semantics and data are unchanged."
     ],
     "fixture_origin": {
       "generator": "T302 authored JSON and helix-editorial-reading-core",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "seed": null,
       "source_inputs": [
         "Original implementation brief in demo/brief.txt"
@@ -161,8 +162,8 @@
       ],
       "locator": "expected/primary.json",
       "observation_scope": "runtime",
-      "artifact_sha256": "b0cbe8f3e81570a3f3b4a849f0f988b5b1da336cfb0abdf7199d5cb54a1aa345",
-      "observed_at": "2026-12-31T23:44:51Z",
+      "artifact_sha256": "7cc79199e26ce594e5254781c254698d679d67834cb7b5db228d5e26112e4d68",
+      "observed_at": "2027-01-01T00:04:11Z",
       "tool": "python -B verify; normalized JSON, HTML parser and mutation checks",
       "limitations": [
         "A normalized state/source export is not browser pixels or assistive-technology evidence."
@@ -177,8 +178,8 @@
       ],
       "locator": "expected/alternative.json",
       "observation_scope": "export",
-      "artifact_sha256": "c7c379a34222ea22885bbed8769f09410c88368f36ee34898a21560fca5e37b3",
-      "observed_at": "2026-12-31T23:44:51Z",
+      "artifact_sha256": "5b17c3f1c37bfba7a4df3b24b84b1f597d512e5ae18b58b3534b29689753bcfe",
+      "observed_at": "2027-01-01T00:04:11Z",
       "tool": "python -B verify; same-content structural assertions",
       "limitations": [
         "Structural difference does not prove that either composition is easier or preferable."
@@ -187,14 +188,14 @@
     {
       "evidence_id": "ev-reading-dom-observed",
       "label": "observed",
-      "claim": "Chromium reports identical source ID order in paced/linear views, no broken fragments or duplicate IDs, two instrument columns at 1440px and one at 390/320px, with document scroll width equal to viewport width at every tested width.",
+      "claim": "Chromium reports identical source ID order in paced/linear views, no broken fragments or duplicate IDs, two instrument columns at 1440px and one at 390/320px, with no horizontal overflow. Desktop SVG labels measure 13.81 CSS px; at 390/320px, scaled labels are hidden and matching HTML table text measures 14px. Open details has one visible 13.6px table.",
       "source_ids": [
         "original-bellwater-reading"
       ],
       "locator": "expected/browser-automation.json",
       "observation_scope": "DOM",
-      "artifact_sha256": "b85f0f1fdb6db7e0387be5ef6db3cb8d58ac0998ceadfcbfdf7426a7135949e0",
-      "observed_at": "2026-12-31T23:44:51Z",
+      "artifact_sha256": "95d900de2a8ac634f9ba95696bd43b74c3122a33852078aefaf92afaf0defe9a",
+      "observed_at": "2027-01-01T00:04:11Z",
       "tool": "Chromium 159.0.8154.112 headless CDP DOM measurements",
       "limitations": [
         "Chromium DOM geometry does not establish other engines, physical devices or human reading performance."
@@ -203,14 +204,14 @@
     {
       "evidence_id": "ev-reading-interaction-observed",
       "label": "observed",
-      "claim": "Actual Chromium key dispatch reaches skip-link on first Tab, activates main/chapter targets, advances to the first note reference, focuses and highlights its endnote, restores source focus through Return, and opens the chart details table.",
+      "claim": "Both variants verify two distinct keyboard routes: ordinary navigation Tabs from skip-link to index-first-light and activates the chapter, whereas after skip-link activation the next Tab goes directly from main-content to the first note reference. A mobile route continues through note two to the details summary; note return and table opening work.",
       "source_ids": [
         "original-bellwater-reading"
       ],
       "locator": "expected/browser-automation.json",
       "observation_scope": "interaction",
-      "artifact_sha256": "b85f0f1fdb6db7e0387be5ef6db3cb8d58ac0998ceadfcbfdf7426a7135949e0",
-      "observed_at": "2026-12-31T23:44:51Z",
+      "artifact_sha256": "95d900de2a8ac634f9ba95696bd43b74c3122a33852078aefaf92afaf0defe9a",
+      "observed_at": "2027-01-01T00:04:11Z",
       "tool": "Chromium 159 headless Input.dispatchKeyEvent, Runtime DOM state and inspected focus PNGs",
       "limitations": [
         "Key dispatch and focus state are not a screen-reader announcement test or a full manual keyboard audit."
@@ -219,14 +220,14 @@
     {
       "evidence_id": "ev-reading-render-observed",
       "label": "observed",
-      "claim": "All 15 final Chromium PNGs were directly inspected: desktop/mobile first reads and full pages, both structures, chart/dense/body crops and visible focus/table states retain text and controls without horizontal clipping.",
+      "claim": "All 17 refined Chromium PNGs were directly inspected: desktop/mobile first reads and full pages, both structures, chart/dense/body crops, 390/320 large-text chart alternatives and visible focus/table states retain text and controls without horizontal clipping.",
       "source_ids": [
         "original-bellwater-reading"
       ],
       "locator": "expected/browser-automation.json",
       "observation_scope": "render",
-      "artifact_sha256": "b85f0f1fdb6db7e0387be5ef6db3cb8d58ac0998ceadfcbfdf7426a7135949e0",
-      "observed_at": "2026-12-31T23:44:51Z",
+      "artifact_sha256": "95d900de2a8ac634f9ba95696bd43b74c3122a33852078aefaf92afaf0defe9a",
+      "observed_at": "2027-01-01T00:04:11Z",
       "tool": "Chromium 159.0.8154.112 PNGs; River view_image direct review",
       "limitations": [
         "These are Chromium/Linux raster observations only, not cross-browser pixel-metric guarantees or independent QA."
@@ -312,6 +313,19 @@
       ]
     },
     {
+      "term": "responsive-chart-alternative",
+      "definition": "Desktop SVG labels remain at least 12 CSS px at the observed width; below 48rem, undersized scaled labels are hidden and the same nine rows appear in a readable HTML table without semantic/data drift.",
+      "observable_implementation": "Eleven 20-unit labels measure 13.81 CSS px at 1440px; at 390/320px, chart-mobile-alternative is visible at 14px. When details opens, it replaces that alternative with one 13.6px table.",
+      "verification": "Core checks eleven labels and identical table bodies plus label-shrink/data mutations; Chromium computes SVG CSS-equivalent and HTML text sizes at five viewports and inspects dedicated 390/320 crops.",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-alternative-observed",
+        "ev-reading-dom-observed",
+        "ev-reading-interaction-observed",
+        "ev-reading-render-observed"
+      ]
+    },
+    {
       "term": "explicit-provenance-disclosure",
       "definition": "The article states that people, station and observations are invented and never labels synthetic values as research findings.",
       "observable_implementation": "article-disclosure, chart caption, notes/provenance and not-observed table cells come from the canonical fixture.",
@@ -354,16 +368,32 @@
     },
     {
       "choice_id": "choice-footnote-return",
-      "statement": "The first note reference moves focus to note-station-note and a Return link restores note-ref-station-note-opening-paragraph; the target receives a visible highlight and outline.",
+      "statement": "Both variants distinguish ordinary chapter navigation (skip → index → chapter → note) from after-skip navigation (skip → main → note, without returning to index). The first note opens its endnote and Return restores its source; Tab reaches note two, then the chart summary.",
       "source_locator": "expected/browser-automation.json",
       "evidence_ids": [
         "ev-reading-interaction-observed",
         "ev-reading-render-observed"
       ],
       "measurement": {
-        "value": "skip → chapter → note → return; details opened",
-        "unit": "observed keyboard states",
-        "method": "Dispatch Tab/Enter in Chromium, collect activeElement/location.hash and view focus PNGs."
+        "value": "ordinary: skip,index,chapter,note; after skip: skip,main,note",
+        "unit": "four verified routes across primary and alternative",
+        "method": "Repeatedly dispatch Tab/Enter in fresh Chromium documents in both variants; record activeElement/hash and inspect focus PNGs."
+      }
+    },
+    {
+      "choice_id": "choice-responsive-chart-labels",
+      "statement": "At 1440px, eleven 20-unit SVG labels render at 13.81 CSS px. At 390/320px, scaled labels are hidden and a same-data HTML table renders at 14px; open details replaces it with exactly one 13.6px table.",
+      "source_locator": "expected/browser-automation.json",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-dom-observed",
+        "ev-reading-interaction-observed",
+        "ev-reading-render-observed"
+      ],
+      "measurement": {
+        "value": "13.81 SVG px; 14 HTML px; 13.6 expanded-table px; 9+9 matching rows",
+        "unit": "computed Chromium text sizes and table parity",
+        "method": "Measure computed SVG transform/font sizes and HTML cells at five viewports; verify table equality and inspect dedicated chart crops."
       }
     },
     {
@@ -439,9 +469,10 @@
       {
         "decision_id": "decision-mobile-flow",
         "terminology_terms": [
-          "narrow-screen-linearity"
+          "narrow-screen-linearity",
+          "responsive-chart-alternative"
         ],
-        "implementation_instruction": "At narrow widths remove sticky/offset/two-column composition, preserve 44px note targets and visible focus, and test 390/320 overflow and actual body/footnote/chart reads.",
+        "implementation_instruction": "At narrow widths remove sticky/offset/two-column composition, preserve 44px note targets and visible focus, and test 390/320 overflow and actual body/footnote/chart reads. Keep desktop SVG labels at 20 units, expose identical large-text HTML table rows below 48rem, and replace—not duplicate—the alternative when details opens.",
         "verification_ids": [
           "verify-editorial-reading",
           "browser-mobile-smoke"
@@ -531,9 +562,9 @@
       "path": "expected/primary.json",
       "kind": "deterministic",
       "media_type": "application/json",
-      "origin": "Original helix-editorial-reading-core 1.0.0 normalized output from demo/fixture.json.",
+      "origin": "Original helix-editorial-reading-core 1.1.0 normalized output from demo/fixture.json.",
       "comparison": "normalized-json",
-      "sha256_or_assertions": "b0cbe8f3e81570a3f3b4a849f0f988b5b1da336cfb0abdf7199d5cb54a1aa345",
+      "sha256_or_assertions": "7cc79199e26ce594e5254781c254698d679d67834cb7b5db228d5e26112e4d68",
       "tolerance": null
     },
     {
@@ -543,7 +574,7 @@
       "media_type": "application/json",
       "origin": "Original linear structural-output report using the identical canonical fixture and semantic inventory.",
       "comparison": "normalized-json",
-      "sha256_or_assertions": "c7c379a34222ea22885bbed8769f09410c88368f36ee34898a21560fca5e37b3",
+      "sha256_or_assertions": "5b17c3f1c37bfba7a4df3b24b84b1f597d512e5ae18b58b3534b29689753bcfe",
       "tolerance": null
     },
     {
@@ -553,7 +584,7 @@
       "media_type": "application/json",
       "origin": "Original T302 local Chromium DOM/interaction record and direct-review manifest for bundled demo captures.",
       "comparison": "sha256",
-      "sha256_or_assertions": "b85f0f1fdb6db7e0387be5ef6db3cb8d58ac0998ceadfcbfdf7426a7135949e0",
+      "sha256_or_assertions": "95d900de2a8ac634f9ba95696bd43b74c3122a33852078aefaf92afaf0defe9a",
       "tolerance": null
     },
     {
@@ -583,7 +614,7 @@
       "media_type": "image/png",
       "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
       "comparison": "sha256",
-      "sha256_or_assertions": "0575b4fc0e72d5c6188d12c0ab34fcbd6351b6a402b4412d206e2cf25b16c441",
+      "sha256_or_assertions": "4f31fbc3285bedee0eba224fce2fe7951429988a2975c2cba43c5ac61d2be8e7",
       "tolerance": null
     },
     {
@@ -603,7 +634,7 @@
       "media_type": "image/png",
       "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
       "comparison": "sha256",
-      "sha256_or_assertions": "88104593ce483002627bb57c5d8c6622328493e391ffdc9246f26aea205909fb",
+      "sha256_or_assertions": "c3a065a021a63f29ba9c5ac5f5d72dddaab880101e5fe6a7a83d4355fd125dd7",
       "tolerance": null
     },
     {
@@ -623,7 +654,7 @@
       "media_type": "image/png",
       "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
       "comparison": "sha256",
-      "sha256_or_assertions": "00f258d46f62e1ad900411cef1718bb7d49010e980852beddaec60843e534dd8",
+      "sha256_or_assertions": "03532349c37425b3c361f36ff557a3290e4730dff47db271b16b4cdacc224c85",
       "tolerance": null
     },
     {
@@ -637,13 +668,23 @@
       "tolerance": null
     },
     {
+      "expected_id": "expected-capture-mobile-chart-crop",
+      "path": "expected/mobile-chart-crop.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "06d81d7ad4b3b95e460db37d8d21f0d24f895c10cd2ef8ee8b8c52f5dbef0867",
+      "tolerance": null
+    },
+    {
       "expected_id": "expected-capture-mobile-chart-details-focus",
       "path": "expected/mobile-chart-details-focus.png",
       "kind": "original-capture",
       "media_type": "image/png",
       "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
       "comparison": "sha256",
-      "sha256_or_assertions": "85441f97fa32fedd4275d7015efcd759cd46cd8155b6601419e828cc6a8ebba6",
+      "sha256_or_assertions": "2dc62f462877b560a22a1571f804446430e070774b8af14582592c21ee6a9f90",
       "tolerance": null
     },
     {
@@ -653,7 +694,7 @@
       "media_type": "image/png",
       "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
       "comparison": "sha256",
-      "sha256_or_assertions": "91c9d73d6ce7c64ff883ccb3938955c9ed685ca4c4296843b35614fe4658c5d8",
+      "sha256_or_assertions": "fb95f8a25d62581aafa7a2d8891324adf468529cdb7da208a68cbab83122ebbe",
       "tolerance": null
     },
     {
@@ -673,7 +714,7 @@
       "media_type": "image/png",
       "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
       "comparison": "sha256",
-      "sha256_or_assertions": "f1a6b4ec580eb7cf9801bfefcb9a84b0d0540855491ede22fd9de3ade5b8a6aa",
+      "sha256_or_assertions": "1d4070d1ff8b2fa896b46dac97229ea2dbe5204e1138be1fda000868df63d567",
       "tolerance": null
     },
     {
@@ -704,6 +745,16 @@
       "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
       "comparison": "sha256",
       "sha256_or_assertions": "6c504b3d354db1c3295ffd279ebb7cd7c283709c0ede61a11ffc4e7acf6fe638",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-narrow-chart-crop",
+      "path": "expected/narrow-chart-crop.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "29b52232716ab0468074bbf4aa8601eda46afe42d5dd09165514f9ff5d968f7c",
       "tolerance": null
     },
     {
@@ -739,7 +790,9 @@
       "HTML has main/article/nav/section landmarks and no remote or data-URL runtime assets",
       "broken anchors, copy/role drift, lost focusability, remote assets and non-structural/content-mutated alternatives fail closed",
       "committed HTML equals freshly generated bytes and required verification never overwrites expected evidence",
-      "computed body/muted/link/focus/skip-link color pairs meet their declared WCAG contrast floors"
+      "computed body/muted/link/focus/skip-link color pairs meet their declared WCAG contrast floors",
+      "both variants retain eleven 20-unit SVG labels, two byte-identical nine-row HTML table bodies and the 48rem alternative contract",
+      "undersized SVG label and mobile/details table-drift mutations fail closed in addition to the original semantic checks"
     ],
     "timeout_seconds": 30,
     "required": true,
@@ -840,21 +893,21 @@
     {
       "question": "How do screen readers announce the chapter, note and return journeys, and how do Firefox/Safari render the two structures?",
       "attempted_route": "Chromium DOM/focus/pixel checks were run; no screen reader, other engine or device was available in this implementation run.",
-      "observed_at": "2026-12-31T23:44:51Z",
+      "observed_at": "2027-01-01T00:04:11Z",
       "resolution_required": "Run named assistive technology/browser combinations and record their announcements/focus behavior before making those claims.",
       "blocks_ready": false
     },
     {
       "question": "Do 200% zoom, text-only zoom and human sustained-reading tasks preserve the same useful pacing?",
       "attempted_route": "Responsive 1440/390/320 observations and static contrast checks were completed, but those zoom modes and human tasks were not run.",
-      "observed_at": "2026-12-31T23:44:51Z",
+      "observed_at": "2027-01-01T00:04:11Z",
       "resolution_required": "Test 200% browser and text-only zoom and conduct an appropriate reader study before claiming comprehension or usability performance.",
       "blocks_ready": false
     },
     {
       "question": "Is the required core independent of networking at OS isolation level?",
       "attempted_route": "Required verification uses only package files and Chromium observation recorded no page network URLs, but no OS network namespace was used in this T302 trace.",
-      "observed_at": "2026-12-31T23:44:51Z",
+      "observed_at": "2027-01-01T00:04:11Z",
       "resolution_required": "Run the shared validator or copied package verify under an approved OS-isolated network environment; ordinary no-request evidence is not OS isolation proof.",
       "blocks_ready": false
     }

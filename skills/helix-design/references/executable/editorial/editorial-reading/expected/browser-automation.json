@@ -3,6 +3,11 @@
   "browser": "Chromium 159.0.8154.112 Arch Linux",
   "interaction_ready": true,
   "keyboard": {
+    "alternative-display-after-details-open": "none",
+    "before-details-tab-order": [
+      "note-ref-sampling-note-interval-paragraph",
+      "SUMMARY"
+    ],
     "desktop-after-chapter-tab": "note-ref-station-note-opening-paragraph",
     "desktop-chapter-activation": {
       "focus": "chapter-first-light",
@@ -15,6 +20,11 @@
       "hash": "#main-content"
     },
     "details-activation": true,
+    "expanded-table-min-font-px": 13.6,
+    "mobile-main-activation": {
+      "focus": "main-content",
+      "hash": "#main-content"
+    },
     "mobile-note-activation": {
       "focus": "note-station-note",
       "hash": "#note-station-note",
@@ -25,7 +35,49 @@
       "focus": "note-ref-station-note-opening-paragraph",
       "hash": "#note-ref-station-note-opening-paragraph"
     },
-    "mobile-return-focus": "return-link"
+    "mobile-return-focus": "return-link",
+    "mobile-skip-focus": "skip-link",
+    "routes": {
+      "linear": {
+        "after_skip_activation": [
+          "skip-link",
+          {
+            "focus": "main-content",
+            "hash": "#main-content"
+          },
+          "note-ref-station-note-opening-paragraph"
+        ],
+        "ordinary_chapter_navigation": [
+          "skip-link",
+          "index-first-light",
+          {
+            "focus": "chapter-first-light",
+            "hash": "#chapter-first-light"
+          },
+          "note-ref-station-note-opening-paragraph"
+        ]
+      },
+      "paced": {
+        "after_skip_activation": [
+          "skip-link",
+          {
+            "focus": "main-content",
+            "hash": "#main-content"
+          },
+          "note-ref-station-note-opening-paragraph"
+        ],
+        "ordinary_chapter_navigation": [
+          "skip-link",
+          "index-first-light",
+          {
+            "focus": "chapter-first-light",
+            "hash": "#chapter-first-light"
+          },
+          "note-ref-station-note-opening-paragraph"
+        ]
+      }
+    },
+    "visible-data-tables-after-details-open": 1
   },
   "limits": [
     "Chromium headless only; no Firefox, Safari, screen reader or physical mobile device was exercised.",
@@ -41,9 +93,9 @@
       "sha256": "c0a442870b8666d8de302f1154b870dfd34565f41ca68455e3c27c487420904b"
     },
     {
-      "bytes": 133776,
+      "bytes": 136997,
       "path": "desktop-chart-crop.png",
-      "sha256": "0575b4fc0e72d5c6188d12c0ab34fcbd6351b6a402b4412d206e2cf25b16c441"
+      "sha256": "4f31fbc3285bedee0eba224fce2fe7951429988a2975c2cba43c5ac61d2be8e7"
     },
     {
       "bytes": 165297,
@@ -51,9 +103,9 @@
       "sha256": "b67cf8a3bf79d464735fd99177d7fa928911259a851fe006b0062ed18c6b340a"
     },
     {
-      "bytes": 735709,
+      "bytes": 738967,
       "path": "desktop-linear-full.png",
-      "sha256": "88104593ce483002627bb57c5d8c6622328493e391ffdc9246f26aea205909fb"
+      "sha256": "c3a065a021a63f29ba9c5ac5f5d72dddaab880101e5fe6a7a83d4355fd125dd7"
     },
     {
       "bytes": 98809,
@@ -61,9 +113,9 @@
       "sha256": "8addabb572def35478645a71276bd8eefe79ab74210642d903b3debc40dd42ce"
     },
     {
-      "bytes": 774505,
+      "bytes": 777805,
       "path": "desktop-primary-full.png",
-      "sha256": "00f258d46f62e1ad900411cef1718bb7d49010e980852beddaec60843e534dd8"
+      "sha256": "03532349c37425b3c361f36ff557a3290e4730dff47db271b16b4cdacc224c85"
     },
     {
       "bytes": 138966,
@@ -71,14 +123,19 @@
       "sha256": "0eac2448f173ef2baa962d17f5fee2ffb9bcb3bc633385eacd095b7188bcc58d"
     },
     {
-      "bytes": 62214,
-      "path": "mobile-chart-details-focus.png",
-      "sha256": "85441f97fa32fedd4275d7015efcd759cd46cd8155b6601419e828cc6a8ebba6"
+      "bytes": 63413,
+      "path": "mobile-chart-crop.png",
+      "sha256": "06d81d7ad4b3b95e460db37d8d21f0d24f895c10cd2ef8ee8b8c52f5dbef0867"
     },
     {
-      "bytes": 68742,
+      "bytes": 59058,
+      "path": "mobile-chart-details-focus.png",
+      "sha256": "2dc62f462877b560a22a1571f804446430e070774b8af14582592c21ee6a9f90"
+    },
+    {
+      "bytes": 68848,
       "path": "mobile-footnote-focus.png",
-      "sha256": "91c9d73d6ce7c64ff883ccb3938955c9ed685ca4c4296843b35614fe4658c5d8"
+      "sha256": "fb95f8a25d62581aafa7a2d8891324adf468529cdb7da208a68cbab83122ebbe"
     },
     {
       "bytes": 68318,
@@ -86,9 +143,9 @@
       "sha256": "da4f0bf81a6bdaf34f9f7cf2bc24aae9a95d7ba7f12f3f601430b703dfbf42e4"
     },
     {
-      "bytes": 693149,
+      "bytes": 725108,
       "path": "mobile-primary-full.png",
-      "sha256": "f1a6b4ec580eb7cf9801bfefcb9a84b0d0540855491ede22fd9de3ade5b8a6aa"
+      "sha256": "1d4070d1ff8b2fa896b46dac97229ea2dbe5204e1138be1fda000868df63d567"
     },
     {
       "bytes": 72243,
@@ -106,6 +163,11 @@
       "sha256": "6c504b3d354db1c3295ffd279ebb7cd7c283709c0ede61a11ffc4e7acf6fe638"
     },
     {
+      "bytes": 62120,
+      "path": "narrow-chart-crop.png",
+      "sha256": "29b52232716ab0468074bbf4aa8601eda46afe42d5dd09165514f9ff5d968f7c"
+    },
+    {
       "bytes": 58107,
       "path": "narrow-primary.png",
       "sha256": "721cd3697843e01885564b920fb1472c76f69bd0a06310887b72a410a8731b20"
@@ -117,6 +179,21 @@
       "bodyWidth": 1440,
       "brokenFragments": [],
       "chapterCount": 4,
+      "chart": {
+        "alternativeDisplay": "none",
+        "alternativeMinFontPx": 18,
+        "alternativeTableDisplay": "table",
+        "rowCounts": [
+          9,
+          9
+        ],
+        "svgLabelCssEquivalentPx": 13.813508064516128,
+        "svgLabelUserUnits": 20,
+        "svgTickDisplay": "block",
+        "svgWidth": 594,
+        "tableCount": 2,
+        "tablesMatch": true
+      },
       "duplicateIds": [],
       "font": "Charter, \"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", serif",
       "height": 1000,
@@ -164,6 +241,21 @@
       "bodyWidth": 1440,
       "brokenFragments": [],
       "chapterCount": 4,
+      "chart": {
+        "alternativeDisplay": "none",
+        "alternativeMinFontPx": 18,
+        "alternativeTableDisplay": "table",
+        "rowCounts": [
+          9,
+          9
+        ],
+        "svgLabelCssEquivalentPx": 13.813508064516128,
+        "svgLabelUserUnits": 20,
+        "svgTickDisplay": "block",
+        "svgWidth": 594,
+        "tableCount": 2,
+        "tablesMatch": true
+      },
       "duplicateIds": [],
       "font": "Charter, \"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", serif",
       "height": 1000,
@@ -211,6 +303,21 @@
       "bodyWidth": 390,
       "brokenFragments": [],
       "chapterCount": 4,
+      "chart": {
+        "alternativeDisplay": "block",
+        "alternativeMinFontPx": 14,
+        "alternativeTableDisplay": "table",
+        "rowCounts": [
+          9,
+          9
+        ],
+        "svgLabelCssEquivalentPx": 8.69758064516129,
+        "svgLabelUserUnits": 20,
+        "svgTickDisplay": "none",
+        "svgWidth": 374,
+        "tableCount": 2,
+        "tablesMatch": true
+      },
       "duplicateIds": [],
       "font": "Charter, \"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", serif",
       "height": 844,
@@ -219,7 +326,7 @@
       "mainMeasure": 358,
       "noteCount": 3,
       "ready": "true",
-      "scrollHeight": 7116,
+      "scrollHeight": 7576,
       "scrollWidth": 390,
       "sourceIds": [
         "article-publication",
@@ -258,6 +365,21 @@
       "bodyWidth": 390,
       "brokenFragments": [],
       "chapterCount": 4,
+      "chart": {
+        "alternativeDisplay": "block",
+        "alternativeMinFontPx": 14,
+        "alternativeTableDisplay": "table",
+        "rowCounts": [
+          9,
+          9
+        ],
+        "svgLabelCssEquivalentPx": 8.69758064516129,
+        "svgLabelUserUnits": 20,
+        "svgTickDisplay": "none",
+        "svgWidth": 374,
+        "tableCount": 2,
+        "tablesMatch": true
+      },
       "duplicateIds": [],
       "font": "Charter, \"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", serif",
       "height": 844,
@@ -266,7 +388,7 @@
       "mainMeasure": 358,
       "noteCount": 3,
       "ready": "true",
-      "scrollHeight": 7123,
+      "scrollHeight": 7582,
       "scrollWidth": 390,
       "sourceIds": [
         "article-publication",
@@ -305,6 +427,21 @@
       "bodyWidth": 320,
       "brokenFragments": [],
       "chapterCount": 4,
+      "chart": {
+        "alternativeDisplay": "block",
+        "alternativeMinFontPx": 14,
+        "alternativeTableDisplay": "table",
+        "rowCounts": [
+          9,
+          9
+        ],
+        "svgLabelCssEquivalentPx": 7.069556451612903,
+        "svgLabelUserUnits": 20,
+        "svgTickDisplay": "none",
+        "svgWidth": 304,
+        "tableCount": 2,
+        "tablesMatch": true
+      },
       "duplicateIds": [],
       "font": "Charter, \"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", serif",
       "height": 800,
@@ -313,7 +450,7 @@
       "mainMeasure": 288,
       "noteCount": 3,
       "ready": "true",
-      "scrollHeight": 8261,
+      "scrollHeight": 8721,
       "scrollWidth": 320,
       "sourceIds": [
         "article-publication",
@@ -349,7 +486,7 @@
     }
   },
   "visual_inspection": {
-    "inspected_at": "2026-12-31T23:44:51Z",
+    "inspected_at": "2027-01-01T00:04:11Z",
     "inspector": "T302 implementation worker; not independent QA",
     "inspection_tool": "River view_image direct PNG review after Chromium capture",
     "reviews": [
@@ -359,7 +496,7 @@
       },
       {
         "path": "desktop-chart-crop.png",
-        "result": "Direct chart crop: synthetic series, explicit 06:11 gap, caption role contrast and summary disclosure are legible."
+        "result": "Direct chart crop: eleven 20-unit SVG labels render at 13.81 CSS px, with legible times/missing label and unchanged synthetic gap/caption."
       },
       {
         "path": "desktop-dense-crop.png",
@@ -382,8 +519,12 @@
         "result": "1440x1000 first read: wide title, deck/byline, chapter rail and start of long-form body; no visual overflow."
       },
       {
+        "path": "mobile-chart-crop.png",
+        "result": "390px chart crop: scaled SVG labels are hidden and the same nine data rows are visible in a 14px large-text HTML alternative."
+      },
+      {
         "path": "mobile-chart-details-focus.png",
-        "result": "390px keyboard-open details: blue summary outline, accessible nine-row table and not-observed cells are visible."
+        "result": "390px keyboard-open details: blue summary outline and exactly one visible nine-row table at 13.6px; the always-visible mobile alternative is hidden."
       },
       {
         "path": "mobile-footnote-focus.png",
@@ -410,6 +551,10 @@
         "result": "390px return journey: source note reference has focus again and subsequent prose remains in place."
       },
       {
+        "path": "narrow-chart-crop.png",
+        "result": "320px chart crop: graphical paths and missing-value split remain intact while a readable 14px HTML table replaces undersized SVG text; no horizontal overflow."
+      },
+      {
         "path": "narrow-primary.png",
         "result": "320x800 first read: publication/title/navigation wrap rather than forcing horizontal scrolling."
       }
@@ -417,7 +562,9 @@
     "render_defects_repaired": [
       "Restricted chapter counters to ordered-list links so the alternative link has no phantom 04 marker.",
       "Use hash navigation so the focused endnote receives its target background as well as programmatic focus.",
-      "Add explicit keyboard toggling for the observation table details control; final Enter dispatch opens it."
+      "Add explicit keyboard toggling for the observation table details control; final Enter dispatch opens it.",
+      "Refinement: document ordinary chapter navigation separately from after-skip navigation in both variants.",
+      "Refinement: raise desktop SVG labels to 20 user units and provide same-data readable mobile tables, avoiding duplicate visible data while details is open."
     ],
     "limits": [
       "Chromium headless only; no Firefox, Safari, screen reader or physical mobile device was exercised.",

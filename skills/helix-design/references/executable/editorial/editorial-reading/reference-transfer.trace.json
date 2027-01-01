@@ -1,11 +1,11 @@
 {
   "trace_id": "trace-t302-editorial-reading-inspection",
   "run_id": "run-t302-editorial-reading-local-inspection",
-  "brief_sha256": "64d00f66170dc7552b552dc58b9b7176c615173a6025c89f415c5abca616a4d5",
-  "created_at": "2026-12-31T23:44:51Z",
+  "brief_sha256": "31cafef908cc419c937f731f277ea4a13eae4ff3029149cebb64d5b6e634459d",
+  "created_at": "2027-01-01T00:04:11Z",
   "reference_id": "editorial-reading",
   "reference_schema_version": 1,
-  "reference_package_sha256": "f5683ee8769b2afe77c2fa1ea589b385ccadbb15879405287d18a94aaedcbd31",
+  "reference_package_sha256": "207d8fb3a83d7e1c64fab8a0576f9dfa9009350311fe34946de90100ec524f66",
   "route": {
     "design_problem": "long-form-reading",
     "medium": "web",
@@ -25,7 +25,7 @@
       "package_locator": "reference.json",
       "artifact_sha256": null,
       "inspection_scope": "none",
-      "opened_at": "2026-12-31T23:44:51Z",
+      "opened_at": "2027-01-01T00:04:11Z",
       "inspection_tool": "Read the exact T200-inherited/public proposal and package claim boundary; no upgraded source observation."
     },
     {
@@ -33,9 +33,9 @@
       "label": "observed",
       "source_id": "original-bellwater-reading",
       "package_locator": "expected/primary.json",
-      "artifact_sha256": "b0cbe8f3e81570a3f3b4a849f0f988b5b1da336cfb0abdf7199d5cb54a1aa345",
+      "artifact_sha256": "7cc79199e26ce594e5254781c254698d679d67834cb7b5db228d5e26112e4d68",
       "inspection_scope": "runtime",
-      "opened_at": "2026-12-31T23:44:51Z",
+      "opened_at": "2027-01-01T00:04:11Z",
       "inspection_tool": "python -B verify; normalized JSON, HTML parser and mutation checks"
     },
     {
@@ -43,9 +43,9 @@
       "label": "observed",
       "source_id": "original-bellwater-reading",
       "package_locator": "expected/alternative.json",
-      "artifact_sha256": "c7c379a34222ea22885bbed8769f09410c88368f36ee34898a21560fca5e37b3",
+      "artifact_sha256": "5b17c3f1c37bfba7a4df3b24b84b1f597d512e5ae18b58b3534b29689753bcfe",
       "inspection_scope": "export",
-      "opened_at": "2026-12-31T23:44:51Z",
+      "opened_at": "2027-01-01T00:04:11Z",
       "inspection_tool": "python -B verify; same-content structural assertions"
     },
     {
@@ -53,9 +53,9 @@
       "label": "observed",
       "source_id": "original-bellwater-reading",
       "package_locator": "expected/browser-automation.json",
-      "artifact_sha256": "b85f0f1fdb6db7e0387be5ef6db3cb8d58ac0998ceadfcbfdf7426a7135949e0",
+      "artifact_sha256": "95d900de2a8ac634f9ba95696bd43b74c3122a33852078aefaf92afaf0defe9a",
       "inspection_scope": "DOM",
-      "opened_at": "2026-12-31T23:44:51Z",
+      "opened_at": "2027-01-01T00:04:11Z",
       "inspection_tool": "Chromium 159.0.8154.112 headless CDP DOM measurements"
     },
     {
@@ -63,9 +63,9 @@
       "label": "observed",
       "source_id": "original-bellwater-reading",
       "package_locator": "expected/browser-automation.json",
-      "artifact_sha256": "b85f0f1fdb6db7e0387be5ef6db3cb8d58ac0998ceadfcbfdf7426a7135949e0",
+      "artifact_sha256": "95d900de2a8ac634f9ba95696bd43b74c3122a33852078aefaf92afaf0defe9a",
       "inspection_scope": "interaction",
-      "opened_at": "2026-12-31T23:44:51Z",
+      "opened_at": "2027-01-01T00:04:11Z",
       "inspection_tool": "Chromium 159 headless Input.dispatchKeyEvent, Runtime DOM state and inspected focus PNGs"
     },
     {
@@ -73,9 +73,9 @@
       "label": "observed",
       "source_id": "original-bellwater-reading",
       "package_locator": "expected/browser-automation.json",
-      "artifact_sha256": "b85f0f1fdb6db7e0387be5ef6db3cb8d58ac0998ceadfcbfdf7426a7135949e0",
+      "artifact_sha256": "95d900de2a8ac634f9ba95696bd43b74c3122a33852078aefaf92afaf0defe9a",
       "inspection_scope": "render",
-      "opened_at": "2026-12-31T23:44:51Z",
+      "opened_at": "2027-01-01T00:04:11Z",
       "inspection_tool": "Chromium 159.0.8154.112 PNGs; River view_image direct review"
     },
     {
@@ -85,7 +85,7 @@
       "package_locator": "reference.json",
       "artifact_sha256": null,
       "inspection_scope": "none",
-      "opened_at": "2026-12-31T23:44:51Z",
+      "opened_at": "2027-01-01T00:04:11Z",
       "inspection_tool": "Read the exact T200-inherited/public proposal and package claim boundary; no upgraded source observation."
     }
   ],
@@ -119,10 +119,24 @@
         "ev-reading-interaction-observed",
         "ev-reading-render-observed"
       ],
-      "statement": "Chromium reaches the skip/chapter/note/return/details states and 15 direct PNG reviews include visible focus, mobile body, synthetic chart and dense-column reads.",
+      "statement": "Both variants verify fresh-document skip→index→chapter→note and separate after-skip main→note focus routes. Mobile continues through note two to details; 17 direct PNG reviews include focus, mobile body, large-text chart/table and dense-column reads.",
       "locator": "expected/mobile-footnote-focus.png",
-      "measured_value": 15,
-      "measured_unit": "directly inspected Chromium PNGs"
+      "measured_value": 17,
+      "measured_unit": "directly inspected refined Chromium PNGs"
+    },
+    {
+      "observation_id": "observed-responsive-chart",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-alternative-observed",
+        "ev-reading-dom-observed",
+        "ev-reading-interaction-observed",
+        "ev-reading-render-observed"
+      ],
+      "statement": "Eleven 20-unit SVG labels measure 13.81 CSS px at 1440px. At 390/320px, scaled labels are hidden while matching HTML rows render at 14px; open details replaces the alternative with one 13.6px table.",
+      "locator": "expected/narrow-chart-crop.png",
+      "measured_value": "13.81 / 14 / 13.6 / 9+9",
+      "measured_unit": "desktop SVG px / mobile HTML px / expanded px / synchronized rows"
     },
     {
       "observation_id": "observed-reading-synthetic-provenance",
@@ -169,14 +183,16 @@
       "decision_id": "decision-mobile-flow",
       "observation_ids": [
         "observed-reading-responsive-pacing",
-        "observed-reading-keyboard-crops"
+        "observed-reading-keyboard-crops",
+        "observed-responsive-chart"
       ],
       "terminology_terms": [
-        "narrow-screen-linearity"
+        "narrow-screen-linearity",
+        "responsive-chart-alternative"
       ],
       "output_locator": "demo/style.css",
-      "implementation_change": "Collapse rail/offset/columns at 48rem and inspect 390/320 first reads plus body/note/table crops.",
-      "rationale": "Mobile reading must preserve content and controls rather than merely claim a responsive stylesheet.",
+      "implementation_change": "Collapse rail/offset/columns at 48rem, hide only undersized SVG text, show synchronized large-text HTML rows and replace the alternative with one table while details is open. Verify ordinary/after-skip focus separately.",
+      "rationale": "Mobile reading must preserve legible content and controls without semantic/data drift or duplicate table output.",
       "hypothesis_label": "inferred"
     },
     {
@@ -212,16 +228,19 @@
   "render_critiques": [
     {
       "critique_id": "critique-reading-final-captures",
-      "observed_result": "Inspected all 15 final Chromium PNGs. First/full reads, alternative structures, 320/390 reflow, chart/dense/body crops and focus/table states were reviewed; initial counter/hash/details defects were repaired and recaptured.",
+      "observed_result": "Inspected all 17 refined Chromium PNGs. First/full reads, alternative structures, 320/390 reflow, enlarged desktop chart labels, 14px mobile alternatives, one-table details state and focus routes were reviewed. Computed labels are 13.81px desktop, 14px mobile alternative and 13.6px expanded. The two reported focus-documentation and tiny-label defects were corrected without changing fixture semantics.",
       "source_observation_comparison": "T200 supplies published Jen Simmons commentary only. Original local renders do not establish source visuals or a universal editorial effect.",
       "defect_ids": [
         "phantom-chapter-counter-repaired",
         "hash-highlight-repaired",
-        "details-keyboard-toggle-repaired"
+        "details-keyboard-toggle-repaired",
+        "focus-route-documentation-corrected",
+        "tiny-svg-labels-repaired"
       ],
       "revision_decision_ids": [
         "decision-semantic-rail",
-        "decision-anchor-return"
+        "decision-anchor-return",
+        "decision-mobile-flow"
       ],
       "decision_ids": [
         "decision-semantic-rail",

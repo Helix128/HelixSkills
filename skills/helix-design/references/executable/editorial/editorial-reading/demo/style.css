@@ -57,6 +57,7 @@ a:hover { color: var(--signal); }
 .figure summary { min-height: 2.75rem; padding: .6rem 0; color: var(--river); cursor: pointer; }
 .data-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .data-table th, .data-table td { padding: .4rem; border-bottom: 1px solid var(--rule); text-align: left; }
+.chart-mobile-alternative { display: none; }
 .notes-section { margin: 3rem 0 6rem; padding-top: 2rem; border-top: .3rem solid var(--ink); }
 .notes-section li { max-width: 68ch; margin-bottom: 1.5rem; padding-left: .25rem; }
 .notes-section li:target { background: #fff0b8; }
@@ -98,6 +99,11 @@ a:hover { color: var(--signal); }
   .composition-spreads .chapter[data-chapter="second-reading"] .chapter-copy { margin-left: 0; }
   .chapter-copy { max-width: 66ch; }
   .figure { margin-inline: -.5rem; }
+  .wake-chart .chart-label { display: none; }
+  .chart-mobile-alternative { display: block; margin-top: 1rem; font-family: var(--sans); font-size: .875rem; line-height: 1.5; }
+  .figure:has(details[open]) .chart-mobile-alternative { display: none; }
+  .chart-mobile-alternative > p { margin: 0 0 .75rem; color: var(--muted); }
+  .chart-mobile-alternative .data-table { display: table; font-size: .875rem; }
   .figure figcaption { display: block; padding-inline: .5rem; }
   .figure figcaption strong { display: block; margin-bottom: .5rem; }
   .reference-run a { min-width: 2.75rem; min-height: 2.75rem; }

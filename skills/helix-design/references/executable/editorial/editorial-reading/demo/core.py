@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 
 GENERATOR = "helix-editorial-reading-core"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 VARIANTS = {
     "paced": "composition-spreads",
     "linear": "composition-linear",
@@ -120,18 +120,18 @@ def chart_svg(fixture):
             segment.append(point)
     for index, (row, point) in enumerate(zip(observations, points)):
         x = 70 + index * 94
-        lines.append(f'<text aria-hidden="true" x="{x}" y="263" text-anchor="middle" fill="#172630" font-family="sans-serif" font-size="15">{row["time"]}</text>')
+        lines.append(f'<text class="chart-label chart-time-label" aria-hidden="true" x="{x}" y="263" text-anchor="middle" fill="#172630" font-family="sans-serif" font-size="20">{row["time"]}</text>')
         if point is None:
             lines.extend([
                 f'<path aria-hidden="true" d="M{x} 55V220" stroke="#7c4800" stroke-width="2" stroke-dasharray="5 7"/>',
-                f'<text aria-hidden="true" x="{x}" y="290" text-anchor="middle" fill="#7c4800" font-family="sans-serif" font-size="13">missing</text>',
+                f'<text class="chart-label chart-missing-label" aria-hidden="true" x="{x}" y="290" text-anchor="middle" fill="#7c4800" font-family="sans-serif" font-size="20">missing</text>',
             ])
         else:
             _, y = point
             lines.append(f'<rect aria-hidden="true" x="{x - 5}" y="{y - 5}" width="10" height="10" fill="#155c66"/>')
             disturbance_height = row["disturbance"] * 7
             lines.append(f'<path aria-hidden="true" d="M{x} 239v{disturbance_height}" stroke="#7c4800" stroke-width="5"/>')
-    lines.append('<text aria-hidden="true" x="60" y="24" fill="#425760" font-family="sans-serif" font-size="14">LOCAL HEIGHT / MM · SYNTHETIC DATA</text>')
+    lines.append('<text class="chart-label chart-axis-label" aria-hidden="true" x="60" y="24" fill="#425760" font-family="sans-serif" font-size="20">LOCAL HEIGHT / MM · SYNTHETIC DATA</text>')
     lines.append('</svg>')
     return "\n".join(lines)
 
@@ -145,11 +145,17 @@ def observation_table(fixture):
             f'<tr data-observation-index="{index}"><th scope="row">{row["time"]}</th>'
             f'<td>{height}</td><td>{disturbance}</td></tr>'
         )
-    return (
-        '<details><summary>Read the nine observations behind the drawing</summary>'
-        '<table class="data-table"><caption>Synthetic field observations; missing means deliberately unobserved.</caption>'
+    table_head = (
         '<thead><tr><th scope="col">Time</th><th scope="col">Height (mm)</th><th scope="col">Disturbance</th></tr></thead>'
-        '<tbody>' + "".join(rows) + '</tbody></table></details>'
+    )
+    table_caption = '<caption>Synthetic field observations; missing means deliberately unobserved.</caption>'
+    table_body = '<tbody>' + "".join(rows) + '</tbody>'
+    return (
+        '<div class="chart-mobile-alternative">'
+        '<p>Large-text alternative to the scaled SVG labels. Values match the drawing and expandable table.</p>'
+        '<table class="data-table">' + table_caption + table_head + table_body + '</table></div>'
+        '<details><summary>Read the nine observations behind the drawing</summary>'
+        '<table class="data-table">' + table_caption + table_head + table_body + '</table></details>'
     )
 
 
@@ -281,6 +287,15 @@ def semantic_report(fixture, variant, fixture_bytes=None):
             },
             "key_activation": ["Tab", "Enter"],
             "space_activates_native_links_without_custom_prevention": True,
+        },
+        "responsive_chart_contract": {
+            "svg_viewbox_width": 860,
+            "desktop_svg_label_user_units": 20,
+            "small_screen_breakpoint_rem": 48,
+            "small_screen_scaled_svg_labels": "hidden; the graphical paths remain",
+            "same_data_html_alternative": "two synchronized HTML table presentations; small-screen CSS hides the always-visible alternative while details is open to avoid duplicated data",
+            "alternative_font_size_rem": 0.875,
+            "observable_rows_per_table": 9,
         },
         "structural_signature": {
             "index": "sticky rail" if variant == "paced" else "static stacked index",

@@ -61,7 +61,7 @@
     "note-instrument-note"
   ],
   "generator": "helix-editorial-reading-core",
-  "generator_version": "1.0.0",
+  "generator_version": "1.1.0",
   "interaction_contract": {
     "chapter": {
       "control": "index-first-light",
@@ -115,6 +115,15 @@
     "endnote-sampling-note",
     "endnote-instrument-note"
   ],
+  "responsive_chart_contract": {
+    "alternative_font_size_rem": 0.875,
+    "desktop_svg_label_user_units": 20,
+    "observable_rows_per_table": 9,
+    "same_data_html_alternative": "two synchronized HTML table presentations; small-screen CSS hides the always-visible alternative while details is open to avoid duplicated data",
+    "small_screen_breakpoint_rem": 48,
+    "small_screen_scaled_svg_labels": "hidden; the graphical paths remain",
+    "svg_viewbox_width": 860
+  },
   "schema_version": 1,
   "source_content": [
     {
