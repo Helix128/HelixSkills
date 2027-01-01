@@ -1,0 +1,12 @@
+# Native scene inspection — original implementation brief
+
+Audience: an agent reviewing the fictitious Calder C3 teaching model before an explanation or a scene handoff.
+Task: inspect overview, flow and service states while quality tiers and keyboard/pointer controls remain operable.
+Owned subject: the same original corridor, three explanatory views and six ordered sensor ports used by immersive-progressive. Dimensions are fictional, not engineering claims.
+Persistent shell: an included original Tkinter/Tcl-Tk desktop application at demo/native.py. Its actual Canvas viewport, view and quality widgets, command entry/status, and keyboard/pointer bindings call demo/core.py directly.
+Command alternative: demo/command.py applies demo/inspection-trace.json through the same core functions and exports deterministic JSON. It is a command-driven inspection route with identical inputs and states, not a second renderer and not a simulated widget.
+State rules: quality changes tessellation/device-pixel cap only; view selection changes camera and semantic layers; orbit and zoom are clamped; selecting a quality tier during a pointer gesture cancels the gesture and records interruption in the trace/state. Renderer availability never substitutes for semantic state.
+Headless evidence: deterministic normalized input trace and original reduced-scene SVG run without a display, in addition to the native shell. Neither is accepted as native shell proof.
+Native evidence: where X11 and Tcl/Tk are available, event_generate/update must activate real bound widgets/actions. Capture the actual application window through local display tooling. Pure model execution cannot count as a native interaction pass.
+Exclusions: no source portfolio, world, car, model, sound, dependency tree, branded artwork or unclear per-asset license is bundled. The root MIT source commit is code-reference evidence only.
+Limits: no other window systems, accessibility APIs, frame-rate benchmark, physical input device or independent QA claim. Optional native unavailability must not become a pass.

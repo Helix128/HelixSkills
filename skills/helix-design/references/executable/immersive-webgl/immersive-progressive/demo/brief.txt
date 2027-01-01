@@ -1,0 +1,11 @@
+# Progressive spatial explanation — original implementation brief
+
+Audience: an agent preparing a field-team setup explanation for a fictional instrument, with and without GPU support.
+Task: explain why inlet, mixing volume and sensor rack must remain aligned; let depth clarify that relationship without making text or navigation depend on WebGL.
+Owned subject: Calder C3, a fictitious calibration air corridor. Its three chamber functions, six downstream sample ports and clearance requirement are invented teaching content, not product claims.
+Primary: an inline-SVG poster enhanced by a small generated WebGL2 or Canvas2D scene. Normal HTML retains all labels, instructions and controls. There is no remote dependency, font, image, shader, loader or scroll interception.
+Structural alternative: the same fixture presented as a flat three-step explanatory sequence rather than one layered spatial scene. The comparison changes information composition and scene depth, not palette.
+Rendering states: overview establishes the corridor; flow reveals the tracer route; service exposes the rack and 900 mm clear access zone.
+Fallback: flat SVG remains visible under no JavaScript, no WebGL, WebGL context loss and reduced motion. Reduced motion must be decided before the first optional frame; a still Canvas2D scene is acceptable, continuous animation is not.
+Runtime evidence: use the locally available Chromium/ChromeDriver if present. Record actual browser, WebGL renderer/vendor and probe outcomes. No-WebGL downshift must be exercised by forcing getContext to return null for webgl2, not inferred from a source branch.
+Limits: no claim for other engines, assistive-technology output, physical mobile devices, frame-rate benchmarks or independent QA. No source screenshot, branded model, copied shader, external model, sound or remote dependency is admitted.

@@ -1,0 +1,18 @@
+[
+  {"type": "select_view", "view": "flow"},
+  {"type": "key_orbit", "key": "Right"},
+  {"type": "key_orbit", "key": "Up"},
+  {"type": "zoom", "steps": 1},
+  {"type": "select_quality", "quality": "detail"},
+  {"type": "pointer_begin", "x": 300, "y": 180},
+  {"type": "pointer_drag", "dx": 4, "dy": 2},
+  {"type": "select_quality", "quality": "draft"},
+  {"type": "pointer_end"},
+  {"type": "key_orbit", "key": "Left"},
+  {"type": "zoom", "steps": -1},
+  {"type": "select_view", "view": "service"},
+  {"type": "pointer_begin", "x": 310, "y": 185},
+  {"type": "pointer_drag", "dx": 6, "dy": 2},
+  {"type": "pointer_end"},
+  {"type": "select_quality", "quality": "balanced"}
+]

@@ -1,0 +1,578 @@
+{
+  "capability_policy": {
+    "allowed_renderers": [
+      "webgl2",
+      "canvas2d",
+      "inline-svg"
+    ],
+    "html_text_without_script": true,
+    "initial_poster": "inline-svg",
+    "reduced_motion_before_first_frame": true,
+    "renderer_values_in_normalized_state": []
+  },
+  "content": {
+    "dimensions": {
+      "inlet_mm": 120,
+      "mixing_mm": 480,
+      "rack_offset_mm": 180,
+      "service_clearance_mm": 900
+    },
+    "notes": [
+      "Fictional dimensions and geometry; not an engineering specification.",
+      "The route is explanatory geometry, not a fluid simulation.",
+      "All text and three views remain available in the flat sequence."
+    ],
+    "ports": [
+      {
+        "id": "p1",
+        "label": "P1",
+        "position": 0
+      },
+      {
+        "id": "p2",
+        "label": "P2",
+        "position": 1
+      },
+      {
+        "id": "p3",
+        "label": "P3",
+        "position": 2
+      },
+      {
+        "id": "p4",
+        "label": "P4",
+        "position": 3
+      },
+      {
+        "id": "p5",
+        "label": "P5",
+        "position": 4
+      },
+      {
+        "id": "p6",
+        "label": "P6",
+        "position": 5
+      }
+    ],
+    "subtitle": "Three spaces. One continuous sample path.",
+    "summary": "A cutaway teaching model for aligning an inlet, a mixing volume and a six-port sensor rack before a field calibration session.",
+    "title": "Calder C3 / air corridor",
+    "views": [
+      {
+        "body": "The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side.",
+        "callout": "120 → 480 → 180 mm",
+        "id": "overview",
+        "label": "Establish the corridor",
+        "step": "01",
+        "title": "Keep the three volumes on one axis"
+      },
+      {
+        "body": "The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change.",
+        "callout": "6 ports / equal downstream order",
+        "id": "flow",
+        "label": "Trace the sample",
+        "step": "02",
+        "title": "Mix before the six-port split"
+      },
+      {
+        "body": "The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet.",
+        "callout": "900 mm clear service zone",
+        "id": "service",
+        "label": "Protect service access",
+        "step": "03",
+        "title": "Leave 900 mm beside the rack"
+      }
+    ]
+  },
+  "fixture_id": "calder-c3-air-corridor",
+  "generator": "helix-immersive-progressive-core",
+  "generator_version": "1.0.0",
+  "schema": "calder-normalized-report/v1",
+  "structure": {
+    "composition": "one-layered-stage-with-live-view-controls",
+    "control_count": 3,
+    "scene_count": 1
+  },
+  "trace": [
+    {
+      "event": {
+        "type": "reset"
+      },
+      "state": {
+        "camera": {
+          "pitch": 20.0,
+          "yaw": -24.0,
+          "zoom": 1.0
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "still",
+        "quality": "balanced",
+        "renderer_request": "auto",
+        "revision": 0,
+        "schema": "calder-scene-state/v1",
+        "view": "overview"
+      }
+    },
+    {
+      "event": {
+        "type": "select_view",
+        "view": "flow"
+      },
+      "state": {
+        "camera": {
+          "pitch": 14.0,
+          "yaw": 4.0,
+          "zoom": 1.1
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "still",
+        "quality": "balanced",
+        "renderer_request": "auto",
+        "revision": 1,
+        "schema": "calder-scene-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "quality": "detail",
+        "type": "select_quality"
+      },
+      "state": {
+        "camera": {
+          "pitch": 14.0,
+          "yaw": 4.0,
+          "zoom": 1.1
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "still",
+        "quality": "detail",
+        "renderer_request": "auto",
+        "revision": 2,
+        "schema": "calder-scene-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "delta": {
+          "pitch": -3,
+          "yaw": 12
+        },
+        "type": "orbit"
+      },
+      "state": {
+        "camera": {
+          "pitch": 11.0,
+          "yaw": 16.0,
+          "zoom": 1.1
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "still",
+        "quality": "detail",
+        "renderer_request": "auto",
+        "revision": 3,
+        "schema": "calder-scene-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "steps": 1,
+        "type": "zoom"
+      },
+      "state": {
+        "camera": {
+          "pitch": 11.0,
+          "yaw": 16.0,
+          "zoom": 1.2
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "still",
+        "quality": "detail",
+        "renderer_request": "auto",
+        "revision": 4,
+        "schema": "calder-scene-state/v1",
+        "view": "flow"
+      }
+    },
+    {
+      "event": {
+        "type": "select_view",
+        "view": "service"
+      },
+      "state": {
+        "camera": {
+          "pitch": 26.0,
+          "yaw": 34.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "still",
+        "quality": "detail",
+        "renderer_request": "auto",
+        "revision": 5,
+        "schema": "calder-scene-state/v1",
+        "view": "service"
+      }
+    },
+    {
+      "event": {
+        "quality": "draft",
+        "type": "select_quality"
+      },
+      "state": {
+        "camera": {
+          "pitch": 26.0,
+          "yaw": 34.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "still",
+        "quality": "draft",
+        "renderer_request": "auto",
+        "revision": 6,
+        "schema": "calder-scene-state/v1",
+        "view": "service"
+      }
+    }
+  ],
+  "variant": "layered",
+  "views": [
+    {
+      "body": "The 120 mm inlet feeds a 480 mm mixing volume. The sensor rack begins 180 mm downstream, leaving every port visible from the service side.",
+      "callout": "120 → 480 → 180 mm",
+      "id": "overview",
+      "label": "Establish the corridor",
+      "render_geometry": {
+        "layers": [
+          "shell",
+          "inlet",
+          "mixing-volume",
+          "sensor-rack",
+          "dimensions"
+        ],
+        "ports": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6"
+        ],
+        "quality": "balanced",
+        "route_samples": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0625,
+            0.19509
+          ],
+          [
+            0.125,
+            0.382683
+          ],
+          [
+            0.1875,
+            0.55557
+          ],
+          [
+            0.25,
+            0.707107
+          ],
+          [
+            0.3125,
+            0.83147
+          ],
+          [
+            0.375,
+            0.92388
+          ],
+          [
+            0.4375,
+            0.980785
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.5625,
+            0.980785
+          ],
+          [
+            0.625,
+            0.92388
+          ],
+          [
+            0.6875,
+            0.83147
+          ],
+          [
+            0.75,
+            0.707107
+          ],
+          [
+            0.8125,
+            0.55557
+          ],
+          [
+            0.875,
+            0.382683
+          ],
+          [
+            0.9375,
+            0.19509
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "route_segments": 16
+      },
+      "state": {
+        "camera": {
+          "pitch": 20.0,
+          "yaw": -24.0,
+          "zoom": 1.0
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "still",
+        "quality": "balanced",
+        "renderer_request": "auto",
+        "revision": 0,
+        "schema": "calder-scene-state/v1",
+        "view": "overview"
+      },
+      "step": "01",
+      "title": "Keep the three volumes on one axis"
+    },
+    {
+      "body": "The tracer route crosses the full mixing volume before branching. Moving the route is explanatory only; the sample measurements and port order never change.",
+      "callout": "6 ports / equal downstream order",
+      "id": "flow",
+      "label": "Trace the sample",
+      "render_geometry": {
+        "layers": [
+          "shell",
+          "inlet",
+          "mixing-volume",
+          "sensor-rack",
+          "tracer-route",
+          "dimensions"
+        ],
+        "ports": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6"
+        ],
+        "quality": "balanced",
+        "route_samples": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0625,
+            0.19509
+          ],
+          [
+            0.125,
+            0.382683
+          ],
+          [
+            0.1875,
+            0.55557
+          ],
+          [
+            0.25,
+            0.707107
+          ],
+          [
+            0.3125,
+            0.83147
+          ],
+          [
+            0.375,
+            0.92388
+          ],
+          [
+            0.4375,
+            0.980785
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.5625,
+            0.980785
+          ],
+          [
+            0.625,
+            0.92388
+          ],
+          [
+            0.6875,
+            0.83147
+          ],
+          [
+            0.75,
+            0.707107
+          ],
+          [
+            0.8125,
+            0.55557
+          ],
+          [
+            0.875,
+            0.382683
+          ],
+          [
+            0.9375,
+            0.19509
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "route_segments": 16
+      },
+      "state": {
+        "camera": {
+          "pitch": 14.0,
+          "yaw": 4.0,
+          "zoom": 1.1
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "still",
+        "quality": "balanced",
+        "renderer_request": "auto",
+        "revision": 0,
+        "schema": "calder-scene-state/v1",
+        "view": "flow"
+      },
+      "step": "02",
+      "title": "Mix before the six-port split"
+    },
+    {
+      "body": "The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet.",
+      "callout": "900 mm clear service zone",
+      "id": "service",
+      "label": "Protect service access",
+      "render_geometry": {
+        "layers": [
+          "shell-ghost",
+          "inlet",
+          "mixing-volume",
+          "sensor-rack",
+          "service-zone",
+          "dimensions"
+        ],
+        "ports": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6"
+        ],
+        "quality": "balanced",
+        "route_samples": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0625,
+            0.19509
+          ],
+          [
+            0.125,
+            0.382683
+          ],
+          [
+            0.1875,
+            0.55557
+          ],
+          [
+            0.25,
+            0.707107
+          ],
+          [
+            0.3125,
+            0.83147
+          ],
+          [
+            0.375,
+            0.92388
+          ],
+          [
+            0.4375,
+            0.980785
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.5625,
+            0.980785
+          ],
+          [
+            0.625,
+            0.92388
+          ],
+          [
+            0.6875,
+            0.83147
+          ],
+          [
+            0.75,
+            0.707107
+          ],
+          [
+            0.8125,
+            0.55557
+          ],
+          [
+            0.875,
+            0.382683
+          ],
+          [
+            0.9375,
+            0.19509
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "route_segments": 16
+      },
+      "state": {
+        "camera": {
+          "pitch": 26.0,
+          "yaw": 34.0,
+          "zoom": 1.15
+        },
+        "fixture_id": "calder-c3-air-corridor",
+        "motion": "still",
+        "quality": "balanced",
+        "renderer_request": "auto",
+        "revision": 0,
+        "schema": "calder-scene-state/v1",
+        "view": "service"
+      },
+      "step": "03",
+      "title": "Leave 900 mm beside the rack"
+    }
+  ]
+}

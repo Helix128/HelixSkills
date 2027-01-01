@@ -1,0 +1,819 @@
+{
+  "schema_version": 1,
+  "id": "immersive-progressive",
+  "title": "Reading-first progressive enhancement for an original spatial explanation",
+  "atlas_base": "immersive-webgl",
+  "medium": "web",
+  "status": "ready",
+  "design_problems": [
+    "spatial-explanation",
+    "progressive-enhancement",
+    "readable-3d-previsualization"
+  ],
+  "route": {
+    "when": "Depth or a camera change explains a real spatial relationship, while the complete explanation and ordinary reading must remain available without a GPU, JavaScript or animation.",
+    "prefer_with": [
+      "instrument-cutaways",
+      "spatial-setup-guides",
+      "offline-teaching-scenes",
+      "progressive-webgl"
+    ],
+    "not_when": [
+      "Do not use a spatial scene for a form, ordinary article or commerce flow that gains no explanatory value from depth.",
+      "Do not copy an awards-site preloader, hijack scroll, hide the explanation inside canvas or require remote Three.js, imagery, shaders or a service.",
+      "Do not treat this original Calder C3 scene as an engineering specification, fluid simulation, cross-browser certification, physical-GPU benchmark or accessibility audit."
+    ],
+    "complements": [
+      "immersive-controller"
+    ],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "abeto-igloo-previs-account",
+      "title": "Igloo Inc case study",
+      "creators": [
+        "abeto"
+      ],
+      "publisher": "Awwwards",
+      "kind": "primary-account",
+      "locators": [
+        "https://www.awwwards.com/igloo-inc-case-study.html"
+      ],
+      "publication_date": "2024-10-31",
+      "version": null,
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "Published studio account inherited from T200 section 3.2 #9. No new upstream render/performance observation, source code, imagery or screenshot was imported by T305."
+    },
+    {
+      "source_id": "original-calder-progressive",
+      "title": "Original Calder C3 fixture, progressive renderer, normalized states and local browser evidence",
+      "creators": [
+        "HelixSkills project contributors"
+      ],
+      "publisher": "HelixSkills",
+      "kind": "repository-artifact",
+      "locators": [
+        "demo/brief.txt",
+        "demo/fixture.json",
+        "expected/browser-runtime.json"
+      ],
+      "publication_date": "2027-01-01",
+      "version": "1.1.0",
+      "revision_or_commit": null,
+      "accessed_at": "2027-01-01T01:54:17Z",
+      "version_note": "Original fictitious dimensions, geometry, copy, JavaScript/Python and captures. Working-tree inputs are pinned by file/artifact hashes; a repository commit is assigned only after this contribution is committed."
+    }
+  ],
+  "provenance": {
+    "research_chain": [
+      ".hypercoop/artifacts/T200.md sections 1–4 and 3.2 #9: published abeto previs account and [I] staged-enhancement proposal",
+      "T305 original brief and fictitious Calder C3 fixture; no upstream source template, brand, code, shader, model or imagery entered implementation",
+      "T305 original HTML/CSS/JS/Python generation, normalized model, flat structural alternative, real Chromium WebGL2/Canvas2D evidence and implementation-agent capture review"
+    ],
+    "inspected_at": "2027-01-01T01:54:17Z",
+    "inspector": "T305 implementation worker; independent QA is assigned separately",
+    "local_evidence": [
+      {
+        "path": "demo/fixture.json",
+        "sha256": "65cddc2bfd2ec476869c180166134eaebed71cc4e25020c0507d02e0231451ac",
+        "inspection_tool": "Python JSON parser and deterministic semantic/scene validation",
+        "scope": "Original three explanations, camera states, six ordered ports, fixed dimensions and quality tiers"
+      },
+      {
+        "path": "demo/core.py",
+        "sha256": "e79256604d85a6b1897d4101e55308a189e114ccd0b7d26a0a21f1abce941f4b",
+        "inspection_tool": "python -B generation and mutation checks",
+        "scope": "Normalized model, two-run HTML/JSON/SVG generation and canonical source-content assertions"
+      },
+      {
+        "path": "demo/browser.js",
+        "sha256": "8abe5b36b7101f875ec35c88234ac138e3b1e179215d190b9104ea71c02fbf6e",
+        "inspection_tool": "Chromium 159.0.8154.112 runtime and direct capture inspection",
+        "scope": "Original generated WebGL2/Canvas2D geometry, local shaders, current-revision frames and rebased pending view/quality transitions without remote dependencies or stale renderer contexts"
+      },
+      {
+        "path": "expected/primary.json",
+        "sha256": "314b1413cbec5b0d3f2bf9ca888fc40ed91aced792f4dcddc7cc9922c178dc8d",
+        "inspection_tool": "python -B verify normalized JSON and golden freshness",
+        "scope": "Three semantic views and normalized trace, not pixel evidence"
+      },
+      {
+        "path": "expected/alternative.json",
+        "sha256": "c17a8f05754f4938e4d807d080b989b11a956ec452453e9cf983bdf0bd3495d2",
+        "inspection_tool": "python -B same-content structural comparison",
+        "scope": "Three flat explanatory panels sharing all canonical content with one layered scene"
+      },
+      {
+        "path": "expected/browser-runtime.json",
+        "sha256": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
+        "inspection_tool": "Chromium 159.0.8154.112/ChromeDriver 159.0.8154.112; River view_image; python -B freshness checks",
+        "scope": "SwiftShader WebGL2, forced Canvas2D/no-renderer/reduced-motion paths, same-tick flow/detail/rev2 with 1512 vertices, rapid/pointer cases, shader failure/fresh-context recovery and 12 reviewed fixed captures plus directed scratch captures"
+      },
+      {
+        "path": "expected/desktop-flow.png",
+        "sha256": "e392259f5af763c8cbf69a4893a33305b29868e96d4690f67545d438a58c4f1d",
+        "inspection_tool": "Chromium capture and River view_image",
+        "scope": "Actual layered flow state with six separate front-rack ports and visible explanatory route"
+      },
+      {
+        "path": "expected/reduced-motion-mobile.png",
+        "sha256": "0441ab0e94c62adde5926d684cd63267da649c990277ea8fb58d04fda70a0460",
+        "inspection_tool": "Chromium emulated reduced motion and River view_image",
+        "scope": "Original inline SVG and readable HTML before any optional frame at 390 CSS pixels"
+      }
+    ],
+    "transformations": [
+      "The published previs/progressive-enhancement account was re-expressed as an [I] design hypothesis; no quotation, code or source template was imported.",
+      "New fictitious Calder C3 copy, dimensions, six-port geometry, camera scenes and shaders replace all external subjects and trade dress.",
+      "One layered scene and a three-panel flat sequence are generated from the same canonical fixture; composition and spatial structure change, not merely palette.",
+      "Offline first HTML contains inline SVG and all text. WebGL2/Canvas2D are generated locally after the readable baseline; GPU capability never enters normalized semantic state.",
+      "Real Chromium evidence was refined after direct pixel review: capture framing, depth sign, route visibility, six-port separation and Canvas2D projection were corrected; no browser failure was promoted to a pass.",
+      "QA 0b73681 attempt-2 correction keeps normalized model version 1.0.0 but updates browser evidence to 1.1.0: pending view commits are rebased onto current state, frame revision/camera/geometry is asserted, context-family changes allocate a fresh canvas, shader failure never claims a null renderer, and repeated fallback/recovery is observed without uncaught page errors."
+    ],
+    "fixture_origin": {
+      "generator": "T305 authored JSON and helix-immersive-progressive-core/browser",
+      "version": "1.1.0",
+      "seed": null,
+      "source_inputs": [
+        "Original implementation brief in demo/brief.txt"
+      ],
+      "modifications": "Original content manually authored; deterministic JSON/HTML/SVG serialization and original arithmetic WebGL/Canvas/SVG geometry; actual Chromium captures manually reviewed and source-freshness pinned.",
+      "omitted_assets": [
+        "Awwwards screenshots",
+        "abeto/Igloo branding and composition",
+        "remote scripts/styles/fonts/shaders/images",
+        "third-party models/textures/audio",
+        "upstream page code",
+        "physical-GPU or other-engine captures"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-abeto-previs-published",
+      "label": "published",
+      "claim": "The T200-cited abeto account publishes grey/untextured previs and continual performance measurement as part of its production account.",
+      "source_ids": [
+        "abeto-igloo-previs-account"
+      ],
+      "locator": "https://www.awwwards.com/igloo-inc-case-study.html",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Published production rationale is not an independent frame-rate result, an upstream render observation by T305 or a prescription for this package's geometry."
+      ]
+    },
+    {
+      "evidence_id": "ev-progressive-core-observed",
+      "label": "observed",
+      "claim": "Two deterministic core runs preserve three canonical explanatory scenes, quality tiers, geometric route samples and normalized view/orbit/zoom/quality transitions; renderer downshift leaves semantic state unchanged.",
+      "source_ids": [
+        "original-calder-progressive"
+      ],
+      "locator": "expected/primary.json",
+      "observation_scope": "runtime",
+      "artifact_sha256": "314b1413cbec5b0d3f2bf9ca888fc40ed91aced792f4dcddc7cc9922c178dc8d",
+      "observed_at": "2027-01-01T01:00:06Z",
+      "tool": "python -B verify; exact golden bytes and mutation guards",
+      "limitations": [
+        "Normalized model and JSON are not rendered browser or assistive-technology evidence."
+      ]
+    },
+    {
+      "evidence_id": "ev-flat-alternative-observed",
+      "label": "observed",
+      "claim": "The alternative uses the identical fixture/content inventory and canonical camera states but three independent flat posters and no layered controller, rather than a color or style swap.",
+      "source_ids": [
+        "original-calder-progressive"
+      ],
+      "locator": "expected/alternative.json",
+      "observation_scope": "export",
+      "artifact_sha256": "c17a8f05754f4938e4d807d080b989b11a956ec452453e9cf983bdf0bd3495d2",
+      "observed_at": "2027-01-01T01:00:06Z",
+      "tool": "python -B normalized same-content/structure assertions and HTML parser",
+      "limitations": [
+        "Structural difference alone does not establish that either composition is preferable or improves comprehension."
+      ]
+    },
+    {
+      "evidence_id": "ev-browser-render-observed",
+      "label": "observed",
+      "claim": "Chromium 159.0.8154.112 with ANGLE/Vulkan SwiftShader produced actual WebGL2 pixels for flow and service, distinct draft/detail geometry/pixels, a forced Canvas2D downshift and original PNGs; direct review covered all 12 final captures.",
+      "source_ids": [
+        "original-calder-progressive"
+      ],
+      "locator": "expected/browser-runtime.json",
+      "observation_scope": "render",
+      "artifact_sha256": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
+      "observed_at": "2027-01-01T00:59:44Z",
+      "tool": "Chromium WebDriver/readPixels; River view_image including final twelve-capture contact sheet",
+      "limitations": [
+        "Software WebGL on one Chromium/Linux runtime; no physical-GPU, FPS, cross-browser or independent-QA claim. Timer extension was unavailable, so no GPU timing value is reported."
+      ]
+    },
+    {
+      "evidence_id": "ev-browser-dom-observed",
+      "label": "observed",
+      "claim": "Browser inventories at 1440, 720, 390 and 320 CSS px report no page overflow or visible text-box overlap, and reduced motion remains on inline SVG with zero enhancement frames before selection.",
+      "source_ids": [
+        "original-calder-progressive"
+      ],
+      "locator": "expected/browser-runtime.json",
+      "observation_scope": "DOM",
+      "artifact_sha256": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
+      "observed_at": "2027-01-01T00:59:44Z",
+      "tool": "Chromium DOM geometry/computed styles and direct mobile/zoom capture review",
+      "limitations": [
+        "720 CSS px is a 200%-equivalent viewport/reflow check at a 1440 CSS-px reference, not a claim about every browser zoom mode or physical display. SVG micro-labels are redundant with adjacent HTML explanation."
+      ]
+    },
+    {
+      "evidence_id": "ev-browser-interaction-observed",
+      "label": "observed",
+      "claim": "Actual browser inputs preserve quality during pending view transitions: overview/detail/rev1 settles at flow/detail/rev2 with matching frame/camera and 1512 vertices. Rapid/Promise/pointer cases resolve only the latest commit, and shader failures use valid fresh Canvas2D or preserved SVG without uncaught page errors.",
+      "source_ids": [
+        "original-calder-progressive"
+      ],
+      "locator": "expected/browser-runtime.json",
+      "observation_scope": "interaction",
+      "artifact_sha256": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
+      "observed_at": "2027-01-01T00:59:44Z",
+      "tool": "ChromeDriver key dispatch, script-injected capability probes and normalized event reports",
+      "limitations": [
+        "Automation is not a screen-reader announcement, physical-keyboard/touch audit or proof of every failure mode."
+      ]
+    },
+    {
+      "evidence_id": "ev-progressive-transfer-inferred",
+      "label": "inferred",
+      "claim": "For genuine spatial explanations, separating semantic scene states from renderer capability and comparing layered depth with a flat same-content sequence is a HelixSkills transfer hypothesis informed by the published previs account and exercised only in this original demo.",
+      "source_ids": [
+        "abeto-igloo-previs-account",
+        "original-calder-progressive"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Implementation evidence does not promote this hypothesis to a source recommendation, a universal quality rule or a comprehension result."
+      ]
+    },
+    {
+      "evidence_id": "ev-other-runtime-unresolved",
+      "label": "unresolved",
+      "claim": "Firefox/Safari, screen readers, physical mobile devices, browser-specific zoom modes and physical-GPU behavior remain unobserved.",
+      "source_ids": [
+        "original-calder-progressive"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Chromium DOM/pixel evidence cannot satisfy those routes; they remain nonblocking optional unknowns, not claimed passes."
+      ]
+    },
+    {
+      "evidence_id": "ev-gpu-timing-unresolved",
+      "label": "unresolved",
+      "claim": "GPU frame timings and low-end-device performance remain unmeasured because EXT_disjoint_timer_query_webgl2 was unavailable in the observed WebGL2 context.",
+      "source_ids": [
+        "original-calder-progressive"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Actual draw/readback and pixel differences are not timing evidence; no frame-rate or low-end performance claim is made."
+      ]
+    }
+  ],
+  "terminology": [
+    {
+      "term": "reading-first-enhancement",
+      "definition": "The complete explanation and inline SVG are usable before and without progressive rendering.",
+      "observable_implementation": "index.html contains canonical DOM text, a skip link and inline SVG; browser.js starts with a hidden canvas and only enhances after model validation.",
+      "verification": "Required core rejects missing/reduced/remote content; actual no-renderer observation preserves semantic state and reading.",
+      "evidence_ids": [
+        "ev-progressive-core-observed",
+        "ev-browser-interaction-observed",
+        "ev-progressive-transfer-inferred"
+      ]
+    },
+    {
+      "term": "renderer-independent-scene",
+      "definition": "Semantic view, camera, quality and inputs remain independent of WebGL/Canvas/SVG availability.",
+      "observable_implementation": "Python and JS models normalize identical state shapes; renderer_downshift returns an identical state.",
+      "verification": "Negative core mutation checks and browser downshift compare the normalized state, not renderer props.",
+      "evidence_ids": [
+        "ev-progressive-core-observed",
+        "ev-browser-interaction-observed"
+      ]
+    },
+    {
+      "term": "reduced-before-first-frame",
+      "definition": "A reduced-motion request selects the original static SVG before any optional canvas frame or staged transition.",
+      "observable_implementation": "matchMedia is read at enhancement initialization; reduced state returns before context creation and view selection commits synchronously.",
+      "verification": "Actual reduced-motion runtime reports backend=null, hidden canvas, last_frame=null and zero animated frames; the PNG is directly inspected.",
+      "evidence_ids": [
+        "ev-browser-dom-observed",
+        "ev-browser-render-observed"
+      ]
+    },
+    {
+      "term": "same-content-structural-depth",
+      "definition": "A single spatial stage and three independent flat posters preserve identical explanatory records while changing depth/composition.",
+      "observable_implementation": "core.py generates one controller stage versus three sequence-poster elements from one fixture.",
+      "verification": "Expected JSON inventories and actual browser copy inventories are equal; removing flat panel structure fails.",
+      "evidence_ids": [
+        "ev-flat-alternative-observed",
+        "ev-browser-dom-observed"
+      ]
+    },
+    {
+      "term": "illustrative-previs",
+      "definition": "Simple generated geometry clarifies setup relationships without pretending to simulate fluid or represent branded product truth.",
+      "observable_implementation": "Original boxes, an overlay route and a service plate depict the fictitious corridor; disclosure accompanies every view.",
+      "verification": "All visible states are locally generated and captured; source accounts and brand assets are excluded.",
+      "evidence_ids": [
+        "ev-abeto-previs-published",
+        "ev-browser-render-observed",
+        "ev-progressive-transfer-inferred"
+      ]
+    }
+  ],
+  "observed_choices": [
+    {
+      "choice_id": "choice-canonical-three-states",
+      "statement": "Overview, flow and service each bind one camera to specific semantic layers and explanatory copy; quality changes route tessellation only.",
+      "source_locator": "expected/primary.json",
+      "evidence_ids": [
+        "ev-progressive-core-observed"
+      ],
+      "measurement": {
+        "value": "3 views / 3 tiers / 6 ports",
+        "unit": "canonical scene and quality counts",
+        "method": "Inspect normalized views, layer IDs, quality segments and ordered port IDs."
+      }
+    },
+    {
+      "choice_id": "choice-flat-vs-layered",
+      "statement": "The structural alternative preserves canonical content but replaces one layered controller with three independent sequence posters.",
+      "source_locator": "expected/alternative.json",
+      "evidence_ids": [
+        "ev-flat-alternative-observed"
+      ],
+      "measurement": {
+        "value": "1 scene/3 controls vs 3 panels/0 controls",
+        "unit": "structure counts",
+        "method": "Compare normalized structure fields and actual DOM controls/panels."
+      }
+    },
+    {
+      "choice_id": "choice-real-webgl-downshift",
+      "statement": "WebGL2 is actually initialized on ANGLE SwiftShader; forcing null WebGL2 uses Canvas2D, while removing both contexts leaves inline SVG and complete HTML.",
+      "source_locator": "expected/browser-runtime.json",
+      "evidence_ids": [
+        "ev-browser-render-observed",
+        "ev-browser-interaction-observed"
+      ],
+      "measurement": {
+        "value": "WebGL2 + Canvas2D + SVG",
+        "unit": "three observed capability paths",
+        "method": "Read actual runtime/probe reports and inspect corresponding original captures."
+      }
+    },
+    {
+      "choice_id": "choice-reduced-before-frame",
+      "statement": "Reduced motion makes no optional frame before a view selection and leaves the canvas hidden; all three explanations remain readable.",
+      "source_locator": "expected/reduced-motion-mobile.png",
+      "evidence_ids": [
+        "ev-browser-dom-observed",
+        "ev-browser-render-observed"
+      ],
+      "measurement": {
+        "value": 0,
+        "unit": "animated enhancement frames before selection",
+        "method": "Inspect reduced-motion event/runtime report and reviewed 390px capture."
+      }
+    },
+    {
+      "choice_id": "choice-responsive-reading",
+      "statement": "At 1440, 720, 390 and 320 CSS px the measured page stays within viewport width and visible text boxes do not overlap.",
+      "source_locator": "expected/browser-runtime.json",
+      "evidence_ids": [
+        "ev-browser-dom-observed",
+        "ev-browser-interaction-observed"
+      ],
+      "measurement": {
+        "value": "1440 / 720 / 390 / 320 / 0",
+        "unit": "viewport CSS px / measured overlaps",
+        "method": "Recompute actual DOM box intersections and inspect captures at each responsive state."
+      }
+    }
+  ],
+  "transfer": {
+    "principle_id": "progressive-spatial-explanation",
+    "statement": "Use previs to clarify a genuine spatial task, but keep a complete reading baseline and derive every enhancement from normalized semantic states rather than from renderer capability or spectacle.",
+    "design_problem_slugs": [
+      "spatial-explanation",
+      "progressive-enhancement",
+      "readable-3d-previsualization"
+    ],
+    "evidence_ids": [
+      "ev-abeto-previs-published",
+      "ev-progressive-core-observed",
+      "ev-flat-alternative-observed",
+      "ev-browser-render-observed",
+      "ev-browser-dom-observed",
+      "ev-progressive-transfer-inferred"
+    ],
+    "decisions": [
+      {
+        "decision_id": "decision-reading-before-gpu",
+        "terminology_terms": [
+          "reading-first-enhancement",
+          "reduced-before-first-frame"
+        ],
+        "implementation_instruction": "Start with semantic HTML and original inline SVG; initialize optional rendering only after checking reduced motion and fixture validity; preserve all controls as HTML.",
+        "verification_ids": [
+          "verify-immersive-progressive",
+          "chromium-webgl-capture"
+        ]
+      },
+      {
+        "decision_id": "decision-capability-outside-state",
+        "terminology_terms": [
+          "renderer-independent-scene"
+        ],
+        "implementation_instruction": "Normalize scene/camera/quality transitions separately from capability probes and report backend diagnostics only in optional runtime evidence.",
+        "verification_ids": [
+          "verify-immersive-progressive",
+          "chromium-webgl-capture"
+        ]
+      },
+      {
+        "decision_id": "decision-compare-depth-structure",
+        "terminology_terms": [
+          "same-content-structural-depth",
+          "illustrative-previs"
+        ],
+        "implementation_instruction": "Use the same fixture to choose between one layered stage and a flat explanatory sequence; reject skin-only alternatives and avoid remote visual dependencies.",
+        "verification_ids": [
+          "verify-immersive-progressive",
+          "chromium-webgl-capture"
+        ]
+      }
+    ],
+    "limits": [
+      "Use only when depth has explanatory value; do not infer comprehension or performance from this one model.",
+      "Chromium/SwiftShader observations are not hardware benchmarks or cross-browser/assistive-technology guarantees."
+    ]
+  },
+  "exclusions": [
+    {
+      "do_not_copy": "Awwwards/Igloo/abeto branding, layouts, screenshots, models, type, awards preloader, chromatic treatment or scroll choreography",
+      "reason": "Source evidence is reference-only; those distinctive assets/compositions are neither required nor cleared for reuse.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "Remote Three.js, CDN modules, remote shaders, imagery, fonts, telemetry or a mandatory local web service",
+      "reason": "The reference's core must execute from original package-local inputs offline; bundled presence does not itself grant asset permission.",
+      "category": "functional"
+    },
+    {
+      "do_not_copy": "A preloader, scroll hijack, canvas-trapped labels, mandatory motion or an invented GPU timing/pass",
+      "reason": "These undermine reading, reduced motion and honest capability evidence.",
+      "category": "ethical"
+    },
+    {
+      "do_not_copy": "A different color palette presented as a structural alternative or generic spinning shapes unrelated to the subject",
+      "reason": "Depth must solve the spatial-explanation problem and the comparison must preserve content while changing structure.",
+      "category": "aesthetic"
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "flat-explanatory-sequence",
+      "entrypoint": "demo/sequence.html",
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "65cddc2bfd2ec476869c180166134eaebed71cc4e25020c0507d02e0231451ac",
+      "structural_delta": "Replace the single layered WebGL/Canvas/SVG stage and three live view controls with three independent flat explanatory SVG-plus-copy panels in canonical order; no canvas or view controller.",
+      "comparison_question": "Does layered spatial context make this corridor's relationships clearer than simply scanning three flat setup steps, without removing reading-first access?",
+      "expected_artifact_ids": [
+        "expected-alternative-states",
+        "expected-flat-desktop",
+        "expected-flat-mobile"
+      ]
+    }
+  ],
+  "demo": {
+    "entrypoint": "demo/index.html",
+    "fixture_path": "demo/fixture.json",
+    "content_fixture_sha256": "65cddc2bfd2ec476869c180166134eaebed71cc4e25020c0507d02e0231451ac",
+    "core_runtime": "Python standard library for deterministic generation; browser-native DOM, inline SVG, WebGL2 or Canvas2D only as optional local enhancement",
+    "runtime_version_floor": "Python 3.9 and a current local HTML browser; WebGL2 is optional and explicitly probed",
+    "dependencies": [],
+    "core_open_command": "python3 -B demo/core.py --variant layered --report --output /tmp/calder-primary.json; open demo/index.html directly in an available browser",
+    "network_required": false,
+    "writes": [
+      "primary.json",
+      "alternative.json",
+      "reduced.svg",
+      "verification.json"
+    ]
+  },
+  "expected": [
+    {
+      "expected_id": "expected-primary-states",
+      "path": "expected/primary.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original core 1.0.0 from original Calder fixture; T305 generated",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "314b1413cbec5b0d3f2bf9ca888fc40ed91aced792f4dcddc7cc9922c178dc8d",
+      "tolerance": "exact normalized JSON bytes"
+    },
+    {
+      "expected_id": "expected-alternative-states",
+      "path": "expected/alternative.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original same-fixture flat structural report",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "c17a8f05754f4938e4d807d080b989b11a956ec452453e9cf983bdf0bd3495d2",
+      "tolerance": "exact normalized JSON bytes"
+    },
+    {
+      "expected_id": "expected-reduced-svg",
+      "path": "expected/reduced.svg",
+      "kind": "deterministic",
+      "media_type": "image/svg+xml",
+      "origin": "Original dependency-free SVG flow poster",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "c1b28d6cb3c9d9da5c6c2089442c6d9bfd8b7b64a0cb732ece9fc42059df1efc",
+      "tolerance": "exact deterministic XML bytes"
+    },
+    {
+      "expected_id": "expected-browser-runtime",
+      "path": "expected/browser-runtime.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Actual local Chromium 159.0.8154.112 and ChromeDriver 159.0.8154.112 on SwiftShader; capability variants and DOM reports; implementation-agent visual review",
+      "comparison": "assertion-set",
+      "sha256_or_assertions": "f4c693c183775e361f49c0e57329af5c5107fc716677d09dca5e170f492efa7e",
+      "tolerance": "Current-demo source/capture hashes and semantic invariants; environment records are not normalized core output"
+    },
+    {
+      "expected_id": "expected-desktop-overview",
+      "path": "expected/desktop-overview.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original Chromium WebGL2 scene capture",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "321e3efe490aab37297f5a354b6a40ae6f08e242d2be0436662b3a246645f466",
+      "tolerance": "Pinned original evidence, not a cross-rasterizer golden"
+    },
+    {
+      "expected_id": "expected-desktop-flow",
+      "path": "expected/desktop-flow.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original Chromium WebGL2 flow scene capture",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "e392259f5af763c8cbf69a4893a33305b29868e96d4690f67545d438a58c4f1d",
+      "tolerance": "Different states must produce different actual pixels"
+    },
+    {
+      "expected_id": "expected-desktop-service",
+      "path": "expected/desktop-service.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original Chromium WebGL2 service capture",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "d8985d6770ddf593fba089036a05cc051550c6d0122b3284bf51cd3cc296c905",
+      "tolerance": "Pinned original evidence"
+    },
+    {
+      "expected_id": "expected-canvas-flow",
+      "path": "expected/canvas-flow.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Actual WebGL readPixels/toDataURL flow canvas",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "92f10ab1aeb43e70862ff7d35eef77e54ae5069ac460a1439d88c66b83e3b3ee",
+      "tolerance": "Pinned actual canvas pixels"
+    },
+    {
+      "expected_id": "expected-canvas-service",
+      "path": "expected/canvas-service.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Actual WebGL readPixels/toDataURL service canvas",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "40593777c250640fd1da8a90806082b2310ac5da518b27825f6af90c5c0218a0",
+      "tolerance": "Pinned actual canvas pixels"
+    },
+    {
+      "expected_id": "expected-canvas-downshift",
+      "path": "expected/canvas2d-downshift.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Chromium with WebGL2 deliberately forced unavailable",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "a34006fb4b4f11aecce58120619b3115258deeb64c1d45b17d7f5a1a1f57888c",
+      "tolerance": "Capability-specific original capture"
+    },
+    {
+      "expected_id": "expected-reduced-mobile",
+      "path": "expected/reduced-motion-mobile.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Chromium 390px reduced-motion before first enhancement frame",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "0441ab0e94c62adde5926d684cd63267da649c990277ea8fb58d04fda70a0460",
+      "tolerance": "Static SVG baseline and DOM invariants"
+    },
+    {
+      "expected_id": "expected-mobile-layered",
+      "path": "expected/mobile-layered.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Chromium 390x844 original layered view",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "51f31facf6ff05d984803bf046cdd983697bceec7def277a3c420c424ec5fc58",
+      "tolerance": "No horizontal overflow or visible text overlap"
+    },
+    {
+      "expected_id": "expected-zoom-equivalent",
+      "path": "expected/zoom-200-equivalent.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Chromium 720px 200%-equivalent reflow from 1440px reference",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "f0817198d5b2114f5dcfb6d41ab55f9839991b48f734d0be04a838787d7734d6",
+      "tolerance": "Reflow evidence only, not all zoom modes"
+    },
+    {
+      "expected_id": "expected-narrow-layered",
+      "path": "expected/narrow-layered.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Chromium 320x800 original layered narrow view",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "deb3304904a97edbfffa0bfc25b49ae8067efcd35516425bf7f6a043c006649f",
+      "tolerance": "No horizontal overflow"
+    },
+    {
+      "expected_id": "expected-flat-desktop",
+      "path": "expected/desktop-flat-sequence.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original full-page flat alternative in Chromium",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "c6d94dee3d85311e91a54ea8955fe8d8069ed4d2114c1da967edd0a693e42a4c",
+      "tolerance": "Structural full-page evidence"
+    },
+    {
+      "expected_id": "expected-flat-mobile",
+      "path": "expected/mobile-flat-sequence.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original 390px flat alternative in Chromium",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "0489fa5452bea3430f4c03e15e3f82e778b57a65140c71af47faa9747dc5bd43",
+      "tolerance": "Full canonical content retained"
+    }
+  ],
+  "verification": {
+    "check_id": "verify-immersive-progressive",
+    "entrypoint": "verify",
+    "command_argv": [
+      "python3",
+      "-B",
+      "{package}/verify",
+      "--output-root",
+      "{scratch}"
+    ],
+    "working_directory": ".",
+    "expected_artifact_ids": [
+      "expected-primary-states",
+      "expected-alternative-states",
+      "expected-reduced-svg",
+      "expected-browser-runtime",
+      "expected-desktop-overview",
+      "expected-desktop-flow",
+      "expected-desktop-service",
+      "expected-canvas-flow",
+      "expected-canvas-service",
+      "expected-canvas-downshift",
+      "expected-reduced-mobile",
+      "expected-mobile-layered",
+      "expected-zoom-equivalent",
+      "expected-narrow-layered",
+      "expected-flat-desktop",
+      "expected-flat-mobile"
+    ],
+    "assertions": [
+      "Two isolated core runs regenerate byte-identical HTML/JSON/SVG/validation output and compare all precommitted goldens.",
+      "Invalid scene/quality/input, absent renderer and semantic/golden drift fail closed.",
+      "One layered scene and three flat panels preserve identical canonical content.",
+      "Pinned real Chromium runtime/capture hashes are fresh; no-reduced-motion, no-WebGL and no-renderer claims remain distinct.",
+      "Implementation-agent review covers all twelve final PNGs; no independent-QA or corpus-complete claim."
+    ],
+    "timeout_seconds": 45,
+    "required": true,
+    "offline_safe": true,
+    "repeatability": {
+      "runs": 2,
+      "comparison": "Recursive file hashes plus exact expected bytes, excluding actual runtime diagnostics from normalized core",
+      "deterministic": true
+    },
+    "temporary_output_root": "{scratch}"
+  },
+  "optional_checks": [
+    {
+      "check_id": "chromium-webgl-capture",
+      "runtime": "Chromium 159+ with matching ChromeDriver and a real local WebGL2 context; software or hardware renderer is reported, WebGPU is not required",
+      "probe_argv": [
+        "python3",
+        "-B",
+        "{package}/demo/probe_browser.py"
+      ],
+      "command_argv": [
+        "python3",
+        "-B",
+        "{package}/demo/browser_check.py",
+        "--output-root",
+        "{scratch}/browser",
+        "--expected",
+        "{package}/expected/browser-runtime.json"
+      ],
+      "expected_artifact_ids": [
+        "expected-browser-runtime",
+        "expected-desktop-flow",
+        "expected-canvas-service",
+        "expected-canvas-downshift",
+        "expected-reduced-mobile"
+      ],
+      "fallback_check_id": "verify-immersive-progressive",
+      "unavailable_is_not_pass": true
+    }
+  ],
+  "license_reuse": {
+    "source_reuse_status": "reference-only",
+    "demo_reuse_status": "original",
+    "components": [
+      {
+        "path_glob": "demo/*",
+        "origin": "Original T305 code, copy, fixture, models and shaders",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "demo/brief.txt",
+        "permission_note": "Created within the authorized T305 original-demo scope; no license is invented for external references and no external code/assets are bundled.",
+        "modifications": "New work only; fictitious dimensions and generated geometry.",
+        "asset_scope": "All package-local demo source and original inline model/shader text"
+      },
+      {
+        "path_glob": "expected/*",
+        "origin": "Original deterministic exports and actual captures of this package",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "demo/brief.txt",
+        "permission_note": "Generated solely from bundled original demo assets under the same authorized scope; no third-party capture.",
+        "modifications": "Direct reviewed browser captures and normalized JSON/SVG only.",
+        "asset_scope": "All evidence bytes in expected/"
+      }
+    ],
+    "notices": [
+      "No source code or assets were taken from abeto/Igloo/Awwwards.",
+      "Calder C3 is fictional; copy, geometry, shader text, exports and captures are original.",
+      "No new OSS license or per-asset third-party permission is asserted."
+    ]
+  },
+  "unknowns": [
+    {
+      "question": "How do other engines, assistive technologies, physical mobile devices, browser zoom variants and physical GPUs present this scene?",
+      "attempted_route": "Actual local Chromium DOM/WebGL/CDP and direct capture review; no other engine/device runtime was available or claimed.",
+      "observed_at": "2027-01-01T00:59:44Z",
+      "resolution_required": "Run those exact separate runtimes and record DOM/interaction/render evidence without upgrading Chromium observations.",
+      "blocks_ready": false
+    },
+    {
+      "question": "What are actual GPU frame timings and low-end-device performance?",
+      "attempted_route": "Queried EXT_disjoint_timer_query_webgl2 during actual WebGL capture; extension was unavailable, so readback/draw evidence was recorded without a timing number.",
+      "observed_at": "2027-01-01T00:59:44Z",
+      "resolution_required": "Use a runtime exposing a valid timing mechanism or a separately declared device benchmark; do not treat SwiftShader draw calls as FPS.",
+      "blocks_ready": false
+    }
+  ]
+}

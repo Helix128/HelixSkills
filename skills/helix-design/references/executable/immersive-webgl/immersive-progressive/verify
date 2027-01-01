@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Verify immersive-progressive twice against committed goldens and real-render evidence."""
+
+import argparse
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import struct
+import subprocess
+import sys
+import tempfile
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+DEMO = HERE / "demo"
+EXPECTED = HERE / "expected"
+SPEC = importlib.util.spec_from_file_location("helix_immersive_progressive_core", DEMO / "core.py")
+core = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(core)
+
+
+def sha_bytes(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+def sha_file(path):
+    return sha_bytes(Path(path).read_bytes())
+
+
+def assert_equal(actual, expected, label):
+    if actual != expected:
+        raise core.SceneContractError(f"golden mismatch: {label}")
+
+
+def expect_error(checks, check_id, callback, message):
+    try:
+        callback()
+    except (core.SceneContractError, AssertionError) as exc:
+        if message not in str(exc):
+            raise AssertionError(f"{check_id}: unexpected error {exc}") from exc
+        checks.append({"check_id": check_id, "state": "pass", "observed_error": str(exc)})
+        return
+    raise AssertionError(f"negative path was accepted: {check_id}")
+
+
+def run_core(fixture, variant, output, report=False, reduced=False):
+    command = [sys.executable, "-B", str(DEMO / "core.py"), "--fixture", str(fixture), "--variant", variant, "--output", str(output)]
+    if report:
+        command.append("--report")
+    if reduced:
+        command.append("--reduced-svg")
+    completed = subprocess.run(command, capture_output=True, text=True, timeout=15, check=False)
+    if completed.returncode:
+        raise AssertionError(f"core exited {completed.returncode}: {completed.stderr.strip()}")
+
+
+def check_browser_evidence():
+    path = EXPECTED / "browser-runtime.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data["schema"] != "calder-browser-runtime/v1" or data["result"] != "pass":
+        raise core.SceneContractError("browser runtime evidence is absent or not a pass")
+    hashes = {name: sha_file(DEMO / name) for name in data["source_hashes"]}
+    if hashes != data["source_hashes"]:
+        raise core.SceneContractError("stale expected browser report for current demo bytes")
+    if not data["gpu"].get("unmasked_renderer") or data["gpu"].get("timer_extension") is not False:
+        raise core.SceneContractError("actual WebGL runtime/probe capability record changed unexpectedly")
+    if len(data["views"]) != 2 or {item["view"] for item in data["views"]} != {"flow", "service"}:
+        raise core.SceneContractError("real WebGL flow/service states are missing")
+    pixel_hashes = [item["pixels"]["png_sha256"] for item in data["views"]]
+    if len(set(pixel_hashes)) != 2:
+        raise core.SceneContractError("WebGL states did not change pixels")
+    if not data["quality_pixel_check"]["different_pixels"] or data["quality_pixel_check"]["draft_frame"]["primitive_vertices"] >= data["quality_pixel_check"]["detail_frame"]["primitive_vertices"]:
+        raise core.SceneContractError("WebGL quality tiers lack a real geometry/pixel difference")
+    if data["reduced_motion"]["animated_frames"] != 0 or data["reduced_motion"]["first"]["report"]["last_frame"] is not None or not data["reduced_motion"]["first"]["canvas"] or data["reduced_motion"].get("static_selected_view") != "flow":
+        raise core.SceneContractError("reduced-motion record does not prove flat state before first frame and selected static SVG")
+    qa = data["qa_regressions"]
+    same = qa["same_tick"]
+    for field, value in (("view", "flow"), ("quality", "detail"), ("revision", 2)):
+        if same["settled"]["state"][field] != value or same["settled"]["last_frame"][field] != value:
+            raise core.SceneContractError(f"pending view/quality regressed on {field}")
+    if same["during"]["state"]["quality"] != "detail" or same["during"]["state"]["revision"] != 1:
+        raise core.SceneContractError("quality event was lost during pending transition")
+    if same["settled"]["last_frame"]["primitive_vertices"] != 360 + 36 * 32:
+        raise core.SceneContractError("detail renderer geometry does not follow the normalized tier")
+    if [item["committed"] for item in qa["rapid_repeats"]["transitions"]] != [False, False, True]:
+        raise core.SceneContractError("stale rapid view Promises were not interrupted/resolved in order")
+    if qa["pointer_selection"]["pressed"] != ["flow"] or qa["pointer_selection"]["poster"] != ["flow"]:
+        raise core.SceneContractError("pointer controls/poster diverged from current view")
+    if qa["quality_before_after_settle"]["after"]["state"]["quality"] != "balanced" or qa["quality_before_after_settle"]["after"]["state"]["revision"] != 7:
+        raise core.SceneContractError("quality selection after completion was lost or reverted")
+    recovered = qa["renderer_denied_then_recovered"]
+    denied = recovered["denied"]
+    if denied["report"]["backend"] is not None or not denied["canvasHidden"] or denied["page_errors"] or denied["visiblePosters"] != 1 or denied["articles"] != 3:
+        raise core.SceneContractError("hard renderer failure no longer fails closed to accessible SVG without uncaught errors")
+    canvas_recovery = recovered["recovered"]
+    if canvas_recovery["page_errors"] or canvas_recovery["report"]["backend"]["kind"] != "canvas2d" or not canvas_recovery["report"]["backend"]["context_valid"] or not canvas_recovery["contextFamilyReset"]:
+        raise core.SceneContractError("shader failure did not recover through a fresh valid Canvas2D context")
+    if qa["no_gpu_only"]["renderer_error"] is not None or qa["no_gpu_only"]["errors"] != []:
+        raise core.SceneContractError("no-GPU baseline was mislabeled as an active renderer failure")
+    if data["no_webgl"]["actual_backend"]["kind"] != "canvas2d" or data["absent_renderer"]["backend"] is not None:
+        raise core.SceneContractError("no-WebGL/no-renderer paths lack explicit observations")
+    if any(item["overlap_count"] for item in data["inventory"]):
+        raise core.SceneContractError("browser text-overlap observation failed")
+    if data["visual_review"]["state"] != "inspected":
+        raise core.SceneContractError("direct capture review has not been recorded")
+    capture_names = set()
+    for capture in data["captures"]:
+        capture_names.add(capture["path"])
+        capture_path = EXPECTED / capture["path"]
+        if not capture_path.is_file() or sha_file(capture_path) != capture["sha256"]:
+            raise core.SceneContractError(f"stale or missing original browser capture {capture['path']}")
+        raw = capture_path.read_bytes()
+        if raw[:8] != b"\x89PNG\r\n\x1a\n":
+            raise core.SceneContractError(f"capture is not PNG: {capture['path']}")
+        width, height = struct.unpack(">II", raw[16:24])
+        if width < 100 or height < 100:
+            raise core.SceneContractError(f"capture lacks meaningful dimensions: {capture['path']}")
+        if capture.get("direct_visual_review") is not True:
+            raise core.SceneContractError(f"capture was not visually reviewed: {capture['path']}")
+    if set(data["visual_review"]["capture_ids"]) != capture_names:
+        raise core.SceneContractError("capture review inventory differs from evidence manifest")
+    return {"state": "pass", "real_webgl_views": 2, "original_pngs": len(capture_names), "actual_gpu": data["gpu"]["unmasked_renderer"], "timing_extension": "unavailable; no timing claim", "golden_source_freshness": True}
+
+
+def one_run(output):
+    fixture_path = DEMO / "fixture.json"
+    fixture = core.load_fixture(fixture_path)
+    output.mkdir(parents=True, exist_ok=True)
+    run_core(fixture_path, "layered", output / "layered.html")
+    run_core(fixture_path, "sequence", output / "sequence.html")
+    run_core(fixture_path, "layered", output / "primary.json", report=True)
+    run_core(fixture_path, "sequence", output / "alternative.json", report=True)
+    run_core(fixture_path, "layered", output / "reduced.svg", reduced=True)
+    generated_expectations = {
+        "primary.json": "expected", "alternative.json": "expected", "reduced.svg": "expected",
+        "layered.html": "demo/index.html", "sequence.html": "demo/sequence.html",
+    }
+    for output_name, expected_name in generated_expectations.items():
+        expected_path = EXPECTED / output_name if expected_name == "expected" else HERE / expected_name
+        assert_equal((output / output_name).read_bytes(), expected_path.read_bytes(), expected_name)
+    primary = json.loads((output / "primary.json").read_text(encoding="utf-8"))
+    alternative = json.loads((output / "alternative.json").read_text(encoding="utf-8"))
+    if primary["content"] != alternative["content"] or primary["views"] != alternative["views"]:
+        raise core.SceneContractError("flat and layered semantic scene content differs")
+    if primary["structure"]["scene_count"] != 1 or alternative["structure"]["scene_count"] != 3 or alternative["structure"]["control_count"] != 0:
+        raise core.SceneContractError("structural alternative became a scene skin")
+    layered_html = (output / "layered.html").read_text(encoding="utf-8")
+    sequence_html = (output / "sequence.html").read_text(encoding="utf-8")
+    core.inspect_html(layered_html, fixture, "layered")
+    core.inspect_html(sequence_html, fixture, "sequence")
+    checks = []
+    invalid_scene = copy.deepcopy(fixture)
+    invalid_scene["views"] = invalid_scene["views"][:2]
+    expect_error(checks, "invalid-scene-rejected", lambda invalid=invalid_scene: core.initial_state(invalid), "invalid scene")
+    invalid_layers = copy.deepcopy(fixture)
+    invalid_layers["views"][0]["layers"] = ["shell"]
+    expect_error(checks, "invalid-layer-state-rejected", lambda invalid=invalid_layers: core.initial_state(invalid), "invalid scene layers")
+    state = core.initial_state(fixture)
+    expect_error(checks, "invalid-quality-rejected", lambda: core.apply_event(fixture, state, {"type": "select_quality", "quality": "ultra"}), "invalid quality")
+    expect_error(checks, "noninteger-orbit-rejected", lambda: core.apply_event(fixture, state, {"type": "orbit", "delta": {"yaw": 0.5, "pitch": 1}}), "integer degrees")
+    before_no_renderer = core.apply_event(fixture, state, {"type": "renderer_downshift"})
+    assert_equal(before_no_renderer, state, "absent renderer mutated scene")
+    checks.append({"check_id": "absent-renderer-preserves-normalized-scene", "state": "pass"})
+    first = core.apply_event(fixture, state, {"type": "orbit", "delta": {"yaw": 8, "pitch": 2}})
+    second = core.apply_event(fixture, state, {"type": "orbit", "delta": {"yaw": 9, "pitch": 2}})
+    if first == second:
+        raise core.SceneContractError("input difference did not change normalized output")
+    checks.append({"check_id": "input-difference-changes-state", "state": "pass"})
+    expect_error(checks, "golden-freshness-mutation-rejected", lambda: assert_equal((output / "primary.json").read_bytes() + b"\n", (EXPECTED / "primary.json").read_bytes(), "deliberate stale byte"), "golden mismatch")
+    drift = copy.deepcopy(fixture)
+    drift["views"][0]["body"] = "Deliberate semantic generator drift"
+    drift_bytes = core.canonical_json(core.scene_inventory(drift, "layered")).encode("utf-8")
+    expect_error(checks, "semantic-generator-drift-rejected", lambda: assert_equal(drift_bytes, (EXPECTED / "primary.json").read_bytes(), "semantic golden"), "golden mismatch")
+    expect_error(checks, "canonical-copy-drift-rejected", lambda: core.inspect_html(layered_html.replace("Keep the three volumes on one axis", "Changed title only"), fixture, "layered"), "canonical fixture")
+    expect_error(checks, "flat-skin-mutation-rejected", lambda: core.inspect_html(sequence_html.replace('class="sequence-poster"', 'class="sequence-poster skin"', 1), fixture, "sequence"), "flat alternative")
+    expect_error(checks, "scroll-hijack-source-rejected", lambda: core.inspect_html(layered_html + "<style>html{scroll-behavior:smooth}</style>", fixture, "layered"), "ordinary scroll")
+    expect_error(checks, "missing-reduced-motion-rejected", lambda: core.inspect_html(layered_html.replace("@media(prefers-reduced-motion:reduce)", "@media(all)", 1), fixture, "layered"), "reduced motion")
+    checks.append(check_browser_evidence() | {"check_id": "pinned-real-browser-evidence-freshness"})
+    report = {
+        "state": "pass", "schema": "calder-progressive-verification/v1",
+        "positive": {"semantic_views": 3, "quality_tiers": 3, "trace_events_including_reset": len(primary["trace"]), "structural_alternative": "one layered scene vs three flat panels", "expected_goldens_compared": len(generated_expectations)},
+        "negative_checks": checks,
+    }
+    (output / "validation.json").write_text(core.canonical_json(report), encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path, required=True)
+    args = parser.parse_args()
+    args.output_root.mkdir(parents=True, exist_ok=True)
+    for run in (1, 2):
+        one_run(args.output_root / f"run-{run}")
+    first = {path.relative_to(args.output_root / "run-1"): sha_file(path) for path in (args.output_root / "run-1").rglob("*") if path.is_file()}
+    second = {path.relative_to(args.output_root / "run-2"): sha_file(path) for path in (args.output_root / "run-2").rglob("*") if path.is_file()}
+    if first != second:
+        raise AssertionError("two deterministic runs produced different files")
+    summary = {"state": "pass", "runs": 2, "deterministic_file_hashes": {key.as_posix(): value for key, value in sorted(first.items())}, "core_stdout_excludes_environment": True}
+    encoded = core.canonical_json(summary)
+    (args.output_root / "report.json").write_text(encoded, encoding="utf-8")
+    print(encoded, end="")
+
+
+if __name__ == "__main__":
+    main()

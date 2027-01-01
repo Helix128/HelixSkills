@@ -1,0 +1,811 @@
+{
+  "schema_version": 1,
+  "id": "immersive-controller",
+  "title": "Persistent native scene controls with an equivalent command-driven model",
+  "atlas_base": "immersive-webgl",
+  "medium": "native-gui",
+  "status": "ready",
+  "design_problems": [
+    "scene-inspection",
+    "quality-tier-control",
+    "multi-input-scene-review"
+  ],
+  "route": {
+    "when": "A tool user must inspect genuine scene states while persistent view/quality widgets and keyboard/pointer/command inputs remain operable through one deterministic model.",
+    "prefer_with": [
+      "3d-previsualization",
+      "native-scene-review",
+      "quality-tier-tools",
+      "headless-model-verification"
+    ],
+    "not_when": [
+      "Do not turn an ordinary editor, portfolio or article into a game when no repeated scene inspection is required.",
+      "Do not replace the included native Tk shell with JSON/SVG or a pure headless model; those are additional required evidence only.",
+      "Do not vendor Bruno Simon's portfolio, car, world, sounds, models or dependency tree, and do not infer per-asset permission from the root MIT license."
+    ],
+    "complements": [
+      "immersive-progressive"
+    ],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "bruno-simon-portfolio-published",
+      "title": "Bruno Simon portfolio interaction account",
+      "creators": [
+        "Bruno Simon"
+      ],
+      "publisher": "bruno-simon.com / inherited T002 research",
+      "kind": "primary-account",
+      "locators": [
+        "https://bruno-simon.com"
+      ],
+      "publication_date": "2019-01-01",
+      "version": null,
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "T002 recorded the live drivable world, quality settings and keyboard/mouse/gamepad/mobile inputs. T200/T305 did not rerun those interactions; exact live-page version is unknown and no source asset is bundled."
+    },
+    {
+      "source_id": "bruno-folio-root-code-license",
+      "title": "folio-2019 root license and package manifest",
+      "creators": [
+        "Bruno Simon"
+      ],
+      "publisher": "GitHub / brunosimon/folio-2019",
+      "kind": "code",
+      "locators": [
+        "https://github.com/brunosimon/folio-2019/blob/540f13573a6da282eae942a4c67335b97cd18970/license.md",
+        "https://github.com/brunosimon/folio-2019/blob/540f13573a6da282eae942a4c67335b97cd18970/package.json"
+      ],
+      "publication_date": null,
+      "version": "0.0.0",
+      "revision_or_commit": "540f13573a6da282eae942a4c67335b97cd18970",
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "T200 source-only inspection recorded root MIT license, package version placeholder and named dependencies. That root license is not treated as an audit or permission for individual portfolio assets; no code or asset was imported."
+    },
+    {
+      "source_id": "original-calder-controller",
+      "title": "Original Tk scene controller, shared core, exact runtime lock and X11 evidence",
+      "creators": [
+        "HelixSkills project contributors"
+      ],
+      "publisher": "HelixSkills",
+      "kind": "repository-artifact",
+      "locators": [
+        "demo/native.py",
+        "demo/core.py",
+        "expected/native-runtime.json"
+      ],
+      "publication_date": "2027-01-01",
+      "version": "1.1.0",
+      "revision_or_commit": null,
+      "accessed_at": "2027-01-01T01:54:17Z",
+      "version_note": "Original fixture/controller view and local deterministic artifacts. Working-tree inputs are hash-pinned; repository revision is assigned only after commit. Xvfb 26.1.0-5.1, Python 3.14.10 and Tcl/Tk 8.6.16 are observed local runtimes, not vendored dependencies."
+    }
+  ],
+  "provenance": {
+    "research_chain": [
+      ".hypercoop/artifacts/T200.md sections 1–4 and 3.2 #10: source-only root MIT record at commit 540f13573a6da282eae942a4c67335b97cd18970, inherited published quality/multi-input account and new native-shell proposal",
+      "T305 original brief and same fictitious Calder C3 semantic fixture as the web reference; no Bruno code, world, car, sound, portfolio personality or dependency tree entered implementation",
+      "T305 original Python/tkinter/ttk/Tk Canvas shell, deterministic command alternative, exact lock, AST structural checks and actual X11 Tk widget event/capture evidence"
+    ],
+    "inspected_at": "2027-01-01T01:54:17Z",
+    "inspector": "T305 implementation worker; independent QA is assigned separately",
+    "local_evidence": [
+      {
+        "path": "demo/core.py",
+        "sha256": "a04dc92eb5f5a164e57205148a0a235f183717cfb723e73fb687a097cf4fa5aa",
+        "inspection_tool": "python -B two-run model verification and AST-aware structural tests",
+        "scope": "Single normalized event function for native callbacks and commands; quality interruption, original SVG and deterministic routes"
+      },
+      {
+        "path": "demo/native.py",
+        "sha256": "720472576dc6d4978a2ba3d0bac609cc5894141523b71eb07880afc0d9d78ace",
+        "inspection_tool": "AST structure plus actual Tcl/Tk 8.6.16 widgets/event_generate/invoke and River view_image",
+        "scope": "Native Canvas viewport, persistent view/quality controls, command entry, run/reset buttons and real input callbacks"
+      },
+      {
+        "path": "demo/dependencies.lock.json",
+        "sha256": "f45bdca91fb651febb73551e3544b4c26d6384fe7d313a01b9d62a68c948e214",
+        "inspection_tool": "Exact declaration/lock equality and native runtime probe",
+        "scope": "Python 3.14.10 and Tcl/Tk 8.6.16 system runtime records; no downloaded dependency tree"
+      },
+      {
+        "path": "expected/primary.json",
+        "sha256": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+        "inspection_tool": "python -B verify exact golden and negative model/shell checks",
+        "scope": "Sixteen recorded inputs including quality cancellation and post-cancellation no-op release"
+      },
+      {
+        "path": "expected/alternative.json",
+        "sha256": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+        "inspection_tool": "python -B command.py same-input execution and exact comparison",
+        "scope": "Command-driven equivalent to persistent callbacks; actual native execution separately evidenced"
+      },
+      {
+        "path": "expected/native-runtime.json",
+        "sha256": "a0fc1fee46128c8931c8318e8009f4cebeb98eb45c990198c1c721011dfe4d5c",
+        "inspection_tool": "Actual Tcl/Tk 8.6.16 widgets on isolated Xvfb 26.1.0-5.1; ImageMagick import; River view_image; required freshness assertions",
+        "scope": "Twenty-eight actual bound actions including text Entry/global shortcuts, identical sixteen-event command trace, three fixed captures plus directed Entry capture and explicit interruption evidence"
+      },
+      {
+        "path": "expected/native-service.png",
+        "sha256": "d535272626352bd27ed2cf849d75f732d0a1f45a27fbd44dfff227ec380eddaa",
+        "inspection_tool": "ImageMagick window-ID capture on Xvfb and River view_image",
+        "scope": "Actual persistent service controller, six separate ports, controls, state and command dock"
+      },
+      {
+        "path": "expected/reduced.svg",
+        "sha256": "42f4899c2b1efe3627832f69e2e7596bcf1b6673c2c0ae5c6fd135a06472ae50",
+        "inspection_tool": "python -B exact deterministic SVG/XML comparison",
+        "scope": "Original reduced-core projection, mandatory additional evidence rather than shell substitute"
+      }
+    ],
+    "transformations": [
+      "Only the general controllable-complexity idea was transferred as [I]; no source quotation, code, portfolio world/car/audio or brand form was copied.",
+      "The original controller calls core.apply_event for every widget, keyboard, pointer and command transition; adapter-only pointer coordinates never enter semantic state outside that function.",
+      "The command alternative and persistent route use the same fixture and sixteen-event input trace; actual Tk execution additionally compares every native state to the model.",
+      "Headless JSON and original reduced SVG supplement but never replace the real Tk Canvas/controller requirement. Structural tests reject a missing entry, headless-only shell, missing lock and aliased core dispatch.",
+      "The main X11 display eventually returned iconic/unmapped windows during repeated capture. Optional proof was rerun on a newly allocated Xvfb display, still using actual native widgets/events/captures, with that isolation disclosed rather than simulated.",
+      "QA 0b73681 attempt-2 correction updates native evidence to 1.1.0: every global scene shortcut is guarded in editable fields while real text input/editing continues; explicit commands and outside-Entry global shortcuts still dispatch through the unchanged model, and directed Entry capture is separately reviewed."
+    ],
+    "fixture_origin": {
+      "generator": "T305 authored fixture and helix-immersive-controller-core/native",
+      "version": "1.1.0",
+      "seed": null,
+      "source_inputs": [
+        "Original implementation brief in demo/brief.txt",
+        "Original canonical Calder fixture shared with immersive-progressive"
+      ],
+      "modifications": "Original deterministic event trace, 2x3 sensor-rack arrangement, projection and native widgets; exact JSON/SVG serialization; real X11 captures and manual implementation-agent review.",
+      "omitted_assets": [
+        "portfolio source code and dependency tree",
+        "Bruno world/car/models/audio/characters/trade dress",
+        "third-party shaders/images/fonts",
+        "root-license-uncleared per-asset material",
+        "third-party screenshots",
+        "physical input-device evidence"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-bruno-inputs-published",
+      "label": "published",
+      "claim": "Inherited T002 published research records quality settings and keyboard/mouse/gamepad/mobile inputs in Bruno Simon's live portfolio; T200 did not rerun them.",
+      "source_ids": [
+        "bruno-simon-portfolio-published"
+      ],
+      "locator": "https://bruno-simon.com",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Published/inherited interaction description is not a T305 upstream render or interaction observation and does not prescribe this native model."
+      ]
+    },
+    {
+      "evidence_id": "ev-root-license-published",
+      "label": "published",
+      "claim": "T200 source research records a root MIT license, package version 0.0.0 and dependency names at commit 540f13573a6da282eae942a4c67335b97cd18970; this package uses that record for reference only.",
+      "source_ids": [
+        "bruno-folio-root-code-license"
+      ],
+      "locator": "https://github.com/brunosimon/folio-2019/blob/540f13573a6da282eae942a4c67335b97cd18970/license.md",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "No source bytes were vendored and no root-license claim is extended to unaudited third-party or portfolio-specific assets."
+      ]
+    },
+    {
+      "evidence_id": "ev-controller-core-observed",
+      "label": "observed",
+      "claim": "Two deterministic core executions process sixteen inputs through one normalized transition model, change 8/16/32-segment quality geometry and cancel an active gesture on quality change; the interrupted release is a no-op.",
+      "source_ids": [
+        "original-calder-controller"
+      ],
+      "locator": "expected/primary.json",
+      "observation_scope": "runtime",
+      "artifact_sha256": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+      "observed_at": "2027-01-01T00:59:44Z",
+      "tool": "python -B verify, exact expected bytes and deliberate invalid/stale inputs",
+      "limitations": [
+        "Headless models prove state behavior only and never establish native widget execution."
+      ]
+    },
+    {
+      "evidence_id": "ev-command-alternative-observed",
+      "label": "observed",
+      "claim": "The command-driven alternative produces exactly the same normalized states and reduced SVG from the identical fixture and input event array as the persistent dispatch model.",
+      "source_ids": [
+        "original-calder-controller"
+      ],
+      "locator": "expected/alternative.json",
+      "observation_scope": "export",
+      "artifact_sha256": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+      "observed_at": "2027-01-01T00:59:44Z",
+      "tool": "python -B demo/command.py and core byte comparison",
+      "limitations": [
+        "Command-path equality is not mistaken for actual persistent-widget equality; the latter is separately observed in native-runtime.json."
+      ]
+    },
+    {
+      "evidence_id": "ev-native-interaction-observed",
+      "label": "observed",
+      "claim": "Actual Tcl/Tk 8.6.16 widgets on isolated Xvfb processed twenty-eight bound actions, reproducing all sixteen recorded events/states and proving literal Entry r/digits/signs/edit keys leave service/detail/rev4 unchanged until explicit Run; ordinary outside-Entry shortcuts still operate.",
+      "source_ids": [
+        "original-calder-controller"
+      ],
+      "locator": "expected/native-runtime.json",
+      "observation_scope": "interaction",
+      "artifact_sha256": "a0fc1fee46128c8931c8318e8009f4cebeb98eb45c990198c1c721011dfe4d5c",
+      "observed_at": "2027-01-01T00:59:44Z",
+      "tool": "Tk invoke/event_generate/update on actual Canvas/controls; independent per-step core comparison; isolated Xvfb",
+      "limitations": [
+        "X11/Xvfb only; synthetic Tk event delivery is not a physical-device, accessibility API, other-platform or independent-QA test."
+      ]
+    },
+    {
+      "evidence_id": "ev-native-render-observed",
+      "label": "observed",
+      "claim": "Three actual native client-window PNGs show overview, detailed flow and final service states with six separated ports, visible controls/state and the command dock; all three were directly reviewed.",
+      "source_ids": [
+        "original-calder-controller"
+      ],
+      "locator": "expected/native-runtime.json",
+      "observation_scope": "render",
+      "artifact_sha256": "a0fc1fee46128c8931c8318e8009f4cebeb98eb45c990198c1c721011dfe4d5c",
+      "observed_at": "2027-01-01T00:59:44Z",
+      "tool": "ImageMagick import -window <own Tk ID>; River view_image on final captures; python -B source/capture freshness checks",
+      "limitations": [
+        "Local X11 rendering only; these are not remote UI captures, SVG substitutes, performance measurements or cross-platform pixel goldens."
+      ]
+    },
+    {
+      "evidence_id": "ev-native-structure-observed",
+      "label": "observed",
+      "claim": "Required verification parses the included native shell, requires tk.Canvas and direct core.apply_event linkage, restricts normalized self.state writes to initialization/dispatch, and rejects missing/headless entry, absent lock and aliased dispatch.",
+      "source_ids": [
+        "original-calder-controller"
+      ],
+      "locator": "demo/native.py",
+      "observation_scope": "source",
+      "artifact_sha256": "720472576dc6d4978a2ba3d0bac609cc5894141523b71eb07880afc0d9d78ace",
+      "observed_at": "2027-01-01T00:59:44Z",
+      "tool": "python -B verify AST structure/lock checks plus shared validator native checks",
+      "limitations": [
+        "Source structure proves inclusion/linkage, not actual rendering; real native evidence is separate."
+      ]
+    },
+    {
+      "evidence_id": "ev-controller-transfer-inferred",
+      "label": "inferred",
+      "claim": "Controlling scene complexity through persistent quality/view/input controls and a shared deterministic model is a HelixSkills transfer hypothesis; matching command inspection makes state verification reproducible without substituting the native shell.",
+      "source_ids": [
+        "bruno-simon-portfolio-published",
+        "original-calder-controller"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "The transfer does not make an editor a game or imply that a portfolio controller should be copied into unrelated tools."
+      ]
+    },
+    {
+      "evidence_id": "ev-source-asset-rights-unresolved",
+      "label": "unresolved",
+      "claim": "Per-asset rights and provenance throughout the external portfolio beyond the root MIT record were not audited.",
+      "source_ids": [
+        "bruno-folio-root-code-license"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Resolution is not required for this original demo because no external portfolio code or asset is bundled; importing any such asset would block ready until separately cleared."
+      ]
+    },
+    {
+      "evidence_id": "ev-other-native-runtime-unresolved",
+      "label": "unresolved",
+      "claim": "Windows/macOS shells, accessibility APIs, physical input devices and native frame-rate performance remain unobserved.",
+      "source_ids": [
+        "original-calder-controller"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Xvfb/Tk event/capture evidence cannot satisfy these optional routes and no such claim is made."
+      ]
+    }
+  ],
+  "terminology": [
+    {
+      "term": "persistent-native-controller",
+      "definition": "Real Tk widgets and a scene viewport remain present while multiple input routes change the same scene.",
+      "observable_implementation": "SceneController subclasses tk.Tk and creates scene_viewport plus persistent view/quality/command/reset controls.",
+      "verification": "AST requires actual tk.Canvas and callbacks; Xvfb run invokes real widgets and captures them.",
+      "evidence_ids": [
+        "ev-native-interaction-observed",
+        "ev-native-render-observed",
+        "ev-native-structure-observed"
+      ]
+    },
+    {
+      "term": "shared-transition-law",
+      "definition": "Command and native input adapters call the same core.apply_event function with identical normalized events.",
+      "observable_implementation": "SceneController.dispatch is the sole state-update seam; command.py uses the same model and fixture.",
+      "verification": "Direct AST linkage rejects aliases; full sixteen-event native/core and command/core comparisons require exact state equality.",
+      "evidence_ids": [
+        "ev-controller-core-observed",
+        "ev-command-alternative-observed",
+        "ev-native-interaction-observed"
+      ]
+    },
+    {
+      "term": "quality-as-tessellation",
+      "definition": "Draft/balanced/detail alter generated route segments without changing canonical content or faking renderer availability.",
+      "observable_implementation": "Quality tiers declare 8, 16 and 32 segments; native route and headless SVG use fixture quality geometry.",
+      "verification": "Normalized trace and real radio-button state checks cover all tiers and invalid quality rejection.",
+      "evidence_ids": [
+        "ev-controller-core-observed",
+        "ev-native-interaction-observed"
+      ]
+    },
+    {
+      "term": "gesture-interrupt-boundary",
+      "definition": "Selecting quality during an active pointer gesture cancels that gesture and leaves a deterministic interruption record; release after cancellation is a no-op.",
+      "observable_implementation": "select_quality clears gesture and sets interruption; pointer_drag requires an active gesture.",
+      "verification": "Headless mutation tests and actual Tk pointer/radio event sequence verify cancellation and no post-cancel drag.",
+      "evidence_ids": [
+        "ev-controller-core-observed",
+        "ev-native-interaction-observed",
+        "ev-controller-transfer-inferred"
+      ]
+    },
+    {
+      "term": "headless-plus-shell",
+      "definition": "Deterministic JSON/SVG is required additional evidence and cannot replace the original included native shell.",
+      "observable_implementation": "core.py/command.py export model evidence while demo.entrypoint remains native.py and native_shell links both contracts.",
+      "verification": "Missing/headless native entry and missing lock/main-flow aliases fail closed; real X11 widgets execute separately.",
+      "evidence_ids": [
+        "ev-command-alternative-observed",
+        "ev-native-structure-observed",
+        "ev-native-interaction-observed"
+      ]
+    }
+  ],
+  "observed_choices": [
+    {
+      "choice_id": "choice-one-shared-event-law",
+      "statement": "Sixteen identical inputs produce identical normalized states through native dispatch and command execution; optional native widgets additionally match at every step.",
+      "source_locator": "expected/native-runtime.json",
+      "evidence_ids": [
+        "ev-command-alternative-observed",
+        "ev-native-interaction-observed"
+      ],
+      "measurement": {
+        "value": 16,
+        "unit": "identical recorded inputs",
+        "method": "Compare input arrays and every resulting normalized state, then perform one extra actual command-widget action."
+      }
+    },
+    {
+      "choice_id": "choice-three-quality-tiers",
+      "statement": "Draft, balanced and detail generate 8, 16 and 32 route segments rather than merely relabeling a quality control.",
+      "source_locator": "expected/primary.json",
+      "evidence_ids": [
+        "ev-controller-core-observed",
+        "ev-native-interaction-observed"
+      ],
+      "measurement": {
+        "value": "8 / 16 / 32",
+        "unit": "route segments",
+        "method": "Inspect normalized quality geometry and actual Canvas states at each tier."
+      }
+    },
+    {
+      "choice_id": "choice-quality-interruption",
+      "statement": "Changing quality during a pointer gesture cancels the gesture and records interruption, and the following pointer release makes no semantic change.",
+      "source_locator": "expected/primary.json",
+      "evidence_ids": [
+        "ev-controller-core-observed",
+        "ev-native-interaction-observed"
+      ],
+      "measurement": {
+        "value": "1 interruption / 0 state changes on release",
+        "unit": "trace transitions",
+        "method": "Select draft between real pointer motion/release and compare with core; attempt invalid additional drag."
+      }
+    },
+    {
+      "choice_id": "choice-separated-six-port-rack",
+      "statement": "The six sensor ports use a front 2x3 arrangement so all remain distinct in overview, nearly frontal flow and rotated service views.",
+      "source_locator": "expected/native-service.png",
+      "evidence_ids": [
+        "ev-native-render-observed"
+      ],
+      "measurement": {
+        "value": 6,
+        "unit": "visually separated port markers",
+        "method": "Inspect all three actual native PNGs at their local window sizes."
+      }
+    },
+    {
+      "choice_id": "choice-native-plus-headless",
+      "statement": "The original native shell, exact lock and direct model linkage are required while JSON/SVG and command output remain separate deterministic evidence.",
+      "source_locator": "expected/reduced.svg",
+      "evidence_ids": [
+        "ev-native-structure-observed",
+        "ev-command-alternative-observed"
+      ],
+      "measurement": {
+        "value": "1 shell + 1 command alternative + 1 reduced SVG",
+        "unit": "included complementary routes",
+        "method": "Inspect metadata/AST/files and execute both deterministic paths twice."
+      }
+    }
+  ],
+  "transfer": {
+    "principle_id": "controllable-scene-complexity",
+    "statement": "When a user genuinely inspects scenes, expose quality and input as persistent controls over one shared model; keep a command route for deterministic inspection, but never substitute headless evidence for the native shell.",
+    "design_problem_slugs": [
+      "scene-inspection",
+      "quality-tier-control",
+      "multi-input-scene-review"
+    ],
+    "evidence_ids": [
+      "ev-bruno-inputs-published",
+      "ev-controller-core-observed",
+      "ev-command-alternative-observed",
+      "ev-native-interaction-observed",
+      "ev-native-render-observed",
+      "ev-controller-transfer-inferred"
+    ],
+    "decisions": [
+      {
+        "decision_id": "decision-real-native-widgets",
+        "terminology_terms": [
+          "persistent-native-controller",
+          "headless-plus-shell"
+        ],
+        "implementation_instruction": "Include an original native viewport and persistent view/quality/command/reset widgets; prove real invocation separately and retain mandatory headless evidence as an addition.",
+        "verification_ids": [
+          "verify-immersive-controller",
+          "native-tk-interaction"
+        ]
+      },
+      {
+        "decision_id": "decision-shared-input-model",
+        "terminology_terms": [
+          "shared-transition-law",
+          "quality-as-tessellation"
+        ],
+        "implementation_instruction": "Route every adapter through the same normalized event function and exact scene fixture; never write synthetic control props into semantic state.",
+        "verification_ids": [
+          "verify-immersive-controller",
+          "native-tk-interaction"
+        ]
+      },
+      {
+        "decision_id": "decision-interrupt-gestures",
+        "terminology_terms": [
+          "gesture-interrupt-boundary"
+        ],
+        "implementation_instruction": "Define cancellation at quality/view transitions, reject drag without an active gesture and test the complete actual-event sequence against the model.",
+        "verification_ids": [
+          "verify-immersive-controller",
+          "native-tk-interaction"
+        ]
+      }
+    ],
+    "limits": [
+      "Do not use this pattern as decoration where there is no scene inspection task.",
+      "Only the locally observed X11/Tk runtime and synthetic widget events are covered; portability, accessibility and performance remain separate."
+    ]
+  },
+  "exclusions": [
+    {
+      "do_not_copy": "Bruno Simon's world, car, characters, sounds, portfolio personality, branded visuals or interface trade dress",
+      "reason": "The design problem is transfer of controllable complexity, not reproduction of a distinctive portfolio.",
+      "category": "aesthetic"
+    },
+    {
+      "do_not_copy": "The source repository, model packs, audio, Third-party dependency tree or any asset covered only by uncertain per-asset provenance",
+      "reason": "Root MIT evidence is not a complete per-asset clearance; this original demo includes none of them.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "A JSON/SVG headless script presented as a native shell, or a core alias hidden behind fake native control props",
+      "reason": "Native inclusion/linkage and actual widget execution are distinct mandatory/optional checks and must fail closed.",
+      "category": "functional"
+    },
+    {
+      "do_not_copy": "A game-like controller for ordinary editing or a quality dropdown that changes only labels",
+      "reason": "Controls must solve scene-inspection and quality-geometry tasks without gratuitous interaction.",
+      "category": "ethical"
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "command-driven-inspection",
+      "entrypoint": "demo/command.py",
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "65cddc2bfd2ec476869c180166134eaebed71cc4e25020c0507d02e0231451ac",
+      "structural_delta": "Replace persistent Tk view/quality/keyboard/pointer widgets with a command-driven inspector that applies the same sixteen-event input fixture through the same core model and exports normalized JSON/SVG, without constructing widgets.",
+      "comparison_question": "Can reviewers obtain identical scene states from reproducible commands while the native route keeps continuous direct control, without mistaking the command output for native execution?",
+      "expected_artifact_ids": [
+        "expected-command-alternative",
+        "expected-reduced-scene",
+        "expected-native-runtime"
+      ]
+    }
+  ],
+  "demo": {
+    "entrypoint": "demo/native.py",
+    "fixture_path": "demo/fixture.json",
+    "content_fixture_sha256": "65cddc2bfd2ec476869c180166134eaebed71cc4e25020c0507d02e0231451ac",
+    "core_runtime": "Python standard library with included tkinter/Tcl-Tk native shell; separate headless JSON/SVG command route",
+    "runtime_version_floor": "Python 3.9 for the deterministic core; actual optional native execution is exactly locked to Python 3.14.10 and Tcl/Tk 8.6.16",
+    "dependencies": [],
+    "core_open_command": "python3 -B demo/core.py --output-root /tmp/calder-controller-core; python3 -B demo/native.py on a compatible native display",
+    "network_required": false,
+    "writes": [
+      "trace.json",
+      "alternative.json",
+      "reduced.svg",
+      "verification.json"
+    ]
+  },
+  "native_shell": {
+    "implementation": "original",
+    "shell_kind": "desktop",
+    "adapter": "tkinter",
+    "adapter_version": "8.6.16",
+    "entrypoint": "demo/native.py",
+    "runtime": "Python tkinter/ttk and Tcl/Tk on native X11 window; optional capture harness uses installed Xvfb/ImageMagick",
+    "runtime_version_floor": "3.14.10 for the exact optional native proof; core itself needs only standard Python 3.9+",
+    "dependencies": [
+      {
+        "name": "cpython",
+        "version": "3.14.10",
+        "source": "system interpreter resolved by python3 during optional native probe",
+        "integrity_or_local_evidence": "demo/native_check.py records platform.python_version() and executable SHA-256 in actual run report"
+      },
+      {
+        "name": "tkinter-tcl-tk",
+        "version": "8.6.16",
+        "source": "system _tkinter and Tcl/Tk shared libraries",
+        "integrity_or_local_evidence": "demo/native_check.py records Tk patchlevel and actual widget construction; lock pins exact observed runtime, no downloaded packages"
+      }
+    ],
+    "dependency_lock": "demo/dependencies.lock.json",
+    "core_model_entrypoint": "demo/core.py",
+    "main_flow": [
+      "scene-viewport",
+      "quality-controls",
+      "select-view",
+      "select-quality",
+      "keyboard-orbit",
+      "pointer-begin",
+      "pointer-orbit",
+      "pointer-end",
+      "execute-command",
+      "reset-scene",
+      "dispatch"
+    ],
+    "shell_check_id": "verify-immersive-controller"
+  },
+  "headless_core": {
+    "entrypoint": "demo/core.py",
+    "expected_artifact_ids": [
+      "expected-normalized-trace",
+      "expected-command-alternative",
+      "expected-reduced-scene"
+    ],
+    "verification_check_id": "verify-immersive-controller"
+  },
+  "expected": [
+    {
+      "expected_id": "expected-normalized-trace",
+      "path": "expected/primary.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original shared core 1.0.0 and sixteen-event input fixture",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+      "tolerance": "Exact deterministic JSON bytes"
+    },
+    {
+      "expected_id": "expected-command-alternative",
+      "path": "expected/alternative.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original command-driven same-input structural alternative",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "e62bda785ce34b30ec85bd4f5eeaa9a0717e4d4377d996d62fddd6e813e2a5af",
+      "tolerance": "Exactly equal semantic state to primary normalized report"
+    },
+    {
+      "expected_id": "expected-reduced-scene",
+      "path": "expected/reduced.svg",
+      "kind": "deterministic",
+      "media_type": "image/svg+xml",
+      "origin": "Original headless-core projection of final service state",
+      "comparison": "xml-geometry",
+      "sha256_or_assertions": "42f4899c2b1efe3627832f69e2e7596bcf1b6673c2c0ae5c6fd135a06472ae50",
+      "tolerance": "Exact deterministic XML geometry"
+    },
+    {
+      "expected_id": "expected-native-runtime",
+      "path": "expected/native-runtime.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Actual Python 3.14.10/Tcl-Tk 8.6.16 widgets on Xvfb 26.1.0-5.1 plus implementation-agent visual review",
+      "comparison": "assertion-set",
+      "sha256_or_assertions": "a0fc1fee46128c8931c8318e8009f4cebeb98eb45c990198c1c721011dfe4d5c",
+      "tolerance": "Current native/core/lock source hashes, exact 16-event command equality and real action/capture assertions"
+    },
+    {
+      "expected_id": "expected-native-overview",
+      "path": "expected/native-overview.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Actual own Tk window overview captured by ImageMagick on isolated X11",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "98e8771c8205ff3704f3e14fc2d759a79c5d4ce439dbd219383994cce5f521bc",
+      "tolerance": "Pinned local capture, not cross-platform raster golden"
+    },
+    {
+      "expected_id": "expected-native-flow",
+      "path": "expected/native-flow-detail.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Actual own Tk window flow/detail captured by ImageMagick",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "423a04342bdff73345e674c3220abba1a77a09e16a929a36fe479d88ccc6f8cf",
+      "tolerance": "Actual 32-segment route and persistent controls"
+    },
+    {
+      "expected_id": "expected-native-service",
+      "path": "expected/native-service.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Actual own Tk window final service/balanced captured by ImageMagick",
+      "comparison": "pixel-metric",
+      "sha256_or_assertions": "d535272626352bd27ed2cf849d75f732d0a1f45a27fbd44dfff227ec380eddaa",
+      "tolerance": "Sixteen-input final native state, command dock separated from model trace"
+    }
+  ],
+  "verification": {
+    "check_id": "verify-immersive-controller",
+    "entrypoint": "verify",
+    "command_argv": [
+      "python3",
+      "-B",
+      "{package}/verify",
+      "--output-root",
+      "{scratch}"
+    ],
+    "working_directory": ".",
+    "expected_artifact_ids": [
+      "expected-normalized-trace",
+      "expected-command-alternative",
+      "expected-reduced-scene",
+      "expected-native-runtime",
+      "expected-native-overview",
+      "expected-native-flow",
+      "expected-native-service"
+    ],
+    "assertions": [
+      "Two deterministic headless/core and command runs compare exact goldens and all file hashes without a display.",
+      "Native entry, actual Tk Canvas, direct core.apply_event linkage, main-flow methods and exact dependency lock are mandatory source structure.",
+      "Missing/headless native entry, missing lock, main-flow alias, invalid scene/quality/input and golden drift all fail closed.",
+      "Real native runtime/capture hashes are fresh; sixteen identical input events/states and quality interruption are observed on actual widgets.",
+      "Three actual native window captures are directly inspection-reviewed without implying independent QA."
+    ],
+    "timeout_seconds": 45,
+    "required": true,
+    "offline_safe": true,
+    "repeatability": {
+      "runs": 2,
+      "comparison": "Recursive file hashes plus exact expected bytes and source-AST/lock assertions",
+      "deterministic": true
+    },
+    "temporary_output_root": "{scratch}"
+  },
+  "optional_checks": [
+    {
+      "check_id": "native-tk-interaction",
+      "runtime": "Exact Python 3.14.10/Tcl-Tk 8.6.16 with actual X11 widgets; local installed xvfb-run 26.1.0-5.1, ImageMagick and Pillow for capture only",
+      "probe_argv": [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1920x1200x24",
+        "python3",
+        "-B",
+        "{package}/demo/probe_native.py"
+      ],
+      "command_argv": [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1920x1200x24",
+        "python3",
+        "-B",
+        "{package}/demo/native_check.py",
+        "--output-root",
+        "{scratch}/native"
+      ],
+      "expected_artifact_ids": [
+        "expected-native-runtime",
+        "expected-native-overview",
+        "expected-native-flow",
+        "expected-native-service"
+      ],
+      "fallback_check_id": "verify-immersive-controller",
+      "unavailable_is_not_pass": true
+    }
+  ],
+  "license_reuse": {
+    "source_reuse_status": "reference-only",
+    "demo_reuse_status": "original",
+    "components": [
+      {
+        "path_glob": "demo/*",
+        "origin": "Original T305 controller/model/view/input fixtures and native widget code",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "demo/brief.txt",
+        "permission_note": "Created within authorized T305 original-demo scope; no portfolio source or unreviewed external assets are included.",
+        "modifications": "New original code and fictitious model only.",
+        "asset_scope": "Native Tk source, command inspector, headless model, fixture and lock"
+      },
+      {
+        "path_glob": "expected/*",
+        "origin": "Original deterministic traces/SVG and actual local native-window captures",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "demo/brief.txt",
+        "permission_note": "Generated exclusively from bundled original demo under the same authorization; not third-party screenshots.",
+        "modifications": "Direct evidence only, with runtime and review boundaries.",
+        "asset_scope": "All expected JSON, SVG and PNG bytes"
+      }
+    ],
+    "notices": [
+      "Root MIT at source commit 540f13573a6da282eae942a4c67335b97cd18970 is acknowledged as source evidence only.",
+      "No Bruno source code/assets or dependency tree is included and per-asset license certainty is not asserted.",
+      "Calder geometry, events, native code and captures are original."
+    ]
+  },
+  "unknowns": [
+    {
+      "question": "What permission applies to each external portfolio asset beyond the root MIT record?",
+      "attempted_route": "Used T200's scoped root-license/package source inspection; no complete per-asset audit was available and no external portfolio bytes were included.",
+      "observed_at": "2027-01-01T00:59:44Z",
+      "resolution_required": "Audit and clear each asset before any future import; this is nonblocking only because no such asset is bundled.",
+      "blocks_ready": false
+    },
+    {
+      "question": "How do other native platforms, accessibility APIs, physical input devices and GPU/native performance behave?",
+      "attempted_route": "Executed actual Tk widgets and event/capture checks on isolated Xvfb/X11 only; no other platform or physical/performance runtime was claimed.",
+      "observed_at": "2027-01-01T00:59:44Z",
+      "resolution_required": "Run each target separately with real widgets/events/captures or benchmarks and preserve unavailability where a target is absent.",
+      "blocks_ready": false
+    }
+  ]
+}

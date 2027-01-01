@@ -1,0 +1,27 @@
+<svg viewBox="0 0 720 480" role="img" aria-labelledby="scene-title scene-desc" data-view="service" data-quality="balanced">
+<title id="scene-title">Calder C3 reduced service scene</title><desc id="scene-desc">Original static native-core projection. The service view ghosts the shell and separates the access zone from the sample path. Keep this side clear so port order can be inspected without reaching across the inlet.</desc><rect width="720" height="480" fill="#07171e"/>
+<text x="32" y="42" fill="#f3bd62" font-family="system-ui,sans-serif" font-size="15">CALDER C3 / 03 / BALANCED</text>
+<text x="32" y="76" fill="#e2ece5" font-family="system-ui,sans-serif" font-size="23">Leave 900 mm beside the rack</text>
+<polygon points="166.8085,293.9532 217.8684,273.839 217.8684,212.4282 166.8085,232.5424" fill="#397d86" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="inlet"/>
+<polygon points="235.732,332.5155 286.7919,312.4013 286.7919,250.9905 235.732,271.1047" fill="#397d86" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="inlet"/>
+<polygon points="166.8085,293.9532 235.732,332.5155 235.732,271.1047 166.8085,232.5424" fill="#397d86" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="inlet"/>
+<polygon points="217.8684,273.839 286.7919,312.4013 286.7919,250.9905 217.8684,212.4282" fill="#397d86" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="inlet"/>
+<polygon points="166.8085,232.5424 217.8684,212.4282 286.7919,250.9905 235.732,271.1047" fill="#397d86" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="inlet"/>
+<polygon points="209.3197,282.0312 381.3694,214.255 381.3694,106.7862 209.3197,174.5623" fill="#17343e" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="mixing-volume"/>
+<polygon points="316.4306,341.9591 488.4803,274.183 488.4803,166.7141 316.4306,234.4903" fill="#17343e" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="mixing-volume"/>
+<polygon points="209.3197,282.0312 316.4306,341.9591 316.4306,234.4903 209.3197,174.5623" fill="#17343e" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="mixing-volume"/>
+<polygon points="381.3694,214.255 488.4803,274.183 488.4803,166.7141 381.3694,106.7862" fill="#17343e" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="mixing-volume"/>
+<polygon points="209.3197,174.5623 381.3694,106.7862 488.4803,166.7141 316.4306,234.4903" fill="#17343e" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="mixing-volume"/>
+<polygon points="415.5499,212.5679 462.1698,194.2028 462.1698,76.4988 415.5499,94.864" fill="#4a8780" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="sensor-rack"/>
+<polygon points="508.6898,264.6792 555.3097,246.3141 555.3097,128.6101 508.6898,146.9752" fill="#4a8780" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="sensor-rack"/>
+<polygon points="415.5499,212.5679 508.6898,264.6792 508.6898,146.9752 415.5499,94.864" fill="#4a8780" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="sensor-rack"/>
+<polygon points="462.1698,194.2028 555.3097,246.3141 555.3097,128.6101 462.1698,76.4988" fill="#4a8780" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="sensor-rack"/>
+<polygon points="415.5499,94.864 462.1698,76.4988 555.3097,128.6101 508.6898,146.9752" fill="#4a8780" fill-opacity=".52" stroke="#8fb6ba" stroke-width="1" data-layer="sensor-rack"/>
+<circle cx="524.804" cy="125.3799" r="6" fill="#f3bd62" data-port="p1"/><text x="524.804" y="128.37990000000002" text-anchor="middle" font-family="monospace" font-size="7" fill="#07171e">P1</text>
+<circle cx="544.784" cy="117.5091" r="6" fill="#f3bd62" data-port="p2"/><text x="544.784" y="120.5091" text-anchor="middle" font-family="monospace" font-size="7" fill="#07171e">P2</text>
+<circle cx="524.804" cy="158.6441" r="6" fill="#f3bd62" data-port="p3"/><text x="524.804" y="161.6441" text-anchor="middle" font-family="monospace" font-size="7" fill="#07171e">P3</text>
+<circle cx="544.784" cy="150.7733" r="6" fill="#f3bd62" data-port="p4"/><text x="544.784" y="153.7733" text-anchor="middle" font-family="monospace" font-size="7" fill="#07171e">P4</text>
+<circle cx="524.804" cy="191.9082" r="6" fill="#f3bd62" data-port="p5"/><text x="524.804" y="194.9082" text-anchor="middle" font-family="monospace" font-size="7" fill="#07171e">P5</text>
+<circle cx="544.784" cy="184.0375" r="6" fill="#f3bd62" data-port="p6"/><text x="544.784" y="187.0375" text-anchor="middle" font-family="monospace" font-size="7" fill="#07171e">P6</text>
+<polygon points="473.3869,285.5851 593.2667,238.3604 652.8762,271.7116 532.9964,318.9363" fill="#b95645" fill-opacity=".35" stroke="#e2ab9d" stroke-dasharray="8 6" data-layer="service-zone"/>
+<text x="32" y="447" fill="#f3bd62" font-family="system-ui,sans-serif" font-size="17">900 mm clear service zone</text></svg>

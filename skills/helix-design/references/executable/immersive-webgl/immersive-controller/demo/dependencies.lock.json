@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "case": "original-calder-controller-exact-runtime",
+  "created_by": "T305 runtime probe; no package installation",
+  "dependencies": [
+    {
+      "name": "cpython",
+      "version": "3.14.10",
+      "source": "system interpreter resolved by python3 during optional native probe",
+      "integrity_or_local_evidence": "demo/native_check.py records platform.python_version() and executable SHA-256 in actual run report"
+    },
+    {
+      "name": "tkinter-tcl-tk",
+      "version": "8.6.16",
+      "source": "system _tkinter and Tcl/Tk shared libraries",
+      "integrity_or_local_evidence": "demo/native_check.py records Tk patchlevel and actual widget construction; lock pins exact observed runtime, no downloaded packages"
+    }
+  ]
+}
