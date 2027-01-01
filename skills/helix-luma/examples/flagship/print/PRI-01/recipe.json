@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "size": [
+    240,
+    160
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "previous.png",
+      "operations": [
+        {
+          "op": "flagship.print.duotone",
+          "version": 1,
+          "dark_color": "#172b45",
+          "light_color": "#f4eedd",
+          "gamma": 0.9,
+          "mask": "mask.png"
+        }
+      ]
+    }
+  ]
+}

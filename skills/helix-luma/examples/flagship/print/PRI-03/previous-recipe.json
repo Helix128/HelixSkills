@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "size": [
+    256,
+    256
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "backing.png",
+      "position": [
+        0,
+        32
+      ]
+    },
+    {
+      "type": "image",
+      "path": "input.png",
+      "operations": [
+        {
+          "op": "brightness_contrast",
+          "brightness": 0,
+          "contrast": 1.02
+        }
+      ]
+    }
+  ]
+}

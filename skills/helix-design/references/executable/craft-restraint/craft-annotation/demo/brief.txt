@@ -1,0 +1,12 @@
+Craft annotation / original implementation brief
+
+Build a native repeated-detail annotation editor for a fictional synthetic workbench take. The person compares several markers, changes annotation copy, pans and zooms, and moves between a persistent inspector and an anchored editor. The exact selected marker and timestamp must remain inspectable. Unsaved text must survive marker switches without being silently committed. Undo and redo must restore the whole prior editing context, not just a text buffer.
+
+The waveform and all annotation text are new synthetic fixture content. There is no audio file, real recording, calibrated sensor, physical measurement or connected device. Krita's 5.3 Overview manual is provenance for navigation-and-context only. Apple's Keyboard HIG is inherited platform guidance, not a tested source or a mandate to copy macOS behavior on every platform. No source application code, imagery, layout, icon, sound or brand asset is imported.
+
+Required evidence:
+- one original Tkinter/Tcl-Tk shell with real native widgets and a shared model;
+- persistent-inspector and anchored-editor live arrangements over the same session;
+- keyboard-only marker selection, pan/zoom, editing, explicit save, undo/redo, layout switch and focus navigation;
+- deterministic headless JSON/SVG traces that cannot substitute for native execution;
+- actual native interaction and own-window capture as separately scoped optional observations.

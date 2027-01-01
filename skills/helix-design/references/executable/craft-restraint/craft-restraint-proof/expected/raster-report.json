@@ -1,0 +1,2683 @@
+{
+  "captures": [
+    {
+      "mode": "P",
+      "path": "raster-avatar-unit.png",
+      "pixel_size": [
+        240,
+        180
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "0ed52a8aeca69a89cf92178e02dc21bf768dbb79b9f106480cd78b775199c5af"
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-decor-a.png",
+      "pixel_size": [
+        1728,
+        1236
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "4e160b71e57c7f41912629774fb9c131ea1c075cde9d475b66f89164b4ae6e9b"
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-decor-b.png",
+      "pixel_size": [
+        1728,
+        1236
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "dc116aa482e630f059a9c99131ac2e6777d6f84cb125a6afa5cff5c6eb623fb9"
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-instruction-delivery.png",
+      "pixel_size": [
+        1680,
+        1188
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "791bf95d1e753fe327a2340fc5d9b0456a862879c064c917ebd8439fa8da29d1"
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-instruction-full.png",
+      "pixel_size": [
+        1728,
+        1236
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "42500ff1dc9424a6547f482b76d159c5a60f6b7ce297a27b61a7200442bc732f"
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-instruction-long-delivery.png",
+      "pixel_size": [
+        1680,
+        1188
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "d8d9e4e1f429ded3ee6625a6fba0fcdab37cddce6ae2bb044b9c8eb71c0bf644"
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-instruction-long-detail.png",
+      "pixel_size": [
+        1450,
+        735
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "4124083bd3d42f8fd232f9c75c422197eb271c7075556cf01b12313e7ece8804"
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-instruction-long-full.png",
+      "pixel_size": [
+        1728,
+        1236
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "6ea510fc3f7801298980fff54479bdea7477e17b4bcfa1e1d43e81abad0298a0"
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-seal-full.png",
+      "pixel_size": [
+        1728,
+        1236
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "e89476b97def6300b08bc068dc59eb2649a696c6ed9b89caa3e13d777dde1644"
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-seal-long-full.png",
+      "pixel_size": [
+        1728,
+        1236
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "55de5a927eac28e46985f036b63c1c641d2c6eb42c7eadc6f68a97a2232b9a06"
+    }
+  ],
+  "check_id": "static-real-font-raster",
+  "decorative_entropy": {
+    "changed_fraction": 0.00333223,
+    "changed_pixels": 7117,
+    "scope": "Visible bleed-only decoration difference; not a structural iteration and absent from delivery crops",
+    "semantic_content_preserved_by_required_core": true,
+    "total_pixels": 2135808
+  },
+  "direct_image_review_status": "pending separate view_image inspection; script success is not a visual-quality claim",
+  "font_observations": [
+    {
+      "actual_collision_state": "pass: no actual-glyph bounding-box intersections",
+      "all_actual_ink_within_safe_area": true,
+      "avatar": {
+        "actual_font_revision": "Version 2.37",
+        "advance_px": 41.438,
+        "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+        "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+        "font_size_px": 28,
+        "ink_bbox_px": [
+          1551.281,
+          1074.0,
+          1593.281,
+          1094.0
+        ],
+        "padding_guard_px": 7,
+        "proof_scope": "Pillow/FreeType actual host glyph bbox/advance plus protected unit bounds; direct PNG inspection remains separate",
+        "unit_origin_px": [
+          1536,
+          1044
+        ],
+        "unit_px": [
+          72,
+          72
+        ]
+      },
+      "distinction": "Actual host font measurements and rendered output checks, not the deterministic estimates in rationale.json",
+      "lines": [
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            87.0,
+            456.0,
+            108.0
+          ],
+          "actual_line_measure_px": 360.094,
+          "advance_px": 360.094,
+          "baseline_y_px": 106.0,
+          "declared_max_advance_px": 690.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 26,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "site",
+          "text": "NORTH WORKSHOP / BAY 04"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            151.0,
+            673.0,
+            176.0
+          ],
+          "actual_line_measure_px": 576.547,
+          "advance_px": 576.547,
+          "baseline_y_px": 174.0,
+          "declared_max_advance_px": 1130.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 31,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "title",
+          "text": "PUMP P-3 / SAFE SERVICE ROUTE"
+        },
+        {
+          "actual_ink_bbox_px": [
+            104.0,
+            217.0,
+            321.0,
+            239.0
+          ],
+          "actual_line_measure_px": 216.75,
+          "advance_px": 216.75,
+          "baseline_y_px": 239.0,
+          "declared_max_advance_px": 430.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 30,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "status",
+          "text": "SERVICE HOLD"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            302.0,
+            1478.0,
+            351.0
+          ],
+          "actual_line_measure_px": 1381.875,
+          "advance_px": 1381.875,
+          "baseline_y_px": 350.0,
+          "declared_max_advance_px": 1420.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 64,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "action",
+          "text": "STOP PUMP P-3 BEFORE OPENING THE"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            381.0,
+            330.0,
+            428.0
+          ],
+          "actual_line_measure_px": 234.375,
+          "advance_px": 234.375,
+          "baseline_y_px": 428.0,
+          "declared_max_advance_px": 1420.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 64,
+          "font_weight": "700",
+          "line_index": 2,
+          "role": "action",
+          "text": "FILTER"
+        },
+        {
+          "actual_ink_bbox_px": [
+            104.0,
+            505.0,
+            504.0,
+            530.0
+          ],
+          "actual_line_measure_px": 400.172,
+          "advance_px": 400.172,
+          "baseline_y_px": 530.0,
+          "declared_max_advance_px": 1300.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 34,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "condition",
+          "text": "OPEN ONLY AT 0 BAR"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            606.0,
+            130.0,
+            626.0
+          ],
+          "actual_line_measure_px": 33.719,
+          "advance_px": 33.719,
+          "baseline_y_px": 626.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-1-number",
+          "text": "01"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            605.0,
+            1156.0,
+            632.0
+          ],
+          "actual_line_measure_px": 979.906,
+          "advance_px": 979.906,
+          "baseline_y_px": 626.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-1",
+          "text": "Isolate power at breaker B-17 and confirm that the green signal is off."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            676.0,
+            130.0,
+            696.0
+          ],
+          "actual_line_measure_px": 33.719,
+          "advance_px": 33.719,
+          "baseline_y_px": 696.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-2-number",
+          "text": "02"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            675.0,
+            1203.0,
+            702.0
+          ],
+          "actual_line_measure_px": 1027.094,
+          "advance_px": 1027.094,
+          "baseline_y_px": 696.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-2",
+          "text": "Close blue valve V-08 without forcing the wheel; keep the exit path clear."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            746.0,
+            130.0,
+            766.0
+          ],
+          "actual_line_measure_px": 33.719,
+          "advance_px": 33.719,
+          "baseline_y_px": 766.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-3-number",
+          "text": "03"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            745.0,
+            1184.0,
+            772.0
+          ],
+          "actual_line_measure_px": 1007.828,
+          "advance_px": 1007.828,
+          "baseline_y_px": 766.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-3",
+          "text": "Wait until the dial reads 0 bar, then record the check before removing a"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            782.0,
+            266.0,
+            809.0
+          ],
+          "actual_line_measure_px": 90.406,
+          "advance_px": 90.406,
+          "baseline_y_px": 803.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "step-3",
+          "text": "guard."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1064.0,
+            586.0,
+            1082.0
+          ],
+          "actual_line_measure_px": 490.25,
+          "advance_px": 490.25,
+          "baseline_y_px": 1080.0,
+          "declared_max_advance_px": 620.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 22,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "contact",
+          "text": "DUTY TECHNICIAN / A. VELA / CHANNEL 6"
+        },
+        {
+          "actual_ink_bbox_px": [
+            1551.281,
+            1074.0,
+            1593.281,
+            1094.0
+          ],
+          "actual_line_measure_px": 41.438,
+          "advance_px": 41.438,
+          "baseline_y_px": 1094.0,
+          "declared_max_advance_px": 58.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "avatar",
+          "text": "AV"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1103.0,
+            872.0,
+            1125.0
+          ],
+          "actual_line_measure_px": 775.484,
+          "advance_px": 775.484,
+          "baseline_y_px": 1120.0,
+          "declared_max_advance_px": 900.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 22,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "wayfinding",
+          "text": "Exit through the east door and follow green marks to the muster point"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1133.0,
+            283.0,
+            1150.0
+          ],
+          "actual_line_measure_px": 187.297,
+          "advance_px": 187.297,
+          "baseline_y_px": 1150.0,
+          "declared_max_advance_px": 900.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 22,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "wayfinding",
+          "text": "beside shelf M-2."
+        },
+        {
+          "actual_ink_bbox_px": [
+            1027.5,
+            89.0,
+            1632.5,
+            108.0
+          ],
+          "actual_line_measure_px": 603.5,
+          "advance_px": 603.5,
+          "baseline_y_px": 104.0,
+          "declared_max_advance_px": 760.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 20,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "disclosure",
+          "text": "TRAINING FIXTURE / fictional site / not an approved isolation"
+        },
+        {
+          "actual_ink_bbox_px": [
+            1530.5,
+            116.0,
+            1632.5,
+            135.0
+          ],
+          "actual_line_measure_px": 101.5,
+          "advance_px": 101.5,
+          "baseline_y_px": 131.0,
+          "declared_max_advance_px": 760.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 20,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "disclosure",
+          "text": "procedure"
+        }
+      ],
+      "source_svg": "instruction-led.svg",
+      "source_svg_sha256": "c79b7b60711de3e9cb229bd25dd167cdbc11bbde7edeaabdf016bca870a642a1",
+      "text_line_count": 19
+    },
+    {
+      "actual_collision_state": "pass: no actual-glyph bounding-box intersections",
+      "all_actual_ink_within_safe_area": true,
+      "avatar": {
+        "actual_font_revision": "Version 2.37",
+        "advance_px": 41.438,
+        "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+        "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+        "font_size_px": 28,
+        "ink_bbox_px": [
+          1551.281,
+          1074.0,
+          1593.281,
+          1094.0
+        ],
+        "padding_guard_px": 7,
+        "proof_scope": "Pillow/FreeType actual host glyph bbox/advance plus protected unit bounds; direct PNG inspection remains separate",
+        "unit_origin_px": [
+          1536,
+          1044
+        ],
+        "unit_px": [
+          72,
+          72
+        ]
+      },
+      "distinction": "Actual host font measurements and rendered output checks, not the deterministic estimates in rationale.json",
+      "lines": [
+        {
+          "actual_ink_bbox_px": [
+            161.586,
+            268.0,
+            398.586,
+            306.0
+          ],
+          "actual_line_measure_px": 236.828,
+          "advance_px": 236.828,
+          "baseline_y_px": 305.0,
+          "declared_max_advance_px": 320.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 50,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "status",
+          "text": "SERVICE"
+        },
+        {
+          "actual_ink_bbox_px": [
+            201.148,
+            328.0,
+            359.148,
+            366.0
+          ],
+          "actual_line_measure_px": 157.703,
+          "advance_px": 157.703,
+          "baseline_y_px": 365.0,
+          "declared_max_advance_px": 320.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 50,
+          "font_weight": "700",
+          "line_index": 2,
+          "role": "status",
+          "text": "HOLD"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            136.0,
+            900.0,
+            157.0
+          ],
+          "actual_line_measure_px": 360.094,
+          "advance_px": 360.094,
+          "baseline_y_px": 155.0,
+          "declared_max_advance_px": 420.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 26,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "site",
+          "text": "NORTH WORKSHOP / BAY 04"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            192.0,
+            1117.0,
+            217.0
+          ],
+          "actual_line_measure_px": 576.547,
+          "advance_px": 576.547,
+          "baseline_y_px": 215.0,
+          "declared_max_advance_px": 930.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 31,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "title",
+          "text": "PUMP P-3 / SAFE SERVICE ROUTE"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            273.0,
+            1620.0,
+            311.0
+          ],
+          "actual_line_measure_px": 1079.562,
+          "advance_px": 1079.562,
+          "baseline_y_px": 310.0,
+          "declared_max_advance_px": 1080.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 50,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "action",
+          "text": "STOP PUMP P-3 BEFORE OPENING THE"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            336.0,
+            723.0,
+            372.0
+          ],
+          "actual_line_measure_px": 183.109,
+          "advance_px": 183.109,
+          "baseline_y_px": 372.0,
+          "declared_max_advance_px": 1080.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 50,
+          "font_weight": "700",
+          "line_index": 2,
+          "role": "action",
+          "text": "FILTER"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            438.0,
+            893.0,
+            460.0
+          ],
+          "actual_line_measure_px": 353.016,
+          "advance_px": 353.016,
+          "baseline_y_px": 460.0,
+          "declared_max_advance_px": 1090.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 30,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "condition",
+          "text": "OPEN ONLY AT 0 BAR"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            519.0,
+            571.0,
+            538.0
+          ],
+          "actual_line_measure_px": 31.312,
+          "advance_px": 31.312,
+          "baseline_y_px": 538.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 26,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-1-number",
+          "text": "01"
+        },
+        {
+          "actual_ink_bbox_px": [
+            620.0,
+            518.0,
+            1479.0,
+            543.0
+          ],
+          "actual_line_measure_px": 859.344,
+          "advance_px": 859.344,
+          "baseline_y_px": 538.0,
+          "declared_max_advance_px": 970.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 26,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-1",
+          "text": "Isolate power at breaker B-17 and confirm that the green signal is"
+        },
+        {
+          "actual_ink_bbox_px": [
+            620.0,
+            552.0,
+            662.0,
+            572.0
+          ],
+          "actual_line_measure_px": 42.078,
+          "advance_px": 42.078,
+          "baseline_y_px": 572.0,
+          "declared_max_advance_px": 970.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 26,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "step-1",
+          "text": "off."
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            617.0,
+            571.0,
+            636.0
+          ],
+          "actual_line_measure_px": 31.312,
+          "advance_px": 31.312,
+          "baseline_y_px": 636.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 26,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-2-number",
+          "text": "02"
+        },
+        {
+          "actual_ink_bbox_px": [
+            620.0,
+            616.0,
+            1495.0,
+            641.0
+          ],
+          "actual_line_measure_px": 875.203,
+          "advance_px": 875.203,
+          "baseline_y_px": 636.0,
+          "declared_max_advance_px": 970.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 26,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-2",
+          "text": "Close blue valve V-08 without forcing the wheel; keep the exit path"
+        },
+        {
+          "actual_ink_bbox_px": [
+            620.0,
+            650.0,
+            690.0,
+            670.0
+          ],
+          "actual_line_measure_px": 70.016,
+          "advance_px": 70.016,
+          "baseline_y_px": 670.0,
+          "declared_max_advance_px": 970.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 26,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "step-2",
+          "text": "clear."
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            715.0,
+            571.0,
+            734.0
+          ],
+          "actual_line_measure_px": 31.312,
+          "advance_px": 31.312,
+          "baseline_y_px": 734.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 26,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-3-number",
+          "text": "03"
+        },
+        {
+          "actual_ink_bbox_px": [
+            620.0,
+            714.0,
+            1400.0,
+            737.0
+          ],
+          "actual_line_measure_px": 780.172,
+          "advance_px": 780.172,
+          "baseline_y_px": 734.0,
+          "declared_max_advance_px": 970.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 26,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-3",
+          "text": "Wait until the dial reads 0 bar, then record the check before"
+        },
+        {
+          "actual_ink_bbox_px": [
+            620.0,
+            748.0,
+            859.0,
+            773.0
+          ],
+          "actual_line_measure_px": 239.328,
+          "advance_px": 239.328,
+          "baseline_y_px": 768.0,
+          "declared_max_advance_px": 970.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 26,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "step-3",
+          "text": "removing a guard."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1064.0,
+            586.0,
+            1082.0
+          ],
+          "actual_line_measure_px": 490.25,
+          "advance_px": 490.25,
+          "baseline_y_px": 1080.0,
+          "declared_max_advance_px": 620.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 22,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "contact",
+          "text": "DUTY TECHNICIAN / A. VELA / CHANNEL 6"
+        },
+        {
+          "actual_ink_bbox_px": [
+            1551.281,
+            1074.0,
+            1593.281,
+            1094.0
+          ],
+          "actual_line_measure_px": 41.438,
+          "advance_px": 41.438,
+          "baseline_y_px": 1094.0,
+          "declared_max_advance_px": 58.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "avatar",
+          "text": "AV"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1103.0,
+            872.0,
+            1125.0
+          ],
+          "actual_line_measure_px": 775.484,
+          "advance_px": 775.484,
+          "baseline_y_px": 1120.0,
+          "declared_max_advance_px": 900.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 22,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "wayfinding",
+          "text": "Exit through the east door and follow green marks to the muster point"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1133.0,
+            283.0,
+            1150.0
+          ],
+          "actual_line_measure_px": 187.297,
+          "advance_px": 187.297,
+          "baseline_y_px": 1150.0,
+          "declared_max_advance_px": 900.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 22,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "wayfinding",
+          "text": "beside shelf M-2."
+        },
+        {
+          "actual_ink_bbox_px": [
+            1027.5,
+            89.0,
+            1632.5,
+            108.0
+          ],
+          "actual_line_measure_px": 603.5,
+          "advance_px": 603.5,
+          "baseline_y_px": 104.0,
+          "declared_max_advance_px": 760.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 20,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "disclosure",
+          "text": "TRAINING FIXTURE / fictional site / not an approved isolation"
+        },
+        {
+          "actual_ink_bbox_px": [
+            1530.5,
+            116.0,
+            1632.5,
+            135.0
+          ],
+          "actual_line_measure_px": 101.5,
+          "advance_px": 101.5,
+          "baseline_y_px": 131.0,
+          "declared_max_advance_px": 760.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 20,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "disclosure",
+          "text": "procedure"
+        }
+      ],
+      "source_svg": "seal-led.svg",
+      "source_svg_sha256": "ee7808eea1deeb8593c7814459781b9d860eeff2fc42d97fecaba6d82897e8a9",
+      "text_line_count": 22
+    },
+    {
+      "actual_collision_state": "pass: no actual-glyph bounding-box intersections",
+      "all_actual_ink_within_safe_area": true,
+      "avatar": {
+        "actual_font_revision": "Version 2.37",
+        "advance_px": 41.438,
+        "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+        "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+        "font_size_px": 28,
+        "ink_bbox_px": [
+          1551.281,
+          1074.0,
+          1593.281,
+          1094.0
+        ],
+        "padding_guard_px": 7,
+        "proof_scope": "Pillow/FreeType actual host glyph bbox/advance plus protected unit bounds; direct PNG inspection remains separate",
+        "unit_origin_px": [
+          1536,
+          1044
+        ],
+        "unit_px": [
+          72,
+          72
+        ]
+      },
+      "distinction": "Actual host font measurements and rendered output checks, not the deterministic estimates in rationale.json",
+      "lines": [
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            87.0,
+            440.0,
+            108.0
+          ],
+          "actual_line_measure_px": 344.438,
+          "advance_px": 344.438,
+          "baseline_y_px": 106.0,
+          "declared_max_advance_px": 690.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 26,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "site",
+          "text": "TALLER NORTE / NAVE 04"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            151.0,
+            990.0,
+            176.0
+          ],
+          "actual_line_measure_px": 893.844,
+          "advance_px": 893.844,
+          "baseline_y_px": 174.0,
+          "declared_max_advance_px": 1130.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 31,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "title",
+          "text": "MANTENIMIENTO / RUTA SEGURA DE LA BOMBA P-3"
+        },
+        {
+          "actual_ink_bbox_px": [
+            104.0,
+            217.0,
+            375.0,
+            243.0
+          ],
+          "actual_line_measure_px": 270.938,
+          "advance_px": 270.938,
+          "baseline_y_px": 239.0,
+          "declared_max_advance_px": 430.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 30,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "status",
+          "text": "EQUIPO DETENIDO"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            302.0,
+            1445.0,
+            351.0
+          ],
+          "actual_line_measure_px": 1349.125,
+          "advance_px": 1349.125,
+          "baseline_y_px": 350.0,
+          "declared_max_advance_px": 1420.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 64,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "action",
+          "text": "DETENGA LA BOMBA P-3 Y CONFIRME"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            380.0,
+            1429.0,
+            429.0
+          ],
+          "actual_line_measure_px": 1332.906,
+          "advance_px": 1332.906,
+          "baseline_y_px": 428.0,
+          "declared_max_advance_px": 1420.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 64,
+          "font_weight": "700",
+          "line_index": 2,
+          "role": "action",
+          "text": "EL AISLAMIENTO ANTES DE ABRIR LA"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            458.0,
+            1100.0,
+            507.0
+          ],
+          "actual_line_measure_px": 1004.0,
+          "advance_px": 1004.0,
+          "baseline_y_px": 506.0,
+          "declared_max_advance_px": 1420.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 64,
+          "font_weight": "700",
+          "line_index": 3,
+          "role": "action",
+          "text": "TAPA DEL FILTRO PRINCIPAL"
+        },
+        {
+          "actual_ink_bbox_px": [
+            104.0,
+            577.0,
+            1119.0,
+            613.0
+          ],
+          "actual_line_measure_px": 1015.312,
+          "advance_px": 1015.312,
+          "baseline_y_px": 608.0,
+          "declared_max_advance_px": 1300.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 34,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "condition",
+          "text": "ABRA SOLO CUANDO EL MANÓMETRO INDIQUE 0 BAR"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            684.0,
+            130.0,
+            704.0
+          ],
+          "actual_line_measure_px": 33.719,
+          "advance_px": 33.719,
+          "baseline_y_px": 704.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-1-number",
+          "text": "01"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            682.0,
+            1249.0,
+            710.0
+          ],
+          "actual_line_measure_px": 1072.859,
+          "advance_px": 1072.859,
+          "baseline_y_px": 704.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-1",
+          "text": "Desconecte la alimentación en el interruptor B-17 y compruebe que la señal"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            719.0,
+            465.0,
+            747.0
+          ],
+          "actual_line_measure_px": 288.516,
+          "advance_px": 288.516,
+          "baseline_y_px": 741.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "step-1",
+          "text": "verde está apagada."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            791.0,
+            130.0,
+            811.0
+          ],
+          "actual_line_measure_px": 33.719,
+          "advance_px": 33.719,
+          "baseline_y_px": 811.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-2-number",
+          "text": "02"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            789.0,
+            1218.0,
+            817.0
+          ],
+          "actual_line_measure_px": 1042.281,
+          "advance_px": 1042.281,
+          "baseline_y_px": 811.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-2",
+          "text": "Cierre la válvula azul V-08 sin forzar el volante y deje siempre accesible el"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            826.0,
+            464.0,
+            854.0
+          ],
+          "actual_line_measure_px": 287.703,
+          "advance_px": 287.703,
+          "baseline_y_px": 848.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "step-2",
+          "text": "paso de evacuación."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            898.0,
+            130.0,
+            918.0
+          ],
+          "actual_line_measure_px": 33.719,
+          "advance_px": 33.719,
+          "baseline_y_px": 918.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-3-number",
+          "text": "03"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            896.0,
+            1229.0,
+            924.0
+          ],
+          "actual_line_measure_px": 1052.984,
+          "advance_px": 1052.984,
+          "baseline_y_px": 918.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-3",
+          "text": "Espere hasta que el manómetro indique 0 bar; registre la revisión antes de"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            933.0,
+            567.0,
+            961.0
+          ],
+          "actual_line_measure_px": 391.422,
+          "advance_px": 391.422,
+          "baseline_y_px": 955.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "step-3",
+          "text": "retirar cualquier protección."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1059.0,
+            600.0,
+            1082.0
+          ],
+          "actual_line_measure_px": 503.5,
+          "advance_px": 503.5,
+          "baseline_y_px": 1080.0,
+          "declared_max_advance_px": 620.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 22,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "contact",
+          "text": "TÉCNICA DE GUARDIA / A. VELA / CANAL 6"
+        },
+        {
+          "actual_ink_bbox_px": [
+            1551.281,
+            1074.0,
+            1593.281,
+            1094.0
+          ],
+          "actual_line_measure_px": 41.438,
+          "advance_px": 41.438,
+          "baseline_y_px": 1094.0,
+          "declared_max_advance_px": 58.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "avatar",
+          "text": "AV"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1102.0,
+            930.0,
+            1125.0
+          ],
+          "actual_line_measure_px": 834.172,
+          "advance_px": 834.172,
+          "baseline_y_px": 1120.0,
+          "declared_max_advance_px": 900.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 22,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "wayfinding",
+          "text": "Salga por la puerta este y siga las marcas verdes hasta el punto de reunión"
+        },
+        {
+          "actual_ink_bbox_px": [
+            95.0,
+            1133.0,
+            324.0,
+            1155.0
+          ],
+          "actual_line_measure_px": 227.781,
+          "advance_px": 227.781,
+          "baseline_y_px": 1150.0,
+          "declared_max_advance_px": 900.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 22,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "wayfinding",
+          "text": "junto al estante M-2."
+        },
+        {
+          "actual_ink_bbox_px": [
+            1031.516,
+            89.0,
+            1631.516,
+            108.0
+          ],
+          "actual_line_measure_px": 600.484,
+          "advance_px": 600.484,
+          "baseline_y_px": 104.0,
+          "declared_max_advance_px": 760.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 20,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "disclosure",
+          "text": "MODELO FORMATIVO / sitio ficticio / no es un procedimiento"
+        },
+        {
+          "actual_ink_bbox_px": [
+            1383.25,
+            116.0,
+            1632.25,
+            135.0
+          ],
+          "actual_line_measure_px": 248.75,
+          "advance_px": 248.75,
+          "baseline_y_px": 131.0,
+          "declared_max_advance_px": 760.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 20,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "disclosure",
+          "text": "aprobado de aislamiento"
+        }
+      ],
+      "source_svg": "instruction-long.svg",
+      "source_svg_sha256": "7da21989dc41dea9a8c626cabf03073a1d96c0a29f059313fac9fdaf4e8d9e40",
+      "text_line_count": 22
+    },
+    {
+      "actual_collision_state": "pass: no actual-glyph bounding-box intersections",
+      "all_actual_ink_within_safe_area": true,
+      "avatar": {
+        "actual_font_revision": "Version 2.37",
+        "advance_px": 41.438,
+        "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+        "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+        "font_size_px": 28,
+        "ink_bbox_px": [
+          1551.281,
+          1074.0,
+          1593.281,
+          1094.0
+        ],
+        "padding_guard_px": 7,
+        "proof_scope": "Pillow/FreeType actual host glyph bbox/advance plus protected unit bounds; direct PNG inspection remains separate",
+        "unit_origin_px": [
+          1536,
+          1044
+        ],
+        "unit_px": [
+          72,
+          72
+        ]
+      },
+      "distinction": "Actual host font measurements and rendered output checks, not the deterministic estimates in rationale.json",
+      "lines": [
+        {
+          "actual_ink_bbox_px": [
+            172.5,
+            268.0,
+            387.5,
+            312.0
+          ],
+          "actual_line_measure_px": 215.0,
+          "advance_px": 215.0,
+          "baseline_y_px": 305.0,
+          "declared_max_advance_px": 320.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 50,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "status",
+          "text": "EQUIPO"
+        },
+        {
+          "actual_ink_bbox_px": [
+            135.812,
+            328.0,
+            423.812,
+            366.0
+          ],
+          "actual_line_measure_px": 288.375,
+          "advance_px": 288.375,
+          "baseline_y_px": 365.0,
+          "declared_max_advance_px": 320.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 50,
+          "font_weight": "700",
+          "line_index": 2,
+          "role": "status",
+          "text": "DETENIDO"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            136.0,
+            884.0,
+            157.0
+          ],
+          "actual_line_measure_px": 344.438,
+          "advance_px": 344.438,
+          "baseline_y_px": 155.0,
+          "declared_max_advance_px": 420.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 26,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "site",
+          "text": "TALLER NORTE / NAVE 04"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            192.0,
+            1434.0,
+            217.0
+          ],
+          "actual_line_measure_px": 893.844,
+          "advance_px": 893.844,
+          "baseline_y_px": 215.0,
+          "declared_max_advance_px": 930.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 31,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "title",
+          "text": "MANTENIMIENTO / RUTA SEGURA DE LA BOMBA P-3"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            273.0,
+            1594.0,
+            311.0
+          ],
+          "actual_line_measure_px": 1054.0,
+          "advance_px": 1054.0,
+          "baseline_y_px": 310.0,
+          "declared_max_advance_px": 1080.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 50,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "action",
+          "text": "DETENGA LA BOMBA P-3 Y CONFIRME"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            335.0,
+            1582.0,
+            373.0
+          ],
+          "actual_line_measure_px": 1041.375,
+          "advance_px": 1041.375,
+          "baseline_y_px": 372.0,
+          "declared_max_advance_px": 1080.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 50,
+          "font_weight": "700",
+          "line_index": 2,
+          "role": "action",
+          "text": "EL AISLAMIENTO ANTES DE ABRIR LA"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            397.0,
+            1324.0,
+            435.0
+          ],
+          "actual_line_measure_px": 784.375,
+          "advance_px": 784.375,
+          "baseline_y_px": 434.0,
+          "declared_max_advance_px": 1080.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 50,
+          "font_weight": "700",
+          "line_index": 3,
+          "role": "action",
+          "text": "TAPA DEL FILTRO PRINCIPAL"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            495.0,
+            1436.0,
+            526.0
+          ],
+          "actual_line_measure_px": 895.75,
+          "advance_px": 895.75,
+          "baseline_y_px": 522.0,
+          "declared_max_advance_px": 1090.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 30,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "condition",
+          "text": "ABRA SOLO CUANDO EL MANÓMETRO INDIQUE 0 BAR"
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            581.0,
+            571.0,
+            600.0
+          ],
+          "actual_line_measure_px": 31.312,
+          "advance_px": 31.312,
+          "baseline_y_px": 600.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 26,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-1-number",
+          "text": "01"
+        },
+        {
+          "actual_ink_bbox_px": [
+            620.0,
+            579.0,
+            1539.0,
+            605.0
+          ],
+          "actual_line_measure_px": 918.594,
+          "advance_px": 918.594,
+          "baseline_y_px": 600.0,
+          "declared_max_advance_px": 970.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 26,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-1",
+          "text": "Desconecte la alimentación en el interruptor B-17 y compruebe que la"
+        },
+        {
+          "actual_ink_bbox_px": [
+            620.0,
+            613.0,
+            965.0,
+            639.0
+          ],
+          "actual_line_measure_px": 345.297,
+          "advance_px": 345.297,
+          "baseline_y_px": 634.0,
+          "declared_max_advance_px": 970.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 26,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "step-1",
+          "text": "señal verde está apagada."
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            679.0,
+            571.0,
+            698.0
+          ],
+          "actual_line_measure_px": 31.312,
+          "advance_px": 31.312,
+          "baseline_y_px": 698.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 26,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-2-number",
+          "text": "02"
+        },
+        {
+          "actual_ink_bbox_px": [
+            620.0,
+            677.0,
+            1427.0,
+            703.0
+          ],
+          "actual_line_measure_px": 806.812,
+          "advance_px": 806.812,
+          "baseline_y_px": 698.0,
+          "declared_max_advance_px": 970.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 26,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-2",
+          "text": "Cierre la válvula azul V-08 sin forzar el volante y deje siempre"
+        },
+        {
+          "actual_ink_bbox_px": [
+            620.0,
+            711.0,
+            1048.0,
+            737.0
+          ],
+          "actual_line_measure_px": 427.906,
+          "advance_px": 427.906,
+          "baseline_y_px": 732.0,
+          "declared_max_advance_px": 970.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 26,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "step-2",
+          "text": "accesible el paso de evacuación."
+        },
+        {
+          "actual_ink_bbox_px": [
+            540.0,
+            777.0,
+            571.0,
+            796.0
+          ],
+          "actual_line_measure_px": 31.312,
+          "advance_px": 31.312,
+          "baseline_y_px": 796.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 26,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-3-number",
+          "text": "03"
+        },
+        {
+          "actual_ink_bbox_px": [
+            620.0,
+            775.0,
+            1476.0,
+            801.0
+          ],
+          "actual_line_measure_px": 856.266,
+          "advance_px": 856.266,
+          "baseline_y_px": 796.0,
+          "declared_max_advance_px": 970.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 26,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-3",
+          "text": "Espere hasta que el manómetro indique 0 bar; registre la revisión"
+        },
+        {
+          "actual_ink_bbox_px": [
+            620.0,
+            809.0,
+            1105.0,
+            835.0
+          ],
+          "actual_line_measure_px": 484.547,
+          "advance_px": 484.547,
+          "baseline_y_px": 830.0,
+          "declared_max_advance_px": 970.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 26,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "step-3",
+          "text": "antes de retirar cualquier protección."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1059.0,
+            600.0,
+            1082.0
+          ],
+          "actual_line_measure_px": 503.5,
+          "advance_px": 503.5,
+          "baseline_y_px": 1080.0,
+          "declared_max_advance_px": 620.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 22,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "contact",
+          "text": "TÉCNICA DE GUARDIA / A. VELA / CANAL 6"
+        },
+        {
+          "actual_ink_bbox_px": [
+            1551.281,
+            1074.0,
+            1593.281,
+            1094.0
+          ],
+          "actual_line_measure_px": 41.438,
+          "advance_px": 41.438,
+          "baseline_y_px": 1094.0,
+          "declared_max_advance_px": 58.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "avatar",
+          "text": "AV"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1102.0,
+            930.0,
+            1125.0
+          ],
+          "actual_line_measure_px": 834.172,
+          "advance_px": 834.172,
+          "baseline_y_px": 1120.0,
+          "declared_max_advance_px": 900.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 22,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "wayfinding",
+          "text": "Salga por la puerta este y siga las marcas verdes hasta el punto de reunión"
+        },
+        {
+          "actual_ink_bbox_px": [
+            95.0,
+            1133.0,
+            324.0,
+            1155.0
+          ],
+          "actual_line_measure_px": 227.781,
+          "advance_px": 227.781,
+          "baseline_y_px": 1150.0,
+          "declared_max_advance_px": 900.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 22,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "wayfinding",
+          "text": "junto al estante M-2."
+        },
+        {
+          "actual_ink_bbox_px": [
+            1031.516,
+            89.0,
+            1631.516,
+            108.0
+          ],
+          "actual_line_measure_px": 600.484,
+          "advance_px": 600.484,
+          "baseline_y_px": 104.0,
+          "declared_max_advance_px": 760.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 20,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "disclosure",
+          "text": "MODELO FORMATIVO / sitio ficticio / no es un procedimiento"
+        },
+        {
+          "actual_ink_bbox_px": [
+            1383.25,
+            116.0,
+            1632.25,
+            135.0
+          ],
+          "actual_line_measure_px": 248.75,
+          "advance_px": 248.75,
+          "baseline_y_px": 131.0,
+          "declared_max_advance_px": 760.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 20,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "disclosure",
+          "text": "aprobado de aislamiento"
+        }
+      ],
+      "source_svg": "seal-long.svg",
+      "source_svg_sha256": "c03bcde2f7b9edc72d22492d98ebcd7f29fa67b2eb6aa11cfaf06df8925cefec",
+      "text_line_count": 23
+    },
+    {
+      "actual_collision_state": "pass: no actual-glyph bounding-box intersections",
+      "all_actual_ink_within_safe_area": true,
+      "avatar": {
+        "actual_font_revision": "Version 2.37",
+        "advance_px": 41.438,
+        "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+        "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+        "font_size_px": 28,
+        "ink_bbox_px": [
+          1551.281,
+          1074.0,
+          1593.281,
+          1094.0
+        ],
+        "padding_guard_px": 7,
+        "proof_scope": "Pillow/FreeType actual host glyph bbox/advance plus protected unit bounds; direct PNG inspection remains separate",
+        "unit_origin_px": [
+          1536,
+          1044
+        ],
+        "unit_px": [
+          72,
+          72
+        ]
+      },
+      "distinction": "Actual host font measurements and rendered output checks, not the deterministic estimates in rationale.json",
+      "lines": [
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            87.0,
+            456.0,
+            108.0
+          ],
+          "actual_line_measure_px": 360.094,
+          "advance_px": 360.094,
+          "baseline_y_px": 106.0,
+          "declared_max_advance_px": 690.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 26,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "site",
+          "text": "NORTH WORKSHOP / BAY 04"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            151.0,
+            673.0,
+            176.0
+          ],
+          "actual_line_measure_px": 576.547,
+          "advance_px": 576.547,
+          "baseline_y_px": 174.0,
+          "declared_max_advance_px": 1130.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 31,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "title",
+          "text": "PUMP P-3 / SAFE SERVICE ROUTE"
+        },
+        {
+          "actual_ink_bbox_px": [
+            104.0,
+            217.0,
+            321.0,
+            239.0
+          ],
+          "actual_line_measure_px": 216.75,
+          "advance_px": 216.75,
+          "baseline_y_px": 239.0,
+          "declared_max_advance_px": 430.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 30,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "status",
+          "text": "SERVICE HOLD"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            302.0,
+            1478.0,
+            351.0
+          ],
+          "actual_line_measure_px": 1381.875,
+          "advance_px": 1381.875,
+          "baseline_y_px": 350.0,
+          "declared_max_advance_px": 1420.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 64,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "action",
+          "text": "STOP PUMP P-3 BEFORE OPENING THE"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            381.0,
+            330.0,
+            428.0
+          ],
+          "actual_line_measure_px": 234.375,
+          "advance_px": 234.375,
+          "baseline_y_px": 428.0,
+          "declared_max_advance_px": 1420.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 64,
+          "font_weight": "700",
+          "line_index": 2,
+          "role": "action",
+          "text": "FILTER"
+        },
+        {
+          "actual_ink_bbox_px": [
+            104.0,
+            505.0,
+            504.0,
+            530.0
+          ],
+          "actual_line_measure_px": 400.172,
+          "advance_px": 400.172,
+          "baseline_y_px": 530.0,
+          "declared_max_advance_px": 1300.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 34,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "condition",
+          "text": "OPEN ONLY AT 0 BAR"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            606.0,
+            130.0,
+            626.0
+          ],
+          "actual_line_measure_px": 33.719,
+          "advance_px": 33.719,
+          "baseline_y_px": 626.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-1-number",
+          "text": "01"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            605.0,
+            1156.0,
+            632.0
+          ],
+          "actual_line_measure_px": 979.906,
+          "advance_px": 979.906,
+          "baseline_y_px": 626.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-1",
+          "text": "Isolate power at breaker B-17 and confirm that the green signal is off."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            676.0,
+            130.0,
+            696.0
+          ],
+          "actual_line_measure_px": 33.719,
+          "advance_px": 33.719,
+          "baseline_y_px": 696.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-2-number",
+          "text": "02"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            675.0,
+            1203.0,
+            702.0
+          ],
+          "actual_line_measure_px": 1027.094,
+          "advance_px": 1027.094,
+          "baseline_y_px": 696.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-2",
+          "text": "Close blue valve V-08 without forcing the wheel; keep the exit path clear."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            746.0,
+            130.0,
+            766.0
+          ],
+          "actual_line_measure_px": 33.719,
+          "advance_px": 33.719,
+          "baseline_y_px": 766.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-3-number",
+          "text": "03"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            745.0,
+            1184.0,
+            772.0
+          ],
+          "actual_line_measure_px": 1007.828,
+          "advance_px": 1007.828,
+          "baseline_y_px": 766.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-3",
+          "text": "Wait until the dial reads 0 bar, then record the check before removing a"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            782.0,
+            266.0,
+            809.0
+          ],
+          "actual_line_measure_px": 90.406,
+          "advance_px": 90.406,
+          "baseline_y_px": 803.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "step-3",
+          "text": "guard."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1064.0,
+            586.0,
+            1082.0
+          ],
+          "actual_line_measure_px": 490.25,
+          "advance_px": 490.25,
+          "baseline_y_px": 1080.0,
+          "declared_max_advance_px": 620.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 22,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "contact",
+          "text": "DUTY TECHNICIAN / A. VELA / CHANNEL 6"
+        },
+        {
+          "actual_ink_bbox_px": [
+            1551.281,
+            1074.0,
+            1593.281,
+            1094.0
+          ],
+          "actual_line_measure_px": 41.438,
+          "advance_px": 41.438,
+          "baseline_y_px": 1094.0,
+          "declared_max_advance_px": 58.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "avatar",
+          "text": "AV"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1103.0,
+            872.0,
+            1125.0
+          ],
+          "actual_line_measure_px": 775.484,
+          "advance_px": 775.484,
+          "baseline_y_px": 1120.0,
+          "declared_max_advance_px": 900.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 22,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "wayfinding",
+          "text": "Exit through the east door and follow green marks to the muster point"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1133.0,
+            283.0,
+            1150.0
+          ],
+          "actual_line_measure_px": 187.297,
+          "advance_px": 187.297,
+          "baseline_y_px": 1150.0,
+          "declared_max_advance_px": 900.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 22,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "wayfinding",
+          "text": "beside shelf M-2."
+        },
+        {
+          "actual_ink_bbox_px": [
+            1027.5,
+            89.0,
+            1632.5,
+            108.0
+          ],
+          "actual_line_measure_px": 603.5,
+          "advance_px": 603.5,
+          "baseline_y_px": 104.0,
+          "declared_max_advance_px": 760.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 20,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "disclosure",
+          "text": "TRAINING FIXTURE / fictional site / not an approved isolation"
+        },
+        {
+          "actual_ink_bbox_px": [
+            1530.5,
+            116.0,
+            1632.5,
+            135.0
+          ],
+          "actual_line_measure_px": 101.5,
+          "advance_px": 101.5,
+          "baseline_y_px": 131.0,
+          "declared_max_advance_px": 760.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 20,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "disclosure",
+          "text": "procedure"
+        }
+      ],
+      "source_svg": "decor-a.svg",
+      "source_svg_sha256": "797809951a993440e55e8555c8b071f7fc0b3e824749983f8c6939e3a3657109",
+      "text_line_count": 19
+    },
+    {
+      "actual_collision_state": "pass: no actual-glyph bounding-box intersections",
+      "all_actual_ink_within_safe_area": true,
+      "avatar": {
+        "actual_font_revision": "Version 2.37",
+        "advance_px": 41.438,
+        "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+        "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+        "font_size_px": 28,
+        "ink_bbox_px": [
+          1551.281,
+          1074.0,
+          1593.281,
+          1094.0
+        ],
+        "padding_guard_px": 7,
+        "proof_scope": "Pillow/FreeType actual host glyph bbox/advance plus protected unit bounds; direct PNG inspection remains separate",
+        "unit_origin_px": [
+          1536,
+          1044
+        ],
+        "unit_px": [
+          72,
+          72
+        ]
+      },
+      "distinction": "Actual host font measurements and rendered output checks, not the deterministic estimates in rationale.json",
+      "lines": [
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            87.0,
+            456.0,
+            108.0
+          ],
+          "actual_line_measure_px": 360.094,
+          "advance_px": 360.094,
+          "baseline_y_px": 106.0,
+          "declared_max_advance_px": 690.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 26,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "site",
+          "text": "NORTH WORKSHOP / BAY 04"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            151.0,
+            673.0,
+            176.0
+          ],
+          "actual_line_measure_px": 576.547,
+          "advance_px": 576.547,
+          "baseline_y_px": 174.0,
+          "declared_max_advance_px": 1130.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 31,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "title",
+          "text": "PUMP P-3 / SAFE SERVICE ROUTE"
+        },
+        {
+          "actual_ink_bbox_px": [
+            104.0,
+            217.0,
+            321.0,
+            239.0
+          ],
+          "actual_line_measure_px": 216.75,
+          "advance_px": 216.75,
+          "baseline_y_px": 239.0,
+          "declared_max_advance_px": 430.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 30,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "status",
+          "text": "SERVICE HOLD"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            302.0,
+            1478.0,
+            351.0
+          ],
+          "actual_line_measure_px": 1381.875,
+          "advance_px": 1381.875,
+          "baseline_y_px": 350.0,
+          "declared_max_advance_px": 1420.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 64,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "action",
+          "text": "STOP PUMP P-3 BEFORE OPENING THE"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            381.0,
+            330.0,
+            428.0
+          ],
+          "actual_line_measure_px": 234.375,
+          "advance_px": 234.375,
+          "baseline_y_px": 428.0,
+          "declared_max_advance_px": 1420.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 64,
+          "font_weight": "700",
+          "line_index": 2,
+          "role": "action",
+          "text": "FILTER"
+        },
+        {
+          "actual_ink_bbox_px": [
+            104.0,
+            505.0,
+            504.0,
+            530.0
+          ],
+          "actual_line_measure_px": 400.172,
+          "advance_px": 400.172,
+          "baseline_y_px": 530.0,
+          "declared_max_advance_px": 1300.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 34,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "condition",
+          "text": "OPEN ONLY AT 0 BAR"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            606.0,
+            130.0,
+            626.0
+          ],
+          "actual_line_measure_px": 33.719,
+          "advance_px": 33.719,
+          "baseline_y_px": 626.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-1-number",
+          "text": "01"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            605.0,
+            1156.0,
+            632.0
+          ],
+          "actual_line_measure_px": 979.906,
+          "advance_px": 979.906,
+          "baseline_y_px": 626.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-1",
+          "text": "Isolate power at breaker B-17 and confirm that the green signal is off."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            676.0,
+            130.0,
+            696.0
+          ],
+          "actual_line_measure_px": 33.719,
+          "advance_px": 33.719,
+          "baseline_y_px": 696.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-2-number",
+          "text": "02"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            675.0,
+            1203.0,
+            702.0
+          ],
+          "actual_line_measure_px": 1027.094,
+          "advance_px": 1027.094,
+          "baseline_y_px": 696.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-2",
+          "text": "Close blue valve V-08 without forcing the wheel; keep the exit path clear."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            746.0,
+            130.0,
+            766.0
+          ],
+          "actual_line_measure_px": 33.719,
+          "advance_px": 33.719,
+          "baseline_y_px": 766.0,
+          "declared_max_advance_px": 68.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "step-3-number",
+          "text": "03"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            745.0,
+            1184.0,
+            772.0
+          ],
+          "actual_line_measure_px": 1007.828,
+          "advance_px": 1007.828,
+          "baseline_y_px": 766.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "step-3",
+          "text": "Wait until the dial reads 0 bar, then record the check before removing a"
+        },
+        {
+          "actual_ink_bbox_px": [
+            176.0,
+            782.0,
+            266.0,
+            809.0
+          ],
+          "actual_line_measure_px": 90.406,
+          "advance_px": 90.406,
+          "baseline_y_px": 803.0,
+          "declared_max_advance_px": 1180.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 28,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "step-3",
+          "text": "guard."
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1064.0,
+            586.0,
+            1082.0
+          ],
+          "actual_line_measure_px": 490.25,
+          "advance_px": 490.25,
+          "baseline_y_px": 1080.0,
+          "declared_max_advance_px": 620.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+          "font_sha256": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+          "font_size_px": 22,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "contact",
+          "text": "DUTY TECHNICIAN / A. VELA / CHANNEL 6"
+        },
+        {
+          "actual_ink_bbox_px": [
+            1551.281,
+            1074.0,
+            1593.281,
+            1094.0
+          ],
+          "actual_line_measure_px": 41.438,
+          "advance_px": 41.438,
+          "baseline_y_px": 1094.0,
+          "declared_max_advance_px": 58.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+          "font_sha256": "b5d64817b6331723b5e59eaaa6db90057cbed58e9733f65687f110638192359f",
+          "font_size_px": 28,
+          "font_weight": "700",
+          "line_index": 1,
+          "role": "avatar",
+          "text": "AV"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1103.0,
+            872.0,
+            1125.0
+          ],
+          "actual_line_measure_px": 775.484,
+          "advance_px": 775.484,
+          "baseline_y_px": 1120.0,
+          "declared_max_advance_px": 900.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 22,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "wayfinding",
+          "text": "Exit through the east door and follow green marks to the muster point"
+        },
+        {
+          "actual_ink_bbox_px": [
+            96.0,
+            1133.0,
+            283.0,
+            1150.0
+          ],
+          "actual_line_measure_px": 187.297,
+          "advance_px": 187.297,
+          "baseline_y_px": 1150.0,
+          "declared_max_advance_px": 900.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 22,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "wayfinding",
+          "text": "beside shelf M-2."
+        },
+        {
+          "actual_ink_bbox_px": [
+            1027.5,
+            89.0,
+            1632.5,
+            108.0
+          ],
+          "actual_line_measure_px": 603.5,
+          "advance_px": 603.5,
+          "baseline_y_px": 104.0,
+          "declared_max_advance_px": 760.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 20,
+          "font_weight": "400",
+          "line_index": 1,
+          "role": "disclosure",
+          "text": "TRAINING FIXTURE / fictional site / not an approved isolation"
+        },
+        {
+          "actual_ink_bbox_px": [
+            1530.5,
+            116.0,
+            1632.5,
+            135.0
+          ],
+          "actual_line_measure_px": 101.5,
+          "advance_px": 101.5,
+          "baseline_y_px": 131.0,
+          "declared_max_advance_px": 760.0,
+          "font_file": "/usr/share/fonts/TTF/DejaVuSans.ttf",
+          "font_sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+          "font_size_px": 20,
+          "font_weight": "400",
+          "line_index": 2,
+          "role": "disclosure",
+          "text": "procedure"
+        }
+      ],
+      "source_svg": "decor-b.svg",
+      "source_svg_sha256": "d4ab477fd688b386051fcabf62e8c5cce995df12b15379f6d0e5057ab00de155",
+      "text_line_count": 19
+    }
+  ],
+  "runtime": {
+    "font_tools": "fc-match / locally installed DejaVu fonts; no downloaded or bundled font file",
+    "fonttools": "4.69.1",
+    "image_magick": "Version: ImageMagick 7.1.2-39 Q16-HDRI x86_64 c3c401152:20261225 https://imagemagick.org",
+    "pillow": "13.0.0",
+    "rsvg_convert": "rsvg-convert version 2.63.5\n\nlibraries used:\n  cairo 1.18.6\n  pango 1.59.0\n  harfbuzz 15.2.0\n  fontconfig 2.19.0"
+  },
+  "schema_version": 1,
+  "scope": "CPU rsvg-rendered PNGs plus actual host font metrics and exact pixel crops. This is not physical print, PDF, VR, independent visual QA or a universal legibility result.",
+  "state": "pass",
+  "structural_pixel_difference": {
+    "instruction_vs_seal_changed_pixels": 223454,
+    "ratio_to_decorative_changed_pixels": 31.3972
+  }
+}

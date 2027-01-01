@@ -1,0 +1,1791 @@
+{
+  "captures": [
+    {
+      "path": "native-persistent.png",
+      "pixel_size": [
+        1560,
+        1100
+      ],
+      "scope": "Only the original running Tk top-level window, addressed by its actual native X11 window ID; not a model SVG or third-party screen.",
+      "sha256": "ec0bb7d519477b4d167a257af011a552b9b4e49018e325b85d768afb214a00de",
+      "status": "captured",
+      "tool_version": "Version: ImageMagick 7.1.2-39 Q16-HDRI x86_64 c3c401152:20261225 https://imagemagick.org"
+    },
+    {
+      "path": "native-anchored.png",
+      "pixel_size": [
+        1560,
+        1100
+      ],
+      "scope": "Only the original running Tk top-level window, addressed by its actual native X11 window ID; not a model SVG or third-party screen.",
+      "sha256": "c574aaa6894ab5c9d04a5be25700a2e3db0bbf09b1691201b8afbd4d5f0967c1",
+      "status": "captured",
+      "tool_version": "Version: ImageMagick 7.1.2-39 Q16-HDRI x86_64 c3c401152:20261225 https://imagemagick.org"
+    }
+  ],
+  "check_id": "native-real-tk-interaction-capture",
+  "final_variant": "anchored-editor",
+  "initial_variant": "persistent-inspector",
+  "input_context_case_count": 6,
+  "input_context_event_record_count": 33,
+  "input_context_regressions": [
+    {
+      "case_id": "entry-identity-caret-and-save",
+      "steps": [
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 4,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "before Entry insertion",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 0
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 5,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Doorr open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "typed r into Entry",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 1
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 4,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 1,
+          "selected_marker_id": "m-open",
+          "step": "undo restores Entry and caret",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 0
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 5,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Doorr open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "redo from Text restores Entry, not Text",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 1
+        },
+        {
+          "actual_widget_id": "save-annotation",
+          "actual_widget_path": ".!annotationshell.editor-panel.save-annotation",
+          "entry": {
+            "insert": 5,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Doorr open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "save",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "Ctrl+S moves to real Save button",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 2
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 5,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Doorr open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 1,
+          "selected_marker_id": "m-open",
+          "step": "undo save restores Entry, not Text",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 1
+        },
+        {
+          "actual_widget_id": "save-annotation",
+          "actual_widget_path": ".!annotationshell.editor-panel.save-annotation",
+          "entry": {
+            "insert": 5,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Doorr open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "save",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "redo save restores real Save button",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 2
+        }
+      ]
+    },
+    {
+      "case_id": "entry-selection-and-xview",
+      "steps": [
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 4,
+            "selection": [
+              2,
+              6
+            ],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "Entry selection before replacement",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 0
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 4,
+            "selection": [
+              2,
+              6
+            ],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 1,
+          "selected_marker_id": "m-open",
+          "step": "undo restores real Entry selection range and caret",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 0
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 3,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Dorpen",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "redo does not invent an Entry selection",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 1
+        }
+      ]
+    },
+    {
+      "case_id": "text-caret-branch-and-empty-selection",
+      "steps": [
+        {
+          "actual_widget_id": "annotation-editor",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-editor",
+          "entry": {
+            "insert": 9,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "Text caret before r",
+          "text": {
+            "insert": "1.5",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 0
+        },
+        {
+          "actual_widget_id": "annotation-editor",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-editor",
+          "entry": {
+            "insert": 9,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initiral seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "Text caret after r",
+          "text": {
+            "insert": "1.6",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 1
+        },
+        {
+          "actual_widget_id": "annotation-editor",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-editor",
+          "entry": {
+            "insert": 9,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 1,
+          "selected_marker_id": "m-open",
+          "step": "Text undo restores caret and empty SEL",
+          "text": {
+            "insert": "1.5",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 0
+        },
+        {
+          "actual_widget_id": "annotation-editor",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-editor",
+          "entry": {
+            "insert": 9,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initiral seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "Text redo restores caret and empty SEL",
+          "text": {
+            "insert": "1.6",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 1
+        },
+        {
+          "actual_widget_id": "annotation-editor",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-editor",
+          "entry": {
+            "insert": 9,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initirxal seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "new typing continues at restored position and clears redo",
+          "text": {
+            "insert": "1.7",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 2
+        },
+        {
+          "actual_widget_id": "annotation-editor",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-editor",
+          "entry": {
+            "insert": 9,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initiral seam is visible beside the latch housing.",
+          "redo_depth": 1,
+          "selected_marker_id": "m-open",
+          "step": "abandoned redo branch undo removes x",
+          "text": {
+            "insert": "1.6",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 1
+        },
+        {
+          "actual_widget_id": "annotation-editor",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-editor",
+          "entry": {
+            "insert": 9,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initiryal seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "typing y invalidates pending redo without duplication",
+          "text": {
+            "insert": "1.7",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 2
+        }
+      ]
+    },
+    {
+      "case_id": "text-tag-sel-restoration",
+      "steps": [
+        {
+          "actual_widget_id": "annotation-editor",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-editor",
+          "entry": {
+            "insert": 9,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "Text select-all before replacement",
+          "text": {
+            "insert": "1.0",
+            "selection": [
+              "1.0",
+              "1.49"
+            ]
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 0
+        },
+        {
+          "actual_widget_id": "annotation-editor",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-editor",
+          "entry": {
+            "insert": 9,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 1,
+          "selected_marker_id": "m-open",
+          "step": "Text undo restores original content and SEL",
+          "text": {
+            "insert": "1.0",
+            "selection": [
+              "1.0",
+              "1.49"
+            ]
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 0
+        },
+        {
+          "actual_widget_id": "annotation-editor",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-editor",
+          "entry": {
+            "insert": 9,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "r",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "Text redo leaves intentionally empty SEL",
+          "text": {
+            "insert": "1.1",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 1
+        }
+      ]
+    },
+    {
+      "case_id": "long-entry-marker-cache-home-end",
+      "steps": [
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 91,
+            "selection": [],
+            "xview": [
+              0.38461538461538464,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "91 characters entered with actual key events",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 91
+        },
+        {
+          "actual_widget_id": "waveform-timeline",
+          "actual_widget_path": ".!annotationshell.timeline-panel.waveform-timeline",
+          "entry": {
+            "insert": 11,
+            "selection": [],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Latch click",
+          "layout": "persistent-inspector",
+          "model_focus_category": "timeline",
+          "note": "Compare the short transient with the hinge movement.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-latch",
+          "step": "different marker does not share long Entry context",
+          "text": {
+            "insert": "1.52",
+            "selection": []
+          },
+          "timestamp_ms": 6750,
+          "undo_depth": 93
+        },
+        {
+          "actual_widget_id": "waveform-timeline",
+          "actual_widget_path": ".!annotationshell.timeline-panel.waveform-timeline",
+          "entry": {
+            "insert": 91,
+            "selection": [],
+            "xview": [
+              0.38461538461538464,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "persistent-inspector",
+          "model_focus_category": "timeline",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "return restores m-open and cached long caret",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 94
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 0,
+            "selection": [],
+            "xview": [
+              0.0,
+              0.6263736263736264
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "long Entry Home reaches index 0",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 94
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 91,
+            "selection": [],
+            "xview": [
+              0.38461538461538464,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "long Entry End reaches index 91 and scrolls to its tail",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 94
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 91,
+            "selection": [],
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "entry_render": {
+            "actual_bbox_supported": true,
+            "fully_visible_character_count": 63,
+            "fully_visible_first_index": 28,
+            "fully_visible_last_index": 90,
+            "insert": 91,
+            "last_glyph_bbox_px": [
+              623,
+              3,
+              10,
+              23
+            ],
+            "last_glyph_fully_visible": true,
+            "measurement_scope": "Actual tk Entry character and last-glyph boxes at current local font and local widget width, not a universal pixels-per-character or fractional xview claim",
+            "visible_first_index": 28,
+            "visible_last_index": 91,
+            "widget_height_px": 29,
+            "widget_width_px": 641,
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "anchored-editor",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "layout to anchored keeps last glyph and surrounding tail fully visible",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 95
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 91,
+            "selection": [],
+            "xview": [
+              0.38461538461538464,
+              1.0
+            ]
+          },
+          "entry_render": {
+            "actual_bbox_supported": true,
+            "fully_visible_character_count": 56,
+            "fully_visible_first_index": 35,
+            "fully_visible_last_index": 90,
+            "insert": 91,
+            "last_glyph_bbox_px": [
+              553,
+              3,
+              10,
+              23
+            ],
+            "last_glyph_fully_visible": true,
+            "measurement_scope": "Actual tk Entry character and last-glyph boxes at current local font and local widget width, not a universal pixels-per-character or fractional xview claim",
+            "visible_first_index": 35,
+            "visible_last_index": 91,
+            "widget_height_px": 29,
+            "widget_width_px": 570,
+            "xview": [
+              0.38461538461538464,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 1,
+          "selected_marker_id": "m-open",
+          "step": "layout undo to persistent exposes long tail with INSERT at 91",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 94
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 91,
+            "selection": [],
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "entry_render": {
+            "actual_bbox_supported": true,
+            "fully_visible_character_count": 63,
+            "fully_visible_first_index": 28,
+            "fully_visible_last_index": 90,
+            "insert": 91,
+            "last_glyph_bbox_px": [
+              623,
+              3,
+              10,
+              23
+            ],
+            "last_glyph_fully_visible": true,
+            "measurement_scope": "Actual tk Entry character and last-glyph boxes at current local font and local widget width, not a universal pixels-per-character or fractional xview claim",
+            "visible_first_index": 28,
+            "visible_last_index": 91,
+            "widget_height_px": 29,
+            "widget_width_px": 641,
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "anchored-editor",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "layout redo to anchored exposes last glyph at its actual width",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 95
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 45,
+            "selection": [],
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "anchored-editor",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "middle caret at 45 before another layout/undo",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 95
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 45,
+            "selection": [],
+            "xview": [
+              0.38461538461538464,
+              1.0
+            ]
+          },
+          "entry_render": {
+            "actual_bbox_supported": true,
+            "fully_visible_character_count": 56,
+            "fully_visible_first_index": 35,
+            "fully_visible_last_index": 90,
+            "insert": 45,
+            "last_glyph_bbox_px": [
+              553,
+              3,
+              10,
+              23
+            ],
+            "last_glyph_fully_visible": true,
+            "measurement_scope": "Actual tk Entry character and last-glyph boxes at current local font and local widget width, not a universal pixels-per-character or fractional xview claim",
+            "visible_first_index": 35,
+            "visible_last_index": 91,
+            "widget_height_px": 29,
+            "widget_width_px": 570,
+            "xview": [
+              0.38461538461538464,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "middle caret exposed leftward after layout without jumping to End",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 96
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 45,
+            "selection": [],
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "entry_render": {
+            "actual_bbox_supported": true,
+            "fully_visible_character_count": 63,
+            "fully_visible_first_index": 28,
+            "fully_visible_last_index": 90,
+            "insert": 45,
+            "last_glyph_bbox_px": [
+              623,
+              3,
+              10,
+              23
+            ],
+            "last_glyph_fully_visible": true,
+            "measurement_scope": "Actual tk Entry character and last-glyph boxes at current local font and local widget width, not a universal pixels-per-character or fractional xview claim",
+            "visible_first_index": 28,
+            "visible_last_index": 91,
+            "widget_height_px": 29,
+            "widget_width_px": 641,
+            "xview": [
+              0.3076923076923077,
+              1.0
+            ]
+          },
+          "label": "LONG LABEL XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "layout": "anchored-editor",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 1,
+          "selected_marker_id": "m-open",
+          "step": "middle caret remains visible at 45 after layout undo",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 95
+        }
+      ]
+    },
+    {
+      "case_id": "layout-from-selected-entry",
+      "steps": [
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 4,
+            "selection": [
+              2,
+              6
+            ],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "anchored-editor",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "persistent to anchored retains Entry and range",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 1
+        },
+        {
+          "actual_widget_id": "annotation-label",
+          "actual_widget_path": ".!annotationshell.editor-panel.annotation-label",
+          "entry": {
+            "insert": 4,
+            "selection": [
+              2,
+              6
+            ],
+            "xview": [
+              0.0,
+              1.0
+            ]
+          },
+          "label": "Door open",
+          "layout": "persistent-inspector",
+          "model_focus_category": "editor",
+          "note": "Initial seam is visible beside the latch housing.",
+          "redo_depth": 0,
+          "selected_marker_id": "m-open",
+          "step": "anchored to persistent retains same Entry frame",
+          "text": {
+            "insert": "1.49",
+            "selection": []
+          },
+          "timestamp_ms": 1200,
+          "undo_depth": 2
+        }
+      ]
+    }
+  ],
+  "layout_observations": [
+    {
+      "actual_focus": "editor",
+      "layout": "persistent-inspector",
+      "scope": "Real Tk dimensions, mapped parent-panel bounds, all six Treeview row boxes, font measurements, Text final-character visibility and selected Canvas tags at this exact window/layout; not a universal resize or assistive-technology result.",
+      "selected_marker_id": "m-latch",
+      "timestamp_ms": 6750,
+      "tree_columns": {
+        "#0": {
+          "allotted_px": 572,
+          "guard_px": 18,
+          "widest_source_px": 96
+        },
+        "state": {
+          "allotted_px": 170,
+          "guard_px": 18,
+          "widest_source_px": 41
+        },
+        "timecode": {
+          "allotted_px": 170,
+          "guard_px": 18,
+          "widest_source_px": 64
+        }
+      },
+      "visible_marker_rows_px": {
+        "m-hum": [
+          2,
+          121,
+          572,
+          30
+        ],
+        "m-latch": [
+          2,
+          61,
+          572,
+          30
+        ],
+        "m-open": [
+          2,
+          31,
+          572,
+          30
+        ],
+        "m-rail": [
+          2,
+          151,
+          572,
+          30
+        ],
+        "m-relay": [
+          2,
+          91,
+          572,
+          30
+        ],
+        "m-tail": [
+          2,
+          181,
+          572,
+          30
+        ]
+      },
+      "widgets_px": {
+        "annotation_editor": {
+          "height_px": 213,
+          "last_character_visible": true,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 570
+        },
+        "announcement": {
+          "height_px": 58,
+          "last_character_visible": true,
+          "mapped": true,
+          "panel_bounds_checked": false,
+          "width_px": 1536
+        },
+        "draft_status": {
+          "height_px": 27,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 570
+        },
+        "inspector_note": {
+          "height_px": 42,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 570
+        },
+        "keyboard_hints": {
+          "height_px": 69,
+          "last_character_visible": true,
+          "mapped": true,
+          "panel_bounds_checked": false,
+          "width_px": 1536
+        },
+        "label_entry": {
+          "height_px": 29,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 570
+        },
+        "marker_list": {
+          "all_six_rows_visible": true,
+          "height_px": 213,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 916
+        },
+        "persistent_inspector": {
+          "height_px": 316,
+          "last_character_visible": true,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 570
+        },
+        "save_button": {
+          "height_px": 39,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 570
+        },
+        "timeline": {
+          "height_px": 578,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 916
+        }
+      }
+    },
+    {
+      "actual_focus": "editor",
+      "layout": "anchored-editor",
+      "scope": "Real Tk dimensions, mapped parent-panel bounds, all six Treeview row boxes, font measurements, Text final-character visibility and selected Canvas tags at this exact window/layout; not a universal resize or assistive-technology result.",
+      "selected_marker_id": "m-latch",
+      "timestamp_ms": 6750,
+      "tree_columns": {
+        "#0": {
+          "allotted_px": 1170,
+          "guard_px": 18,
+          "widest_source_px": 96
+        },
+        "state": {
+          "allotted_px": 170,
+          "guard_px": 18,
+          "widest_source_px": 41
+        },
+        "timecode": {
+          "allotted_px": 170,
+          "guard_px": 18,
+          "widest_source_px": 64
+        }
+      },
+      "visible_marker_rows_px": {
+        "m-hum": [
+          2,
+          121,
+          1170,
+          30
+        ],
+        "m-latch": [
+          2,
+          61,
+          1170,
+          30
+        ],
+        "m-open": [
+          2,
+          31,
+          1170,
+          30
+        ],
+        "m-rail": [
+          2,
+          151,
+          1170,
+          30
+        ],
+        "m-relay": [
+          2,
+          91,
+          1170,
+          30
+        ],
+        "m-tail": [
+          2,
+          181,
+          1170,
+          30
+        ]
+      },
+      "widgets_px": {
+        "annotation_editor": {
+          "height_px": 91,
+          "last_character_visible": true,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 641
+        },
+        "announcement": {
+          "height_px": 58,
+          "last_character_visible": true,
+          "mapped": true,
+          "panel_bounds_checked": false,
+          "width_px": 1536
+        },
+        "draft_status": {
+          "height_px": 26,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 641
+        },
+        "inspector_note": {
+          "height_px": 23,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 849
+        },
+        "keyboard_hints": {
+          "height_px": 69,
+          "last_character_visible": true,
+          "mapped": true,
+          "panel_bounds_checked": false,
+          "width_px": 1536
+        },
+        "label_entry": {
+          "height_px": 29,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 641
+        },
+        "marker_list": {
+          "all_six_rows_visible": true,
+          "height_px": 213,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 1514
+        },
+        "persistent_inspector": {
+          "height_px": 230,
+          "last_character_visible": true,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 849
+        },
+        "save_button": {
+          "height_px": 39,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 641
+        },
+        "timeline": {
+          "height_px": 264,
+          "mapped": true,
+          "panel_bounds_checked": true,
+          "width_px": 1514
+        }
+      }
+    }
+  ],
+  "limits": [
+    "One 1560x1100 X11 host window and two arrangements",
+    "No screen reader, VoiceOver, physical audio, real recording, device measurement or independent QA",
+    "No alternate operating-system theme or complete resize matrix"
+  ],
+  "main_flow_step_count": 21,
+  "runtime": {
+    "display_kind": "Xvfb virtual X11 display running actual Tk; not a hardware display or GPU observation",
+    "python": "3.14.10",
+    "tcl_tk_patchlevel": "8.6.16",
+    "windowing_system": "x11"
+  },
+  "same_state_comparison": {
+    "anchored_semantic_sha256": "3baf994819d311a34a551f78c7728b7f62f0c38ac015fe9b6633c6ac6cd3070a",
+    "anchored_state": {
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "draft_markers": [
+        {
+          "id": "m-open",
+          "label": "Door open",
+          "note": "Initial seam is visible beside the latch housing."
+        },
+        {
+          "id": "m-latch",
+          "label": "Latch click",
+          "note": "Unsaved latch draft: compare both shoulders before saving."
+        },
+        {
+          "id": "m-relay",
+          "label": "Relay transient",
+          "note": "Relay note saved during the repeated-detail pass."
+        },
+        {
+          "id": "m-hum",
+          "label": "Fan starts",
+          "note": "Broad oscillation begins; retain this as context, not a measured device state."
+        },
+        {
+          "id": "m-rail",
+          "label": "Rail contact",
+          "note": "Two close peaks mark the authored rail-contact example."
+        },
+        {
+          "id": "m-tail",
+          "label": "Tail quiet",
+          "note": "The final marker preserves a low-amplitude comparison point."
+        }
+      ],
+      "focus": "editor",
+      "layout": "anchored-editor",
+      "native_edit_context": {
+        "entry": {
+          "insert": 11,
+          "selection": [],
+          "xview": [
+            0.0,
+            1.0
+          ]
+        },
+        "focused_widget_id": "annotation-editor",
+        "marker_id": "m-latch",
+        "schema_version": 1,
+        "text": {
+          "insert": "1.58",
+          "selection": []
+        }
+      },
+      "saved_markers": [
+        {
+          "id": "m-open",
+          "label": "Door open",
+          "note": "Initial seam is visible beside the latch housing."
+        },
+        {
+          "id": "m-latch",
+          "label": "Latch click",
+          "note": "Compare the short transient with the hinge movement."
+        },
+        {
+          "id": "m-relay",
+          "label": "Relay transient",
+          "note": "Relay note saved during the repeated-detail pass."
+        },
+        {
+          "id": "m-hum",
+          "label": "Fan starts",
+          "note": "Broad oscillation begins; retain this as context, not a measured device state."
+        },
+        {
+          "id": "m-rail",
+          "label": "Rail contact",
+          "note": "Two close peaks mark the authored rail-contact example."
+        },
+        {
+          "id": "m-tail",
+          "label": "Tail quiet",
+          "note": "The final marker preserves a low-amplitude comparison point."
+        }
+      ],
+      "selected_marker_id": "m-latch",
+      "selected_timecode": "00:06.750",
+      "selected_timestamp_ms": 6750,
+      "viewport": {
+        "center_ms": 6750,
+        "end_ms": 9750,
+        "span_ms": 6000,
+        "start_ms": 3750
+      }
+    },
+    "focus_preserved_in_model_and_actual_widget": true,
+    "layout_command_preserves_prior_history": true,
+    "persistent_semantic_sha256": "3baf994819d311a34a551f78c7728b7f62f0c38ac015fe9b6633c6ac6cd3070a",
+    "persistent_state": {
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "draft_markers": [
+        {
+          "id": "m-open",
+          "label": "Door open",
+          "note": "Initial seam is visible beside the latch housing."
+        },
+        {
+          "id": "m-latch",
+          "label": "Latch click",
+          "note": "Unsaved latch draft: compare both shoulders before saving."
+        },
+        {
+          "id": "m-relay",
+          "label": "Relay transient",
+          "note": "Relay note saved during the repeated-detail pass."
+        },
+        {
+          "id": "m-hum",
+          "label": "Fan starts",
+          "note": "Broad oscillation begins; retain this as context, not a measured device state."
+        },
+        {
+          "id": "m-rail",
+          "label": "Rail contact",
+          "note": "Two close peaks mark the authored rail-contact example."
+        },
+        {
+          "id": "m-tail",
+          "label": "Tail quiet",
+          "note": "The final marker preserves a low-amplitude comparison point."
+        }
+      ],
+      "focus": "editor",
+      "layout": "persistent-inspector",
+      "native_edit_context": {
+        "entry": {
+          "insert": 11,
+          "selection": [],
+          "xview": [
+            0.0,
+            1.0
+          ]
+        },
+        "focused_widget_id": "annotation-editor",
+        "marker_id": "m-latch",
+        "schema_version": 1,
+        "text": {
+          "insert": "1.58",
+          "selection": []
+        }
+      },
+      "saved_markers": [
+        {
+          "id": "m-open",
+          "label": "Door open",
+          "note": "Initial seam is visible beside the latch housing."
+        },
+        {
+          "id": "m-latch",
+          "label": "Latch click",
+          "note": "Compare the short transient with the hinge movement."
+        },
+        {
+          "id": "m-relay",
+          "label": "Relay transient",
+          "note": "Relay note saved during the repeated-detail pass."
+        },
+        {
+          "id": "m-hum",
+          "label": "Fan starts",
+          "note": "Broad oscillation begins; retain this as context, not a measured device state."
+        },
+        {
+          "id": "m-rail",
+          "label": "Rail contact",
+          "note": "Two close peaks mark the authored rail-contact example."
+        },
+        {
+          "id": "m-tail",
+          "label": "Tail quiet",
+          "note": "The final marker preserves a low-amplitude comparison point."
+        }
+      ],
+      "selected_marker_id": "m-latch",
+      "selected_timecode": "00:06.750",
+      "selected_timestamp_ms": 6750,
+      "viewport": {
+        "center_ms": 6750,
+        "end_ms": 9750,
+        "span_ms": 6000,
+        "start_ms": 3750
+      }
+    },
+    "selected_marker_id": "m-latch",
+    "selected_timestamp_ms": 6750,
+    "semantic_snapshot_equal": true
+  },
+  "schema_version": 1,
+  "scope": "Actual Tk widgets, real X11 window and generated native key events under Xvfb; no foreign widget objects and no GPU/accessibility/physical-device claim. Raster pixels require separate direct inspection.",
+  "state": "pass",
+  "steps": [
+    {
+      "actual_focus": "timeline",
+      "dirty_marker_ids": [],
+      "expected_focus": "timeline",
+      "expected_marker_id": "m-latch",
+      "model_focus": "timeline",
+      "redo_depth": 0,
+      "selected_marker_id": "m-latch",
+      "step": "PageDown selects latch",
+      "timestamp_ms": 6750,
+      "undo_depth": 1
+    },
+    {
+      "actual_focus": "timeline",
+      "dirty_marker_ids": [],
+      "expected_focus": "timeline",
+      "expected_marker_id": "m-latch",
+      "model_focus": "timeline",
+      "redo_depth": 0,
+      "selected_marker_id": "m-latch",
+      "step": "Alt+Right pans without changing latch timestamp",
+      "timestamp_ms": 6750,
+      "undo_depth": 2
+    },
+    {
+      "actual_focus": "timeline",
+      "dirty_marker_ids": [],
+      "expected_focus": "timeline",
+      "expected_marker_id": "m-latch",
+      "model_focus": "timeline",
+      "redo_depth": 0,
+      "selected_marker_id": "m-latch",
+      "step": "Alt+Down zooms without changing latch timestamp",
+      "timestamp_ms": 6750,
+      "undo_depth": 3
+    },
+    {
+      "actual_focus": "editor",
+      "dirty_marker_ids": [],
+      "expected_focus": "editor",
+      "expected_marker_id": "m-latch",
+      "model_focus": "editor",
+      "redo_depth": 0,
+      "selected_marker_id": "m-latch",
+      "step": "F6 reaches the actual annotation editor",
+      "timestamp_ms": 6750,
+      "undo_depth": 3
+    },
+    {
+      "actual_focus": "editor",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "editor",
+      "expected_marker_id": "m-latch",
+      "model_focus": "editor",
+      "redo_depth": 0,
+      "selected_marker_id": "m-latch",
+      "step": "typing changes latch draft without saving",
+      "timestamp_ms": 6750,
+      "undo_depth": 4
+    },
+    {
+      "actual_focus": "timeline",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "timeline",
+      "expected_marker_id": "m-relay",
+      "model_focus": "timeline",
+      "redo_depth": 0,
+      "selected_marker_id": "m-relay",
+      "step": "Alt+N selects relay and retains latch draft",
+      "timestamp_ms": 14125,
+      "undo_depth": 5
+    },
+    {
+      "actual_focus": "timeline",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "timeline",
+      "expected_marker_id": "m-latch",
+      "model_focus": "timeline",
+      "redo_depth": 0,
+      "selected_marker_id": "m-latch",
+      "step": "Alt+P returns to latch",
+      "timestamp_ms": 6750,
+      "undo_depth": 6
+    },
+    {
+      "actual_focus": "timeline",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "timeline",
+      "expected_marker_id": "m-relay",
+      "model_focus": "timeline",
+      "redo_depth": 0,
+      "selected_marker_id": "m-relay",
+      "step": "second Alt+N selects relay again",
+      "timestamp_ms": 14125,
+      "undo_depth": 7
+    },
+    {
+      "actual_focus": "editor",
+      "dirty_marker_ids": [
+        "m-latch",
+        "m-relay"
+      ],
+      "expected_focus": "editor",
+      "expected_marker_id": "m-relay",
+      "model_focus": "editor",
+      "redo_depth": 0,
+      "selected_marker_id": "m-relay",
+      "step": "relay draft is edited in the same widget",
+      "timestamp_ms": 14125,
+      "undo_depth": 8
+    },
+    {
+      "actual_focus": "save",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "save",
+      "expected_marker_id": "m-relay",
+      "model_focus": "save",
+      "redo_depth": 0,
+      "selected_marker_id": "m-relay",
+      "step": "Ctrl+S explicitly saves relay and moves focus to save",
+      "timestamp_ms": 14125,
+      "undo_depth": 9
+    },
+    {
+      "actual_focus": "timeline",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "timeline",
+      "expected_marker_id": "m-latch",
+      "model_focus": "timeline",
+      "redo_depth": 0,
+      "selected_marker_id": "m-latch",
+      "step": "Alt+P selects latch while relay stays saved",
+      "timestamp_ms": 6750,
+      "undo_depth": 10
+    },
+    {
+      "actual_focus": "save",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "save",
+      "expected_marker_id": "m-relay",
+      "model_focus": "save",
+      "redo_depth": 1,
+      "selected_marker_id": "m-relay",
+      "step": "undo selection restores relay and save focus",
+      "timestamp_ms": 14125,
+      "undo_depth": 9
+    },
+    {
+      "actual_focus": "editor",
+      "dirty_marker_ids": [
+        "m-latch",
+        "m-relay"
+      ],
+      "expected_focus": "editor",
+      "expected_marker_id": "m-relay",
+      "model_focus": "editor",
+      "redo_depth": 2,
+      "selected_marker_id": "m-relay",
+      "step": "undo save restores original saved relay content",
+      "timestamp_ms": 14125,
+      "undo_depth": 8
+    },
+    {
+      "actual_focus": "editor",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "editor",
+      "expected_marker_id": "m-relay",
+      "model_focus": "editor",
+      "redo_depth": 3,
+      "selected_marker_id": "m-relay",
+      "step": "undo draft restores original relay editor content",
+      "timestamp_ms": 14125,
+      "undo_depth": 7
+    },
+    {
+      "actual_focus": "editor",
+      "dirty_marker_ids": [
+        "m-latch",
+        "m-relay"
+      ],
+      "expected_focus": "editor",
+      "expected_marker_id": "m-relay",
+      "model_focus": "editor",
+      "redo_depth": 2,
+      "selected_marker_id": "m-relay",
+      "step": "redo reapplies relay draft",
+      "timestamp_ms": 14125,
+      "undo_depth": 8
+    },
+    {
+      "actual_focus": "save",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "save",
+      "expected_marker_id": "m-relay",
+      "model_focus": "save",
+      "redo_depth": 1,
+      "selected_marker_id": "m-relay",
+      "step": "redo reapplies explicit relay save",
+      "timestamp_ms": 14125,
+      "undo_depth": 9
+    },
+    {
+      "actual_focus": "timeline",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "timeline",
+      "expected_marker_id": "m-latch",
+      "model_focus": "timeline",
+      "redo_depth": 0,
+      "selected_marker_id": "m-latch",
+      "step": "redo selects latch and retains its separate draft",
+      "timestamp_ms": 6750,
+      "undo_depth": 10
+    },
+    {
+      "actual_focus": "editor",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "editor",
+      "expected_marker_id": "m-latch",
+      "model_focus": "editor",
+      "redo_depth": 0,
+      "selected_marker_id": "m-latch",
+      "step": "F6 returns to the retained latch draft",
+      "timestamp_ms": 6750,
+      "undo_depth": 10
+    },
+    {
+      "actual_focus": "editor",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "editor",
+      "expected_marker_id": "m-latch",
+      "model_focus": "editor",
+      "redo_depth": 0,
+      "selected_marker_id": "m-latch",
+      "step": "persistent-inspector captured at the real current state",
+      "timestamp_ms": 6750,
+      "undo_depth": 10
+    },
+    {
+      "actual_focus": "editor",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "editor",
+      "expected_marker_id": "m-latch",
+      "model_focus": "editor",
+      "redo_depth": 0,
+      "selected_marker_id": "m-latch",
+      "step": "Ctrl+L moves the same editor to anchored arrangement",
+      "timestamp_ms": 6750,
+      "undo_depth": 11
+    },
+    {
+      "actual_focus": "editor",
+      "dirty_marker_ids": [
+        "m-latch"
+      ],
+      "expected_focus": "editor",
+      "expected_marker_id": "m-latch",
+      "model_focus": "editor",
+      "redo_depth": 0,
+      "selected_marker_id": "m-latch",
+      "step": "anchored-editor captured at the same semantic state",
+      "timestamp_ms": 6750,
+      "undo_depth": 11
+    }
+  ],
+  "visual_review_status": "pending separate direct image inspection; this runtime report does not self-certify visual quality"
+}

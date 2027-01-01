@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "check_id": "static-direct-raster-inspection",
+  "state": "pass",
+  "observed_at": "2027-01-01T01:51:29Z",
+  "inspector": "T306 implementation worker using River view_image; not independent visual QA, physical print or PDF review",
+  "tool": "River view_image at native pixel dimensions (scale 1.0); actual files had already passed rsvg rasterization and Pillow/fontTools glyph bounds",
+  "captures": [
+    {
+      "mode": "P",
+      "path": "raster-avatar-unit.png",
+      "pixel_size": [
+        240,
+        180
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "0ed52a8aeca69a89cf92178e02dc21bf768dbb79b9f106480cd78b775199c5af",
+      "inspected_observation": "Native 240x180 review crop: complete 72x72 AV unit and separator are visible; initials are centered without touching unit edges."
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-decor-a.png",
+      "pixel_size": [
+        1728,
+        1236
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "4e160b71e57c7f41912629774fb9c131ea1c075cde9d475b66f89164b4ae6e9b",
+      "inspected_observation": "Native full-bleed ornamental control A: positioned colored bleed dots are visible above and below the trim while the meaningful composition matches control B."
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-decor-b.png",
+      "pixel_size": [
+        1728,
+        1236
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "dc116aa482e630f059a9c99131ac2e6777d6f84cb125a6afa5cff5c6eb623fb9",
+      "inspected_observation": "Native full-bleed ornamental control B: different visible dot positions/radii confirm entropy; required normalized semantic XML is identical to A and delivery crops omit these decorations."
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-instruction-delivery.png",
+      "pixel_size": [
+        1680,
+        1188
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "791bf95d1e753fe327a2340fc5d9b0456a862879c064c917ebd8439fa8da29d1",
+      "inspected_observation": "Native-pixel 1680x1188 trim delivery with no resampling: all semantic roles including two-line wayfinding and the full AV unit are inside the delivered crop; no partial text at the boundary."
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-instruction-full.png",
+      "pixel_size": [
+        1728,
+        1236
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "42500ff1dc9424a6547f482b76d159c5a60f6b7ce297a27b61a7200442bc732f",
+      "inspected_observation": "Instruction-led 1728x1236 full scene: dominant stop action, single SERVICE HOLD chip, gate, three steps, two-line wayfinding, disclosure and avatar are present; no text clipping or collision."
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-instruction-long-delivery.png",
+      "pixel_size": [
+        1680,
+        1188
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "d8d9e4e1f429ded3ee6625a6fba0fcdab37cddce6ae2bb044b9c8eb71c0bf644",
+      "inspected_observation": "Long-copy 1680x1188 trim delivery with no resampling: every translated role and the avatar remain complete inside the crop; no clipped action, steps or wayfinding."
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-instruction-long-detail.png",
+      "pixel_size": [
+        1450,
+        735
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "4124083bd3d42f8fd232f9c75c422197eb271c7075556cf01b12313e7ece8804",
+      "inspected_observation": "Corrected 1450x735 native-pixel body detail: complete three-line action, 0-bar condition and all three ordered steps are visible; neighboring roles are excluded cleanly rather than cut at crop edges."
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-instruction-long-full.png",
+      "pixel_size": [
+        1728,
+        1236
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "6ea510fc3f7801298980fff54479bdea7477e17b4bcfa1e1d43e81abad0298a0",
+      "inspected_observation": "Authored longest Spanish copy at 1728x1236: three action lines, complete condition, all three two-line steps and two-line wayfinding remain inside trim/safe area at native size."
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-seal-full.png",
+      "pixel_size": [
+        1728,
+        1236
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "e89476b97def6300b08bc068dc59eb2649a696c6ed9b89caa3e13d777dde1644",
+      "inspected_observation": "Seal-led 1728x1236: SERVICE HOLD occupies two centered lines wholly inside the procedural ring; same action/steps/contact/disclosure roles remain intact, with no clipping."
+    },
+    {
+      "mode": "RGB",
+      "path": "raster-seal-long-full.png",
+      "pixel_size": [
+        1728,
+        1236
+      ],
+      "review_scale": "1.0 / native pixels; no resized proxy",
+      "sha256": "55de5a927eac28e46985f036b63c1c641d2c6eb42c7eadc6f68a97a2232b9a06",
+      "inspected_observation": "Long seal-led variant at 1728x1236: EQUIPO DETENIDO remains two lines inside the ring; the same long action and three steps are fully visible without edge clipping."
+    }
+  ],
+  "corrections": [
+    "Rejected an initial English seal render where SERVICE HOLD exceeded the inner ring; required two contained lines and regenerated all associated expected evidence.",
+    "Rejected an initial long-detail crop that cut neighboring disclosure/wayfinding roles; replaced it with a body-only crop containing the complete action, condition and steps.",
+    "Rejected earlier layout attempts with actual advance exceeding declared measure or safe bounds; conservative wrapping and safe measures precede these final captures."
+  ],
+  "findings": [
+    "Direct-led and seal-led images differ through role order/position/scale while preserving the complete source fixture; the comparison is not a palette swap.",
+    "No final protected-text clipping, seal overflow, avatar collision or missing wayfinding line was observed in the ten packaged native-pixel images.",
+    "Decorative entropy is visible in A/B but exists only in bleed and is explicitly a negative control, not a structural iteration."
+  ],
+  "deterministic_vs_raster": "rationale.json carries estimates and reasoned reduction; raster-report.json carries host glyph/raster measurements; this file records direct PNG inspection only.",
+  "residual_limits": [
+    "Only rsvg 2.63.5 / Pillow 13.0.0 / fontTools 4.69.1 and installed DejaVu 2.37 on this host",
+    "No PDF, VR, physical print, ink/stock/color-condition, physical viewing-distance, universal legibility or independent QA claim"
+  ]
+}

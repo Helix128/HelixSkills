@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "check_id": "native-direct-capture-review",
+  "state": "pass",
+  "observed_at": "2027-01-01T03:30:50.378821Z",
+  "inspector": "T306 implementation worker using River view_image; not independent QA or assistive-technology review",
+  "tool": "River view_image reopened both original own-window PNGs at native pixel dimensions after a real xvfb-run -d/Tk 8.6.16 execution",
+  "captures": [
+    {
+      "path": "native-persistent.png",
+      "pixel_size": [
+        1560,
+        1100
+      ],
+      "scope": "Only the original running Tk top-level window, addressed by its actual native X11 window ID; not a model SVG or third-party screen.",
+      "sha256": "ec0bb7d519477b4d167a257af011a552b9b4e49018e325b85d768afb214a00de",
+      "status": "captured",
+      "tool_version": "Version: ImageMagick 7.1.2-39 Q16-HDRI x86_64 c3c401152:20261225 https://imagemagick.org",
+      "review_scale": "1.0 native pixels",
+      "byte_identity": "unchanged after the P1 edit-context correction",
+      "inspected_observation": "At native 1560x1100 pixels, all six marker rows are visible; selected latch row, exact 00:06.750/6750 ms, saved-source context, dirty draft, save control, undo/redo state and all three keyboard-help lines are visible without clipping. Focus outline is on the real editor."
+    },
+    {
+      "path": "native-anchored.png",
+      "pixel_size": [
+        1560,
+        1100
+      ],
+      "scope": "Only the original running Tk top-level window, addressed by its actual native X11 window ID; not a model SVG or third-party screen.",
+      "sha256": "c574aaa6894ab5c9d04a5be25700a2e3db0bbf09b1691201b8afbd4d5f0967c1",
+      "status": "captured",
+      "tool_version": "Version: ImageMagick 7.1.2-39 Q16-HDRI x86_64 c3c401152:20261225 https://imagemagick.org",
+      "review_scale": "1.0 native pixels",
+      "byte_identity": "unchanged after the P1 edit-context correction",
+      "inspected_observation": "At native 1560x1100 pixels, the same latch/timecode/draft/saved/source/viewport state is present after Ctrl+L. All six rows, full marker table, complete inspector explanation, save control, draft status and keyboard help are inside their panels; editor focus is retained."
+    }
+  ],
+  "input_context_regressions": {
+    "case_count": 6,
+    "actual_event_record_count": 33,
+    "main_flow_step_count": 21,
+    "runtime": "Actual X11 Tk through xvfb-run -d, not StringVar or pure-core substitutes",
+    "entry_focus_caret": "annotation-label receives r at 4→5; undo restores Entry at 4; redo from Text returns Entry at 5; save changes actual focus to save-annotation and undo/redo returns each real target.",
+    "text_focus_caret_and_branch": "annotation-editor caret 1.5→1.6 after r, undo restores 1.5, Ctrl+Shift+Z restores 1.6; new typing inserts at 1.7 and clears the abandoned redo branch without duplicated focus history.",
+    "selection": "Text tag SEL 1.0–1.49 is restored after replacement+undo; redo restores genuinely empty SEL. Entry range 2..6 and caret 4 are restored without inventing a selection after redo.",
+    "long_entry": "91 actual inserted characters reach Entry INSERT=91; m-latch uses its own label/caret, m-open returns with its long value/caret; Home=0 and End=91 with real xview fractions.",
+    "layout": "Ctrl+L from Entry preserves annotation-label, exact range 2..6 and caret 4 through persistent and anchored layouts, with only the two intended layout commands added to history.",
+    "model_optionality": "Headless JSON/SVG omits this optional native context and keeps legacy canonical bytes.",
+    "layout_visibility": {
+      "mechanism": "Configure settles inside the existing restore guard; Entry xview_moveto is only End when INSERT equals label length, while a middle caret uses xview(current-index). No unsupported Entry.see and no model/history mutation.",
+      "layout_undo_end": "91 at annotation-label, persistent-inspector: Entry.bbox shows characters 35–90 fully visible, including the real last glyph. Redo anchored: 28–90 fully visible.",
+      "layout_undo_middle": "Caret 45 remains visible at context left, not forced to 91; actual widget/focus, text, selection, timestamp and undo/redo history remain unchanged."
+    }
+  },
+  "findings": [
+    "Persistent and anchored captures show the same selected m-latch at immutable 6750 ms / 00:06.750, the same unsaved latch draft and saved source, the same 3750–9750 ms viewport and actual editor focus.",
+    "Both layouts expose all six markers and every required editing/navigation/control/path hint; no final clipping, dead placeholder widgets, missing save control or hidden table remains in the packaged captures.",
+    "The screenshots are real Tk top-level windows rendered on Xvfb X11, not headless SVG exports, generated foreign objects, physical displays or third-party recordings.",
+    "The QA P1 Entry/Text focus/caret/selection failures were independently reproduced and are covered by actual native events and assertions in native-smoke.json; the PNG pixels are byte-identical, but runtime JSON and source/evidence hashes changed appropriately.",
+    "The reviewer P2 horizontal visibility issue is corrected after idle Configure: actual Entry.bbox proves the final glyph is visible after undo and a middle caret is exposed without forcing End. PNG bytes remain unchanged."
+  ],
+  "residual_limits": [
+    "One exact 1560x1100 X11 window size; no general responsive or display-scaling conclusion",
+    "No VoiceOver, screen-reader announcements, alternative platform/theme, physical audio, real recording, sensor measurement or independent QA claim"
+  ]
+}
