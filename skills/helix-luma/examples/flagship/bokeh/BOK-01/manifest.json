@@ -24,7 +24,7 @@
       "numpy>=1.24"
     ],
     "algorithm_version": 1,
-    "sha256": "17fb773e964257bd143873a341822e3bdea5a32d66a8d0d45d955f71e2656900"
+    "sha256": "276f2dd8d018e1835fe160417da1814a5cc23e4cb93e242a26d40a438dc5901a"
   },
   "seed": 301,
   "input": "input.png",
@@ -36,7 +36,44 @@
   "previous": "previous.png",
   "recipe": "recipe.json",
   "output": "output.png",
-  "alternatives": [],
+  "alternatives": [
+    {
+      "id": "BOK-01-sampled-baseline",
+      "input": "input.png",
+      "previous": "previous.png",
+      "recipe": "baseline-recipe.json",
+      "output": "baseline.png",
+      "alternative_branch": true,
+      "expected": {
+        "size": [
+          161,
+          161
+        ],
+        "sha256": "9a7d68eb923f50afbd0ff26bad6658430b8531f2a13f8df16065de75cc57549d",
+        "numeric": [
+          "independent-73-tap-impulse-reference-2e-6-before-quantization",
+          "flat-opaque-interior-mean-2e-5",
+          "radius-zero-exact",
+          "rotation-energy-invariant",
+          "quadratic-linear-energy-and-lower-continuity-variation",
+          "sampled-compatibility-default",
+          "outside-image-alpha-fixed-denominator",
+          "source-sha-no-overwrite"
+        ],
+        "visual_evidence": [
+          "five warm/cool highlights read as soft sampled circular bokeh, not Gaussian blobs or shifted pairs",
+          "rotation produces no image translation and the aperture remains softly sampled without a faceted-shape claim",
+          "the opaque gray ramp and thin foreground line retain understandable source structure"
+        ]
+      },
+      "review": {
+        "status": "reviewed-local",
+        "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
+        "date": "2027-01-01T06:16:35Z",
+        "notes": "Inspected original input, no-op previous, sampled golden-angle baseline, quadratic result, edited mask/radius and native aperture/ramp crops. Quadratic removes visible rosettes and increases highlight/line continuity while preserving linear premultiplied energy and protected regions. Self-review only; independent QA and no universal alias-free or physical-camera claim remain open."
+      }
+    }
+  ],
   "runtime": {
     "python": "3.14.10",
     "pillow": "13.0.0",
@@ -48,12 +85,14 @@
       161,
       161
     ],
-    "sha256": "9a7d68eb923f50afbd0ff26bad6658430b8531f2a13f8df16065de75cc57549d",
+    "sha256": "ca8b4fadc19a7303f2c3367db286f884d2d91b7af61007a09ee010a5a15fc760",
     "numeric": [
       "independent-73-tap-impulse-reference-2e-6-before-quantization",
       "flat-opaque-interior-mean-2e-5",
       "radius-zero-exact",
       "rotation-energy-invariant",
+      "quadratic-linear-energy-and-lower-continuity-variation",
+      "sampled-compatibility-default",
       "outside-image-alpha-fixed-denominator",
       "source-sha-no-overwrite"
     ],
@@ -98,9 +137,7 @@
   "review": {
     "status": "reviewed-local",
     "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
-    "date": "2027-01-01T03:01:15Z",
-    "notes": "Inspected input, actual no-op previous, primary, edited mask/radius output, contact sheet, aperture and ramp/line native-coordinate crops. Five warm/cool highlights stay centered in a circular aperture envelope, the gray ramp remains exact under zero coverage, and the thin line remains understandable. Fine sources expose visible golden-angle spiral/sample aliasing; no perfectly smooth PSF, Gaussian result or facet-free claim is made.",
-    "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/bokeh/BOK-01/recipe.json skills/helix-luma/examples/flagship/bokeh/BOK-01/output.png --backend cpu",
-    "limitations": "Implementation self-review only; independent numeric/visual QA remains pending. Native single/fine-light alias is a disclosed acceptance risk."
+    "date": "2027-01-01T06:16:35Z",
+    "notes": "Inspected original input, no-op previous, sampled golden-angle baseline, quadratic result, edited mask/radius and native aperture/ramp crops. Quadratic removes visible rosettes and increases highlight/line continuity while preserving linear premultiplied energy and protected regions. Self-review only; independent QA and no universal alias-free or physical-camera claim remain open."
   }
 }

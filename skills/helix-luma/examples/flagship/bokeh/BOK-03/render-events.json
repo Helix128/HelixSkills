@@ -28,6 +28,51 @@
     "stderr": ""
   },
   {
+    "recipe": "baseline-recipe.json",
+    "output": "baseline.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-03/baseline-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-03/baseline.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      192,
+      128
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-03/baseline.png",
+      "size": [
+        192,
+        128
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.bokeh.depth",
+          "cpu_ms": 290.22942799929297,
+          "total_ms": 290.22942799929297,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.bokeh.depth",
+          "cpu_ms": 195.45039300282951,
+          "total_ms": 195.45039300282951,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
     "recipe": "recipe.json",
     "output": "output.png",
     "backend_requested": "cpu",
@@ -55,16 +100,16 @@
         {
           "backend": "cpu",
           "op": "flagship.bokeh.depth",
-          "cpu_ms": 328.6155010064249,
-          "total_ms": 328.6155010064249,
+          "cpu_ms": 461.5874139999505,
+          "total_ms": 461.5874139999505,
           "reason": "CPU requested",
           "algorithm_version": 1
         },
         {
           "backend": "cpu",
           "op": "flagship.bokeh.depth",
-          "cpu_ms": 197.88971699745161,
-          "total_ms": 197.88971699745161,
+          "cpu_ms": 384.39943800040055,
+          "total_ms": 384.39943800040055,
           "reason": "CPU requested",
           "algorithm_version": 1
         }
@@ -101,6 +146,51 @@
     "stderr": ""
   },
   {
+    "recipe": "charcoal-baseline-recipe.json",
+    "output": "charcoal-baseline.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-03/charcoal-baseline-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-03/charcoal-baseline.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      192,
+      128
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-03/charcoal-baseline.png",
+      "size": [
+        192,
+        128
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.bokeh.depth",
+          "cpu_ms": 308.8831380009651,
+          "total_ms": 308.8831380009651,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.bokeh.depth",
+          "cpu_ms": 209.28162700147368,
+          "total_ms": 209.28162700147368,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
     "recipe": "charcoal-recipe.json",
     "output": "charcoal-output.png",
     "backend_requested": "cpu",
@@ -128,16 +218,16 @@
         {
           "backend": "cpu",
           "op": "flagship.bokeh.depth",
-          "cpu_ms": 263.5510429972783,
-          "total_ms": 263.5510429972783,
+          "cpu_ms": 389.62832600373076,
+          "total_ms": 389.62832600373076,
           "reason": "CPU requested",
           "algorithm_version": 1
         },
         {
           "backend": "cpu",
           "op": "flagship.bokeh.depth",
-          "cpu_ms": 187.81489300454268,
-          "total_ms": 187.81489300454268,
+          "cpu_ms": 376.48503800301114,
+          "total_ms": 376.48503800301114,
           "reason": "CPU requested",
           "algorithm_version": 1
         }
@@ -173,16 +263,53 @@
         {
           "backend": "cpu",
           "op": "flagship.bokeh.depth",
-          "cpu_ms": 294.2751570008113,
-          "total_ms": 294.2751570008113,
+          "cpu_ms": 745.9609049983555,
+          "total_ms": 745.9609049983555,
           "reason": "CPU requested",
           "algorithm_version": 1
         },
         {
           "backend": "cpu",
           "op": "flagship.bokeh.depth",
-          "cpu_ms": 205.98321600118652,
-          "total_ms": 205.98321600118652,
+          "cpu_ms": 702.0940959992004,
+          "total_ms": 702.0940959992004,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "recipe": "cutout-baseline-recipe.json",
+    "output": "cutout-baseline.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-03/cutout-baseline-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-03/cutout-baseline.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      192,
+      128
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-03/cutout-baseline.png",
+      "size": [
+        192,
+        128
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.bokeh.depth",
+          "cpu_ms": 268.01605899527203,
+          "total_ms": 268.01605899527203,
           "reason": "CPU requested",
           "algorithm_version": 1
         }
@@ -218,8 +345,45 @@
         {
           "backend": "cpu",
           "op": "flagship.bokeh.depth",
-          "cpu_ms": 285.9863659978146,
-          "total_ms": 285.9863659978146,
+          "cpu_ms": 482.47880100097973,
+          "total_ms": 482.47880100097973,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "recipe": "background-baseline-recipe.json",
+    "output": "background-baseline.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-03/background-baseline-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-03/background-baseline.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      192,
+      128
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-03/background-baseline.png",
+      "size": [
+        192,
+        128
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.bokeh.depth",
+          "cpu_ms": 305.9733629997936,
+          "total_ms": 305.9733629997936,
           "reason": "CPU requested",
           "algorithm_version": 1
         }
@@ -255,8 +419,8 @@
         {
           "backend": "cpu",
           "op": "flagship.bokeh.depth",
-          "cpu_ms": 261.6030290009803,
-          "total_ms": 261.6030290009803,
+          "cpu_ms": 400.5487370013725,
+          "total_ms": 400.5487370013725,
           "reason": "CPU requested",
           "algorithm_version": 1
         }

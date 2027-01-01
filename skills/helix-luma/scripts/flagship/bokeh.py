@@ -6,8 +6,10 @@ convention but returns straight float32 for a single tap; the private sampler
 below keeps the same four-neighbor rule while retaining premultiplied float64
 values for the required multi-tap accumulation.  No shared API is changed.
 
-This is a deterministic sampled aperture, not a Gaussian blur, a measured
-lens PSF, or a physically correct occlusion/transparency simulation.
+The default sampled path preserves the canonical golden-angle algorithm.
+``aperture="quadratic"`` explicitly selects the approved finite radial
+filter, or its center-normalized weights for depth. Neither route is a Gaussian
+blur, measured lens PSF, or physically correct occlusion simulation.
 """
 from __future__ import annotations
 
@@ -16,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import common
+from . import aperture, common
 
 LENS = 'flagship.bokeh.lens'
 DEPTH = 'flagship.bokeh.depth'
@@ -36,11 +38,20 @@ def _aperture(samples, rotation):
     return tuple(offsets)
 
 
+def _aperture_mode(op):
+    """Select compatibility sampling or the approved smooth finite aperture."""
+    value = op.get('aperture', 'sampled')
+    if not isinstance(value, str) or value not in ('sampled', 'quadratic'):
+        raise ValueError('invalid aperture')
+    return value
+
+
 def _lens_parameters(op):
     return {
         'radius': common.finite_number(op.get('radius', 8), 'radius', 0, 32),
         'samples': common.finite_integer(op.get('samples', 24), 'samples', 4, 64),
         'rotation': common.finite_number(op.get('rotation', 0), 'rotation', -360, 360),
+        'aperture': _aperture_mode(op),
     }
 
 
@@ -53,6 +64,7 @@ def _depth_parameters(op):
         'rotation': common.finite_number(op.get('rotation', 0), 'rotation', -360, 360),
         'depth_tolerance': common.finite_number(
             op.get('depth_tolerance', .025), 'depth_tolerance', .001, 1),
+        'aperture': _aperture_mode(op),
     }
 
 
@@ -75,6 +87,14 @@ def _sample_premul64(source, x, y):
     return result
 
 
+def _sample_integer_premul64(source, x, y):
+    """Gather integer-centered cell samples with transparent outside RGBA."""
+    h, w = source.shape[:2]
+    valid = (x >= 0) & (x < w) & (y >= 0) & (y < h)
+    return (source[np.clip(y, 0, h - 1), np.clip(x, 0, w - 1)] *
+            valid[..., None])
+
+
 def _straight32(rgb_sum, alpha_sum, denominator):
     """Normalize premultiplied float64 sums, unpremultiply, clip and emit float32."""
     denominator = np.asarray(denominator, dtype=np.float64)
@@ -92,10 +112,11 @@ def _tile_grid(width, top, bottom):
 
 
 def lens(data, op, root):
-    """Convolve with a uniform sampled circular aperture in premultiplied RGBA.
+    """Convolve with a sampled or approved quadratic circular aperture.
 
-    Work is O(H*W*(2*samples+1)); outside taps retain their fixed denominator
-    weight but contribute transparent black, including at alpha boundaries.
+    Work is O(H*W*(2*samples+1)) for sampled compatibility or O(H*W*T) with
+    T <= 4225 for finite quadratic cells. Outside weights remain global and
+    transparent, including at alpha boundaries.
     """
     del root
     common.validate_rgba(data)
@@ -103,6 +124,8 @@ def lens(data, op, root):
     radius = parameters['radius']
     if radius == 0:
         return data.copy()
+    if parameters['aperture'] == 'quadratic':
+        return aperture.filter_aperture(data, radius)
     source = _premultiplied64(data)
     h, w = data.shape[:2]
     result = np.empty_like(data)
@@ -132,7 +155,37 @@ def _depth_map(op, root, width, height):
         path = Path(root) / relative
     except (TypeError, ValueError, OSError) as exc:
         raise ValueError('depth must be a nonempty relative PNG path') from exc
-    return common.load_data_png(path, (width, height), 'depth').astype(np.float64)
+    raw = common.load_data_png(path, (width, height), 'depth')
+    # Recover the authored codes before float32 division can affect focal
+    # equality. Code 140 is compared to Python focus=140/255 exactly in
+    # float64; there is deliberately no approximate-focus epsilon.
+    codes = np.rint(raw.astype(np.float64) * 255).astype(np.uint8)
+    return codes.astype(np.float64) / 255.0
+
+
+def _depth_taps(parameters, max_radius):
+    """Return sample offsets and their fixed aperture weights.
+
+    Sampled mode is the unchanged golden-angle compatibility path. Quadratic
+    mode uses approved area-cell centers and scales the normalized kernel by
+    its center, preserving relative continuous weights while keeping the
+    required depth center geometry weight exactly one.
+    """
+    if parameters['aperture'] == 'sampled':
+        return [(max_radius * dx, max_radius * dy, 1.0)
+                for dx, dy in _aperture(parameters['samples'], parameters['rotation'])[1:]]
+    kernel = aperture.aperture_kernel(max_radius)
+    extent = kernel.shape[0] // 2
+    center_weight = kernel[extent, extent]
+    taps = []
+    for row, dy in enumerate(range(-extent, extent + 1)):
+        for column, dx in enumerate(range(-extent, extent + 1)):
+            if dx == dy == 0:
+                continue
+            weight = kernel[row, column] / center_weight
+            if weight > 0:
+                taps.append((float(dx), float(dy), float(weight)))
+    return taps
 
 
 def depth(data, op, root):
@@ -159,7 +212,8 @@ def depth(data, op, root):
     output_radius = max_radius * np.clip(np.abs(z - focus) / scale, 0, 1)
     source = _premultiplied64(data)
     result = np.empty_like(data)
-    offsets = _aperture(parameters['samples'], parameters['rotation'])[1:]
+    offsets = _depth_taps(parameters, max_radius)
+    quadratic = parameters['aperture'] == 'quadratic'
     for top in range(0, h, _ROW_TILE):
         bottom = min(top + _ROW_TILE, h)
         r_o = output_radius[top:bottom]
@@ -172,20 +226,27 @@ def depth(data, op, root):
         denominator = np.ones(xx.shape, dtype=np.float64)
         z_o = z[top:bottom]
         sharp_output = r_o < 1
-        for dx, dy in offsets:
-            sample_x = xx - max_radius * dx
-            sample_y = yy - max_radius * dy
-            nearest_x = np.clip(np.floor(sample_x + .5).astype(np.int64), 0, w - 1)
-            nearest_y = np.clip(np.floor(sample_y + .5).astype(np.int64), 0, h - 1)
+        for dx, dy, aperture_weight in offsets:
+            sample_x = xx - dx
+            sample_y = yy - dy
+            if quadratic:
+                nearest_x = sample_x.astype(np.int64)
+                nearest_y = sample_y.astype(np.int64)
+                sampled = _sample_integer_premul64(source, nearest_x, nearest_y)
+                nearest_x = np.clip(nearest_x, 0, w - 1)
+                nearest_y = np.clip(nearest_y, 0, h - 1)
+            else:
+                sampled = _sample_premul64(source, sample_x, sample_y)
+                nearest_x = np.clip(np.floor(sample_x + .5).astype(np.int64), 0, w - 1)
+                nearest_y = np.clip(np.floor(sample_y + .5).astype(np.int64), 0, h - 1)
             z_s = z[nearest_y, nearest_x]
             source_radius = max_radius * np.clip(np.abs(z_s - focus) / scale, 0, 1)
-            distance = math.hypot(max_radius * dx, max_radius * dy)
-            weight = common.smoothstep(-.75, .75, source_radius - distance)
+            distance = math.hypot(dx, dy)
+            weight = aperture_weight * common.smoothstep(-.75, .75, source_radius - distance)
             if np.any(sharp_output):
                 depth_guard = 1 - common.smoothstep(
                     tolerance, 2 * tolerance, np.abs(z_s - z_o))
                 weight *= np.where(sharp_output, depth_guard, 1)
-            sampled = _sample_premul64(source, sample_x, sample_y)
             rgb_sum += sampled[..., :3] * weight[..., None]
             alpha_sum += sampled[..., 3] * weight
             # This includes nonzero geometric weights whose RGBA was outside.

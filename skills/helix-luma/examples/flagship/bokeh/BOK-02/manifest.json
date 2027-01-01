@@ -24,7 +24,7 @@
       "numpy>=1.24"
     ],
     "algorithm_version": 1,
-    "sha256": "17fb773e964257bd143873a341822e3bdea5a32d66a8d0d45d955f71e2656900"
+    "sha256": "276f2dd8d018e1835fe160417da1814a5cc23e4cb93e242a26d40a438dc5901a"
   },
   "seed": 302,
   "input": "input.png",
@@ -38,7 +38,45 @@
   "previous": "previous.png",
   "recipe": "recipe.json",
   "output": "output.png",
-  "alternatives": [],
+  "alternatives": [
+    {
+      "id": "BOK-02-sampled-baseline",
+      "input": "input.png",
+      "previous": "previous.png",
+      "recipe": "baseline-recipe.json",
+      "output": "baseline.png",
+      "alternative_branch": true,
+      "expected": {
+        "size": [
+          240,
+          160
+        ],
+        "sha256": "af917d1e5d2415ecdfcadc810db6f31d46379e1193cec666a4dc5acdc39cd4d8",
+        "numeric": [
+          "literal-raw-codes-255-140-25-no-gamma",
+          "focus-plane-r-o-zero-exact",
+          "r255-zero-r140-1495/153-r25-13",
+          "independent-normalized-depth-gather-2e-5",
+          "exact-code-focus-hidden-rgb-and-nonzero-radius-neighbors",
+          "quadratic-depth-scalar-reference",
+          "background-variance-and-mean",
+          "mask-zero-exact",
+          "bad-map-cli-exit-2-no-output"
+        ],
+        "visual_evidence": [
+          "the white-depth near silhouette remains sharp at focus 1 while far point lights defocus",
+          "the code-140 middle panel has intermediate blur and the raw three-plane layout remains legible",
+          "the protected checker is exact; residual contour spill is inspected without claiming correct occlusion"
+        ]
+      },
+      "review": {
+        "status": "reviewed-local",
+        "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
+        "date": "2027-01-01T06:16:35Z",
+        "notes": "Compared raw-code source, preparation previous, sampled baseline, quadratic output and native focus/panel/protected crops. Exact-focus pixels remain preserved while middle/far repeated streaks and rosettes become continuous; code 255 stays sharp and the zero-mask checker is intact. Self-review only; independent QA, residual depth spill and sampling-boundary review remain open."
+      }
+    }
+  ],
   "runtime": {
     "python": "3.14.10",
     "pillow": "13.0.0",
@@ -50,12 +88,14 @@
       240,
       160
     ],
-    "sha256": "af917d1e5d2415ecdfcadc810db6f31d46379e1193cec666a4dc5acdc39cd4d8",
+    "sha256": "07bda042a6740e2e9ce9b737966efe2617843ece5e690bf88083f57d9ffb5e42",
     "numeric": [
       "literal-raw-codes-255-140-25-no-gamma",
       "focus-plane-r-o-zero-exact",
       "r255-zero-r140-1495/153-r25-13",
       "independent-normalized-depth-gather-2e-5",
+      "exact-code-focus-hidden-rgb-and-nonzero-radius-neighbors",
+      "quadratic-depth-scalar-reference",
       "background-variance-and-mean",
       "mask-zero-exact",
       "bad-map-cli-exit-2-no-output"
@@ -108,9 +148,7 @@
   "review": {
     "status": "reviewed-local",
     "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
-    "date": "2027-01-01T03:01:15Z",
-    "notes": "Inspected original scene, literal raw L depth, real preparation previous, primary, edited mask/radius branch, near contour, mid/far and protected-control native crops. The near silhouette remains sharp, code-140 panel detail has intermediate defocus, far lights spread farther, and the zero-mask checker remains unchanged. Sparse far lights show aperture aliases and depth/panel contours show screen-space transition structure; no occlusion-correct spill claim is made.",
-    "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/bokeh/BOK-02/recipe.json skills/helix-luma/examples/flagship/bokeh/BOK-02/output.png --backend cpu",
-    "limitations": "Implementation self-review only; independent numeric/visual QA remains pending. Alpha at the image boundary can fall by design; contour spill and aperture alias remain review risks."
+    "date": "2027-01-01T06:16:35Z",
+    "notes": "Compared raw-code source, preparation previous, sampled baseline, quadratic output and native focus/panel/protected crops. Exact-focus pixels remain preserved while middle/far repeated streaks and rosettes become continuous; code 255 stays sharp and the zero-mask checker is intact. Self-review only; independent QA, residual depth spill and sampling-boundary review remain open."
   }
 }

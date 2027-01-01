@@ -51,15 +51,18 @@ NUMERIC = {
     'BOK-01': [
         'independent-73-tap-impulse-reference-2e-6-before-quantization',
         'flat-opaque-interior-mean-2e-5', 'radius-zero-exact', 'rotation-energy-invariant',
+        'quadratic-linear-energy-and-lower-continuity-variation', 'sampled-compatibility-default',
         'outside-image-alpha-fixed-denominator', 'source-sha-no-overwrite',
     ],
     'BOK-02': [
         'literal-raw-codes-255-140-25-no-gamma', 'focus-plane-r-o-zero-exact',
         'r255-zero-r140-1495/153-r25-13', 'independent-normalized-depth-gather-2e-5',
+        'exact-code-focus-hidden-rgb-and-nonzero-radius-neighbors', 'quadratic-depth-scalar-reference',
         'background-variance-and-mean', 'mask-zero-exact', 'bad-map-cli-exit-2-no-output',
     ],
     'BOK-03': [
-        'independent-same-tap-premultiplied-rgba-2e-5', 'transparent-output-rgb-zero',
+        'independent-same-tap-premultiplied-rgba-2e-5', 'quadratic-linear-rgba-continuity',
+        'transparent-output-rgb-zero',
         'zero-and-partial-mask-current-compositor', 'hidden-123-45-67-exact-at-zero-mask',
         'white-and-charcoal-independent-branches', 'source-sha-no-overwrite',
     ],
@@ -220,9 +223,11 @@ def bok01(root):
     draw.line((87, 102, 155, 71), fill=(55, 62, 73, 255), width=1)
     image.save(root / 'input.png')
 
-    lens = operation('flagship.bokeh.lens', radius=10, samples=36, rotation=11)
+    sampled = operation('flagship.bokeh.lens', radius=10, samples=36, rotation=11)
+    smooth = operation('flagship.bokeh.lens', radius=10, aperture='quadratic')
     previous_spec = recipe(SIZES['BOK-01'], [image_layer('input.png')])
-    primary_spec = recipe(SIZES['BOK-01'], [image_layer('input.png', [lens])])
+    baseline_spec = recipe(SIZES['BOK-01'], [image_layer('input.png', [sampled])])
+    primary_spec = recipe(SIZES['BOK-01'], [image_layer('input.png', [smooth])])
     coverage = np.full((161, 161), 255, dtype=np.uint8)
     coverage[74:91, 3:84] = 0
     save_mask(root / 'mask.png', coverage)
@@ -230,6 +235,7 @@ def bok01(root):
     edited_spec['layers'][0]['operations'][0].update(radius=14, mask='mask.png')
     events = [
         write_render(root, 'previous-recipe.json', previous_spec, 'previous.png'),
+        write_render(root, 'baseline-recipe.json', baseline_spec, 'baseline.png'),
         write_render(root, 'recipe.json', primary_spec, 'output.png'),
         write_render(root, 'edit-recipe.json', edited_spec, 'edited.png'),
     ]
@@ -238,19 +244,27 @@ def bok01(root):
     contact_sheet(root, [
         ('original / five isolated lights, ramp, line', 'input.png'),
         ('previous / actual no-op source stage', 'previous.png'),
-        ('result / disc lens r10 s36 rot11', 'output.png'),
-        ('edited / r14 + canonical red mask', 'edited.png'),
+        ('sampled baseline / golden-angle r10 s36 rot11', 'baseline.png'),
+        ('quadratic / continuous finite radial aperture r10', 'output.png'),
+        ('edited / quadratic r14 + canonical red mask', 'edited.png'),
         ('mask / protected ramp in red', 'review/mask-overlay.png'),
     ])
     crops = {
         'review/critical-aperture.png': [11, 11, 46, 46],
         'review/critical-ramp-line.png': [0, 68, 161, 110],
     }
-    crop_pair(root, 'previous.png', 'output.png', crops['review/critical-aperture.png'],
-              'review/critical-aperture.png', 9)
+    crop_pair(root, 'baseline.png', 'output.png', crops['review/critical-aperture.png'],
+              'review/critical-aperture.png', 9, labels=('sampled baseline', 'quadratic'))
     crop_pair(root, 'previous.png', 'edited.png', crops['review/critical-ramp-line.png'],
               'review/critical-ramp-line.png', 4, labels=('source', 'edited / protected ramp'))
-    return {'sources': ['input.png', 'mask.png'], 'alternatives': [], 'crop_boxes': crops,
+    alternative = {
+        'id': 'BOK-01-sampled-baseline', 'input': 'input.png', 'previous': 'previous.png',
+        'recipe': 'baseline-recipe.json', 'output': 'baseline.png', 'alternative_branch': True,
+        'expected': {'size': SIZES['BOK-01'], 'sha256': sha256(root / 'baseline.png'),
+                     'numeric': NUMERIC['BOK-01'], 'visual_evidence': VISUAL['BOK-01']},
+        'review': {'status': 'unreviewed', 'reviewer': None, 'date': None, 'notes': None},
+    }
+    return {'sources': ['input.png', 'mask.png'], 'alternatives': [alternative], 'crop_boxes': crops,
             'input': 'input.png'}
 
 
@@ -330,8 +344,12 @@ def bok02(root):
     depth_op = operation('flagship.bokeh.depth', depth='depth.png', focus=1.0,
                          depth_scale=.60, max_radius=13, samples=24, rotation=0,
                          depth_tolerance=.025, mask='mask.png')
+    smooth_op = operation('flagship.bokeh.depth', depth='depth.png', focus=1.0,
+                          depth_scale=.60, max_radius=13, aperture='quadratic',
+                          depth_tolerance=.025, mask='mask.png')
     previous_spec = recipe(SIZES['BOK-02'], [image_layer('input.png', [preparation])])
-    primary_spec = recipe(SIZES['BOK-02'], [image_layer('input.png', [preparation, depth_op])])
+    baseline_spec = recipe(SIZES['BOK-02'], [image_layer('input.png', [preparation, depth_op])])
+    primary_spec = recipe(SIZES['BOK-02'], [image_layer('input.png', [preparation, smooth_op])])
     edited_spec = copy.deepcopy(primary_spec)
     edited_spec['layers'][0]['operations'][1]['max_radius'] = 17
     edited_mask = mask.copy()
@@ -340,6 +358,7 @@ def bok02(root):
     edited_spec['layers'][0]['operations'][1]['mask'] = 'edit-mask.png'
     events = [
         write_render(root, 'previous-recipe.json', previous_spec, 'previous.png'),
+        write_render(root, 'baseline-recipe.json', baseline_spec, 'baseline.png'),
         write_render(root, 'recipe.json', primary_spec, 'output.png'),
         write_render(root, 'edit-recipe.json', edited_spec, 'edited.png'),
     ]
@@ -349,23 +368,31 @@ def bok02(root):
         ('original / three authored visual planes', 'input.png'),
         ('raw L depth / literal 255, 140, 25', 'depth.png'),
         ('previous / real preparation stage', 'previous.png'),
-        ('result / focus 1 scale .60 r13 s24', 'output.png'),
+        ('sampled baseline / focus 1 r13 s24', 'baseline.png'),
+        ('quadratic / continuous depth aperture r13', 'output.png'),
         ('mask / tiny protected checker', 'review/mask-overlay.png'),
-        ('edited / r17 + near control mask', 'edited.png'),
+        ('edited / quadratic r17 + near control mask', 'edited.png'),
     ])
     crops = {
         'review/critical-focus-contour.png': [35, 8, 116, 158],
         'review/critical-mid-far.png': [112, 8, 237, 145],
         'review/critical-protected-control.png': [6, 130, 42, 160],
     }
-    crop_pair(root, 'previous.png', 'output.png', crops['review/critical-focus-contour.png'],
-              'review/critical-focus-contour.png', 3)
-    crop_pair(root, 'previous.png', 'output.png', crops['review/critical-mid-far.png'],
-              'review/critical-mid-far.png', 3)
+    crop_pair(root, 'baseline.png', 'output.png', crops['review/critical-focus-contour.png'],
+              'review/critical-focus-contour.png', 3, labels=('sampled baseline', 'quadratic'))
+    crop_pair(root, 'baseline.png', 'output.png', crops['review/critical-mid-far.png'],
+              'review/critical-mid-far.png', 3, labels=('sampled baseline', 'quadratic'))
     crop_pair(root, 'previous.png', 'output.png', crops['review/critical-protected-control.png'],
               'review/critical-protected-control.png', 8)
+    alternative = {
+        'id': 'BOK-02-sampled-baseline', 'input': 'input.png', 'previous': 'previous.png',
+        'recipe': 'baseline-recipe.json', 'output': 'baseline.png', 'alternative_branch': True,
+        'expected': {'size': SIZES['BOK-02'], 'sha256': sha256(root / 'baseline.png'),
+                     'numeric': NUMERIC['BOK-02'], 'visual_evidence': VISUAL['BOK-02']},
+        'review': {'status': 'unreviewed', 'reviewer': None, 'date': None, 'notes': None},
+    }
     return {'sources': ['input.png', 'depth.png', 'mask.png', 'edit-mask.png'],
-            'alternatives': [], 'crop_boxes': crops, 'input': 'input.png'}
+            'alternatives': [alternative], 'crop_boxes': crops, 'input': 'input.png'}
 
 
 def bok03(root):
@@ -438,37 +465,53 @@ def bok03(root):
     edit_mask[51:74, 58:135] = 0
     save_mask(root / 'edit-mask.png', edit_mask)
 
-    def depth_background(radius=9):
-        return operation('flagship.bokeh.depth', depth='depth-background.png', focus=1,
-                         depth_scale=.55, max_radius=radius, samples=24, rotation=7,
-                         depth_tolerance=.025)
+    def depth_background(radius=9, mode='quadratic'):
+        parameters = dict(depth='depth-background.png', focus=1, depth_scale=.55,
+                          max_radius=radius, depth_tolerance=.025)
+        if mode == 'sampled':
+            parameters.update(samples=24, rotation=7)
+        else:
+            parameters['aperture'] = mode
+        return operation('flagship.bokeh.depth', **parameters)
 
-    def depth_cutout(radius=9, mask_path='mask.png'):
-        return operation('flagship.bokeh.depth', depth='depth-cutout.png', focus=1,
-                         depth_scale=.55, max_radius=radius, samples=24, rotation=7,
-                         depth_tolerance=.025, mask=mask_path)
+    def depth_cutout(radius=9, mask_path='mask.png', mode='quadratic'):
+        parameters = dict(depth='depth-cutout.png', focus=1, depth_scale=.55,
+                          max_radius=radius, depth_tolerance=.025, mask=mask_path)
+        if mode == 'sampled':
+            parameters.update(samples=24, rotation=7)
+        else:
+            parameters['aperture'] = mode
+        return operation('flagship.bokeh.depth', **parameters)
 
-    def composite(backing, filtered, radius=9, mask_path='mask.png'):
+    def composite(backing, filtered, radius=9, mask_path='mask.png', mode='quadratic'):
         layers = [image_layer(backing)]
-        background_layer = image_layer('background.png', [depth_background(radius)] if filtered else [])
-        cutout_layer = image_layer('cutout.png', [depth_cutout(radius, mask_path)] if filtered else [])
+        background_layer = image_layer('background.png', [depth_background(radius, mode)] if filtered else [])
+        cutout_layer = image_layer('cutout.png', [depth_cutout(radius, mask_path, mode)] if filtered else [])
         layers.extend((background_layer, cutout_layer))
         return recipe(SIZES['BOK-03'], layers)
 
     previous_spec = composite('white-receiver.jpg', False)
+    baseline_spec = composite('white-receiver.jpg', True, mode='sampled')
     primary_spec = composite('white-receiver.jpg', True)
     charcoal_previous_spec = composite('charcoal-receiver.jpg', False)
+    charcoal_baseline_spec = composite('charcoal-receiver.jpg', True, mode='sampled')
     charcoal_spec = composite('charcoal-receiver.jpg', True)
     edited_spec = composite('white-receiver.jpg', True, radius=13, mask_path='edit-mask.png')
+    cutout_baseline_spec = recipe(SIZES['BOK-03'], [image_layer('cutout.png', [depth_cutout(mode='sampled')])])
     cutout_layer_spec = recipe(SIZES['BOK-03'], [image_layer('cutout.png', [depth_cutout()])])
+    background_baseline_spec = recipe(SIZES['BOK-03'], [image_layer('background.png', [depth_background(mode='sampled')])])
     background_layer_spec = recipe(SIZES['BOK-03'], [image_layer('background.png', [depth_background()])])
     events = [
         write_render(root, 'previous-recipe.json', previous_spec, 'previous.png'),
+        write_render(root, 'baseline-recipe.json', baseline_spec, 'baseline.png'),
         write_render(root, 'recipe.json', primary_spec, 'output.png'),
         write_render(root, 'charcoal-previous-recipe.json', charcoal_previous_spec, 'charcoal-previous.png'),
+        write_render(root, 'charcoal-baseline-recipe.json', charcoal_baseline_spec, 'charcoal-baseline.png'),
         write_render(root, 'charcoal-recipe.json', charcoal_spec, 'charcoal-output.png'),
         write_render(root, 'edit-recipe.json', edited_spec, 'edited.png'),
+        write_render(root, 'cutout-baseline-recipe.json', cutout_baseline_spec, 'cutout-baseline.png'),
         write_render(root, 'cutout-layer-recipe.json', cutout_layer_spec, 'cutout-output.png'),
+        write_render(root, 'background-baseline-recipe.json', background_baseline_spec, 'background-baseline.png'),
         write_render(root, 'background-layer-recipe.json', background_layer_spec, 'background-output.png'),
     ]
     save_json(root / 'render-events.json', events)
@@ -477,13 +520,16 @@ def bok03(root):
         ('source cutout / AA teal + hidden magenta', 'cutout.png'),
         ('raw cutout depth / one-pixel 255-to-25 step', 'depth-cutout.png'),
         ('white previous / independent source-over stage', 'previous.png'),
-        ('white result / layers blurred separately', 'output.png'),
+        ('white sampled baseline / golden-angle', 'baseline.png'),
+        ('white quadratic / continuous depth aperture', 'output.png'),
         ('charcoal previous / independent branch', 'charcoal-previous.png'),
-        ('charcoal result / same parameters', 'charcoal-output.png'),
-        ('filtered cutout / checker, alpha changes', 'cutout-output.png'),
-        ('filtered opaque emissive details / checker', 'background-output.png'),
-        ('edited / r13 + line protection', 'edited.png'),
-        ('mask / zero and 50 percent canonical coverage', 'review/mask-overlay.png'),
+        ('charcoal sampled baseline / golden-angle', 'charcoal-baseline.png'),
+        ('charcoal quadratic / same continuous aperture', 'charcoal-output.png'),
+        ('cutout sampled / checker', 'cutout-baseline.png'),
+        ('cutout quadratic / checker', 'cutout-output.png'),
+        ('emitter sampled / checker', 'background-baseline.png'),
+        ('emitter quadratic / checker', 'background-output.png'),
+        ('edited / quadratic r13 + line protection', 'edited.png'),
     ])
     crops = {
         'review/critical-white-boundary.png': [38, 10, 150, 116],
@@ -491,25 +537,34 @@ def bok03(root):
         'review/critical-hidden-control.png': [0, 89, 43, 128],
         'review/critical-emissive-detail.png': [4, 7, 48, 52],
     }
-    crop_pair(root, 'previous.png', 'output.png', crops['review/critical-white-boundary.png'],
-              'review/critical-white-boundary.png', 4)
-    crop_pair(root, 'charcoal-previous.png', 'charcoal-output.png', crops['review/critical-charcoal-boundary.png'],
-              'review/critical-charcoal-boundary.png', 4)
-    crop_pair(root, 'cutout.png', 'cutout-output.png', crops['review/critical-hidden-control.png'],
-              'review/critical-hidden-control.png', 8, labels=('source hidden control', 'filtered / zero-mask exact'))
-    crop_pair(root, 'background.png', 'background-output.png', crops['review/critical-emissive-detail.png'],
-              'review/critical-emissive-detail.png', 7, labels=('opaque detail source', 'independently filtered'))
-    alternative = {
-        'id': 'BOK-03-charcoal', 'input': 'cutout.png', 'previous': 'charcoal-previous.png',
-        'recipe': 'charcoal-recipe.json', 'output': 'charcoal-output.png', 'alternative_branch': True,
-        'expected': {'size': SIZES['BOK-03'], 'sha256': sha256(root / 'charcoal-output.png'),
-                     'numeric': NUMERIC['BOK-03'], 'visual_evidence': VISUAL['BOK-03']},
-        'review': {'status': 'unreviewed', 'reviewer': None, 'date': None, 'notes': None},
-    }
+    crop_pair(root, 'baseline.png', 'output.png', crops['review/critical-white-boundary.png'],
+              'review/critical-white-boundary.png', 4, labels=('white sampled', 'white quadratic'))
+    crop_pair(root, 'charcoal-baseline.png', 'charcoal-output.png', crops['review/critical-charcoal-boundary.png'],
+              'review/critical-charcoal-boundary.png', 4, labels=('charcoal sampled', 'charcoal quadratic'))
+    crop_pair(root, 'cutout-baseline.png', 'cutout-output.png', crops['review/critical-hidden-control.png'],
+              'review/critical-hidden-control.png', 8, labels=('sampled / zero-mask exact', 'quadratic / zero-mask exact'))
+    crop_pair(root, 'background-baseline.png', 'background-output.png', crops['review/critical-emissive-detail.png'],
+              'review/critical-emissive-detail.png', 7, labels=('sampled detail', 'quadratic detail'))
+
+    def alternative(identifier, previous, recipe_name, output_name):
+        return {
+            'id': identifier, 'input': 'cutout.png', 'previous': previous,
+            'recipe': recipe_name, 'output': output_name, 'alternative_branch': True,
+            'expected': {'size': SIZES['BOK-03'], 'sha256': sha256(root / output_name),
+                         'numeric': NUMERIC['BOK-03'], 'visual_evidence': VISUAL['BOK-03']},
+            'review': {'status': 'unreviewed', 'reviewer': None, 'date': None, 'notes': None},
+        }
+
+    alternatives = [
+        alternative('BOK-03-charcoal', 'charcoal-previous.png', 'charcoal-recipe.json', 'charcoal-output.png'),
+        alternative('BOK-03-sampled-baseline', 'previous.png', 'baseline-recipe.json', 'baseline.png'),
+        alternative('BOK-03-charcoal-sampled-baseline', 'charcoal-previous.png',
+                    'charcoal-baseline-recipe.json', 'charcoal-baseline.png'),
+    ]
     return {
         'sources': ['cutout.png', 'background.png', 'white-receiver.jpg', 'charcoal-receiver.jpg',
                     'depth-cutout.png', 'depth-background.png', 'mask.png', 'edit-mask.png'],
-        'alternatives': [alternative], 'crop_boxes': crops, 'input': 'cutout.png',
+        'alternatives': alternatives, 'crop_boxes': crops, 'input': 'cutout.png',
     }
 
 

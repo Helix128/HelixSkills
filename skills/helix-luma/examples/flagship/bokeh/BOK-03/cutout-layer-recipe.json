@@ -16,10 +16,9 @@
           "focus": 1,
           "depth_scale": 0.55,
           "max_radius": 9,
-          "samples": 24,
-          "rotation": 7,
           "depth_tolerance": 0.025,
-          "mask": "mask.png"
+          "mask": "mask.png",
+          "aperture": "quadratic"
         }
       ]
     }

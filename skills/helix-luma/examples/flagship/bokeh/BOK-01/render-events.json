@@ -28,6 +28,43 @@
     "stderr": ""
   },
   {
+    "recipe": "baseline-recipe.json",
+    "output": "baseline.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-01/baseline-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-01/baseline.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      161,
+      161
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-01/baseline.png",
+      "size": [
+        161,
+        161
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.bokeh.lens",
+          "cpu_ms": 359.71260700171115,
+          "total_ms": 359.71260700171115,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
     "recipe": "recipe.json",
     "output": "output.png",
     "backend_requested": "cpu",
@@ -55,8 +92,8 @@
         {
           "backend": "cpu",
           "op": "flagship.bokeh.lens",
-          "cpu_ms": 345.98541100422153,
-          "total_ms": 345.98541100422153,
+          "cpu_ms": 37.890814994170796,
+          "total_ms": 37.890814994170796,
           "reason": "CPU requested",
           "algorithm_version": 1
         }
@@ -92,8 +129,8 @@
         {
           "backend": "cpu",
           "op": "flagship.bokeh.lens",
-          "cpu_ms": 427.93900599644985,
-          "total_ms": 427.93900599644985,
+          "cpu_ms": 60.354497996740974,
+          "total_ms": 60.354497996740974,
           "reason": "CPU requested",
           "algorithm_version": 1
         }

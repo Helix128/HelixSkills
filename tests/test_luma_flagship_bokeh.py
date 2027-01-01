@@ -25,7 +25,7 @@ FIXTURES = SKILL / 'examples/flagship/bokeh'
 sys.path.insert(0, str(SCRIPTS))
 import effects
 import luma
-from flagship import bokeh, common, registry
+from flagship import aperture, bokeh, common, registry
 
 LENS = 'flagship.bokeh.lens'
 DEPTH = 'flagship.bokeh.depth'
@@ -93,10 +93,22 @@ def lens_reference(data, radius=8, samples=24, rotation=0):
 
 
 def depth_reference(data, z, focus=.75, depth_scale=.35, max_radius=12,
-                    samples=24, rotation=0, depth_tolerance=.025):
+                    samples=24, rotation=0, depth_tolerance=.025,
+                    aperture_mode='sampled'):
     if max_radius == 0:
         return data.copy()
     source = premultiplied(data)
+    if aperture_mode == 'quadratic':
+        kernel = aperture.aperture_kernel(max_radius)
+        extent = kernel.shape[0] // 2
+        center = kernel[extent, extent]
+        offset_taps = [(float(dx), float(dy), float(kernel[row, column] / center))
+                       for row, dy in enumerate(range(-extent, extent + 1))
+                       for column, dx in enumerate(range(-extent, extent + 1))
+                       if (dx != 0 or dy != 0) and kernel[row, column] > 0]
+    else:
+        offset_taps = [(max_radius * dx, max_radius * dy, 1.0)
+                       for dx, dy in taps(samples, rotation)[1:]]
     h, w = data.shape[:2]
     result = np.empty_like(data)
     for y in range(h):
@@ -108,14 +120,14 @@ def depth_reference(data, z, focus=.75, depth_scale=.35, max_radius=12,
             rgb_sum = source[y, x, :3].copy()
             alpha_sum = float(source[y, x, 3])
             denominator = 1.0
-            for dx, dy in taps(samples, rotation)[1:]:
-                sx, sy = x - max_radius * dx, y - max_radius * dy
+            for dx, dy, aperture_weight in offset_taps:
+                sx, sy = x - dx, y - dy
                 ix = min(w - 1, max(0, math.floor(sx + .5)))
                 iy = min(h - 1, max(0, math.floor(sy + .5)))
                 z_s = float(z[iy, ix])
                 r_s = max_radius * min(1, abs(z_s - focus) / depth_scale)
-                distance = math.hypot(max_radius * dx, max_radius * dy)
-                weight = smooth(-.75, .75, r_s - distance)
+                distance = math.hypot(dx, dy)
+                weight = aperture_weight * smooth(-.75, .75, r_s - distance)
                 if r_o < 1:
                     weight *= 1 - smooth(depth_tolerance, 2 * depth_tolerance,
                                          abs(z_s - float(z[y, x])))
@@ -199,6 +211,84 @@ class BokehOperationTest(unittest.TestCase):
         # covered by the scalar reference at all four borders, not just interior.
         np.testing.assert_allclose(changed, depth_reference(
             focused, self.z, **{k: v for k, v in parameters.items() if k != 'depth'}), rtol=0, atol=2e-6)
+
+    def test_exact_code_focus_neighbors_hidden_rgb_and_no_epsilon(self):
+        codes = np.full(self.data.shape[:2], 140, dtype=np.uint8)
+        codes[0, 0] = 25
+        codes[0, 1] = 139
+        codes[0, 2] = 141
+        Image.fromarray(codes, 'L').save(self.root / 'focus-codes.png')
+        focused = self.data.copy()
+        focused[0, 0] = [.75, .35, .2, 1]
+        focused[1, 1] = [123/255, 45/255, 67/255, 0]
+        before = focused.copy()
+        radii = 2.2 * np.clip(np.abs(codes.astype(np.float64)/255 - 140/255) / .6, 0, 1)
+        self.assertGreater(radii[0, 0], 1)
+        self.assertGreater(radii[0, 1], 0)
+        self.assertGreater(radii[0, 2], 0)
+        self.assertEqual(radii[1, 1], 0)
+        for mode in ('sampled', 'quadratic'):
+            with self.subTest(mode=mode, case='exact-140'):
+                op = {'op': DEPTH, 'depth': 'focus-codes.png', 'focus': 140/255,
+                      'depth_scale': .6, 'max_radius': 2.2, 'samples': 4,
+                      'aperture': mode}
+                changed = effects.apply(focused, op, self.root)
+                np.testing.assert_array_equal(changed[1, 1], focused[1, 1])
+                np.testing.assert_array_equal(focused, before)
+                # A nonzero r_o does not promise incidental color change when
+                # all non-center weights vanish. The genuinely defocused code
+                # 25 control must change; exact code 140 alone gets identity.
+                self.assertFalse(np.array_equal(changed[0, 0], before[0, 0]))
+                self.assertGreater(float(np.abs(changed[0, 0] - before[0, 0]).sum()), 0)
+            with self.subTest(mode=mode, case='no-focus-epsilon'):
+                op['focus'] = 140/255 + 1e-9
+                changed = effects.apply(focused, op, self.root)
+                self.assertFalse(np.array_equal(changed[1, 1], before[1, 1]))
+        np.testing.assert_array_equal(codes[1, 1] / 255, 140/255)
+
+    def test_quadratic_selection_legacy_reference_and_enum(self):
+        op = {'radius': 1.3, 'samples': 4, 'rotation': 17}
+        np.testing.assert_array_equal(self.apply(LENS, **op),
+                                      self.apply(LENS, aperture='sampled', **op))
+        np.testing.assert_array_equal(
+            self.apply(LENS, aperture='quadratic', **op),
+            aperture.filter_aperture(self.data, 1.3))
+        depth_op = {'depth': 'depth.png', 'focus': .8, 'depth_scale': .6,
+                    'max_radius': 2.2, 'samples': 4, 'rotation': 19,
+                    'depth_tolerance': .025}
+        np.testing.assert_array_equal(self.apply(DEPTH, **depth_op),
+                                      self.apply(DEPTH, aperture='sampled', **depth_op))
+        actual = self.apply(DEPTH, aperture='quadratic', **depth_op)
+        expected = depth_reference(self.data, self.z, focus=.8, depth_scale=.6,
+                                   max_radius=2.2, depth_tolerance=.025,
+                                   aperture_mode='quadratic')
+        np.testing.assert_allclose(actual, expected, rtol=0, atol=2e-6)
+        np.testing.assert_array_equal(self.apply(DEPTH, aperture='quadratic', **depth_op), actual)
+        np.testing.assert_array_equal(self.data, self.before)
+        for name in OPERATION_IDS:
+            for mode in ('gaussian', '', None, True, 1):
+                with self.subTest(name=name, mode=mode), self.assertRaises(ValueError):
+                    self.apply(name, aperture=mode, **({'depth': 'depth.png'} if name == DEPTH else {}))
+
+    def test_quadratic_impulse_linear_energy_and_continuity(self):
+        impulse = np.zeros((31, 31, 4), dtype=np.float32)
+        impulse[15, 15] = [1, 1, 1, 1]
+        sampled = effects.apply(impulse, {'op': LENS, 'radius': 10, 'samples': 36,
+                                          'rotation': 11}, self.root)
+        quadratic = effects.apply(impulse, {'op': LENS, 'radius': 10,
+                                            'aperture': 'quadratic'}, self.root)
+        sampled_energy = sampled[..., :3] * sampled[..., 3:4]
+        quadratic_energy = quadratic[..., :3] * quadratic[..., 3:4]
+        self.assertAlmostEqual(float(sampled_energy.sum()), 3.0, delta=2e-6)
+        self.assertAlmostEqual(float(quadratic_energy.sum()), 3.0, delta=2e-6)
+        sampled_variation = (np.abs(np.diff(sampled_energy, axis=0)).sum() +
+                             np.abs(np.diff(sampled_energy, axis=1)).sum())
+        quadratic_variation = (np.abs(np.diff(quadratic_energy, axis=0)).sum() +
+                               np.abs(np.diff(quadratic_energy, axis=1)).sum())
+        self.assertLess(quadratic_variation, sampled_variation)
+        self.assertGreater(np.count_nonzero(quadratic_energy[..., 0] > 1e-6),
+                           np.count_nonzero(sampled_energy[..., 0] > 1e-6))
+        np.testing.assert_array_equal(impulse[15, 15], [1, 1, 1, 1])
 
     def test_exact_identities_coordinates_and_float32_repeat(self):
         for name in OPERATION_IDS:
@@ -294,6 +384,9 @@ class BokehOperationTest(unittest.TestCase):
             self.assertEqual(record['cpu_tolerance'], {'rtol': 0, 'atol': .00002, 'png_code_max': 1})
             self.assertIn('O(HW*(2*samples+1))', record['limits'])
             self.assertEqual(record['parameters']['samples']['max'], 64)
+            self.assertEqual(record['parameters']['aperture']['default'], 'sampled')
+            self.assertEqual(record['parameters']['aperture']['enum'], ['sampled', 'quadratic'])
+            self.assertIn('quadratic', record['limits'])
         self.assertNotIn('seed', records[LENS]['parameters'])
         self.assertNotIn('seed', records[DEPTH]['parameters'])
 
@@ -474,6 +567,32 @@ class FixtureNumericTest(unittest.TestCase):
             core = (codes == 255) & (source[..., 3] == 1)
             np.testing.assert_array_equal(output[core], previous[core])
 
+    def test_baseline_recipes_remain_sampled_and_primaries_select_quadratic(self):
+        for fixture_id in ('BOK-01', 'BOK-02', 'BOK-03'):
+            root = FIXTURES / fixture_id
+            baseline = json.loads((root / 'baseline-recipe.json').read_text())
+            primary = json.loads((root / 'recipe.json').read_text())
+            baseline_ops = [op for layer in baseline['layers'] for op in layer.get('operations', [])
+                            if op['op'] in OPERATION_IDS]
+            primary_ops = [op for layer in primary['layers'] for op in layer.get('operations', [])
+                           if op['op'] in OPERATION_IDS]
+            self.assertTrue(all(op.get('aperture', 'sampled') == 'sampled' for op in baseline_ops))
+            self.assertTrue(all(op.get('aperture') == 'quadratic' for op in primary_ops))
+            self.assertNotEqual((root / 'baseline.png').read_bytes(), (root / 'output.png').read_bytes())
+            manifest = json.loads((root / 'manifest.json').read_text())
+            self.assertTrue(any(branch['recipe'] == 'baseline-recipe.json'
+                                for branch in manifest['alternatives']))
+        root = FIXTURES / 'BOK-03'
+        charcoal_baseline = json.loads((root / 'charcoal-baseline-recipe.json').read_text())
+        charcoal = json.loads((root / 'charcoal-recipe.json').read_text())
+        self.assertTrue(all(op.get('aperture', 'sampled') == 'sampled'
+                            for layer in charcoal_baseline['layers']
+                            for op in layer.get('operations', []) if op['op'] in OPERATION_IDS))
+        self.assertTrue(all(op.get('aperture') == 'quadratic' for layer in charcoal['layers']
+                            for op in layer.get('operations', []) if op['op'] in OPERATION_IDS))
+        self.assertNotEqual((root / 'charcoal-baseline.png').read_bytes(),
+                            (root / 'charcoal-output.png').read_bytes())
+
 
 class InstalledFixtureTest(unittest.TestCase):
     def render(self, script, recipe, output, backend='cpu'):
@@ -558,71 +677,128 @@ class InstalledFixtureTest(unittest.TestCase):
             np.testing.assert_array_equal(changed[region], previous[region])
             self.assertFalse(np.array_equal(changed, np.asarray(Image.open(root / 'output.png'))))
 
+    def assert_negative_cli(self, script, root, label, spec, expected_error, scratch, hashes):
+        """Exercise valid resources and exact bokeh errors on both output states."""
+        recipe_path = root / f'.negative-{label}.json'
+        recipe_path.write_text(json.dumps(spec))
+        self.addCleanup(recipe_path.unlink, missing_ok=True)
+        try:
+            for preserved in (False, True):
+                output = scratch / f'{label}-{ "existing" if preserved else "absent"}.png'
+                sentinel = b'preexisting-output-must-not-change'
+                if preserved:
+                    output.write_bytes(sentinel)
+                else:
+                    output.unlink(missing_ok=True)
+                result = self.render(script, recipe_path, output)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn(expected_error, result.stderr, 'CLI failed for an unrelated/missing input')
+                self.assertNotIn('Traceback', result.stderr)
+                if preserved:
+                    self.assertTrue(output.is_file())
+                    self.assertEqual(output.read_bytes(), sentinel)
+                else:
+                    self.assertFalse(output.exists())
+                for path, digest in hashes.items():
+                    self.assertEqual(hashlib.sha256(path.read_bytes()).digest(), digest)
+        finally:
+            recipe_path.unlink(missing_ok=True)
+
+    def test_positive_source_and_installed_recipe_reproduces_committed_png(self):
+        with tempfile.TemporaryDirectory() as directory:
+            scratch = Path(directory)
+            installed = scratch / 'installed/helix-luma'
+            shutil.copytree(SKILL, installed)
+            kits = ((SCRIPTS, FIXTURES / 'BOK-02'),
+                    (installed / 'scripts', installed / 'examples/flagship/bokeh/BOK-02'))
+            for label, (scripts, root) in enumerate(kits):
+                manifest = json.loads((root / 'manifest.json').read_text())
+                paths = [root / name for name in manifest['source_sha256']]
+                before = {path: hashlib.sha256(path.read_bytes()).digest() for path in paths}
+                output = scratch / f'positive-{label}.png'
+                repeat = scratch / f'positive-{label}-repeat.png'
+                for destination in (output, repeat):
+                    result = self.render(scripts / 'luma.py', root / 'recipe.json', destination)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(output.read_bytes(), repeat.read_bytes())
+                self.assertEqual(output.read_bytes(), (root / 'output.png').read_bytes())
+                self.assertEqual(before, {path: hashlib.sha256(path.read_bytes()).digest() for path in paths})
+
     def test_negative_cli_parameters_versions_and_depth_maps_leave_no_output(self):
         with tempfile.TemporaryDirectory() as directory:
             scratch = Path(directory)
             installed = scratch / 'installed/helix-luma'
             shutil.copytree(SKILL, installed)
-            script = installed / 'scripts/luma.py'
-            for index, fixture_id in enumerate(('BOK-01', 'BOK-02', 'BOK-03')):
-                root = installed / 'examples/flagship/bokeh' / fixture_id
-                spec = json.loads((root / 'recipe.json').read_text())
-                invalid_cases = []
-                # Replace the first matching operation explicitly, retaining the original recipe.
-                wrong_version = copy.deepcopy(spec)
-                next(op for layer in wrong_version['layers'] for op in layer.get('operations', [])
-                     if op['op'] in OPERATION_IDS)['version'] = 2
-                invalid_cases.append(wrong_version)
-                for key, bad in ((('radius' if fixture_id == 'BOK-01' else 'samples'), -1),
-                                 ('focus', -.1), ('samples', 3), ('rotation', True),
-                                 ('depth_scale', float('nan'))):
-                    changed = copy.deepcopy(spec)
-                    op = next(op for layer in changed['layers'] for op in layer.get('operations', [])
-                              if op['op'] in OPERATION_IDS)
-                    if key not in op:
-                        continue
-                    op[key] = bad
-                    invalid_cases.append(changed)
-                for case_index, invalid in enumerate(invalid_cases):
-                    recipe_path = scratch / f'invalid-{index}-{case_index}.json'
-                    recipe_path.write_text(json.dumps(invalid))
-                    output = scratch / f'invalid-{index}-{case_index}.png'
-                    result = self.render(script, recipe_path, output)
-                    self.assertEqual(result.returncode, 2, result.stderr)
-                    self.assertFalse(output.exists())
-                    self.assertNotIn('Traceback', result.stderr)
-
-            root = installed / 'examples/flagship/bokeh/BOK-02'
-            base = json.loads((root / 'recipe.json').read_text())
-            with Image.open(root / 'depth.png') as source:
-                oriented = ImageOps.exif_transpose(source)
-            Image.new('L', (3, 3), 25).save(root / 'wrong-size.png')
-            Image.new('RGB', oriented.size, (25, 25, 25)).save(root / 'rgb-depth.png')
-            oriented.save(root / 'profiled-depth.png', icc_profile=luma.SRGB)
-            for label in ('wrong-size.png', 'rgb-depth.png', 'profiled-depth.png', 'missing.png'):
+            kits = ((SCRIPTS, FIXTURES), (installed / 'scripts', installed / 'examples/flagship/bokeh'))
+            for kit_index, (scripts, fixtures) in enumerate(kits):
+                for fixture_id in ('BOK-01', 'BOK-02', 'BOK-03'):
+                    root = fixtures / fixture_id
+                    base = json.loads((root / 'recipe.json').read_text())
+                    manifest = json.loads((root / 'manifest.json').read_text())
+                    hashes = {root / name: hashlib.sha256((root / name).read_bytes()).digest()
+                              for name in manifest['source_sha256']}
+                    invalid_cases = [
+                        ('version', 'version', 2, 'algorithm version'),
+                        ('aperture', 'aperture', 'gaussian', 'invalid aperture'),
+                        ('samples', 'samples', 3, 'invalid samples'),
+                        ('rotation', 'rotation', True, 'invalid rotation'),
+                    ]
+                    if fixture_id == 'BOK-01':
+                        invalid_cases.append(('radius', 'radius', -1, 'invalid radius'))
+                    else:
+                        invalid_cases.extend((
+                            ('focus', 'focus', -.1, 'invalid focus'),
+                            ('depth-scale', 'depth_scale', float('nan'), 'invalid depth_scale'),
+                        ))
+                    for label, key, value, expected in invalid_cases:
+                        invalid = copy.deepcopy(base)
+                        operation = next(op for layer in invalid['layers'] for op in layer.get('operations', [])
+                                          if op['op'] in OPERATION_IDS)
+                        operation[key] = value
+                        self.assert_negative_cli(scripts / 'luma.py', root,
+                                                 f'{kit_index}-{fixture_id}-{label}', invalid,
+                                                 expected, scratch, hashes)
+                root = fixtures / 'BOK-02'
+                base = json.loads((root / 'recipe.json').read_text())
+                manifest = json.loads((root / 'manifest.json').read_text())
+                hashes = {root / name: hashlib.sha256((root / name).read_bytes()).digest()
+                          for name in manifest['source_sha256']}
+                with Image.open(root / 'depth.png') as source:
+                    oriented = ImageOps.exif_transpose(source)
+                auxiliaries = {}
+                for label in ('wrong-size.png', 'rgb-depth.png', 'profiled-depth.png', 'wrong-mask.png'):
+                    path = root / f'.negative-{label}'
+                    if label == 'wrong-size.png':
+                        Image.new('L', (3, 3), 25).save(path)
+                    elif label == 'rgb-depth.png':
+                        Image.new('RGB', oriented.size, (25, 25, 25)).save(path)
+                    elif label == 'profiled-depth.png':
+                        oriented.save(path, icc_profile=luma.SRGB)
+                    else:
+                        Image.new('RGBA', (3, 3), (255, 0, 0, 255)).save(path)
+                    auxiliaries[label] = path
+                    self.addCleanup(path.unlink, missing_ok=True)
+                map_cases = [
+                    ('wrong-size.png', 'depth map dimensions must match layer'),
+                    ('rgb-depth.png', 'depth map must be 8-bit L'),
+                    ('profiled-depth.png', 'depth map must be an untagged PNG'),
+                    ('missing.png', 'missing depth PNG'),
+                ]
+                for label, expected in map_cases:
+                    invalid = copy.deepcopy(base)
+                    operation = next(op for layer in invalid['layers'] for op in layer.get('operations', [])
+                                      if op['op'] == DEPTH)
+                    operation['depth'] = f'.negative-{label}' if label != 'missing.png' else label
+                    self.assert_negative_cli(scripts / 'luma.py', root,
+                                             f'{kit_index}-BOK-02-{label}', invalid,
+                                             expected, scratch, hashes)
                 invalid = copy.deepcopy(base)
-                op = next(op for layer in invalid['layers'] for op in layer.get('operations', [])
-                          if op['op'] == DEPTH)
-                op['depth'] = label
-                recipe_path = scratch / f'bad-map-{label}.json'
-                recipe_path.write_text(json.dumps(invalid))
-                output = scratch / f'bad-map-{label}.png'
-                result = self.render(script, recipe_path, output)
-                self.assertEqual(result.returncode, 2, result.stderr)
-                self.assertFalse(output.exists())
-                self.assertNotIn('Traceback', result.stderr)
-            Image.new('RGBA', (3, 3), (255, 0, 0, 255)).save(root / 'wrong-mask.png')
-            invalid = copy.deepcopy(base)
-            op = next(op for layer in invalid['layers'] for op in layer.get('operations', [])
-                      if op['op'] == DEPTH)
-            op['mask'] = 'wrong-mask.png'
-            recipe_path = scratch / 'wrong-mask.json'
-            recipe_path.write_text(json.dumps(invalid))
-            output = scratch / 'wrong-mask.png'
-            result = self.render(script, recipe_path, output)
-            self.assertEqual(result.returncode, 2, result.stderr)
-            self.assertFalse(output.exists())
-            self.assertNotIn('Traceback', result.stderr)
+                operation = next(op for layer in invalid['layers'] for op in layer.get('operations', [])
+                                  if op['op'] == DEPTH)
+                operation['mask'] = '.negative-wrong-mask.png'
+                self.assert_negative_cli(scripts / 'luma.py', root,
+                                         f'{kit_index}-BOK-02-wrong-mask', invalid,
+                                         'mask dimensions must match layer', scratch, hashes)
 
     def test_icc_exif_routes_provenance_stage_dag_and_review_metadata(self):
         generator_hash = hashlib.sha256((FIXTURES / 'generate.py').read_bytes()).hexdigest()

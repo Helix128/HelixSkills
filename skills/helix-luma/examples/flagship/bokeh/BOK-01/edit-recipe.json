@@ -13,8 +13,7 @@
           "op": "flagship.bokeh.lens",
           "version": 1,
           "radius": 14,
-          "samples": 36,
-          "rotation": 11,
+          "aperture": "quadratic",
           "mask": "mask.png"
         }
       ]

@@ -27,9 +27,53 @@
         {
           "backend": "cpu",
           "op": "brightness_contrast",
-          "cpu_ms": 1.0255080051138066,
-          "total_ms": 1.0255080051138066,
+          "cpu_ms": 1.0816489957505837,
+          "total_ms": 1.0816489957505837,
           "reason": "CPU requested"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "recipe": "baseline-recipe.json",
+    "output": "baseline.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-02/baseline-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-02/baseline.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      240,
+      160
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T402/skills/helix-luma/examples/flagship/bokeh/BOK-02/baseline.png",
+      "size": [
+        240,
+        160
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "brightness_contrast",
+          "cpu_ms": 0.8685599968885072,
+          "total_ms": 0.8685599968885072,
+          "reason": "CPU requested"
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.bokeh.depth",
+          "cpu_ms": 417.40282700629905,
+          "total_ms": 417.40282700629905,
+          "reason": "CPU requested",
+          "algorithm_version": 1
         }
       ]
     },
@@ -63,15 +107,15 @@
         {
           "backend": "cpu",
           "op": "brightness_contrast",
-          "cpu_ms": 1.0099339997395873,
-          "total_ms": 1.0099339997395873,
+          "cpu_ms": 1.1262080006417818,
+          "total_ms": 1.1262080006417818,
           "reason": "CPU requested"
         },
         {
           "backend": "cpu",
           "op": "flagship.bokeh.depth",
-          "cpu_ms": 400.2659739999217,
-          "total_ms": 400.2659739999217,
+          "cpu_ms": 1363.0388989986386,
+          "total_ms": 1363.0388989986386,
           "reason": "CPU requested",
           "algorithm_version": 1
         }
@@ -107,15 +151,15 @@
         {
           "backend": "cpu",
           "op": "brightness_contrast",
-          "cpu_ms": 1.0879490000661463,
-          "total_ms": 1.0879490000661463,
+          "cpu_ms": 1.0405810025986284,
+          "total_ms": 1.0405810025986284,
           "reason": "CPU requested"
         },
         {
           "backend": "cpu",
           "op": "flagship.bokeh.depth",
-          "cpu_ms": 521.2423319972004,
-          "total_ms": 521.2423319972004,
+          "cpu_ms": 2192.074935999699,
+          "total_ms": 2192.074935999699,
           "reason": "CPU requested",
           "algorithm_version": 1
         }

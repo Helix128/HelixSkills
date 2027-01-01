@@ -24,7 +24,7 @@
       "numpy>=1.24"
     ],
     "algorithm_version": 1,
-    "sha256": "17fb773e964257bd143873a341822e3bdea5a32d66a8d0d45d955f71e2656900"
+    "sha256": "276f2dd8d018e1835fe160417da1814a5cc23e4cb93e242a26d40a438dc5901a"
   },
   "seed": 303,
   "input": "cutout.png",
@@ -55,9 +55,10 @@
           192,
           128
         ],
-        "sha256": "d877f7a31d8c279e723c3a3da00778bbb1a212dae2e525f3aa1443ac4d384124",
+        "sha256": "788b84cdba23171fa6a2e48083799ca0696d5e8a634a11e83f0ed177d07a814b",
         "numeric": [
           "independent-same-tap-premultiplied-rgba-2e-5",
+          "quadratic-linear-rgba-continuity",
           "transparent-output-rgb-zero",
           "zero-and-partial-mask-current-compositor",
           "hidden-123-45-67-exact-at-zero-mask",
@@ -73,10 +74,78 @@
       "review": {
         "status": "reviewed-local",
         "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
-        "date": "2027-01-01T03:01:15Z",
-        "notes": "Inspected this independent charcoal source-over previous/result branch at matching coordinates, its native boundary crop, and the separately filtered layer images. Sharp near pixels and the semitransparent focal inset remain unchanged; blurred emissive details and transparent edges show no magenta or straight-RGB dark halo. One-pixel depth/layer edges have visible sampled transition structure without a physical-occlusion claim.",
-        "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/bokeh/BOK-03/charcoal-recipe.json skills/helix-luma/examples/flagship/bokeh/BOK-03/charcoal-output.png --backend cpu",
-        "limitations": "Implementation self-review only; independent QA remains pending. This is an independent receiving-background branch, not a previous stage for the white result."
+        "date": "2027-01-01T06:16:35Z",
+        "notes": "Inspected independent white and charcoal sampled/quadratic layers, separate cutout/emitter renders, zero/partial masks and native boundary/hidden/detail crops. Quadratic keeps depth-255 focal pixels and semitransparent inset intact, with no magenta/dark fringe or background hole; emitter continuity improves on both backings. Self-review only, not independent QA or optical-occlusion evidence."
+      }
+    },
+    {
+      "id": "BOK-03-sampled-baseline",
+      "input": "cutout.png",
+      "previous": "previous.png",
+      "recipe": "baseline-recipe.json",
+      "output": "baseline.png",
+      "alternative_branch": true,
+      "expected": {
+        "size": [
+          192,
+          128
+        ],
+        "sha256": "f9d0f7a818ee44c8d0375411ea89ed8cb2ca61f34b04d6de5ded15c5ae97041b",
+        "numeric": [
+          "independent-same-tap-premultiplied-rgba-2e-5",
+          "quadratic-linear-rgba-continuity",
+          "transparent-output-rgb-zero",
+          "zero-and-partial-mask-current-compositor",
+          "hidden-123-45-67-exact-at-zero-mask",
+          "white-and-charcoal-independent-branches",
+          "source-sha-no-overwrite"
+        ],
+        "visual_evidence": [
+          "the sharp teal near silhouette does not acquire an obvious background-colored hole",
+          "antialiased edges show neither magenta hidden-RGB fringe nor a straight-RGB dark halo on white or charcoal",
+          "one-pixel layer/depth boundaries and independently filtered emissive details remain inspectable on both backings"
+        ]
+      },
+      "review": {
+        "status": "reviewed-local",
+        "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
+        "date": "2027-01-01T06:16:35Z",
+        "notes": "Inspected independent white and charcoal sampled/quadratic layers, separate cutout/emitter renders, zero/partial masks and native boundary/hidden/detail crops. Quadratic keeps depth-255 focal pixels and semitransparent inset intact, with no magenta/dark fringe or background hole; emitter continuity improves on both backings. Self-review only, not independent QA or optical-occlusion evidence."
+      }
+    },
+    {
+      "id": "BOK-03-charcoal-sampled-baseline",
+      "input": "cutout.png",
+      "previous": "charcoal-previous.png",
+      "recipe": "charcoal-baseline-recipe.json",
+      "output": "charcoal-baseline.png",
+      "alternative_branch": true,
+      "expected": {
+        "size": [
+          192,
+          128
+        ],
+        "sha256": "d877f7a31d8c279e723c3a3da00778bbb1a212dae2e525f3aa1443ac4d384124",
+        "numeric": [
+          "independent-same-tap-premultiplied-rgba-2e-5",
+          "quadratic-linear-rgba-continuity",
+          "transparent-output-rgb-zero",
+          "zero-and-partial-mask-current-compositor",
+          "hidden-123-45-67-exact-at-zero-mask",
+          "white-and-charcoal-independent-branches",
+          "source-sha-no-overwrite"
+        ],
+        "visual_evidence": [
+          "the sharp teal near silhouette does not acquire an obvious background-colored hole",
+          "antialiased edges show neither magenta hidden-RGB fringe nor a straight-RGB dark halo on white or charcoal",
+          "one-pixel layer/depth boundaries and independently filtered emissive details remain inspectable on both backings"
+        ]
+      },
+      "review": {
+        "status": "reviewed-local",
+        "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
+        "date": "2027-01-01T06:16:35Z",
+        "notes": "Inspected independent white and charcoal sampled/quadratic layers, separate cutout/emitter renders, zero/partial masks and native boundary/hidden/detail crops. Quadratic keeps depth-255 focal pixels and semitransparent inset intact, with no magenta/dark fringe or background hole; emitter continuity improves on both backings. Self-review only, not independent QA or optical-occlusion evidence."
       }
     }
   ],
@@ -91,9 +160,10 @@
       192,
       128
     ],
-    "sha256": "f9d0f7a818ee44c8d0375411ea89ed8cb2ca61f34b04d6de5ded15c5ae97041b",
+    "sha256": "8c5e41094f7a6deab6e438669934ce5cd3d76d3a1ff16b002959370ab159b8e5",
     "numeric": [
       "independent-same-tap-premultiplied-rgba-2e-5",
+      "quadratic-linear-rgba-continuity",
       "transparent-output-rgb-zero",
       "zero-and-partial-mask-current-compositor",
       "hidden-123-45-67-exact-at-zero-mask",
@@ -155,9 +225,7 @@
   "review": {
     "status": "reviewed-local",
     "reviewer": "Kimi implementation self-review (_observed; not independent QA)",
-    "date": "2027-01-01T03:01:15Z",
-    "notes": "Inspected cutout/background sources, raw one-pixel depth step, profiled EXIF receiving layer, white previous/result, edited branch, independently filtered layers, mask overlay and native boundary/hidden/detail crops after applying PCG64 seed 303 to emitter gain only. The sharp near silhouette has no background-colored hole, all depth-255 pixels are byte-identical to previous including the semitransparent inset, and white-backed transparent edges show no magenta or dark fringe. Residual sampled edge structure is documented rather than called optical occlusion.",
-    "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/bokeh/BOK-03/recipe.json skills/helix-luma/examples/flagship/bokeh/BOK-03/output.png --backend cpu",
-    "limitations": "Implementation self-review only; independent numeric/visual QA remains pending. Hidden-RGB assertion is numerical because transparent pixels display only the checker."
+    "date": "2027-01-01T06:16:35Z",
+    "notes": "Inspected independent white and charcoal sampled/quadratic layers, separate cutout/emitter renders, zero/partial masks and native boundary/hidden/detail crops. Quadratic keeps depth-255 focal pixels and semitransparent inset intact, with no magenta/dark fringe or background hole; emitter continuity improves on both backings. Self-review only, not independent QA or optical-occlusion evidence."
   }
 }
