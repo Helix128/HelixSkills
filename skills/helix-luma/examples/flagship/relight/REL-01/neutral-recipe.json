@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "size": [
+    240,
+    160
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "desk.png"
+    },
+    {
+      "type": "image",
+      "path": "input.png",
+      "operations": [
+        {
+          "op": "flagship.relight.pool",
+          "version": 1,
+          "center": [
+            -30,
+            190
+          ],
+          "radii": [
+            0.01,
+            100000
+          ],
+          "falloff": 1.45,
+          "ev": 0,
+          "light_color": "#ffd29a",
+          "color_strength": 0,
+          "mask": {
+            "combine": "subtract",
+            "masks": [
+              {
+                "shape": "ellipse",
+                "bounds": [
+                  -30,
+                  -48,
+                  211,
+                  157
+                ],
+                "feather": 1
+              },
+              {
+                "shape": "rectangle",
+                "bounds": [
+                  179,
+                  107,
+                  231,
+                  147
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

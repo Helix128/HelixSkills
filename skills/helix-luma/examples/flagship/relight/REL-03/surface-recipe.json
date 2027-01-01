@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "size": [
+    180,
+    120
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "backing.jpg"
+    },
+    {
+      "type": "image",
+      "path": "cutout.png",
+      "operations": [
+        {
+          "op": "flagship.relight.surface",
+          "version": 1,
+          "normals": "normals.png",
+          "direction": [
+            -0.35,
+            -0.45,
+            0.82
+          ],
+          "ambient": 0.35,
+          "diffuse": 0.65,
+          "ev": 0.03,
+          "light_color": "#c8dcff",
+          "color_strength": 0.18,
+          "mask": {
+            "shape": "polygon",
+            "points": [
+              [
+                16,
+                69
+              ],
+              [
+                72,
+                16
+              ],
+              [
+                90,
+                61
+              ],
+              [
+                59,
+                96
+              ]
+            ],
+            "feather": 1.4
+          }
+        }
+      ]
+    }
+  ]
+}

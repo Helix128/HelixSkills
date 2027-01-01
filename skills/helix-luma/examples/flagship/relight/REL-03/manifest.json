@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "id": "REL-03",
+  "family": "relight",
+  "title": "Oriented matte paper bird with raw normals",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Oriented matte paper bird with raw normals; all raster content and geometry generated locally without downloads",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Dedicated by the generator author header",
+    "evidence": "generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Oriented matte paper bird with raw normals (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "REL-03",
+    "command": "python -B generate.py --fixture REL-03 --seed 603 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "14227337b4f81862716c57e3c2be35cbe4db3063e8232271c25a4b91f6e125c2"
+  },
+  "dependency_lock": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "seed": 603,
+  "input": "cutout.png",
+  "input_sha256": "4092364f6b28ed742310fa599d8cbf5d6e56d0b823a33fbf981e22dffea3eb8a",
+  "auxiliary_inputs": {
+    "backing": {
+      "path": "backing.jpg",
+      "sha256": "9e4ccb7e2ea6b1041de06f0b5a7108c23d2c5579670921dd4a5a0d07cd43c002"
+    },
+    "normals": {
+      "path": "normals.png",
+      "sha256": "16d5f78c158817b4ca49e605f71f23420606afb4dd1444c70da9d6f902666353"
+    },
+    "normal_geometry": {
+      "path": "normal-geometry.json",
+      "sha256": "0285de37468b47007d132c82de371c32a42ba18492e09931df9a4746921a6f47"
+    },
+    "surface_stage": {
+      "path": "surface-stage.png",
+      "sha256": "14eddcd4c0a55bd1f2fb3c7a09815dce5d795cf5ecafb72b65c39f909e26a017"
+    }
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      180,
+      120
+    ],
+    "sha256": "f895d1d425aa16109cf93d658bc2977e1c34860c4725c4bf442593778389aa24",
+    "numeric": [
+      "exif6-srgb-backing-oriented-180x120",
+      "untagged-unprofiled-normal-codes-exact",
+      "eight-known-normal-code-ratios-2e-6",
+      "wing-mask-and-alpha-hidden-rgb-exact",
+      "invalid-tagged-and-wrong-size-cli2-no-output",
+      "source-sha-and-no-overwrite"
+    ],
+    "visual_evidence": [
+      "wing-only shading respects the antialiased paper boundary",
+      "fold direction stays coherent in oriented raster coordinates",
+      "no magenta or dark fringe appears at transparent edges",
+      "surface and pool stages retain a matte paper appearance"
+    ]
+  },
+  "operation_metadata": {
+    "mask": {
+      "shape": "polygon",
+      "points": [
+        [
+          16,
+          69
+        ],
+        [
+          72,
+          16
+        ],
+        [
+          90,
+          61
+        ],
+        [
+          59,
+          96
+        ]
+      ],
+      "feather": 1.4
+    },
+    "matte_approximation": true,
+    "physical_light_transport": false,
+    "downloaded_assets": 0,
+    "normal_maps": 1,
+    "normal_map_profile_default": null,
+    "normal_map_alpha_default": false
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-wing.png",
+      "review/critical-fold.png"
+    ],
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Implementation worker visual self-review (not independent QA)",
+    "date": "2027-01-01T03:10:47Z",
+    "notes": "Re-inspected regenerated original cutout, oriented EXIF backing, previous, isolated surface stage, final surface+pool result, edited direction, raw normals, mask overlay and native wing/fold crops; bytes match the preceding reviewed evidence. Feathering follows the paper boundary; folds stay coherent with no visible dark or magenta fringe; the result remains matte paper.",
+    "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/relight/REL-03/recipe.json skills/helix-luma/examples/flagship/relight/REL-03/output.png --backend cpu",
+    "limitations": "Implementation-worker self-review only, not independent QA. Local CPU/Pillow/NumPy result; no editor comparison, photometric measurement, IBL or physically based light-transport claim.",
+    "pixel_evidence": {
+      "backing_stored_size": [
+        120,
+        180
+      ],
+      "backing_exif_orientation": 6,
+      "oriented_size": [
+        180,
+        120
+      ],
+      "normal_mode": "RGB",
+      "normal_icc_profile": false,
+      "transparent_hidden_pixel_count": 15062,
+      "zero_coverage_alpha_exact": true,
+      "masked_alpha_max_abs_float_delta": 5.960464477539063e-08,
+      "surface_mean_abs_rgb8_change": 0.6696296296296296,
+      "pool_increment_mean_abs_rgb8_change": 2.267098765432099,
+      "stage_order": [
+        "surface",
+        "pool"
+      ],
+      "direct_operations_hidden_rgba_exact": true,
+      "zero_coverage_hidden_rgba_exact": true,
+      "direct_operations_alpha_exact": true,
+      "partial_feather_hidden_rgb_rule": "existing premultiplied compositor reference; transparent partial coverage need not retain hidden RGB"
+    }
+  }
+}

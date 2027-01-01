@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "id": "REL-01",
+  "family": "relight",
+  "title": "Warm pool with protected desk badge",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Warm pool with protected desk badge; all raster content and geometry generated locally without downloads",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Dedicated by the generator author header",
+    "evidence": "generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Warm pool with protected desk badge (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "REL-01",
+    "command": "python -B generate.py --fixture REL-01 --seed 601 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "14227337b4f81862716c57e3c2be35cbe4db3063e8232271c25a4b91f6e125c2"
+  },
+  "dependency_lock": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "seed": 601,
+  "input": "input.png",
+  "input_sha256": "cb92c8e64a574e1bbac57deedfb3eb07c261dae4d87dff2fce7481de03ec408c",
+  "auxiliary_inputs": {
+    "desk": {
+      "path": "desk.png",
+      "sha256": "87670543cb60b09d22644b5cb8fc15ba90916d0b3eb6d79ae65f59b516bb0d5e"
+    }
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [
+    {
+      "id": "neutral-control",
+      "input": "input.png",
+      "previous": "previous.png",
+      "recipe": "neutral-recipe.json",
+      "output": "neutral-control.png",
+      "alternative_branch": true,
+      "review": {
+        "status": "reviewed-local",
+        "reviewer": "Implementation worker visual self-review (not independent QA)",
+        "date": "2027-01-01T03:10:47Z",
+        "notes": "The neutral-control output was inspected beside the unrelit previous and primary warm result; its deliberately different geometry cannot change the exact ev=0/color_strength=0 identity.",
+        "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/relight/REL-01/neutral-recipe.json skills/helix-luma/examples/flagship/relight/REL-01/neutral-control.png --backend cpu",
+        "limitations": "Implementation-worker visual self-review only; no independent QA."
+      },
+      "expected": {
+        "size": [
+          240,
+          160
+        ],
+        "sha256": "f53d6e868792875e0fe46c54e44197c18a4644dd9cd3e98727741d5742d864ab",
+        "numeric": [
+          "pool-center-neutral-gain-2e-6",
+          "outside-radii-exact",
+          "zero-and-partial-mask-compositor-reference",
+          "neutral-control-byte-identity",
+          "alpha-and-hidden-rgb-exact",
+          "edited-region-changes-badge-stays-exact"
+        ],
+        "visual_evidence": [
+          "warm above-left pool preserves directional material grain",
+          "protected high-contrast badge and object boundaries remain intact",
+          "neutral identity control is visibly and numerically identical",
+          "pool reads as gradual illumination rather than a translucent ellipse"
+        ]
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "expected": {
+    "size": [
+      240,
+      160
+    ],
+    "sha256": "31653695ecb4b5b5eba89a4a130ba63aa5bb79e2cd99aac490273209b44500ed",
+    "numeric": [
+      "pool-center-neutral-gain-2e-6",
+      "outside-radii-exact",
+      "zero-and-partial-mask-compositor-reference",
+      "neutral-control-byte-identity",
+      "alpha-and-hidden-rgb-exact",
+      "edited-region-changes-badge-stays-exact"
+    ],
+    "visual_evidence": [
+      "warm above-left pool preserves directional material grain",
+      "protected high-contrast badge and object boundaries remain intact",
+      "neutral identity control is visibly and numerically identical",
+      "pool reads as gradual illumination rather than a translucent ellipse"
+    ]
+  },
+  "operation_metadata": {
+    "mask": {
+      "combine": "subtract",
+      "masks": [
+        {
+          "shape": "ellipse",
+          "bounds": [
+            -30,
+            -48,
+            211,
+            157
+          ],
+          "feather": 1
+        },
+        {
+          "shape": "rectangle",
+          "bounds": [
+            179,
+            107,
+            231,
+            147
+          ]
+        }
+      ]
+    },
+    "matte_approximation": true,
+    "physical_light_transport": false,
+    "downloaded_assets": 0,
+    "normal_maps": 0,
+    "normal_map_profile_default": "not-applicable",
+    "normal_map_alpha_default": "not-applicable"
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-product.png",
+      "review/critical-badge.png"
+    ],
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "Implementation worker visual self-review (not independent QA)",
+    "date": "2027-01-01T03:10:47Z",
+    "notes": "Inspected regenerated original albedo, unrelit previous, warm result, independent neutral identity control, edited light, mask overlay and native product/badge crops at medium and pixel scale. Directional grain and notebook/bottle edges remain intact; the warm pool varies continuously without a flat-overlay edge; badge pixels are protected exactly. The neutral center sample does not clip.",
+    "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/relight/REL-01/recipe.json skills/helix-luma/examples/flagship/relight/REL-01/output.png --backend cpu",
+    "limitations": "Implementation-worker self-review only, not independent QA. Local CPU/Pillow/NumPy result; no editor comparison, photometric measurement, IBL or physically based light-transport claim.",
+    "pixel_evidence": {
+      "pool_center_xy": [
+        80,
+        45
+      ],
+      "neutral_center_linear_gain_rgb": [
+        1.5691682397643145,
+        1.5691682564506249,
+        1.5691681914806253
+      ],
+      "expected_neutral_gain": 1.5691681957935015,
+      "center_is_unclipped": true,
+      "previous_rgba8_at_center": [
+        197,
+        120,
+        77,
+        255
+      ],
+      "output_rgba8_at_center": [
+        251,
+        146,
+        90,
+        255
+      ],
+      "badge_region_xyxy": [
+        181,
+        109,
+        230,
+        146
+      ],
+      "badge_previous_equals_output": true,
+      "neutral_control_png_equals_previous": true
+    }
+  }
+}

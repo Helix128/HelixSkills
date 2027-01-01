@@ -1,0 +1,183 @@
+[
+  {
+    "recipe": "previous-recipe.json",
+    "output": "previous.png",
+    "command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/relight/REL-02/previous-recipe.json skills/helix-luma/examples/flagship/relight/REL-02/previous.png --backend cpu",
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/previous-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/previous.png",
+      "--backend",
+      "cpu"
+    ],
+    "backend": "cpu",
+    "seconds": 0.28872550099913497,
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/previous.png",
+      "size": [
+        256,
+        192
+      ],
+      "events": []
+    },
+    "stderr": "",
+    "output_sha256": "157a9e6f40e303576a8e0e24f67db1db8dd9d827129afdb2e93acbe9a6ad6026",
+    "status": 0
+  },
+  {
+    "recipe": "recipe.json",
+    "output": "output.png",
+    "command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/relight/REL-02/recipe.json skills/helix-luma/examples/flagship/relight/REL-02/output.png --backend cpu",
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/output.png",
+      "--backend",
+      "cpu"
+    ],
+    "backend": "cpu",
+    "seconds": 0.3557423980018939,
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/output.png",
+      "size": [
+        256,
+        192
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.relight.surface",
+          "cpu_ms": 15.143271004490089,
+          "total_ms": 15.143271004490089,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": "",
+    "output_sha256": "a3a14c16aa4bf057d070cba297bb541f22651070b4c6e268df0343319ed8490b",
+    "status": 0
+  },
+  {
+    "recipe": "right-up-recipe.json",
+    "output": "right-up.png",
+    "command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/relight/REL-02/right-up-recipe.json skills/helix-luma/examples/flagship/relight/REL-02/right-up.png --backend cpu",
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/right-up-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/right-up.png",
+      "--backend",
+      "cpu"
+    ],
+    "backend": "cpu",
+    "seconds": 0.47780908700224245,
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/right-up.png",
+      "size": [
+        256,
+        192
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.relight.surface",
+          "cpu_ms": 19.519118999596685,
+          "total_ms": 19.519118999596685,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": "",
+    "output_sha256": "cbe22a9e4838e6ee82da5c444bc9ffb25cb79fac7daae89b2d15201e90fd1afb",
+    "status": 0
+  },
+  {
+    "recipe": "edit-recipe.json",
+    "output": "edited.png",
+    "command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/relight/REL-02/edit-recipe.json skills/helix-luma/examples/flagship/relight/REL-02/edited.png --backend cpu",
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/edit-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/edited.png",
+      "--backend",
+      "cpu"
+    ],
+    "backend": "cpu",
+    "seconds": 0.4322526489995653,
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/edited.png",
+      "size": [
+        256,
+        192
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.relight.surface",
+          "cpu_ms": 16.496539996296633,
+          "total_ms": 16.496539996296633,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": "",
+    "output_sha256": "4903e603a72facd3a0402385c944a1168e8f4fb08b0a24a0b7714e232a8d1b65",
+    "status": 0
+  },
+  {
+    "recipe": "recipe.json",
+    "output": "/tmp/river-pilot-7f4ea463/510dcd11-d44c/helix-relight-repeat-b4zm7zvy/repeat.png",
+    "command": "python -B skills/helix-luma/scripts/luma.py render /home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/recipe.json /tmp/river-pilot-7f4ea463/510dcd11-d44c/helix-relight-repeat-b4zm7zvy/repeat.png --backend cpu",
+    "argv": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T405/skills/helix-luma/examples/flagship/relight/REL-02/recipe.json",
+      "/tmp/river-pilot-7f4ea463/510dcd11-d44c/helix-relight-repeat-b4zm7zvy/repeat.png",
+      "--backend",
+      "cpu"
+    ],
+    "backend": "cpu",
+    "seconds": 0.4061913719997392,
+    "stdout": {
+      "output": "/tmp/river-pilot-7f4ea463/510dcd11-d44c/helix-relight-repeat-b4zm7zvy/repeat.png",
+      "size": [
+        256,
+        192
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.relight.surface",
+          "cpu_ms": 18.262789002619684,
+          "total_ms": 18.262789002619684,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": "",
+    "output_sha256": "a3a14c16aa4bf057d070cba297bb541f22651070b4c6e268df0343319ed8490b",
+    "status": 0,
+    "temporary_output_removed": true,
+    "byte_identical_to_committed": true,
+    "second_existing_output_status": 2,
+    "second_existing_output_unchanged": true,
+    "second_stderr": "luma: [Errno 17] File exists: '/tmp/river-pilot-7f4ea463/510dcd11-d44c/helix-relight-repeat-b4zm7zvy/.luma-g1skr_km.png' -> '/tmp/river-pilot-7f4ea463/510dcd11-d44c/helix-relight-repeat-b4zm7zvy/repeat.png'"
+  }
+]
