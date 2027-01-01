@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "id": "PRI-02",
+  "family": "print",
+  "title": "Two-ink registration, ordered overprint and protected precision",
+  "origin": {
+    "kind": "original-procedural",
+    "creator": "HelixSkills contributors",
+    "description": "Two-ink registration, ordered overprint and protected precision; original pixels, geometry and 5x7 block glyphs from generate.py",
+    "source_url": null
+  },
+  "license_permission": {
+    "spdx": "CC0-1.0",
+    "permission": "Author's CC0 dedication; no external artwork, font or network source",
+    "evidence": "../generate.py license header"
+  },
+  "attribution": "HelixSkills contributors — Two-ink registration, ordered overprint and protected precision (CC0-1.0)",
+  "generator": {
+    "entry": "../generate.py",
+    "variant": "PRI-02",
+    "command": "python -B generate.py --fixture PRI-02 --seed 502 --out .",
+    "dependencies": [
+      "Pillow>=10.1",
+      "numpy>=1.24"
+    ],
+    "algorithm_version": 1,
+    "sha256": "efc80058846f875a2d6527927472eb4782885f00f4d6d89d267b60f9c3190b30"
+  },
+  "seed": 502,
+  "input": "input.png",
+  "input_sha256": "2230273dc4b07efabb5e194ab13690a3febd91c7de2a5ddc4b384fc530b8c01b",
+  "source_dimensions": {
+    "raw": [
+      320,
+      240
+    ],
+    "oriented": [
+      320,
+      240
+    ],
+    "exif_orientation": 1,
+    "icc": "normalized deterministic luma.SRGB"
+  },
+  "auxiliary_inputs": {
+    "mask": {
+      "path": "mask.png",
+      "sha256": "baf1d1eb74d06004d70bec999710100cdf6c80f73cfb41f5fbad4a34fca80bd6",
+      "dimensions": {
+        "raw": [
+          320,
+          240
+        ],
+        "oriented": [
+          320,
+          240
+        ],
+        "exif_orientation": 1,
+        "icc": "untagged sRGB input"
+      }
+    },
+    "offset_input": {
+      "path": "offset-input.png",
+      "sha256": "d1bbd5ec0ec45c523330c33f7877a8812031a3d8b826f05244c8dafc56e73016",
+      "dimensions": {
+        "raw": [
+          16,
+          12
+        ],
+        "oriented": [
+          16,
+          12
+        ],
+        "exif_orientation": 1,
+        "icc": "normalized deterministic luma.SRGB"
+      }
+    },
+    "offset_output": {
+      "path": "offset-output.png",
+      "sha256": "c1e428e57d5c411f000887a3e2acceeceb03823f8ac8b3c98dff630506a031d7",
+      "dimensions": {
+        "raw": [
+          16,
+          12
+        ],
+        "oriented": [
+          16,
+          12
+        ],
+        "exif_orientation": 1,
+        "icc": "normalized deterministic luma.SRGB"
+      }
+    },
+    "first_ink_previous": {
+      "path": "first-ink.png",
+      "sha256": "b7300cb81aa2957fec296bc0f93b17d9adb4a56f3ca723bb13d15ec8359c7cf1",
+      "dimensions": {
+        "raw": [
+          320,
+          240
+        ],
+        "oriented": [
+          320,
+          240
+        ],
+        "exif_orientation": 1,
+        "icc": "normalized deterministic luma.SRGB"
+      }
+    }
+  },
+  "previous": "previous.png",
+  "recipe": "recipe.json",
+  "output": "output.png",
+  "alternatives": [
+    {
+      "id": "PRI-02-zero-grain-registration",
+      "input": "input.png",
+      "previous": "previous.png",
+      "recipe": "alternative-recipe.json",
+      "output": "alternative.png",
+      "alternative_branch": true,
+      "expected": {
+        "size": [
+          320,
+          240
+        ],
+        "numeric": [
+          "independent-offset-scalar-reference-2e-6",
+          "opacity-082-and-1-equations-2e-6",
+          "second-ink-nonincreasing-2e-6",
+          "seed-changes-noise-not-registration",
+          "alpha-hidden-and-zero-mask-rgba-exact"
+        ],
+        "visual_evidence": [
+          "orange and teal remain distinguishable with axis-aligned registration fringes",
+          "overlap reads as multiply overprint rather than RGBA replacement",
+          "original block lettering stays legible and grain remains fine, not blotchy",
+          "the precision patch is protected in primary, zero-grain alternative and edited render"
+        ],
+        "sha256": "c477e9c7126b3c90024a8d02edfbdedeb7c99191e3e8db728b1114e8e541d2ee"
+      },
+      "review": {
+        "status": "reviewed-local",
+        "reviewer": "T404 implementation self-review (not independent QA)",
+        "date": "2027-01-01T03:10:41Z",
+        "notes": "Inspected this independent grain-zero branch beside the same committed previous stage and the grain-0.12 primary. Offsets remain [2,-1] and [-2,1], both ink hues remain distinguishable, and removing grain exposes the clean registration steps without changing their axes.",
+        "limitations": "Local alternative review, not independent QA. Grain zero intentionally removes texture; it does not substitute for the noisy primary or a physical ink registration measurement."
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.14.10",
+    "pillow": "13.0.0",
+    "numpy": "2.6.0",
+    "platform": "Linux-7.4.0-6-cachyos-x86_64-with-glibc2.44"
+  },
+  "material": {
+    "paper_color": "#f4eedd",
+    "working_space": "linear-sRGB; Rec.709",
+    "input_profile": "sRGB through established luma.load; output ICC is luma.SRGB",
+    "claim": "local deterministic appearance only; no measured press, fluorescent ink or spectral profile"
+  },
+  "expected": {
+    "size": [
+      320,
+      240
+    ],
+    "sha256": "2d1acbfa91e5acbbf4e18c08345864407bd690928088b661db7027fc4f789dd0",
+    "numeric": [
+      "independent-offset-scalar-reference-2e-6",
+      "opacity-082-and-1-equations-2e-6",
+      "second-ink-nonincreasing-2e-6",
+      "seed-changes-noise-not-registration",
+      "alpha-hidden-and-zero-mask-rgba-exact"
+    ],
+    "visual_evidence": [
+      "orange and teal remain distinguishable with axis-aligned registration fringes",
+      "overlap reads as multiply overprint rather than RGBA replacement",
+      "original block lettering stays legible and grain remains fine, not blotchy",
+      "the precision patch is protected in primary, zero-grain alternative and edited render"
+    ]
+  },
+  "evidence": {
+    "contact_sheet": "review/contact-sheet.png",
+    "native_crops": [
+      "review/critical-registration.png",
+      "review/critical-grain.png",
+      "review/critical-protected.png"
+    ],
+    "delivery_preview": "review/delivery-preview.png",
+    "mask_overlay": "review/mask-overlay.png",
+    "previous_recipe": "previous-recipe.json",
+    "edited_recipe": "edit-recipe.json",
+    "edited_output": "edited.png",
+    "events": "render-events.json",
+    "crop_boxes_native": {
+      "review/critical-registration.png": [
+        12,
+        16,
+        188,
+        112
+      ],
+      "review/critical-grain.png": [
+        8,
+        100,
+        214,
+        174
+      ],
+      "review/critical-protected.png": [
+        230,
+        170,
+        316,
+        236
+      ]
+    },
+    "first_ink_recipe": "first-ink-recipe.json",
+    "first_ink_previous": "first-ink.png",
+    "offset_recipe": "offset-recipe.json",
+    "offset_output": "offset-output.png"
+  },
+  "review": {
+    "status": "reviewed-local",
+    "reviewer": "T404 implementation self-review (not independent QA)",
+    "date": "2027-01-01T03:10:41Z",
+    "notes": "Inspected original, previous, first-ink control, primary, independent grain-zero alternative, grain-0.20 edit, mask overlay, registration/grain/protected native crops and the actual 200 px delivery preview. Orange and teal registration fringes follow the declared axes; overlap darkens by ordered overprint; RISO/PRINT remain legible; primary grain is fine rather than a large blotch and the precision patch is preserved.",
+    "measurements": {
+      "offset_reference_max_abs": 5.960464477539063e-08,
+      "opacity_expected_max_abs": {"0.82": 1.6504198008249205e-08, "1": 9.927600436165918e-09},
+      "second_ink_max_channel_increase": 0.0,
+      "grain_zero_seed_change_max_abs": 0.0,
+      "alpha_mismatch_values": 0,
+      "protected_rgba_mismatch_values": 0,
+      "repeat_png_sha256": "2d1acbfa91e5acbbf4e18c08345864407bd690928088b661db7027fc4f789dd0"
+    },
+    "render_command": "python -B skills/helix-luma/scripts/luma.py render skills/helix-luma/examples/flagship/print/PRI-02/recipe.json skills/helix-luma/examples/flagship/print/PRI-02/output.png --backend cpu",
+    "limitations": "Implementation-worker visual review only, not independent QA. This is a two-ink multiply appearance, not a measured real-press, fluorescent-ink or spectral profile; 8-bit paper grain and registration can change after delivery resize."
+  }
+}

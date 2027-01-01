@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "size": [
+    256,
+    256
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "path": "backing.png",
+      "position": [
+        0,
+        32
+      ]
+    },
+    {
+      "type": "image",
+      "path": "input.png",
+      "operations": [
+        {
+          "op": "brightness_contrast",
+          "brightness": 0,
+          "contrast": 1.02
+        },
+        {
+          "op": "flagship.print.halftone",
+          "version": 1,
+          "cell_size": 7,
+          "angle": 17.5,
+          "shape": "circle",
+          "ink_color": "#172b35",
+          "paper_color": "#f4eedd",
+          "dot_gain": 1,
+          "antialias": 0.8,
+          "mask": "mask.png"
+        }
+      ]
+    }
+  ]
+}

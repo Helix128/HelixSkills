@@ -1,0 +1,213 @@
+[
+  {
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/previous-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/previous.png",
+      "--backend",
+      "cpu"
+    ],
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/previous.png",
+      "size": [
+        320,
+        240
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "brightness_contrast",
+          "cpu_ms": 2.215271997556556,
+          "total_ms": 2.215271997556556,
+          "reason": "CPU requested"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/first-ink-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/first-ink.png",
+      "--backend",
+      "cpu"
+    ],
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/first-ink.png",
+      "size": [
+        320,
+        240
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.print.riso",
+          "cpu_ms": 38.022452004952356,
+          "total_ms": 38.022452004952356,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/output.png",
+      "--backend",
+      "cpu"
+    ],
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/output.png",
+      "size": [
+        320,
+        240
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.print.riso",
+          "cpu_ms": 38.56764499505516,
+          "total_ms": 38.56764499505516,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/alternative-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/alternative.png",
+      "--backend",
+      "cpu"
+    ],
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/alternative.png",
+      "size": [
+        320,
+        240
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.print.riso",
+          "cpu_ms": 26.814928998646792,
+          "total_ms": 26.814928998646792,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/edit-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/edited.png",
+      "--backend",
+      "cpu"
+    ],
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/edited.png",
+      "size": [
+        320,
+        240
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.print.riso",
+          "cpu_ms": 35.21170099702431,
+          "total_ms": 35.21170099702431,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/delivery-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/review/delivery-preview.png",
+      "--backend",
+      "cpu",
+      "--preview",
+      "200"
+    ],
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/review/delivery-preview.png",
+      "size": [
+        200,
+        150
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.print.riso",
+          "cpu_ms": 33.02527399500832,
+          "total_ms": 33.02527399500832,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/offset-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/offset-output.png",
+      "--backend",
+      "cpu"
+    ],
+    "stdout": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T404/skills/helix-luma/examples/flagship/print/PRI-02/offset-output.png",
+      "size": [
+        16,
+        12
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.print.riso",
+          "cpu_ms": 2.096958000038285,
+          "total_ms": 2.096958000038285,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  }
+]
