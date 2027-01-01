@@ -636,6 +636,84 @@ class OptionalRuntimeTests(ReferenceFixture):
         self.assertIn("optional command passed", check["output"])
         self.assertTrue(check["unavailable_is_not_pass"])
         self.assert_source_unchanged(package, before)
+    def test_exit_zero_unavailable_json_after_successful_probe_fails(self):
+        package, result, probe, command, before = self.optional_result("optional-structured-unavailable")
+        data = result["data"]
+        failure = {"state": "unavailable", "reason": "synthetic failed function after available probe"}
+        data["optional_checks"][0]["probe_argv"] = [sys.executable, "-B", "-c", "print('runtime-present-not-a-ui-pass')"]
+        data["optional_checks"][0]["command_argv"] = [sys.executable, "-B", "-c", "import json; print(json.dumps(" + repr(failure) + "))"]
+        validator.probe_optional_checks(result, package)
+        self.assertEqual("fail", result["state"])
+        self.assertCode(result, "optional_check_failed")
+        check = result["optional_checks"][0]
+        self.assertEqual("fail", check["state"])
+        self.assertEqual(0, check["exit_code"])
+        self.assertIn("unavailable", check["output"])
+        self.assertIn("runtime-present-not-a-ui-pass", check["probe_output"])
+        self.assert_source_unchanged(package, before)
+
+    def test_structured_output_requires_object_and_unambiguous_positive_state(self):
+        package, result, probe, command, before = self.optional_result("optional-structured-types")
+        rejected = {
+            "explicit-unavailable": {"state": "unavailable", "reason": "synthetic failed function after available probe"},
+            "explicit-fail": {"state": "fail"},
+            "missing-state": {"artifacts": ["present-but-not-proven"]},
+            "untyped-state": {"state": None},
+            "numeric-state": {"state": 0},
+            "scalar": "42",
+            "boolean": "true",
+            "wrapper-not-pass": {"state": "pass_with_unavailable_optional_checks"},
+            "contradictory-state-status": {"state": "pass", "status": "fail"},
+            "unknown-state": {"state": "maybe"},
+        }
+        for name, payload in rejected.items():
+            with self.subTest(name=name):
+                self.assertIsNotNone(validator._optional_output_failure(json.dumps(payload)))
+        for name, text in {
+            "malformed": '{"state":pass}',
+            "trailing-text": '{"state":"pass"}\nnot-json',
+            "null": "null",
+            "list": '[{"state":"pass"}]',
+            "string": '"pass"',
+            "duplicate-state": '{"state":"unavailable","state":"pass"}',
+            "mixed-json-sequence": '{"state":"pass"}\n{"state":"unavailable"}',
+        }.items():
+            with self.subTest(name=name):
+                self.assertIsNotNone(validator._optional_output_failure(text))
+        accepted = [
+            {"state": "pass", "nested": {"status": "captured"}},
+            {"state": "pass", "status": "pass"},
+            {"status": "pass"},
+        ]
+        for payload in accepted:
+            self.assertIsNone(validator._optional_output_failure(json.dumps(payload)))
+        self.assertIsNone(validator._optional_output_failure("\n".join(json.dumps(payload) for payload in accepted)))
+        for text in ("", "Chromium 159.0.8154.112", "SVG rendering completed"):
+            self.assertIsNone(validator._optional_output_failure(text), text)
+        self.assert_source_unchanged(package, before)
+
+    def test_structured_positive_with_declared_artifacts_and_probe_stays_pass(self):
+        package, result, probe, command, before = self.optional_result("optional-structured-positive")
+        data = result["data"]
+        optional = data["optional_checks"][0]
+        expected_id = "expected-time-led-state"
+        optional["expected_artifact_ids"] = [expected_id]
+        optional["probe_argv"] = [sys.executable, "-B", "-c", "print('runtime-present-not-a-ui-pass')"]
+        source = package / "expected/primary.json"
+        code = (
+            "import json,pathlib,shutil,sys;"
+            "shutil.copyfile(sys.argv[1],sys.argv[2]);"
+            "print(json.dumps({'state':'pass','captures':[{'status':'captured'}]}))"
+        )
+        optional["command_argv"] = [sys.executable, "-B", "-c", code, str(source), "{scratch}/primary.json"]
+        validator.probe_optional_checks(result, package)
+        self.assertEqual("pass", result["state"], result)
+        self.assertEqual([], result["errors"])
+        check = result["optional_checks"][0]
+        self.assertEqual("pass", check["state"])
+        self.assertIn("runtime-present-not-a-ui-pass", check["probe_output"])
+        self.assertEqual({"primary.json": validator.sha256_file(source)}, check["output_hashes"])
+        self.assert_source_unchanged(package, before)
 
 
 class NativeShellTests(ReferenceFixture):
@@ -1043,9 +1121,10 @@ class SentinelTests(unittest.TestCase):
                 f"{sys.executable} -B {VALIDATOR_PATH} --root {EXECUTABLE} "
                 f"--network-sentinel --network-reference-fd 3 --report {report_path}"
             )
-            completed = subprocess.run([
+            completed = validator.GroupExecutor().run([
                 "sh", "-c", command,
-            ], capture_output=True, text=True, timeout=90, check=False)
+            ], capture_output=True, text=True, timeout=90, check=False,
+                phase="real-unshare-namespace")
             self.assertEqual(0, completed.returncode, completed.stdout + completed.stderr)
             report = json.loads(report_path.read_text(encoding="utf-8"))
             self.assertEqual("proven", report["offline_proof"])

@@ -775,6 +775,57 @@ def run_required_verification(result, package, timing_report=None):
         result["state"] = "pass_with_unavailable_optional_checks"
 
 
+def _optional_object_without_duplicate_keys(pairs):
+    duplicates = sorted(key for key, count in Counter(key for key, _ in pairs).items() if count > 1)
+    if duplicates:
+        raise ValueError(f"duplicate JSON keys: {', '.join(duplicates)}")
+    return dict(pairs)
+
+
+def _optional_output_failure(stdout):
+    """Validate full command stdout, separately from the probe and stderr.
+
+    A structured adapter emits one JSON object, or a whitespace-separated sequence
+    of complete JSON objects (the existing browser adapter emits one report per
+    stage). Each object must have every declared top-level ``state``/``status``
+    literal equal to ``pass``. Extra text, incomplete documents, duplicate keys,
+    arrays/scalars, and absent/contradictory states fail. Non-JSON human-readable
+    adapters retain their existing exit-code and expected-artifact protocol.
+    """
+    text = stdout.strip()
+    if not text:
+        return None
+    structured_candidate = text.startswith(("{", "[", '"')) or text in ("null", "true", "false")
+    try:
+        if text.startswith("{"):
+            decoder = json.JSONDecoder(object_pairs_hook=_optional_object_without_duplicate_keys)
+            documents = []
+            position = 0
+            while position < len(text):
+                document, position = decoder.raw_decode(text, position)
+                if not isinstance(document, dict):
+                    return f"structured optional entry must be a JSON object, got {type(document).__name__}"
+                documents.append(document)
+                while position < len(text) and text[position].isspace():
+                    position += 1
+        else:
+            parsed = json.loads(text, object_pairs_hook=_optional_object_without_duplicate_keys)
+            if not isinstance(parsed, dict):
+                return f"structured optional output must be a top-level JSON object, got {type(parsed).__name__}"
+            documents = [parsed]
+    except (json.JSONDecodeError, ValueError) as exc:
+        if structured_candidate:
+            return f"structured optional output is not valid unambiguous JSON: {exc}"
+        return None
+    for document in documents:
+        if "state" not in document and "status" not in document:
+            return "structured optional output lacks the required top-level state/status"
+        for field in ("state", "status"):
+            if field in document and (type(document[field]) is not str or document[field] != "pass"):
+                return f"structured optional {field} is not the supported literal 'pass': {document[field]!r}"
+    return None
+
+
 def probe_optional_checks(result, package, timing_report=None):
     data = result["data"]
     temporary = tempfile.TemporaryDirectory(prefix="reference-optional-")
@@ -809,6 +860,10 @@ def probe_optional_checks(result, package, timing_report=None):
                     if run.returncode == 0 and re.search(r"(?:ERR_[A-Z_]+|Page load failed|Traceback \(most recent call last\))", output):
                         state = "fail"
                         output += " command reported a runtime/load failure despite exit zero"
+                    structured_failure = _optional_output_failure(run.stdout) if run.returncode == 0 else None
+                    if structured_failure:
+                        state = "fail"
+                        output += " " + structured_failure
                     if run.returncode == 0:
                         for argument in command:
                             if argument.startswith("--screenshot="):
