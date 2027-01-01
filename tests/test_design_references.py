@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -411,6 +412,123 @@ class NegativePackageTests(ReferenceFixture):
         codes = {error["code"] for error in report["errors"]}
         self.assertIn("route_reference_missing", codes)
         self.assertIn("route_contradiction", codes)
+
+
+class OptionalRuntimeTests(ReferenceFixture):
+    def optional_result(self, check_id):
+        package, data = self.copy_package()
+        probe = [sys.executable, "-c", "probe"]
+        command = [sys.executable, "-c", "print('optional command output')"]
+        data["optional_checks"] = [{
+            "check_id": check_id, "runtime": "synthetic",
+            "probe_argv": probe, "command_argv": command,
+            "expected_artifact_ids": [], "fallback_check_id": "verify-swiss-availability",
+            "unavailable_is_not_pass": True,
+        }]
+        result = {
+            "data": data, "state": "pass", "errors": [], "optional_checks": [],
+            "checks": [
+                {"check_id": data["verification"]["check_id"], "run": run, "state": "pass"}
+                for run in (1, 2)
+            ],
+        }
+        return package, result, probe, command, validator._snapshot(package)
+
+    def assert_source_unchanged(self, package, before):
+        self.assertEqual(before, validator._snapshot(package))
+
+    def test_post_probe_command_timeout_is_a_real_optional_failure(self):
+        package, result, probe, command, before = self.optional_result("optional-command-timeout")
+        with mock.patch.object(validator.subprocess, "run", side_effect=[
+            subprocess.CompletedProcess(probe, 0, stdout="probe ready", stderr=""),
+            subprocess.TimeoutExpired(command, 45),
+        ]) as run:
+            validator.probe_optional_checks(result, package)
+        self.assertEqual("fail", result["state"], result)
+        self.assertNotIn(result["state"], ("pass", "pass_with_unavailable_optional_checks"))
+        self.assertEqual(2, run.call_count)
+        self.assertEqual(probe, run.call_args_list[0].args[0])
+        self.assertEqual(command, run.call_args_list[1].args[0])
+        self.assertEqual(45, run.call_args_list[1].kwargs["timeout"])
+        check = result["optional_checks"][0]
+        self.assertEqual("fail", check["state"])
+        self.assertEqual(command, check["command_argv"])
+        self.assertEqual(probe, check["probe_argv"])
+        self.assertNotEqual(check["command_argv"], check["probe_argv"])
+        self.assertIsNone(check["exit_code"])
+        self.assertTrue(check["timeout"])
+        self.assertTrue(check["unavailable_is_not_pass"])
+        self.assertIn("timed out after 45 seconds", check["output"])
+        self.assertIn("probe ready", check["probe_output"])
+        self.assertCode(result, "optional_check_failed")
+        self.assertEqual(1, len(result["errors"]))
+        self.assertTrue(all(item["state"] == "pass" for item in result["checks"]))
+        self.assert_source_unchanged(package, before)
+
+    def test_unavailable_probe_never_invokes_the_optional_command(self):
+        scenarios = {
+            "nonzero_without_display": subprocess.CompletedProcess(
+                [sys.executable, "-c", "probe"], 1, stdout="", stderr="DISPLAY is not set"
+            ),
+            "missing_runtime": FileNotFoundError(2, "No such file or directory"),
+            "probe_timeout": subprocess.TimeoutExpired([sys.executable, "-c", "probe"], 15),
+        }
+        for name, probe_result in scenarios.items():
+            with self.subTest(name=name):
+                package, result, probe, command, before = self.optional_result(f"optional-{name.replace('_', '-')}")
+                with mock.patch.object(validator.subprocess, "run", side_effect=[probe_result]) as run:
+                    validator.probe_optional_checks(result, package)
+                self.assertEqual("pass_with_unavailable_optional_checks", result["state"], result)
+                self.assertEqual([], result["errors"])
+                self.assertEqual(1, run.call_count)
+                self.assertEqual(probe, run.call_args.args[0])
+                check = result["optional_checks"][0]
+                self.assertEqual("unavailable", check["state"])
+                self.assertEqual(probe, check["probe_argv"])
+                self.assertNotEqual(probe, check["command_argv"])
+                if name == "nonzero_without_display":
+                    self.assertEqual(1, check["exit_code"])
+                else:
+                    self.assertIsNone(check["exit_code"])
+                self.assertTrue(check["unavailable_is_not_pass"])
+                self.assert_source_unchanged(package, before)
+
+    def test_post_probe_command_oserror_is_not_runtime_unavailability(self):
+        package, result, probe, command, before = self.optional_result("optional-command-oserror")
+        with mock.patch.object(validator.subprocess, "run", side_effect=[
+            subprocess.CompletedProcess(probe, 0, stdout="probe ready", stderr=""),
+            OSError("optional command launch denied"),
+        ]) as run:
+            validator.probe_optional_checks(result, package)
+        self.assertEqual("fail", result["state"], result)
+        self.assertEqual(2, run.call_count)
+        check = result["optional_checks"][0]
+        self.assertEqual("fail", check["state"])
+        self.assertEqual(command, check["command_argv"])
+        self.assertEqual(probe, check["probe_argv"])
+        self.assertIsNone(check["exit_code"])
+        self.assertIn("optional command launch denied", check["output"])
+        self.assertCode(result, "optional_check_failed")
+        self.assert_source_unchanged(package, before)
+
+    def test_successful_probe_and_command_pass(self):
+        package, result, probe, command, before = self.optional_result("optional-command-pass")
+        with mock.patch.object(validator.subprocess, "run", side_effect=[
+            subprocess.CompletedProcess(probe, 0, stdout="probe ready", stderr=""),
+            subprocess.CompletedProcess(command, 0, stdout="optional command passed", stderr=""),
+        ]) as run:
+            validator.probe_optional_checks(result, package)
+        self.assertEqual("pass", result["state"], result)
+        self.assertEqual([], result["errors"])
+        self.assertEqual(2, run.call_count)
+        check = result["optional_checks"][0]
+        self.assertEqual("pass", check["state"])
+        self.assertEqual(0, check["exit_code"])
+        self.assertEqual(command, check["command_argv"])
+        self.assertEqual(probe, check["probe_argv"])
+        self.assertIn("optional command passed", check["output"])
+        self.assertTrue(check["unavailable_is_not_pass"])
+        self.assert_source_unchanged(package, before)
 
 
 class NativeShellTests(ReferenceFixture):
