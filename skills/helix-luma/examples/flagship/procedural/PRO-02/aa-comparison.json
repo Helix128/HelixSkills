@@ -1,0 +1,67 @@
+{
+  "algorithm_version": 1,
+  "scheme": "regular N-by-N positions ((x+(i+.5)/N)/W,(y+(j+.5)/N)/H), row-major sample-Y then sample-X",
+  "canonical_field_unchanged": true,
+  "premultiplied_linear_average": true,
+  "selected_pixel_samples": 4,
+  "canonical_compatibility_sha256": "74f31f27f9c2b9a8884049b5e0d11dfeba117108f7cf04dfebb5c18c8917babb",
+  "field_evaluation_multipliers": {
+    "1": 1,
+    "2": 4,
+    "4": 16,
+    "8": 64
+  },
+  "controls": [
+    {
+      "pixel_samples": 1,
+      "recipe": "canonical-recipe.json",
+      "output": "canonical-output.png",
+      "cpu_ms": 30.595406002248637,
+      "output_sha256": "74f31f27f9c2b9a8884049b5e0d11dfeba117108f7cf04dfebb5c18c8917babb"
+    },
+    {
+      "pixel_samples": 4,
+      "recipe": "recipe.json",
+      "output": "output.png",
+      "cpu_ms": 263.54685200203676,
+      "output_sha256": "8096605361cae75ce787d8b8dd9c375bb8deada4f4bdacda751ad8e752fff187"
+    },
+    {
+      "pixel_samples": 8,
+      "recipe": "samples-8-recipe.json",
+      "output": "samples-8.png",
+      "cpu_ms": 1029.9040690006223,
+      "output_sha256": "9d644d1dde53eae63dd118e27b75749f21380c34b81f77a81c1dd05438381929"
+    }
+  ],
+  "memory": {
+    "max_lattice_points_per_subsample_evaluation": 65536,
+    "bytes_per_float64_scalar_buffer": 524288,
+    "bytes_per_float64_tile_rgba_accumulator": 2097152,
+    "full_layer_subsample_grid_allocated": false,
+    "note": "Bounded scalar-field tiles cap temporary work at 65536 points per sub-sample; total arithmetic and repeated evaluations grow as N^2. Full-size input/output and smaller interpreter/PNG allocations are additional."
+  },
+  "limits": "Deterministic filtered point sampling, not an analytic integral or universal alias-free guarantee. Extreme contours/frequency can remain aliased even at N=8.",
+  "extreme_measurement": {
+    "parameters": {
+      "seed": 802,
+      "waves": 8,
+      "frequency": 16,
+      "contours": 128,
+      "phase": 0.6,
+      "line_width": 0.005,
+      "softness": 0.001,
+      "background_color": "#102a33ff",
+      "line_color": "#f2c14e90"
+    },
+    "size": [
+      32,
+      32
+    ],
+    "comparison": "absolute float32 RGBA difference between N4 and N8",
+    "max_abs_difference": 0.03115558670833707,
+    "mean_abs_difference": 0.001412773077163365,
+    "pixels_with_difference_above_one_encoded_code": 269,
+    "interpretation": "Nonzero N4/N8 residuals at the maximum waves/frequency/contours and minimum line width/softness demonstrate that convergence or alias-freeness is not guaranteed."
+  }
+}

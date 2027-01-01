@@ -15,6 +15,8 @@ from . import common
 SDF = 'flagship.procedural.sdf'
 FLOW = 'flagship.procedural.flow'
 NOISE = 'flagship.procedural.noise'
+# Bound every sub-sample scalar-field evaluation independently of pixel_samples.
+FLOW_AA_MAX_WORK_PIXELS = 65536
 
 
 def _pair(value, name, minimum=None, maximum=None, exclusive=False):
@@ -118,8 +120,11 @@ def _over(destination, source, coverage):
     destination = np.asarray(destination, dtype=np.float64)
     source = np.asarray(source, dtype=np.float64)
     coverage = np.asarray(coverage, dtype=np.float64)[..., None]
-    destination, source = np.broadcast_arrays(destination, source)
-    coverage = np.broadcast_to(coverage, (*destination.shape[:-1], 1))
+    spatial = np.broadcast_shapes(destination.shape[:-1], source.shape[:-1], coverage.shape[:-1])
+    shape = (*spatial, 4)
+    destination = np.broadcast_to(destination, shape)
+    source = np.broadcast_to(source, shape)
+    coverage = np.broadcast_to(coverage, (*spatial, 1))
     source_alpha = coverage * source[..., 3:4]
     output_alpha = source_alpha + (1 - source_alpha) * destination[..., 3:4]
     premultiplied = (coverage * source[..., :3] * source[..., 3:4] +
@@ -163,7 +168,11 @@ def sdf(data, op, root):
 
 
 def _validate_flow(op):
+    pixel_samples = common.finite_integer(op.get('pixel_samples', 1), 'pixel_samples', 1, 8)
+    if pixel_samples not in (1, 2, 4, 8):
+        raise ValueError('invalid pixel_samples')
     return {
+        'pixel_samples': pixel_samples,
         'waves': common.finite_integer(op.get('waves', 5), 'waves', 1, 8),
         'frequency': common.finite_integer(op.get('frequency', 4), 'frequency', 1, 16),
         'contours': common.finite_integer(op.get('contours', 24), 'contours', 1, 128),
@@ -218,14 +227,9 @@ def _flow_field(u, v, parameters, derivatives=False):
     return psi, (gradient_v, -gradient_u), (gradient_u, gradient_v)
 
 
-def flow(data, op, root):
-    """Replace the layer with level-set streamlines of a periodic scalar field."""
-    del root
-    common.validate_rgba(data)
-    parameters = _validate_flow(op)
-    # Validate and construct the complete bounded wave bank before image arrays.
-    parameters['bank'] = _wave_bank(parameters)
-    height, width = data.shape[:2]
+def _flow_canonical(shape, parameters):
+    """Unchanged original area-center path; default byte identity is intentional."""
+    height, width = shape
     x, y = common.pixel_area_centers((height, width))
     psi = _flow_field(x.astype(np.float64) / width,
                       y.astype(np.float64) / height, parameters)
@@ -236,6 +240,58 @@ def flow(data, op, root):
                                  (height, width, 4)).copy()
     result = _over(background, parameters['line_color'], line)
     return np.clip(result, 0, 1).astype(np.float32)
+
+
+def _flow_supersampled(shape, parameters):
+    """Average regular within-pixel samples in premultiplied linear RGBA.
+
+    Every sample evaluates the canonical psi/line/source-over equations. The
+    scalar-field lattice is row-major in (sample-Y, sample-X) order and tiled
+    so no N-by-N full-layer temporary is allocated.
+    """
+    height, width = shape
+    samples = parameters['pixel_samples']
+    tile_width = min(width, FLOW_AA_MAX_WORK_PIXELS)
+    tile_height = max(1, min(height, FLOW_AA_MAX_WORK_PIXELS // tile_width))
+    output = np.zeros((height, width, 4), dtype=np.float64)
+    sample_count = samples * samples
+    for top in range(0, height, tile_height):
+        bottom = min(height, top + tile_height)
+        for left in range(0, width, tile_width):
+            right = min(width, left + tile_width)
+            yy = np.arange(top, bottom, dtype=np.float64)[:, None]
+            xx = np.arange(left, right, dtype=np.float64)[None, :]
+            accumulator = np.zeros((bottom-top, right-left, 4), dtype=np.float64)
+            for offset_y in range(samples):
+                for offset_x in range(samples):
+                    u = (xx + (offset_x + 0.5) / samples) / width
+                    v = (yy + (offset_y + 0.5) / samples) / height
+                    psi = _flow_field(u, v, parameters)
+                    line = 1 - common.smoothstep(
+                        parameters['line_width'], parameters['line_width'] + parameters['softness'],
+                        np.abs(np.sin(math.pi * parameters['contours'] * psi)))
+                    rgba = _over(parameters['background_color'], parameters['line_color'], line)
+                    accumulator[..., :3] += rgba[..., :3] * rgba[..., 3:4]
+                    accumulator[..., 3] += rgba[..., 3]
+            accumulator /= sample_count
+            rgb = np.zeros_like(accumulator[..., :3])
+            alpha = accumulator[..., 3:4]
+            np.divide(accumulator[..., :3], alpha, out=rgb, where=alpha > 0)
+            output[top:bottom, left:right, :3] = rgb
+            output[top:bottom, left:right, 3:4] = alpha
+    return np.clip(output, 0, 1).astype(np.float32)
+
+
+def flow(data, op, root):
+    """Evaluate canonical streamlines with opt-in regular subpixel antialiasing."""
+    del root
+    common.validate_rgba(data)
+    parameters = _validate_flow(op)
+    # Validate and construct the complete bounded wave bank before image arrays.
+    parameters['bank'] = _wave_bank(parameters)
+    if parameters['pixel_samples'] == 1:
+        return _flow_canonical(data.shape[:2], parameters)
+    return _flow_supersampled(data.shape[:2], parameters)
 
 
 def _validate_noise(op):

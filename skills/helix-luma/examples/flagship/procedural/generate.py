@@ -22,6 +22,7 @@ SKILL = HERE.parents[2]
 SCRIPTS = SKILL / 'scripts'
 sys.path.insert(0, str(SCRIPTS))
 import luma
+from flagship import procedural as procedural_module
 
 CREATOR = 'HelixSkills contributors'
 SEEDS = {'PRO-01': 801, 'PRO-02': 802, 'PRO-03': 803}
@@ -308,58 +309,137 @@ def pro02(root):
     canvas(root)
     flow = operation('flagship.procedural.flow', seed=802, waves=5, frequency=4,
                      contours=28, line_width=.07, softness=.50, phase=.60,
-                     background_color='#102a33ff', line_color='#f2c14e90')
+                     pixel_samples=4, background_color='#102a33ff', line_color='#f2c14e90')
+    canonical = copy.deepcopy(flow)
+    del canonical['pixel_samples']
+    samples8 = copy.deepcopy(flow)
+    samples8['pixel_samples'] = 8
     panel = Image.new('RGBA', (142, 146), (12, 35, 41, 250))
     draw = ImageDraw.Draw(panel)
     draw.rounded_rectangle((0, 0, 141, 145), radius=10, outline=(39, 71, 75, 255), width=2)
     panel.save(root / 'panel.png', icc_profile=luma.SRGB)
     previous_spec = recipe(SIZES['PRO-02'], [layer('input.png')])
-    pre_spec = recipe(SIZES['PRO-02'], [layer('input.png', [flow])])
-    primary_spec = recipe(SIZES['PRO-02'], [
-        layer('input.png', [flow]),
+    composed = lambda operation_value: recipe(SIZES['PRO-02'], [
+        layer('input.png', [operation_value]),
         {'type': 'image', 'path': 'panel.png', 'position': [24, 57]},
     ])
+    canonical_spec = composed(canonical)
+    pre_spec = recipe(SIZES['PRO-02'], [layer('input.png', [flow])])
+    primary_spec = composed(flow)
+    samples8_spec = composed(samples8)
     phase = copy.deepcopy(flow)
     phase['phase'] = 0
-    phase_spec = recipe(SIZES['PRO-02'], [
-        layer('input.png', [phase]),
-        {'type': 'image', 'path': 'panel.png', 'position': [24, 57]},
-    ])
+    phase_spec = composed(phase)
+    edited_flow = copy.deepcopy(flow)
+    edited_flow.update(pixel_samples=2, phase=.25, mask='edit-mask.png')
+    edited_spec = composed(edited_flow)
+    mask = np.full((256, 384), 255, dtype=np.uint8)
+    mask[218:248, 332:372] = 0  # Complete original RGBA, including hidden RGB, must return.
+    mask[24:48, 190:238] = 128  # Premultiplied partial interpolation with the original canvas.
+    mask_rgba = np.zeros((256, 384, 4), dtype=np.uint8)
+    mask_rgba[..., 0] = mask
+    mask_rgba[..., 3] = 255
+    Image.fromarray(mask_rgba, 'RGBA').save(root / 'edit-mask.png')
     events = [
         write_render(root, 'previous-recipe.json', previous_spec, 'previous.png'),
+        write_render(root, 'canonical-recipe.json', canonical_spec, 'canonical-output.png'),
         write_render(root, 'pre-recipe.json', pre_spec, 'pre.png'),
         write_render(root, 'recipe.json', primary_spec, 'output.png'),
+        write_render(root, 'samples-8-recipe.json', samples8_spec, 'samples-8.png'),
         write_render(root, 'phase-zero-recipe.json', phase_spec, 'phase-zero.png'),
+        write_render(root, 'edit-recipe.json', edited_spec, 'edited.png'),
     ]
     finalize_events(root, events)
+    # The previous delivered canonical composition is the frozen v1 compatibility
+    # control, not a regenerated expected value from the new subpixel path.
+    canonical_sha = sha256(root / 'canonical-output.png')
+    assert canonical_sha == '74f31f27f9c2b9a8884049b5e0d11dfeba117108f7cf04dfebb5c18c8917babb'
+    controls = []
+    for samples, event_index in ((1, 1), (4, 3), (8, 4)):
+        operation_event = events[event_index]['result']['events'][0]
+        controls.append({
+            'pixel_samples': samples, 'recipe': events[event_index]['recipe'],
+            'output': events[event_index]['output'],
+            'cpu_ms': operation_event['cpu_ms'],
+            'output_sha256': events[event_index]['output_sha256'],
+        })
+    extreme = operation('flagship.procedural.flow', seed=802, waves=8, frequency=16,
+                        contours=128, phase=.60, line_width=.005, softness=.001,
+                        background_color='#102a33ff', line_color='#f2c14e90')
+    extreme_canvas = np.zeros((32, 32, 4), dtype=np.float32)
+    extreme4 = procedural_module.flow(extreme_canvas, {**extreme, 'pixel_samples': 4}, None)
+    extreme8 = procedural_module.flow(extreme_canvas, {**extreme, 'pixel_samples': 8}, None)
+    extreme_delta = extreme8.astype(np.float64)-extreme4.astype(np.float64)
+    save_json(root / 'aa-comparison.json', {
+        'algorithm_version': 1,
+        'scheme': 'regular N-by-N positions ((x+(i+.5)/N)/W,(y+(j+.5)/N)/H), row-major sample-Y then sample-X',
+        'canonical_field_unchanged': True, 'premultiplied_linear_average': True,
+        'selected_pixel_samples': 4, 'canonical_compatibility_sha256': canonical_sha,
+        'field_evaluation_multipliers': {'1': 1, '2': 4, '4': 16, '8': 64},
+        'controls': controls,
+        'memory': {
+            'max_lattice_points_per_subsample_evaluation': procedural_module.FLOW_AA_MAX_WORK_PIXELS,
+            'bytes_per_float64_scalar_buffer': procedural_module.FLOW_AA_MAX_WORK_PIXELS*8,
+            'bytes_per_float64_tile_rgba_accumulator': procedural_module.FLOW_AA_MAX_WORK_PIXELS*4*8,
+            'full_layer_subsample_grid_allocated': False,
+            'note': 'Bounded scalar-field tiles cap temporary work at 65536 points per sub-sample; total arithmetic and repeated evaluations grow as N^2. Full-size input/output and smaller interpreter/PNG allocations are additional.',
+        },
+        'limits': 'Deterministic filtered point sampling, not an analytic integral or universal alias-free guarantee. Extreme contours/frequency can remain aliased even at N=8.',
+        'extreme_measurement': {
+            'parameters': {key: value for key, value in extreme.items() if key not in ('op', 'version')},
+            'size': [32, 32], 'comparison': 'absolute float32 RGBA difference between N4 and N8',
+            'max_abs_difference': float(np.max(np.abs(extreme_delta))),
+            'mean_abs_difference': float(np.mean(np.abs(extreme_delta))),
+            'pixels_with_difference_above_one_encoded_code': int(np.any(np.abs(extreme_delta) > 1/255, axis=-1).sum()),
+            'interpretation': 'Nonzero N4/N8 residuals at the maximum waves/frequency/contours and minimum line width/softness demonstrate that convergence or alias-freeness is not guaranteed.',
+        },
+    })
     contact_sheet(root, [
         ('previous / actual source stage', 'previous.png'),
-        ('pre / real flow-only stage before separate panel', 'pre.png'),
-        ('result / phase .60 + ordinary panel layer', 'output.png'),
-        ('control / phase 0, same source and panel', 'phase-zero.png'),
+        ('pre / actual AA4 flow-only stage', 'pre.png'),
+        ('original / canonical pixel_samples default 1', 'canonical-output.png'),
+        ('result / regular AA pixel_samples 4', 'output.png'),
+        ('control / regular AA pixel_samples 8', 'samples-8.png'),
+        ('control / phase 0 with same AA4', 'phase-zero.png'),
     ])
     crops = {
         'review/critical-interference.png': [183, 12, 376, 244],
         'review/critical-panel.png': [13, 48, 177, 221],
+        'review/critical-original-aa4.png': [183, 12, 376, 244],
+        'review/critical-aa4-aa8.png': [183, 12, 376, 244],
     }
     crop_pair(root, 'pre.png', 'output.png', crops['review/critical-interference.png'],
-              'review/critical-interference.png', 2, labels=('flow-only', 'with separate panel'))
+              'review/critical-interference.png', 2, labels=('AA4 flow-only', 'with separate panel'))
     crop_pair(root, 'pre.png', 'output.png', crops['review/critical-panel.png'],
-              'review/critical-panel.png', 2, labels=('flow-only', 'quiet panel added'))
+              'review/critical-panel.png', 2, labels=('AA4 flow-only', 'quiet panel added'))
+    crop_pair(root, 'canonical-output.png', 'output.png', crops['review/critical-original-aa4.png'],
+              'review/critical-original-aa4.png', 2, labels=('original canonical N1', 'regular AA N4'))
+    crop_pair(root, 'output.png', 'samples-8.png', crops['review/critical-aa4-aa8.png'],
+              'review/critical-aa4-aa8.png', 2, labels=('selected AA N4', 'control AA N8'))
+    crop_pair(root, 'canonical-output.png', 'output.png', [0, 0, 384, 256],
+              'review/original-vs-aa4-native.png', 1, labels=('original N1 / native', 'regular AA N4 / native'))
+    crops['review/original-vs-aa4-native.png'] = [0, 0, 384, 256]
     return {
         'alternatives': [], 'numeric': [
             'independent-wave-bank-normalized-hash-and-negative-k',
             'velocity-dot-gradient-2e-6', 'integer-UV-period-2e-6',
             'same-seed-phase-exact-and-phase-zero-differs',
             'small-full-field-reference-2e-5', 'opaque-palette-and-panel-dimensions',
+            'default-canonical-byte-identity', 'independent-3x3-subpixel-premultiplied-average',
+            'typed-EXIF6-flow-pixel-orientation', 'actual-compositor-mask-zero-and-partial',
+            'pixel_samples-validation-before-allocation-and-cli-exit-2',
         ],
         'visual': [
-            'gold contours curve coherently around interference centers without dense moire',
+            'at native 384x256, AA4 contour spacing is legible without the original dense moire',
             'ordinary separate dark panel preserves a quiet text-safe region',
-            'top-left orientation matches authored coordinates; no seamless finite-crop claim',
+            'top-left orientation matches authored coordinates; no seamless finite-crop or universal alias-free claim',
         ],
         'crop_boxes': crops,
         'extra_evidence': {'pre_recipe': 'pre-recipe.json', 'pre_output': 'pre.png',
+                           'canonical_recipe': 'canonical-recipe.json', 'canonical_output': 'canonical-output.png',
+                           'samples_8_recipe': 'samples-8-recipe.json', 'samples_8_output': 'samples-8.png',
+                           'aa_comparison': 'aa-comparison.json', 'edited_recipe': 'edit-recipe.json',
+                           'edited_output': 'edited.png', 'edit_mask': 'edit-mask.png',
                            'phase_zero_recipe': 'phase-zero-recipe.json',
                            'phase_zero_output': 'phase-zero.png', 'panel_layer': 'panel.png'},
     }
@@ -479,7 +559,7 @@ def manifest(root, details, events):
             'sha256': sha256(HERE / 'generate.py'),
         },
         'seed': SEEDS[fixture], 'input': 'input.png', 'input_sha256': sha256(root / 'input.png'),
-        'source_sha256': {name: sha256(root / name) for name in ('input.png', 'panel.png') if (root / name).exists()},
+        'source_sha256': {name: sha256(root / name) for name in ('input.png', 'panel.png', 'edit-mask.png') if (root / name).exists()},
         'previous': 'previous.png', 'previous_sha256': sha256(root / 'previous.png'),
         'previous_link': {'event_sequence': 1, 'actual_cli_render': True,
                           'changed_by_procedural_output': False},

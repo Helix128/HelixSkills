@@ -19,6 +19,7 @@
           "line_width": 0.07,
           "softness": 0.5,
           "phase": 0.6,
+          "pixel_samples": 4,
           "background_color": "#102a33ff",
           "line_color": "#f2c14e90"
         }

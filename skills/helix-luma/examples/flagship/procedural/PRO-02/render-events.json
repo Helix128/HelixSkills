@@ -32,6 +32,46 @@
   },
   {
     "sequence": 2,
+    "recipe": "canonical-recipe.json",
+    "output": "canonical-output.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/canonical-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/canonical-output.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      384,
+      256
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/canonical-output.png",
+      "size": [
+        384,
+        256
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.procedural.flow",
+          "cpu_ms": 30.595406002248637,
+          "total_ms": 30.595406002248637,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stdout_newlines": 1,
+    "stderr": "",
+    "output_sha256": "74f31f27f9c2b9a8884049b5e0d11dfeba117108f7cf04dfebb5c18c8917babb"
+  },
+  {
+    "sequence": 3,
     "recipe": "pre-recipe.json",
     "output": "pre.png",
     "backend_requested": "cpu",
@@ -59,8 +99,8 @@
         {
           "backend": "cpu",
           "op": "flagship.procedural.flow",
-          "cpu_ms": 55.08755100163398,
-          "total_ms": 55.08755100163398,
+          "cpu_ms": 274.2391520005185,
+          "total_ms": 274.2391520005185,
           "reason": "CPU requested",
           "algorithm_version": 1
         }
@@ -68,10 +108,10 @@
     },
     "stdout_newlines": 1,
     "stderr": "",
-    "output_sha256": "c373bd7b74e8025ddeabefe203254f70462c27b6062b942bfd494203ab259cf7"
+    "output_sha256": "4a77dbb0fdff913f5402e54fa19a334b95597e56f28384563292213c68499aa6"
   },
   {
-    "sequence": 3,
+    "sequence": 4,
     "recipe": "recipe.json",
     "output": "output.png",
     "backend_requested": "cpu",
@@ -99,8 +139,8 @@
         {
           "backend": "cpu",
           "op": "flagship.procedural.flow",
-          "cpu_ms": 45.987379002326634,
-          "total_ms": 45.987379002326634,
+          "cpu_ms": 263.54685200203676,
+          "total_ms": 263.54685200203676,
           "reason": "CPU requested",
           "algorithm_version": 1
         }
@@ -108,10 +148,50 @@
     },
     "stdout_newlines": 1,
     "stderr": "",
-    "output_sha256": "74f31f27f9c2b9a8884049b5e0d11dfeba117108f7cf04dfebb5c18c8917babb"
+    "output_sha256": "8096605361cae75ce787d8b8dd9c375bb8deada4f4bdacda751ad8e752fff187"
   },
   {
-    "sequence": 4,
+    "sequence": 5,
+    "recipe": "samples-8-recipe.json",
+    "output": "samples-8.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/samples-8-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/samples-8.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      384,
+      256
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/samples-8.png",
+      "size": [
+        384,
+        256
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.procedural.flow",
+          "cpu_ms": 1029.9040690006223,
+          "total_ms": 1029.9040690006223,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stdout_newlines": 1,
+    "stderr": "",
+    "output_sha256": "9d644d1dde53eae63dd118e27b75749f21380c34b81f77a81c1dd05438381929"
+  },
+  {
+    "sequence": 6,
     "recipe": "phase-zero-recipe.json",
     "output": "phase-zero.png",
     "backend_requested": "cpu",
@@ -139,8 +219,8 @@
         {
           "backend": "cpu",
           "op": "flagship.procedural.flow",
-          "cpu_ms": 61.08714400033932,
-          "total_ms": 61.08714400033932,
+          "cpu_ms": 265.62039999407716,
+          "total_ms": 265.62039999407716,
           "reason": "CPU requested",
           "algorithm_version": 1
         }
@@ -148,6 +228,46 @@
     },
     "stdout_newlines": 1,
     "stderr": "",
-    "output_sha256": "39b8ff68c6747d3c1fc2c8b1fc29c8848e31685acca633885e59624b076ffc16"
+    "output_sha256": "be50e6d9a8406b0658d34b3e10f2c0a42ad045df49c81fdb2497e68d0d99fe54"
+  },
+  {
+    "sequence": 7,
+    "recipe": "edit-recipe.json",
+    "output": "edited.png",
+    "backend_requested": "cpu",
+    "command": [
+      "/usr/bin/python",
+      "-B",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/scripts/luma.py",
+      "render",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/edit-recipe.json",
+      "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/edited.png",
+      "--backend",
+      "cpu"
+    ],
+    "delivery_dimensions": [
+      384,
+      256
+    ],
+    "result": {
+      "output": "/home/usuario/Proyectos/Otros/HelixSkills-chief-of-staff/.hypercoop/worktrees/T407/skills/helix-luma/examples/flagship/procedural/PRO-02/edited.png",
+      "size": [
+        384,
+        256
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.procedural.flow",
+          "cpu_ms": 87.94125900021754,
+          "total_ms": 87.94125900021754,
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stdout_newlines": 1,
+    "stderr": "",
+    "output_sha256": "ce5add9bf8f14618fabfa0e264197ab970bcfda8b09be8abb6bcee6731c0644b"
   }
 ]

@@ -28,6 +28,7 @@ from flagship import common, procedural, registry
 
 OPERATION_IDS = (procedural.SDF, procedural.FLOW, procedural.NOISE)
 UINT32_MASK = 2**32 - 1
+CANONICAL_PRO02_SHA256 = '74f31f27f9c2b9a8884049b5e0d11dfeba117108f7cf04dfebb5c18c8917babb'
 
 
 def file_sha(path):
@@ -241,6 +242,36 @@ def reference_flow_rgba(width, height, op):
     return output
 
 
+def reference_flow_aa_rgba(width, height, op):
+    """Independent regular subpixel integration in premultiplied linear RGBA."""
+    samples = op['pixel_samples']
+    background = common.parse_color(op.get('background_color', '#102a33ff'), alpha=True)
+    line_color = common.parse_color(op.get('line_color', '#f2c14eff'), alpha=True)
+    width_line, softness = op.get('line_width', .08), op.get('softness', .04)
+    contours = op.get('contours', 24)
+    output = np.zeros((height, width, 4), dtype=np.float64)
+    for y in range(height):
+        for x in range(width):
+            premultiplied = np.zeros(4, dtype=np.float64)
+            for sample_y in range(samples):
+                for sample_x in range(samples):
+                    u = (x+(sample_x+.5)/samples)/width
+                    v = (y+(sample_y+.5)/samples)/height
+                    psi = float(reference_flow(u, v, op))
+                    value = abs(math.sin(math.pi*contours*psi))
+                    t = min(1, max(0, (value-width_line)/softness))
+                    coverage = 1-t*t*(3-2*t)
+                    rgba = reference_over(background, line_color, coverage)
+                    premultiplied[:3] += rgba[:3]*rgba[3]
+                    premultiplied[3] += rgba[3]
+            premultiplied /= samples*samples
+            alpha = premultiplied[3]
+            if alpha > 0:
+                output[y, x, :3] = premultiplied[:3]/alpha
+            output[y, x, 3] = alpha
+    return output
+
+
 def reference_palette(value, positions, colors):
     colors = np.asarray(colors, dtype=np.float64)
     premultiplied = np.concatenate((colors[:, :3]*colors[:, 3:4], colors[:, 3:4]), axis=1)
@@ -438,15 +469,52 @@ class AnalyticTest(unittest.TestCase):
         phase_zero['phase'] = 0
         self.assertGreater(float(np.max(np.abs(psi-procedural._flow_field(
             u, v, procedural._validate_flow(phase_zero))))), .01)
+        canonical = copy.deepcopy(op)
+        canonical['pixel_samples'] = 1
+        phase_zero['pixel_samples'] = 1
         data = np.zeros((5, 7, 4), dtype=np.float32)
-        actual = procedural.flow(data, op, None)
-        expected = reference_flow_rgba(7, 5, op)
+        actual = procedural.flow(data, canonical, None)
+        expected = reference_flow_rgba(7, 5, canonical)
         np.testing.assert_allclose(actual, expected, rtol=0, atol=2e-5)
         self.assertTrue(np.all(actual[..., 3] == 1))
-        second = procedural.flow(data, op, None)
+        second = procedural.flow(data, canonical, None)
         np.testing.assert_array_equal(actual, second)
         changed = procedural.flow(data, phase_zero, None)
         self.assertFalse(np.array_equal(actual, changed))
+
+    def test_subpixel_aa_typed_3x3_default_identity_and_tiling(self):
+        op = {'seed': 802, 'waves': 2, 'frequency': 2, 'contours': 4,
+              'phase': .37, 'line_width': .07, 'softness': .12,
+              'background_color': '#12345600', 'line_color': '#f080c060'}
+        data = np.zeros((3, 3, 4), dtype=np.float32)
+        canonical = procedural.flow(data, op, None)
+        np.testing.assert_array_equal(canonical, procedural.flow(data, {**op, 'pixel_samples': 1}, None))
+        np.testing.assert_allclose(canonical, reference_flow_rgba(3, 3, op), rtol=0, atol=2e-5)
+        aa_op = {**op, 'pixel_samples': 2}
+        expected = reference_flow_aa_rgba(3, 3, aa_op)
+        actual = procedural.flow(data, aa_op, None)
+        np.testing.assert_allclose(actual, expected, rtol=0, atol=2e-5)
+        self.assertEqual(actual.shape, (3, 3, 4))
+        self.assertEqual(actual.dtype, np.float32)
+        self.assertFalse(np.array_equal(canonical, actual))
+        # The first two typed samples in pixel [0,0] are Y=.25/3, X=.25/3
+        # and X=.75/3; they are not the pixel center or neighboring canvas pixels.
+        first_u = (0+(0+.5)/2)/3
+        second_u = (0+(1+.5)/2)/3
+        first_v = (0+(0+.5)/2)/3
+        self.assertEqual((first_u, second_u, first_v), (1/12, 1/4, 1/12))
+        self.assertNotEqual((first_u, first_v), (.5/3, .5/3))
+        with mock.patch.object(procedural, 'FLOW_AA_MAX_WORK_PIXELS', 2):
+            tiled = procedural.flow(data, aa_op, None)
+        np.testing.assert_array_equal(tiled, actual)
+        np.testing.assert_array_equal(tiled, procedural.flow(data, aa_op, None))
+        np.testing.assert_array_equal(actual[actual[..., 3] == 0, :3],
+                                    np.zeros_like(actual[actual[..., 3] == 0, :3]))
+        for samples in (2, 4, 8):
+            self.assertEqual(procedural._validate_flow({'pixel_samples': samples})['pixel_samples'], samples)
+        input_before = data.copy()
+        procedural.flow(data, aa_op, None)
+        np.testing.assert_array_equal(data, input_before)
 
     def test_value_noise_worley_nonuniform_grid_and_ties(self):
         points = [(-1.25, -.75), (0., 0.), (.25, .5), (1.75, 2.125), (7.8, -3.2)]
@@ -623,6 +691,129 @@ class FieldStatisticsTest(unittest.TestCase):
         self.assertNotEqual(primary, branch)
 
 
+class CompositorContractTest(unittest.TestCase):
+    def test_typed_3x3_actual_compositor_zero_and_partial_masks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pixels = np.array([
+                [[221, 33, 44, 0], [30, 120, 200, 91], [15, 19, 24, 255]],
+                [[10, 200, 40, 173], [190, 80, 20, 0], [90, 30, 170, 67]],
+                [[25, 40, 50, 255], [210, 100, 80, 33], [70, 20, 140, 128]],
+            ], dtype=np.uint8)
+            Image.fromarray(pixels, 'RGBA').save(root/'source.png')
+            mask = np.zeros((3, 3, 4), dtype=np.uint8)
+            mask[..., 0] = 255
+            mask[..., 3] = 255
+            mask[0, 0, 0] = 0
+            mask[0, 1, 0] = 128
+            np.testing.assert_array_equal(mask[..., 1:3], np.full((3, 3, 2), 0, dtype=np.uint8))
+            Image.fromarray(mask, 'RGBA').save(root/'mask.png')
+            original = luma.load(root/'source.png')
+            with Image.open(root/'mask.png') as mask_image:
+                mask_codes = np.asarray(mask_image, dtype=np.uint8)
+            coverage = (mask_codes[..., 0].astype(np.float64)/255) * (mask_codes[..., 3].astype(np.float64)/255)
+            self.assertEqual(coverage[0, 0], 0)
+            partial = 128/255
+            self.assertAlmostEqual(float(coverage[0, 1]), partial, delta=1e-7)
+            self.assertEqual(float(coverage[0, 2]), 1)
+            source_sha = file_sha(root/'source.png')
+            operations = [
+                (procedural.sdf, procedural.SDF, {'primitives': [{'type': 'circle', 'center': [0, 0], 'radius': .6}],
+                                      'fill_color': '#f2c14e80', 'background_color': '#00000000'}),
+                (procedural.flow, procedural.FLOW, {'seed': 802, 'waves': 2, 'contours': 4,
+                                        'pixel_samples': 2, 'background_color': '#12345680'}),
+                (procedural.noise, procedural.NOISE, {'kind': 'worley', 'seed': 803,
+                                          'stops': [[0, '#102a3300'], [1, '#f2c14e80']]}),
+            ]
+            for function, name, parameters in operations:
+                with self.subTest(operation=name):
+                    operation = {'op': name, 'version': 1, **parameters, 'mask': 'mask.png'}
+                    recipe = {'version': 1, 'size': [3, 3], 'layers': [
+                        {'type': 'image', 'path': 'source.png', 'operations': [operation]}]}
+                    actual, events = luma.render(recipe, root, 'cpu')
+                    changed = function(original, parameters, root)
+                    result = np.zeros(original.shape, dtype=np.float64)
+                    result[..., 3] = changed[..., 3]*coverage + original[..., 3]*(1-coverage)
+                    premultiplied = (changed[..., :3]*changed[..., 3:4]*coverage[..., None] +
+                                     original[..., :3]*original[..., 3:4]*(1-coverage[..., None]))
+                    np.divide(premultiplied, result[..., 3:4], out=result[..., :3],
+                              where=result[..., 3:4] > 0)
+                    result[0, 0] = original[0, 0]
+                    np.testing.assert_allclose(actual, result, rtol=0, atol=2e-5)
+                    np.testing.assert_array_equal(actual[0, 0], original[0, 0])
+                    expected_alpha = float(changed[0, 1, 3]*partial + original[0, 1, 3]*(1-partial))
+                    self.assertAlmostEqual(float(actual[0, 1, 3]), expected_alpha, delta=2e-5)
+                    self.assertEqual(events[0]['algorithm_version'], 1)
+            self.assertEqual(file_sha(root/'source.png'), source_sha)
+
+    def test_actual_exif6_flow_aa_pixel_orientation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pixels = np.array([[[210, 10, 30, 15], [10, 190, 20, 230]],
+                               [[20, 30, 210, 97], [160, 40, 10, 0]],
+                               [[11, 88, 130, 51], [240, 120, 30, 180]]], dtype=np.uint8)
+            source = Image.fromarray(pixels, 'RGBA')
+            exif = Image.Exif(); exif[274] = 6
+            source.save(root/'oriented.png', exif=exif, icc_profile=luma.SRGB)
+            source_sha = file_sha(root/'oriented.png')
+            operation = {'op': procedural.FLOW, 'version': 1, 'seed': 802,
+                         'waves': 2, 'frequency': 2, 'contours': 4, 'phase': .37,
+                         'line_width': .07, 'softness': .12, 'pixel_samples': 2,
+                         'background_color': '#12345600', 'line_color': '#f080c060'}
+            recipe = {'version': 1, 'size': [3, 2], 'layers': [{
+                'type': 'image', 'path': 'oriented.png', 'operations': [operation]}]}
+            (root/'recipe.json').write_text(json.dumps(recipe))
+            actual, events = luma.render(recipe, root, 'cpu')
+            self.assertEqual(actual.shape, (2, 3, 4))
+            expected = reference_flow_aa_rgba(3, 2, operation)
+            np.testing.assert_allclose(actual, expected, rtol=0, atol=2e-5)
+            # Selected independently calculated pixels pin orientation beyond a size check.
+            np.testing.assert_allclose(actual[0, 0], expected[0, 0], rtol=0, atol=2e-6)
+            np.testing.assert_allclose(actual[-1, -1], expected[-1, -1], rtol=0, atol=2e-6)
+            result = run_cli(SCRIPTS, root/'recipe.json', root/'output.png')
+            self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+            self.assertEqual(json.loads(result.stdout)['size'], [3, 2])
+            with Image.open(root/'output.png') as delivered:
+                self.assertEqual(delivered.size, (3, 2))
+            self.assertEqual(file_sha(root/'oriented.png'), source_sha)
+
+    def test_pro02_parameter_and_actual_mask_edit(self):
+        root = FIXTURES/'PRO-02'
+        primary = json.loads((root/'recipe.json').read_text())
+        edited = json.loads((root/'edit-recipe.json').read_text())
+        self.assertEqual(primary['layers'][0]['operations'][0]['pixel_samples'], 4)
+        operation = edited['layers'][0]['operations'][0]
+        self.assertEqual(operation['pixel_samples'], 2)
+        self.assertEqual(operation['phase'], .25)
+        self.assertEqual(operation['mask'], 'edit-mask.png')
+        self.assertEqual(edited['layers'][1]['path'], 'panel.png')
+        actual, _ = luma.render(edited, root, 'cpu')
+        unmasked = copy.deepcopy(edited)
+        del unmasked['layers'][0]['operations'][0]['mask']
+        changed, _ = luma.render(unmasked, root, 'cpu')
+        original = luma.load(root/'input.png')
+        coverage = luma.coverage('edit-mask.png', root, [384, 256]).astype(np.float64)
+        # These authored regions are outside the separate panel, so the exact
+        # premultiplied operation-mask formula is directly observable.
+        zero_box = (slice(218, 248), slice(332, 372))
+        partial_box = (slice(24, 48), slice(190, 238))
+        np.testing.assert_array_equal(coverage[zero_box], np.zeros((30, 40)))
+        partial = 128/255
+        np.testing.assert_allclose(coverage[partial_box], np.full((24, 48), partial), rtol=0, atol=2e-6)
+        np.testing.assert_array_equal(actual[zero_box], original[zero_box])
+        m = partial
+        changed_partial = changed[partial_box]
+        original_partial = original[partial_box]
+        expected_alpha = changed_partial[..., 3]*m + original_partial[..., 3]*(1-m)
+        expected_premultiplied = (changed_partial[..., :3]*changed_partial[..., 3:4]*m +
+                                  original_partial[..., :3]*original_partial[..., 3:4]*(1-m))
+        expected_rgb = np.zeros_like(expected_premultiplied)
+        np.divide(expected_premultiplied, expected_alpha[..., None], out=expected_rgb,
+                  where=expected_alpha[..., None] > 0)
+        np.testing.assert_allclose(actual[partial_box][..., :3], expected_rgb, rtol=0, atol=2e-5)
+        np.testing.assert_allclose(actual[partial_box][..., 3], expected_alpha, rtol=0, atol=2e-5)
+
+
 class ValidationTest(unittest.TestCase):
     def setUp(self):
         self.data = np.zeros((3, 5, 4), dtype=np.float32)
@@ -667,6 +858,7 @@ class ValidationTest(unittest.TestCase):
             ('phase', (-.1, 1.1, True, float('nan'), float('inf'), '.6')),
             ('line_width', (0, .0049, .501, True, float('nan'), float('inf'))),
             ('softness', (0, .0009, .501, True, float('nan'), float('inf'))),
+            ('pixel_samples', (0, -1, 3, 16, 1.0, True, False, float('nan'), float('inf'), '4', None)),
             ('seed', (-1, 2**32, 1.0, True, float('nan'), float('inf'), '3')),
         ):
             for value in values: flow_cases.append((key, {key: value}))
@@ -718,6 +910,13 @@ class ValidationTest(unittest.TestCase):
                                    side_effect=AssertionError('field allocated before validation')):
                 with self.assertRaises(ValueError):
                     function(self.data, operation, None)
+        # Subpixel allocation cannot begin until the bounded integer enum passes.
+        for value in (0, 3, 16, True, 1.0, float('nan'), float('inf')):
+            with self.subTest(pixel_samples_allocation=value):
+                with mock.patch.object(procedural.np, 'arange',
+                                       side_effect=AssertionError('subpixel grid allocated before validation')):
+                    with self.assertRaises(ValueError):
+                        procedural.flow(self.data, {'pixel_samples': value}, None)
         # Null threshold disables only the gate, not alpha_softness validation.
         with self.assertRaises(ValueError):
             procedural.noise(self.data, {'alpha_threshold': None, 'alpha_softness': 0}, None)
@@ -753,6 +952,9 @@ class ValidationTest(unittest.TestCase):
         self.assertEqual(records[procedural.SDF]['determinism'], 'none')
         self.assertEqual(records[procedural.FLOW]['determinism'], 'hash2')
         self.assertEqual(records[procedural.NOISE]['determinism'], 'hash2')
+        self.assertEqual(records[procedural.FLOW]['parameters']['pixel_samples'],
+                         {'type': 'integer', 'default': 1, 'enum': [1, 2, 4, 8],
+                          'units': 'regular subpixel samples per pixel axis; 1 preserves canonical area-center rendering'})
 
     def test_cli_invalid_exit_two_no_output_and_source_unchanged(self):
         valid = json.loads((FIXTURES/'PRO-01/recipe.json').read_text())
@@ -784,6 +986,28 @@ class ValidationTest(unittest.TestCase):
                     self.assertFalse(output.exists())
                     self.assertIn('luma:', result.stderr)
             self.assertEqual(file_sha(FIXTURES/'PRO-01/input.png'), source_sha)
+
+    def test_pixel_samples_cli_validation_no_output_or_stdout(self):
+        valid = json.loads((FIXTURES/'PRO-02/recipe.json').read_text())
+        source_paths = [FIXTURES/'PRO-02/input.png', FIXTURES/'PRO-02/panel.png']
+        source_hashes = [file_sha(path) for path in source_paths]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for index, value in enumerate((0, 3, 16, 1.0, True, float('nan'), float('inf'), '4', None)):
+                with self.subTest(pixel_samples_cli=value):
+                    recipe = copy.deepcopy(valid)
+                    recipe['layers'][0]['path'] = str(source_paths[0])
+                    recipe['layers'][1]['path'] = str(source_paths[1])
+                    recipe['layers'][0]['operations'][0]['pixel_samples'] = value
+                    path = root/f'invalid-{index}.json'
+                    path.write_text(json.dumps(recipe))
+                    output = root/f'invalid-{index}.png'
+                    result = run_cli(SCRIPTS, path, output)
+                    self.assertEqual(result.returncode, 2, result.stdout+result.stderr)
+                    self.assertEqual(result.stdout, '')
+                    self.assertIn('invalid pixel_samples', result.stderr)
+                    self.assertFalse(output.exists())
+            self.assertEqual([file_sha(path) for path in source_paths], source_hashes)
 
 
 class RenderIntegrationTest(unittest.TestCase):
@@ -841,8 +1065,47 @@ class RenderIntegrationTest(unittest.TestCase):
                     self.assertNotEqual(file_sha(fixture/'phase-zero.png'), file_sha(fixture/'output.png'))
                     recipe = json.loads((fixture/'recipe.json').read_text())
                     self.assertEqual(len(recipe['layers']), 2)
+                    self.assertEqual(recipe['layers'][0]['operations'][0]['pixel_samples'], 4)
+                    self.assertEqual(recipe['layers'][0]['operations'][0]['seed'], 802)
+                    self.assertEqual(recipe['layers'][0]['operations'][0]['contours'], 28)
                     self.assertEqual(recipe['layers'][1]['path'], 'panel.png')
                     self.assertNotIn('operations', recipe['layers'][1])
+                    canonical = json.loads((fixture/'canonical-recipe.json').read_text())
+                    self.assertNotIn('pixel_samples', canonical['layers'][0]['operations'][0])
+                    self.assertEqual(file_sha(fixture/'canonical-output.png'), CANONICAL_PRO02_SHA256)
+                    self.assert_png(fixture/'canonical-output.png', [384, 256], CANONICAL_PRO02_SHA256)
+                    samples8 = json.loads((fixture/'samples-8-recipe.json').read_text())
+                    self.assertEqual(samples8['layers'][0]['operations'][0]['pixel_samples'], 8)
+                    self.assert_png(fixture/'samples-8.png', [384, 256])
+                    pre = json.loads((fixture/'pre-recipe.json').read_text())
+                    self.assertEqual(pre['layers'][0]['operations'][0]['pixel_samples'], 4)
+                    comparison = json.loads((fixture/'aa-comparison.json').read_text())
+                    self.assertEqual(comparison['algorithm_version'], 1)
+                    self.assertEqual(comparison['selected_pixel_samples'], 4)
+                    self.assertEqual(comparison['canonical_compatibility_sha256'], CANONICAL_PRO02_SHA256)
+                    self.assertEqual(comparison['field_evaluation_multipliers'], {'1': 1, '2': 4, '4': 16, '8': 64})
+                    self.assertTrue(comparison['canonical_field_unchanged'])
+                    self.assertTrue(comparison['premultiplied_linear_average'])
+                    self.assertEqual([control['pixel_samples'] for control in comparison['controls']], [1, 4, 8])
+                    for control in comparison['controls']:
+                        self.assertGreater(control['cpu_ms'], 0)
+                        self.assertEqual(file_sha(fixture/control['output']), control['output_sha256'])
+                    memory = comparison['memory']
+                    self.assertEqual(memory['max_lattice_points_per_subsample_evaluation'],
+                                     procedural.FLOW_AA_MAX_WORK_PIXELS)
+                    self.assertEqual(memory['bytes_per_float64_scalar_buffer'],
+                                     procedural.FLOW_AA_MAX_WORK_PIXELS*8)
+                    self.assertEqual(memory['bytes_per_float64_tile_rgba_accumulator'],
+                                     procedural.FLOW_AA_MAX_WORK_PIXELS*4*8)
+                    self.assertFalse(memory['full_layer_subsample_grid_allocated'])
+                    extreme = comparison['extreme_measurement']
+                    self.assertEqual(extreme['size'], [32, 32])
+                    self.assertEqual(extreme['parameters']['waves'], 8)
+                    self.assertEqual(extreme['parameters']['frequency'], 16)
+                    self.assertEqual(extreme['parameters']['contours'], 128)
+                    self.assertGreater(extreme['max_abs_difference'], .001)
+                    self.assertGreater(extreme['pixels_with_difference_above_one_encoded_code'], 0)
+                    self.assertIn('not guaranteed', extreme['interpretation'])
                 if fixture.name == 'PRO-03':
                     alternative = manifest['alternatives'][0]
                     self.assert_png(fixture/alternative['output'], alternative['expected']['size'],
@@ -874,6 +1137,33 @@ class RenderIntegrationTest(unittest.TestCase):
                 pro01_outputs.append(output.read_bytes())
             self.assertEqual(pro01_outputs[0], pro01_outputs[1])
             self.assertEqual(pro01_outputs[0], (FIXTURES/'PRO-01/output.png').read_bytes())
+
+            # Repeat the opt-in AA4 compound recipe twice on source and once on
+            # an installed copy, then prove existing outputs are never replaced.
+            flow_paths = [FIXTURES/'PRO-02/input.png', FIXTURES/'PRO-02/panel.png']
+            flow_hashes = [file_sha(path) for path in flow_paths]
+            flow_outputs = []
+            for index in range(2):
+                output = root/f'flow-aa4-{index}.png'
+                result = run_cli(SCRIPTS, FIXTURES/'PRO-02/recipe.json', output)
+                self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+                self.assertEqual(result.stdout.count('\n'), 1)
+                self.assert_png(output, [384, 256])
+                flow_outputs.append(output)
+            self.assertEqual(flow_outputs[0].read_bytes(), flow_outputs[1].read_bytes())
+            self.assertEqual(flow_outputs[0].read_bytes(), (FIXTURES/'PRO-02/output.png').read_bytes())
+            flow_fixture = root/'installed-flow-fixture'
+            shutil.copytree(FIXTURES/'PRO-02', flow_fixture)
+            installed_flow = root/'installed-flow.png'
+            result = run_cli(installed_scripts, flow_fixture/'recipe.json', installed_flow)
+            self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+            self.assertEqual(installed_flow.read_bytes(), flow_outputs[0].read_bytes())
+            before_no_overwrite = flow_outputs[0].read_bytes()
+            result = run_cli(installed_scripts, flow_fixture/'recipe.json', flow_outputs[0])
+            self.assertEqual(result.returncode, 2, result.stdout+result.stderr)
+            self.assertEqual(result.stdout, '')
+            self.assertEqual(flow_outputs[0].read_bytes(), before_no_overwrite)
+            self.assertEqual([file_sha(path) for path in flow_paths], flow_hashes)
 
             # Render each independent PRO-03 branch once through source and once
             # through an actual copied installation; no output feeds the other.

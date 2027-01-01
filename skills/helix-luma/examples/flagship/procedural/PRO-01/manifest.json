@@ -24,7 +24,7 @@
       "numpy>=1.24"
     ],
     "algorithm_version": 1,
-    "sha256": "f1510ce49268df334dd0c83484d15183db1f72351b3267f34d2d0d52bd7ea5de"
+    "sha256": "a7cf280fabbb194d70e3c845f777f8c01568acf4d0b9b25bbb5cc6a7661cba66"
   },
   "seed": 801,
   "input": "input.png",
