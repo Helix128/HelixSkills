@@ -16,8 +16,8 @@ BROWSER_CHECK = EXECUTABLE / "immersive-progressive/demo/browser_check.py"
 NATIVE_CHECK = EXECUTABLE / "immersive-controller/demo/native_check.py"
 
 
-def execute_report(command, output, timeout=240):
-    completed = subprocess.run(command, cwd=output, capture_output=True, text=True, timeout=timeout, check=False)
+def execute_report(command, output, timeout=240, environment=None):
+    completed = subprocess.run(command, cwd=output, capture_output=True, text=True, timeout=timeout, check=False, env=environment)
     if completed.returncode:
         raise AssertionError(f"real directed check failed ({completed.returncode}):\nSTDOUT:\n{completed.stdout}\nSTDERR:\n{completed.stderr}")
     return completed
@@ -92,15 +92,22 @@ class NativeEntryRegressionTests(unittest.TestCase):
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory(prefix="t305-native-entry-regression-")
         cls.output = Path(cls.temp.name)
-        display_name = os.environ.get("DISPLAY", "")
+        home = cls.output / "home"
+        home.mkdir()
+        authority = cls.output / "Xauthority.native-test"
+        authority.touch(mode=0o600, exist_ok=False)
         environment = dict(os.environ)
-        environment.pop("DISPLAY", None)
+        environment["HOME"] = str(home)
+        environment["XAUTHORITY"] = str(authority)
+        # Preserve the caller's DISPLAY. Only xvfb-run assigns a fresh display to its child.
         cls.completed = execute_report([
-            "xvfb-run", "-a", "-s", "-screen 0 1920x1200x24", sys.executable, "-B", str(NATIVE_CHECK), "--output-root", str(cls.output)
-        ], cls.output, timeout=180)
+            "xvfb-run", "-d", "-w", "1",
+            "-e", str(cls.output / "xvfb-native.log"),
+            "-f", str(authority),
+            "-s", "-screen 0 1920x1200x24",
+            sys.executable, "-B", str(NATIVE_CHECK), "--output-root", str(cls.output),
+        ], cls.output, timeout=180, environment=environment)
         cls.report = json.loads((cls.output / "native-runtime.json").read_text(encoding="utf-8"))
-        if display_name:
-            environment["DISPLAY"] = display_name
 
     @classmethod
     def tearDownClass(cls):
