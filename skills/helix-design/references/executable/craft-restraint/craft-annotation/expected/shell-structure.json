@@ -20,14 +20,15 @@
   "dependency_lock": "demo/dependencies.lock.json",
   "dependency_lock_sha256": "cb65382adf0bb680614e676acb60b92e4a446a9520b7297089ab8ebdb5909369",
   "entrypoint": "demo/native.py",
-  "entrypoint_sha256": "a8c038a10e0a6064175843c7bae1e683405e4a3bddd0f6d139b7c6827574df95",
+  "entrypoint_sha256": "d05fbc77231c69d1d6098f4906d49b5a62c2eef12ca9b3b41acfcc074d1ffc47",
   "execution_status": "not_run_by_required_headless_check; actual optional Tk execution and capture are separate observations",
   "installed_copy_import_safety": "Both native entrypoints disable bytecode before importing package modules; required runs also compare copied package bytes.",
   "keyboard_evidence_in_source": [
-    "real event_generate smoke",
-    "FocusIn and focus_get",
+    "21 main-flow records plus six focused real-Tk cases with 27 event records",
+    "FocusIn/focus_get and stable annotation-label versus annotation-editor identities",
+    "actual INSERT/SEL/xview captured per command frame and restored after content/layout callbacks",
     "explicit save/undo/redo/layout keys",
-    "no Text widget private undo stack"
+    "no Text widget private undo stack or callback-generated duplicate history"
   ],
   "main_flow": [
     "waveform-timeline",

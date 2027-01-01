@@ -81,8 +81,8 @@
       "publication_date": "2027-01-01",
       "version": "1.0.0",
       "revision_or_commit": null,
-      "accessed_at": "2027-01-01T01:51:29Z",
-      "version_note": "Original working-tree content pinned by file/artifact/package hashes; commit identity is assigned after integration. All waveform values and marker copy are new synthetic material, not a real recording or physical measurement."
+      "accessed_at": "2027-01-01T02:51:43Z",
+      "version_note": "P1 corrective working-tree contribution after be7d3d2; original synthetic fixture and headless hashes are unchanged unless behavior/evidence actually changed. Commit identity is assigned after push."
     }
   ],
   "provenance": {
@@ -90,9 +90,10 @@
       ".hypercoop/artifacts/T200.md lines 194–206 plus §§3.3/4 and §7 handoff line 350",
       "Krita 5.3 Overview [P] for detail/navigation; inherited Apple Keyboard HIG [P] for keyboard access; no complete source application transfer",
       "T300 native conditional validator and actual native_shell_missing structural gate",
-      "T306 original command model → actual Tk widgets/keys → two-run headless validation → corrected native captures and direct inspection"
+      "T306 original command model → actual Tk widgets/keys → two-run headless validation → corrected native captures and direct inspection",
+      "Independent QA P1 real-X11 Entry/Text reproduction → native optional command-frame identity/INSERT/SEL/xview and guarded callback finalization"
     ],
-    "inspected_at": "2027-01-01T01:51:29Z",
+    "inspected_at": "2027-01-01T02:51:43Z",
     "inspector": "T306 implementation worker; independent QA not claimed",
     "local_evidence": [
       {
@@ -109,13 +110,13 @@
       },
       {
         "path": "demo/core.py",
-        "sha256": "f1f6b2f39bdea7db1d57dcfa755adfe0ebfa8f41749cc9dfcbb64b21a685f950",
+        "sha256": "1fe54a27a8e32175c59052ccd24215f3c4a94c80e9fdbbf67c322fefc982f041",
         "inspection_tool": "python -B plus direct source/runtime inspection",
         "scope": "Original deterministic model and expected evidence"
       },
       {
         "path": "demo/native.py",
-        "sha256": "a8c038a10e0a6064175843c7bae1e683405e4a3bddd0f6d139b7c6827574df95",
+        "sha256": "d05fbc77231c69d1d6098f4906d49b5a62c2eef12ca9b3b41acfcc074d1ffc47",
         "inspection_tool": "python -B plus direct source/runtime inspection",
         "scope": "Original real native widgets and main-flow bindings"
       },
@@ -133,19 +134,19 @@
       },
       {
         "path": "expected/shell-structure.json",
-        "sha256": "e354d4a9b2f36d2f6bf2aa8f4c4cb53f383196f178cc53f0f01a97fe0e4a89b9",
+        "sha256": "54d0636dc9a9710b1ef7ce1803b8399b30a453f5af15bbc63361914c1cb9d201",
         "inspection_tool": "python -B plus direct source/runtime inspection",
         "scope": "Original deterministic model and expected evidence"
       },
       {
         "path": "expected/negative-paths.json",
-        "sha256": "56f3bc2c74e65937a430f17a9cabe4c7c36c9cd8a49eb3ba0005a81df5f44be4",
+        "sha256": "ff7193f099331c69c6a91252185c5e96698b1c00438a8875150a91707e764eb1",
         "inspection_tool": "python -B plus direct source/runtime inspection",
         "scope": "Original deterministic model and expected evidence"
       },
       {
         "path": "expected/native-smoke.json",
-        "sha256": "1553e92dae22ae6df81635ffe2ab2287bdabe0626c4757e265789a1c754da264",
+        "sha256": "9242ab62616a1b838546b266e8c84c92ada78daa35f10713afd18277a72dfa50",
         "inspection_tool": "python -B plus direct source/runtime inspection",
         "scope": "Original deterministic model and expected evidence"
       },
@@ -163,7 +164,7 @@
       },
       {
         "path": "expected/capture-review.json",
-        "sha256": "5226905f36f447bd8490bd5eab3e6ad66d6044928b5ccb8fb7988e8b82f376b6",
+        "sha256": "01de76439e04a4d595df7b06a34c5c2c374d91b67bff7881df5a874df4e7649b",
         "inspection_tool": "python -B plus direct source/runtime inspection",
         "scope": "Actual Tk interaction/capture/review evidence, separately scoped"
       }
@@ -173,7 +174,9 @@
       "Original synthetic sample array and six marker records replace all real audio, recordings, sensors, screenshots and brand assets.",
       "Complete model snapshots retain drafts/saved content, selected marker/timestamp, viewport, layout and focus in one actual undo/redo stack.",
       "Clipped native candidates were rejected; later geometry checks require mapped parent-bounded controls, all six visible marker rows and final visible text characters.",
-      "Actual Tk/X11 capture and direct inspection remain distinct from mandatory deterministic JSON/SVG and AST evidence."
+      "Actual Tk/X11 capture and direct inspection remain distinct from mandatory deterministic JSON/SVG and AST evidence.",
+      "After QA P1, actual Entry/Text identities, caret/selection/xview and per-marker caches are captured before native frame mutations and restored after content/layout callbacks without changing synthetic fixture data.",
+      "Native optional invocation and probe use the QA-required xvfb-run -d screen to avoid the observed -a/:99 startup race without weakening real X11 execution evidence."
     ],
     "fixture_origin": {
       "generator": "T306 authored JSON and helix-craft-annotation-core",
@@ -234,8 +237,8 @@
       ],
       "locator": "expected/shell-structure.json",
       "observation_scope": "source",
-      "artifact_sha256": "e354d4a9b2f36d2f6bf2aa8f4c4cb53f383196f178cc53f0f01a97fe0e4a89b9",
-      "observed_at": "2027-01-01T01:51:29Z",
+      "artifact_sha256": "54d0636dc9a9710b1ef7ce1803b8399b30a453f5af15bbc63361914c1cb9d201",
+      "observed_at": "2027-01-01T02:51:43Z",
       "tool": "python -B verify; direct source/AST inspection",
       "limitations": [
         "Structural source evidence does not prove execution, visual quality or accessibility."
@@ -251,7 +254,7 @@
       "locator": "expected/persistent-inspector.json",
       "observation_scope": "runtime",
       "artifact_sha256": "55721ce5a25534a841ecbf3cbca3f526941591019a8b8e53711866dc652d48f9",
-      "observed_at": "2027-01-01T01:51:29Z",
+      "observed_at": "2027-01-01T02:51:43Z",
       "tool": "python -B verify; two-run normalized runtime/model assertions",
       "limitations": [
         "The headless model is not a real Tk window, audio recording or device measurement."
@@ -267,7 +270,7 @@
       "locator": "expected/anchored-editor.normalized.xml",
       "observation_scope": "export",
       "artifact_sha256": "ac49cf4df29c43841156a5565520b15b7ca8b9186eb13fb9c0436e6fcf823141",
-      "observed_at": "2027-01-01T01:51:29Z",
+      "observed_at": "2027-01-01T02:51:43Z",
       "tool": "python -B verify; same-content normalized XML/JSON comparison",
       "limitations": [
         "Deterministic state drawings are not screenshots and do not establish which arrangement users prefer."
@@ -276,15 +279,15 @@
     {
       "evidence_id": "ev-annotation-native-interaction-observed",
       "label": "observed",
-      "claim": "Twenty-one actual Tk steps under Xvfb exercised PageDown/Alt navigation, F6, real Text/Entry editing, Ctrl+S, three Ctrl+Z/three Ctrl+Y operations and Ctrl+L; persistent/anchored semantic snapshots and actual editor focus match.",
+      "claim": "Twenty-one main-flow Tk steps plus six focused cases/27 actual event records under xvfb-run -d exercised navigation, Entry/Text input, Ctrl+S, undo/redo/caret/selection, marker cache, long Entry Home/End and Ctrl+L; semantic snapshots and real focus/widget targets match.",
       "source_ids": [
         "original-t306-annotation"
       ],
       "locator": "expected/native-smoke.json",
       "observation_scope": "interaction",
-      "artifact_sha256": "1553e92dae22ae6df81635ffe2ab2287bdabe0626c4757e265789a1c754da264",
-      "observed_at": "2027-01-01T01:51:29Z",
-      "tool": "Real Python 3.14.10 / Tcl-Tk 8.6.16 on Xvfb X11 with generated native key events",
+      "artifact_sha256": "9242ab62616a1b838546b266e8c84c92ada78daa35f10713afd18277a72dfa50",
+      "observed_at": "2027-01-01T02:51:43Z",
+      "tool": "Real Python 3.14.10 / Tcl-Tk 8.6.16 on Xvfb X11 with generated native key events; assertions read focus_get, Entry INSERT/selection/xview and Text LINE.COL/tag SEL",
       "limitations": [
         "One virtual X11 display and one 1560x1100 size; no screen reader, VoiceOver, physical input or cross-platform coverage."
       ]
@@ -298,8 +301,8 @@
       ],
       "locator": "expected/capture-review.json",
       "observation_scope": "render",
-      "artifact_sha256": "5226905f36f447bd8490bd5eab3e6ad66d6044928b5ccb8fb7988e8b82f376b6",
-      "observed_at": "2027-01-01T01:51:29Z",
+      "artifact_sha256": "01de76439e04a4d595df7b06a34c5c2c374d91b67bff7881df5a874df4e7649b",
+      "observed_at": "2027-01-01T02:51:43Z",
       "tool": "River view_image at 1.0 native pixels; earlier clipped candidates were rejected and not packaged",
       "limitations": [
         "Worker inspection only, not independent visual QA or assistive-technology review."
@@ -308,14 +311,14 @@
     {
       "evidence_id": "ev-annotation-negative-observed",
       "label": "observed",
-      "claim": "Fourteen negative paths per run reject missing targets, invalid zoom, empty saves, stale operation/semantic hashes, timestamp/focus/foreign SVG mutations, duplicate markers and malformed JSON without producing false output.",
+      "claim": "Seventeen negative paths per run reject missing targets, invalid zoom, empty saves, pointer/wrong-marker native contexts, incorrect native frame hash/caret/selection restoration, stale operation/semantic hashes, timestamp/focus/foreign SVG mutations, duplicate markers and malformed JSON.",
       "source_ids": [
         "original-t306-annotation"
       ],
       "locator": "expected/negative-paths.json",
       "observation_scope": "runtime",
-      "artifact_sha256": "56f3bc2c74e65937a430f17a9cabe4c7c36c9cd8a49eb3ba0005a81df5f44be4",
-      "observed_at": "2027-01-01T01:51:29Z",
+      "artifact_sha256": "ff7193f099331c69c6a91252185c5e96698b1c00438a8875150a91707e764eb1",
+      "observed_at": "2027-01-01T02:51:43Z",
       "tool": "python -B verify; direct CLI and mutation assertions",
       "limitations": [
         "Focused failures are not exhaustive fuzzing or security certification."
@@ -379,8 +382,8 @@
     },
     {
       "term": "complete-context-command-stack",
-      "definition": "One command stores before/after snapshots of saved content, drafts, selection, viewport, arrangement and focus; undo/redo restores that entire context.",
-      "observable_implementation": "AnnotationSession owns undo_stack/redo_stack; Text undo is disabled and Ctrl+Z/Y invokes the shared model.",
+      "definition": "One command stores saved content, drafts, selection, viewport, arrangement and optional JSON-native actual widget identity/caret/ranges/scroll; undo/redo restores the whole frame without pointer references.",
+      "observable_implementation": "AnnotationSession accepts native_edit_context only as copied JSON; native finalization updates the after frame/hash after actual widget callbacks, while headless JSON omits it.",
       "verification": "Three undo and three redo steps assert named commands and full snapshots; negative hashes reject stale canonical evidence.",
       "evidence_ids": [
         "ev-annotation-command-model-observed",
@@ -390,7 +393,7 @@
     {
       "term": "actual-focus-continuity",
       "definition": "Model focus follows real Tk FocusIn/focus_get and is restored alongside the command context rather than inferred from a sidebar.",
-      "observable_implementation": "F6 starts from focused_target(); _set_focus restores native widgets; native records compare actual_focus with model focus after each shortcut.",
+      "observable_implementation": "Stable annotation-label/annotation-editor IDs plus button targets are captured after X11 callbacks; Entry selection_range/icursor/xview_moveto and Text tag SEL/INSERT are restored after reinsert/regrid, including empty selection and per-marker caches.",
       "verification": "All 21 real-Tk records require matching native/model focus; capture metrics repeat it before each PNG.",
       "evidence_ids": [
         "ev-annotation-native-interaction-observed",
@@ -442,7 +445,7 @@
     },
     {
       "choice_id": "choice-whole-context-history",
-      "statement": "Three undo/redo commands restore selection, saved and editor content, viewport and focus; eight prior commands survive final navigation and layout in headless comparison.",
+      "statement": "Three main undo/redo steps still restore model state; native after-frames additionally restore the real annotation-label or annotation-editor, caret, selected ranges and scroll without generating new history.",
       "source_locator": "expected/negative-paths.json",
       "evidence_ids": [
         "ev-annotation-command-model-observed",
@@ -451,7 +454,7 @@
       "measurement": {
         "value": "3 / 3 / 8",
         "unit": "undo / redo / retained undo commands",
-        "method": "Inspect named restored_command and full before/after snapshots in deterministic and native traces."
+        "method": "Read normalized model snapshots plus actual Tk focus_get/Entry INSERT/selection/xview and Text LINE.COL/tag SEL after generated events."
       }
     },
     {
@@ -470,16 +473,16 @@
     },
     {
       "choice_id": "choice-explicit-keyboard-path",
-      "statement": "Actual bindings cover marker navigation, pan/zoom, save, undo/redo, F6 focus and layout without requiring drag or the Text private undo stack.",
+      "statement": "Actual P1 regression cases prove Entry/Text focus, caret and selection restoration through undo/redo/branching/layout, plus a 91-character Entry path with Home/End and marker-local context; 21 main-flow records remain passing.",
       "source_locator": "expected/native-smoke.json",
       "evidence_ids": [
         "ev-native-shell-structure-observed",
         "ev-annotation-native-interaction-observed"
       ],
       "measurement": {
-        "value": 21,
-        "unit": "recorded real-Tk interaction steps",
-        "method": "Generate native events, exercise actual widgets and compare model/actual focus at each step."
+        "value": "21 + 6 / 27",
+        "unit": "main-flow + focused cases / focused event records",
+        "method": "Generate real X11 key events and compare actual widget identity, Entry caret/selection/xview and Text tag ranges before/after undo/redo/save/marker/layout."
       }
     }
   ],
@@ -506,7 +509,7 @@
           "complete-context-command-stack",
           "context-anchored-selection"
         ],
-        "implementation_instruction": "Store full saved/draft/selection/viewport/layout/focus before and after every semantic command; route native undo/redo through that model and assert exact content and context on reversal.",
+        "implementation_instruction": "Store model state with optional copied JSON-native actual widget ID, Entry INSERT/selection/xview and Text INSERT/tag SEL per command frame; finalize the after-frame only after actual content/layout/X11 callbacks, never retaining Tk pointers or duplicating focus commands.",
         "verification_ids": [
           "verify-craft-annotation",
           "native-real-tk-interaction-capture"
@@ -733,7 +736,7 @@
       "media_type": "application/json",
       "origin": "Mandatory real-widget/core-linkage/dependency structural assertions, not display execution.",
       "comparison": "normalized-json",
-      "sha256_or_assertions": "e354d4a9b2f36d2f6bf2aa8f4c4cb53f383196f178cc53f0f01a97fe0e4a89b9",
+      "sha256_or_assertions": "54d0636dc9a9710b1ef7ce1803b8399b30a453f5af15bbc63361914c1cb9d201",
       "tolerance": null
     },
     {
@@ -741,9 +744,9 @@
       "path": "expected/negative-paths.json",
       "kind": "deterministic",
       "media_type": "application/json",
-      "origin": "Fourteen deterministic rejection checks per required run.",
+      "origin": "Seventeen deterministic rejection checks per required run, including native JSON-neutral context and frame caret/selection/hash integrity.",
       "comparison": "normalized-json",
-      "sha256_or_assertions": "56f3bc2c74e65937a430f17a9cabe4c7c36c9cd8a49eb3ba0005a81df5f44be4",
+      "sha256_or_assertions": "ff7193f099331c69c6a91252185c5e96698b1c00438a8875150a91707e764eb1",
       "tolerance": null
     },
     {
@@ -755,8 +758,11 @@
       "comparison": "assertion-set",
       "sha256_or_assertions": {
         "required_steps": 21,
+        "input_context_cases": 6,
+        "input_context_event_records": 27,
         "same_semantic_state": true,
-        "actual_focus": "editor",
+        "entry_focus_caret": "annotation-label / 4→5",
+        "empty_and_restored_sel": true,
         "review": "expected/capture-review.json"
       },
       "tolerance": null
@@ -805,7 +811,10 @@
       "sha256_or_assertions": {
         "captures_inspected": 2,
         "scale": "1.0",
-        "independent_qa": false
+        "independent_qa": false,
+        "input_context_cases": 6,
+        "input_context_event_records": 27,
+        "png_bytes_unchanged": true
       },
       "tolerance": null
     }
@@ -834,7 +843,7 @@
     "assertions": [
       "Two independent required runs produce identical hashes for all eight deterministic artifacts.",
       "Persistent/anchored share fixture and full semantic context while actual layout differs.",
-      "Three undo/redo steps restore full saved/draft/marker/viewport/focus state; real shell/lock linkage and 14 negative classes per run hold."
+      "Three undo/redo steps restore full model state; real shell/lock linkage and 17 negative classes per run hold, including native neutral-context and actual caret/selection/hash behavior."
     ],
     "timeout_seconds": 120,
     "required": true,
@@ -858,7 +867,7 @@
       ],
       "command_argv": [
         "xvfb-run",
-        "-a",
+        "-d",
         "-s",
         "-screen 0 1600x1200x24",
         "python3",

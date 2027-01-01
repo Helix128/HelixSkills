@@ -2,10 +2,10 @@
   "trace_id": "trace-t306-craft-annotation",
   "run_id": "run-t306-craft-annotation-inspection",
   "brief_sha256": "5765148689a87399860b75dc45153f320d2e416339bf7715cc3fbe1d06498fc5",
-  "created_at": "2027-01-01T01:51:29Z",
+  "created_at": "2027-01-01T02:51:43Z",
   "reference_id": "craft-annotation",
   "reference_schema_version": 1,
-  "reference_package_sha256": "a5fe80bd915be291edcf45f7e59b9fef51dad1d941bfa3d3ed9a3d4d646b19e1",
+  "reference_package_sha256": "04bc948e2a4cd9ae36dbec6199a248cd79e4087124fdcdfc44b0af53d9cc7b33",
   "route": {
     "design_problem": "detail-and-context",
     "medium": "native-gui",
@@ -33,9 +33,9 @@
       "label": "observed",
       "source_id": "original-t306-annotation",
       "package_locator": "expected/shell-structure.json",
-      "artifact_sha256": "e354d4a9b2f36d2f6bf2aa8f4c4cb53f383196f178cc53f0f01a97fe0e4a89b9",
+      "artifact_sha256": "54d0636dc9a9710b1ef7ce1803b8399b30a453f5af15bbc63361914c1cb9d201",
       "inspection_scope": "source",
-      "opened_at": "2027-01-01T01:51:29Z",
+      "opened_at": "2027-01-01T02:51:43Z",
       "inspection_tool": "Direct source/AST and exact lock inspection"
     },
     {
@@ -45,7 +45,7 @@
       "package_locator": "expected/persistent-inspector.json",
       "artifact_sha256": "55721ce5a25534a841ecbf3cbca3f526941591019a8b8e53711866dc652d48f9",
       "inspection_scope": "runtime",
-      "opened_at": "2027-01-01T01:51:29Z",
+      "opened_at": "2027-01-01T02:51:43Z",
       "inspection_tool": "Opened complete normalized operation snapshots and assertions"
     },
     {
@@ -55,7 +55,7 @@
       "package_locator": "expected/anchored-editor.normalized.xml",
       "artifact_sha256": "ac49cf4df29c43841156a5565520b15b7ca8b9186eb13fb9c0436e6fcf823141",
       "inspection_scope": "export",
-      "opened_at": "2027-01-01T01:51:29Z",
+      "opened_at": "2027-01-01T02:51:43Z",
       "inspection_tool": "Opened same-content normalized alternative"
     },
     {
@@ -63,9 +63,9 @@
       "label": "observed",
       "source_id": "original-t306-annotation",
       "package_locator": "expected/native-smoke.json",
-      "artifact_sha256": "1553e92dae22ae6df81635ffe2ab2287bdabe0626c4757e265789a1c754da264",
+      "artifact_sha256": "9242ab62616a1b838546b266e8c84c92ada78daa35f10713afd18277a72dfa50",
       "inspection_scope": "interaction",
-      "opened_at": "2027-01-01T01:51:29Z",
+      "opened_at": "2027-01-01T02:51:43Z",
       "inspection_tool": "Opened actual X11/Tk smoke and focus/control measurements"
     },
     {
@@ -73,9 +73,9 @@
       "label": "observed",
       "source_id": "original-t306-annotation",
       "package_locator": "expected/capture-review.json",
-      "artifact_sha256": "5226905f36f447bd8490bd5eab3e6ad66d6044928b5ccb8fb7988e8b82f376b6",
+      "artifact_sha256": "01de76439e04a4d595df7b06a34c5c2c374d91b67bff7881df5a874df4e7649b",
       "inspection_scope": "render",
-      "opened_at": "2027-01-01T01:51:29Z",
+      "opened_at": "2027-01-01T02:51:43Z",
       "inspection_tool": "River view_image at native size on both original captures"
     }
   ],
@@ -86,7 +86,7 @@
         "ev-annotation-command-model-observed",
         "ev-annotation-alternative-observed"
       ],
-      "statement": "Per-marker drafts survive selection; three undo/redo steps restore saved and editor content, marker, viewport and focus; both arrangements share eight final undo commands.",
+      "statement": "Per-marker drafts survive selection and model undo/redo still restores content, marker, viewport and focus; native command frames now additionally retain actual Entry/Text caret, ranges and scroll with fresh before/after hashes.",
       "locator": "expected/persistent-inspector.json",
       "measured_value": "3 / 3 / 8",
       "measured_unit": "undo / redo / retained commands"
@@ -96,17 +96,17 @@
       "evidence_ids": [
         "ev-annotation-native-interaction-observed"
       ],
-      "statement": "Actual key events exercise navigation, real editing, explicit save, three undo/three redo and layout; actual and model focus agree after every recorded step.",
+      "statement": "Real events cover the 21-step main flow and six focused cases/27 records: Entry caret/focus and selection are distinct from Text LINE.COL/tag SEL, long Entry reaches 91 with Home/End, and model does not duplicate history during restoration.",
       "locator": "expected/native-smoke.json",
-      "measured_value": 21,
-      "measured_unit": "real native interaction records"
+      "measured_value": "21 + 6 / 27",
+      "measured_unit": "main-flow + focused cases / actual focused event records"
     },
     {
       "observation_id": "observed-native-visible-state",
       "evidence_ids": [
         "ev-annotation-capture-observed"
       ],
-      "statement": "Both inspected windows contain all six rows, exact latch/timecode, saved/draft context, save control and complete keyboard hints without clipping.",
+      "statement": "Both original PNGs remain byte-identical and complete; the corrected underlying interaction now includes real Entry/Text caret and selection assertions rather than merely focus category editor.",
       "locator": "expected/capture-review.json",
       "measured_value": "6 / 1560x1100 / 2",
       "measured_unit": "visible markers / native px / layouts"
@@ -134,8 +134,8 @@
         "context-anchored-selection"
       ],
       "output_locator": "demo/core.py",
-      "implementation_change": "Added per-marker saved/draft state, immutable timestamps and before/after snapshots of saved content, drafts, selection, viewport, layout and focus in a real undo/redo stack.",
-      "rationale": "Text-only undo cannot restore the event and navigation context required by repeated detail work.",
+      "implementation_change": "Extended command frames with optional copied JSON-native actual widget identity, Entry INSERT/selection/xview and Text INSERT/tag SEL; finalize hash after native callbacks while headless JSON remains unchanged.",
+      "rationale": "Text-only or category-only snapshots cannot restore the exact input caret and selection shown by real Tk after undo.",
       "hypothesis_label": "inferred"
     },
     {
@@ -162,7 +162,7 @@
         "actual-focus-continuity"
       ],
       "output_locator": "demo/native.py",
-      "implementation_change": "Reused one session for persistent and anchored layouts and implemented native shortcuts, FocusIn/focus_get and same-state capture comparisons.",
+      "implementation_change": "Reused one session for both arrangements plus per-marker UI caches and stable annotation-label/editor targets; restore range/caret after regrid without forcing Text or generating history during callbacks.",
       "rationale": "Two arrangements are useful only when the actual event/editor/focus survive movement.",
       "hypothesis_label": "inferred"
     },
@@ -176,7 +176,7 @@
         "native-headless-proof-boundary"
       ],
       "output_locator": "verify",
-      "implementation_change": "Added native structural mutations plus real geometry guards for mapped controls, all six marker rows and final visible characters before capture.",
+      "implementation_change": "Added six actual Tk focus/caret/selection regression cases, stable widget-ID/frame structural checks and 17 negative paths; drain X11 callbacks under a mutation guard before finalizing hashes.",
       "rationale": "Initial source-valid candidates hid required native widgets, so headless success alone is insufficient.",
       "hypothesis_label": "inferred"
     }
@@ -206,11 +206,12 @@
         "anchored-live-editor"
       ],
       "capture_manifest_id": "native-direct-capture-review",
-      "observed_result": "At native 1560x1100, both final windows show all six markers and required controls/help, complete current latch/draft/source/timestamp and real editor focus. Earlier sixth-marker, anchored-control and context clipping was corrected; those images are not packaged.",
-      "source_observation_comparison": "Krita describes navigation/context generally but supplies no observation of these Tk pixels. Local rendering verifies only this implementation.",
+      "observed_result": "Two original PNGs remain byte-identical at 1560x1100 with complete controls. After the QA P1 reproduction, actual X11 tests additionally show Entry 4→5 with focus returning to annotation-label, Text 1.5→1.6→1.5 and correct post-redo insertion, Text SEL 1.0–1.49, Entry range restoration, 91-character Home/End and per-marker/layout continuity. No P1 behavior remains in these real checks; independent re-review remains separate.",
+      "source_observation_comparison": "Krita documentation supplies a general navigation mechanism, not these exact widget states. The earlier QA failure is resolved by own real-event evidence rather than changing a model-only assertion or a generic accessibility claim.",
       "defect_ids": [
         "initial-anchored-controls-clipped",
-        "initial-persistent-sixth-marker-hidden"
+        "initial-persistent-sixth-marker-hidden",
+        "p1-entry-text-focus-caret-selection"
       ],
       "revision_decision_ids": [
         "decision-visible-native-evidence"

@@ -62,7 +62,7 @@ def shell_violations(source, anchored_source, lock):
     if shell is None or not any(ast.unparse(base) == "tk.Frame" for base in shell.bases):
         errors.append("native_shell_missing: real AnnotationShell(tk.Frame)")
     methods = {node.name for node in shell.body if isinstance(node, ast.FunctionDef)} if shell else set()
-    required_methods = {"_build_widgets", "_bind_keyboard", "_draw_timeline", "_apply_layout", "_populate_markers", "_sync_editor", "select_marker", "previous_marker", "next_marker", "pan", "zoom", "save_annotation", "undo", "redo", "toggle_layout", "cycle_focus", "focused_target", "_on_focus_in"}
+    required_methods = {"_build_widgets", "_bind_keyboard", "_draw_timeline", "_apply_layout", "_populate_markers", "_sync_editor", "_capture_native_context", "_restore_native_context", "_remember_edit_context", "_apply_annotation_values", "_restore_cached_annotation_state", "focused_widget_id", "select_marker", "previous_marker", "next_marker", "pan", "zoom", "save_annotation", "undo", "redo", "toggle_layout", "cycle_focus", "focused_target", "_on_focus_in"}
     for method in sorted(required_methods - methods):
         errors.append(f"native-main-flow-method:{method}")
     required_tokens = [
@@ -71,7 +71,9 @@ def shell_violations(source, anchored_source, lock):
         '"<Control-z>"', '"<Control-y>"', '"<Control-s>"', '"<Control-Return>"', '"<Control-Shift-Z>"',
         '"<Alt-Left>"', '"<Alt-Right>"', '"<Alt-Up>"', '"<Alt-Down>"', '"<Prior>"', '"<Next>"',
         '"<F6>"', '"<Home>"', '"<End>"', '"<FocusIn>"', "focus_get", "event_generate", "undo=False",
-        '"waveform-timeline"', '"marker-list"', '"persistent-inspector"', '"anchored-editor"',
+        '"waveform-timeline"', '"marker-list"', '"persistent-inspector"', '"anchored-editor"', '"annotation-label"', '"annotation-editor"',
+        "set_native_edit_context", "complete_native_context", "_capture_native_context", "_restore_native_context", "_restoring_native_context",
+        "selection_range", "selection_clear", "tag_add", "tag_remove", "icursor", "xview_moveto", "<KeyPress>", "def run_focus_context_regressions()",
         "native-persistent.png", "native-anchored.png", "native-smoke.json", "sys.dont_write_bytecode = True",
     ]
     for token in required_tokens:
@@ -145,7 +147,7 @@ def structural_shell_record():
         "real_widgets": ["tk.Canvas[waveform-timeline]", "ttk.Treeview[marker-list]", "ttk.Entry[annotation-label]", "tk.Text[annotation-editor]", "tk.Text[selected-context]", "ttk.Button[save-annotation/undo/redo/layout]"],
         "shared_core": "demo/core.py / core.AnnotationSession / session.apply",
         "main_flow": list(MAIN_FLOW_FOR_RECORD),
-        "keyboard_evidence_in_source": ["real event_generate smoke", "FocusIn and focus_get", "explicit save/undo/redo/layout keys", "no Text widget private undo stack"],
+        "keyboard_evidence_in_source": ["21 main-flow records plus six focused real-Tk cases with 27 event records", "FocusIn/focus_get and stable annotation-label versus annotation-editor identities", "actual INSERT/SEL/xview captured per command frame and restored after content/layout callbacks", "explicit save/undo/redo/layout keys", "no Text widget private undo stack or callback-generated duplicate history"],
         "negative_structure_paths": negative,
         "execution_status": "not_run_by_required_headless_check; actual optional Tk execution and capture are separate observations",
         "installed_copy_import_safety": "Both native entrypoints disable bytecode before importing package modules; required runs also compare copied package bytes.",
@@ -188,6 +190,24 @@ def negative_paths(primary, alternative, primary_svg, fixture, scratch):
         raise AssertionError("empty draft was silently saved or discarded")
     checks.append({"check_id": "empty-save-rejected-draft-retained", "state": "pass", "collision": result["collision"]})
     checks.append(expect_error("unknown-operation-rejected", lambda: session.apply({"op": "clock-skew"}), "unsupported annotation operation"))
+    checks.append(expect_error("widget-pointer-context-rejected", lambda: session.set_native_edit_context(object()), "not a widget pointer"))
+    wrong_marker = {"schema_version": 1, "marker_id": "m-latch", "focused_widget_id": "annotation-editor", "entry": {"insert": 0, "selection": [], "xview": [0.0, 1.0]}, "text": {"insert": "1.0", "selection": []}}
+    checks.append(expect_error("wrong-marker-context-rejected", lambda: session.set_native_edit_context(wrong_marker), "different selected marker"))
+    native_before = {"schema_version": 1, "marker_id": "m-open", "focused_widget_id": "annotation-label", "entry": {"insert": 4, "selection": [2, 6], "xview": [0.0, 1.0]}, "text": {"insert": "1.5", "selection": ["1.0", "1.49"]}}
+    session.set_native_edit_context(native_before)
+    native_result = session.apply({"op": "edit", "label": "Doorr open"})
+    native_after = {"schema_version": 1, "marker_id": "m-open", "focused_widget_id": "annotation-label", "entry": {"insert": 5, "selection": [], "xview": [0.25, 1.0]}, "text": {"insert": "1.6", "selection": []}}
+    native_result = session.complete_native_context(native_result, native_after)
+    if native_result["state_sha256_after"] != core.digest_json(native_result["after"]) or session.undo_stack[-1]["after"]["native_edit_context"]["entry"]["insert"] != 5:
+        raise AssertionError("native after frame was not finalized before hashing")
+    native_before["entry"]["insert"] = 99
+    native_undo = session.apply({"op": "undo"})
+    if native_undo["after"]["native_edit_context"]["entry"] != {"insert": 4, "selection": [2, 6], "xview": [0.0, 1.0]}:
+        raise AssertionError("undo did not restore copied Entry caret/selected range")
+    native_redo = session.apply({"op": "redo"})
+    if native_redo["after"]["native_edit_context"] != native_after or native_redo["state_sha256_after"] != core.digest_json(native_redo["after"]):
+        raise AssertionError("redo did not restore the finalized native context and hash")
+    checks.append({"check_id": "native-command-frame-caret-selection-hash-integrity", "state": "pass", "before_widget": "annotation-label", "before_caret": 4, "after_caret": 5, "selection_restored": [2, 6]})
     core.assert_structural_alternatives(primary, alternative)
     stale = copy.deepcopy(alternative)
     stale["final_semantic_sha256"] = "0" * 64

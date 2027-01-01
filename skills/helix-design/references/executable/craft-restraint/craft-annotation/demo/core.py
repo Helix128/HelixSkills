@@ -133,6 +133,9 @@ class AnnotationSession:
         self.undo_stack = []
         self.redo_stack = []
         self.announcement = "Synthetic take ready. marker drafts are preserved until explicit save."
+        # Adapter-neutral native editor context. Headless runs leave this None,
+        # so their legacy JSON/SVG output remains byte-for-byte compatible.
+        self.native_edit_context = None
         self._clamp_view()
 
     def _clamp_view(self):
@@ -147,8 +150,42 @@ class AnnotationSession:
     def selected_timestamp(self):
         return self.timestamps[self.selected]
 
+    def set_native_edit_context(self, context):
+        """Attach JSON/native-UI state without retaining a Tk object reference."""
+        if context is None:
+            self.native_edit_context = None
+            return
+        if not isinstance(context, dict):
+            raise AnnotationError("native edit context must be a neutral mapping with actual widget IDs, not a widget pointer")
+        try:
+            json.dumps(context, ensure_ascii=False, sort_keys=True, allow_nan=False)
+        except (TypeError, ValueError) as exc:
+            raise AnnotationError(f"native edit context must be JSON-serializable, not a widget pointer: {exc}") from exc
+        if context.get("marker_id") != self.selected:
+            raise AnnotationError("native edit context belongs to a different selected marker")
+        self.native_edit_context = copy.deepcopy(context)
+
+    def complete_native_context(self, result, context):
+        """Finalize a real-widget command after native content/layout callbacks.
+
+        Native adapters call this only after the final focus/caret/selection is
+        observable. The command frame then hashes the actual before/after state.
+        Focus and undo/redo do not create or duplicate a command here.
+        """
+        self.set_native_edit_context(context)
+        previous_after = result["after"]
+        after = self.snapshot()
+        result["after"] = copy.deepcopy(after)
+        result["state_sha256_after"] = digest_json(after)
+        result["commands"] = self.command_state()
+        if result["accepted"] and result["operation"] not in ("focus", "undo", "redo") and self.undo_stack:
+            command = self.undo_stack[-1]
+            if command["after"] == previous_after:
+                command["after"] = copy.deepcopy(after)
+        return result
+
     def snapshot(self):
-        return {
+        state = {
             "saved_markers": [{"id": marker_id, **copy.deepcopy(self.saved[marker_id])} for marker_id in self.order],
             "draft_markers": [{"id": marker_id, **copy.deepcopy(self.drafts[marker_id])} for marker_id in self.order],
             "selected_marker_id": self.selected,
@@ -159,6 +196,9 @@ class AnnotationSession:
             "layout": self.layout,
             "dirty_marker_ids": self.dirty_ids(),
         }
+        if self.native_edit_context is not None:
+            state["native_edit_context"] = copy.deepcopy(self.native_edit_context)
+        return state
 
     def semantic_snapshot(self):
         state = self.snapshot()
@@ -187,6 +227,7 @@ class AnnotationSession:
         self.span = state["viewport"]["span_ms"]
         self.focus = state["focus"]
         self.layout = state["layout"]
+        self.native_edit_context = copy.deepcopy(state.get("native_edit_context"))
 
     def _reveal_selection(self):
         start, end = self.center - self.span // 2, self.center + self.span // 2

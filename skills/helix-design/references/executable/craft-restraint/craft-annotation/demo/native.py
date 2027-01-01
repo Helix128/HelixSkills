@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -40,6 +41,11 @@ class AnnotationShell(tk.Frame):
         self.session = core.AnnotationSession(self.fixture, variant)
         self.last_result = None
         self.syncing = False
+        self._restoring_native_context = False
+        self._pending_edit_context = None
+        self._last_refreshed_marker = self.session.selected
+        self._marker_ui_contexts = {}
+        self._last_editable_by_marker = {}
         self.timeline_points = {}
         self.pack(fill="both", expand=True)
         master.title("Latch study / synthetic annotation take 07")
@@ -182,7 +188,9 @@ class AnnotationShell(tk.Frame):
         self.annotation_editor.bind("<Control-Return>", lambda _event: self._keyboard(self.save_annotation))
         self.label_entry.bind("<Control-Return>", lambda _event: self._keyboard(self.save_annotation))
         self.annotation_editor.bind("<Control-a>", self._select_editor_all)
+        self.annotation_editor.bind("<KeyPress>", self._remember_edit_context, add="+")
         self.annotation_editor.bind("<KeyRelease>", self._on_edit_key)
+        self.label_entry.bind("<KeyPress>", self._remember_edit_context, add="+")
         self.label_entry.bind("<KeyRelease>", self._on_edit_key)
         for widget, callback in ((self.undo_button, self.undo), (self.redo_button, self.redo), (self.layout_button, self.toggle_layout), (self.save_button, self.save_annotation)):
             widget.bind("<Return>", lambda _event, action=callback: self._keyboard(action))
@@ -264,6 +272,12 @@ class AnnotationShell(tk.Frame):
         if editor_value != draft["note"]:
             self.annotation_editor.delete("1.0", "end")
             self.annotation_editor.insert("1.0", draft["note"])
+        # Content is already current. Only after a marker change do we restore
+        # that marker's own cached insertion/selection state, never another
+        # marker's screen leftovers. Undo/redo applies its frame explicitly later.
+        if selected != self._last_refreshed_marker:
+            self._restore_cached_annotation_state(selected)
+            self._last_refreshed_marker = selected
         view = state["viewport"]
         self._set_readonly(self.selected_context, (
             f"SELECTED {selected}\nTIMESTAMP {state['selected_timecode']} = {state['selected_timestamp_ms']} ms (immutable)\n"
@@ -330,34 +344,182 @@ class AnnotationShell(tk.Frame):
             self.waveform_timeline.focus_set()
 
     def _on_marker_select(self, _event=None):
-        if self.syncing:
+        if self.syncing or self._restoring_native_context:
             return
         selected = self.marker_list.selection()
         if selected and selected[0] != self.session.selected:
             self.select_marker(selected[0])
 
     def _on_edit_key(self, _event=None):
-        if not self.syncing:
+        if not self.syncing and not self._restoring_native_context:
             self._sync_editor()
 
+    def _context_widgets(self):
+        """Stable semantic widget IDs, independent of Tk path/regrid identity."""
+        return {
+            "annotation-label": self.label_entry,
+            "annotation-editor": self.annotation_editor,
+            "waveform-timeline": self.waveform_timeline,
+            "marker-list": self.marker_list,
+            "save-annotation": self.save_button,
+            "undo": self.undo_button,
+            "redo": self.redo_button,
+            "layout": self.layout_button,
+        }
+
+    def focused_widget_id(self):
+        actual = self.master.focus_get()
+        for widget_id, widget in self._context_widgets().items():
+            if actual == widget:
+                return widget_id
+        return None
+
+    def _annotation_values(self):
+        entry_selection = []
+        if self.label_entry.selection_present():
+            try:
+                entry_selection = [int(self.label_entry.index("sel.first")), int(self.label_entry.index("sel.last"))]
+            except tk.TclError:
+                entry_selection = []
+        return {
+            "entry": {
+                "insert": int(self.label_entry.index("insert")),
+                "selection": entry_selection,
+                "xview": [float(value) for value in self.label_entry.xview()],
+            },
+            "text": {
+                "insert": str(self.annotation_editor.index("insert")),
+                "selection": [str(self.annotation_editor.index(value)) for value in self.annotation_editor.tag_ranges("sel")],
+            },
+        }
+
+    def _capture_native_context(self):
+        """Read actual Tk state for a model frame, never a widget pointer."""
+        values = self._annotation_values()
+        selected = self.session.selected
+        self._marker_ui_contexts[selected] = copy.deepcopy(values)
+        focused = self.focused_widget_id()
+        if focused in ("annotation-label", "annotation-editor"):
+            self._last_editable_by_marker[selected] = focused
+        return {
+            "schema_version": 1,
+            "marker_id": selected,
+            "focused_widget_id": focused,
+            **values,
+        }
+
+    def _cached_annotation_values(self, marker_id):
+        values = self._marker_ui_contexts.get(marker_id)
+        if values is not None:
+            return copy.deepcopy(values)
+        # First visit to a marker: use its own content, with no borrowed
+        # selection/caret from whichever marker was previously on screen.
+        return {
+            "entry": {"insert": len(self.session.drafts[marker_id]["label"]), "selection": [], "xview": [0.0, 1.0]},
+            "text": {"insert": self.annotation_editor.index("end-1c"), "selection": []},
+        }
+
+    def _apply_annotation_values(self, values):
+        """Restore after content/layout work; also clear absent selections."""
+        entry_values, text_values = values["entry"], values["text"]
+        self.label_entry.selection_clear()
+        self.annotation_editor.tag_remove("sel", "1.0", "end")
+        length = len(self.label_entry.get())
+        insert = max(0, min(length, int(entry_values.get("insert", 0))))
+        self.label_entry.icursor(insert)
+        selection = entry_values.get("selection", [])
+        if selection:
+            first, last = max(0, min(length, int(selection[0]))), max(0, min(length, int(selection[1])))
+            if first != last:
+                self.label_entry.selection_range(first, last)
+                self.label_entry.icursor(insert)
+        xview = entry_values.get("xview") or [0.0]
+        self.label_entry.xview_moveto(xview[0])
+        self.annotation_editor.mark_set("insert", text_values.get("insert", "1.0"))
+        selection = text_values.get("selection", [])
+        for index in range(0, len(selection) - 1, 2):
+            self.annotation_editor.tag_add("sel", selection[index], selection[index + 1])
+        self.annotation_editor.see("insert")
+        self._marker_ui_contexts[self.session.selected] = copy.deepcopy({"entry": entry_values, "text": text_values})
+
+    def _restore_cached_annotation_state(self, marker_id):
+        self._apply_annotation_values(self._cached_annotation_values(marker_id))
+
+    def _restore_native_context(self, context):
+        """Restore actual widget identity/INSERT/SEL after frame restoration."""
+        if context is None:
+            raise core.AnnotationError("undo/redo native frame has no actual edit context")
+        if context.get("marker_id") != self.session.selected:
+            raise core.AnnotationError("native restoration marker differs from restored command marker")
+        previous_syncing = self.syncing
+        self.syncing = True
+        self._restoring_native_context = True
+        try:
+            self._apply_annotation_values({"entry": context["entry"], "text": context["text"]})
+            widget_id = context.get("focused_widget_id")
+            if widget_id:
+                self._context_widgets()[widget_id].focus_set()
+            # A real button or other field remains itself; never force Text on
+            # an Entry frame or vice versa simply because legacy focus='editor'.
+        finally:
+            self.syncing = previous_syncing
+            self._restoring_native_context = False
+
+    def _remember_edit_context(self, _event=None):
+        """Capture BEFORE Tk class bindings mutate content or selection."""
+        if not self.syncing and not self._restoring_native_context:
+            self._pending_edit_context = self._capture_native_context()
+
     def _sync_editor(self):
-        if self.syncing:
+        if self.syncing or self._restoring_native_context:
             return None
+        before = self._pending_edit_context or self._capture_native_context()
+        self._pending_edit_context = None
         current = self.session.drafts[self.session.selected]
         label = self.label_entry.get()
         note = self.annotation_editor.get("1.0", "end-1c")
+        self.session.set_native_edit_context(before)
         if current == {"label": label, "note": note}:
+            # Arrow/Home/End/caret-only changes update native context without
+            # creating a command or clearing redo.
+            self.session.set_native_edit_context(self._capture_native_context())
             return None
-        self.last_result = self.session.apply({"op": "edit", "label": label, "note": note})
+        self.last_result = result = self.session.apply({"op": "edit", "label": label, "note": note})
         self._refresh_all()
-        return self.last_result
+        result = self.session.complete_native_context(result, self._capture_native_context())
+        self.last_result = result
+        return result
 
     def _perform(self, action, restore_focus=True):
+        operation = action.get("op")
         self._sync_editor()
+        before = self._capture_native_context()
+        self.session.set_native_edit_context(before)
         self.last_result = result = self.session.apply(action)
         self._refresh_all()
-        if restore_focus:
+        if operation in ("undo", "redo"):
+            context = result["after"].get("native_edit_context")
+            if context is not None:
+                self._restore_native_context(context)
+            elif restore_focus:
+                self._set_focus(result["after"]["focus"])
+        elif operation == "layout":
+            self._restore_native_context(before)
+        elif restore_focus and operation != "edit":
             self._set_focus(result["after"]["focus"])
+        # X11 may not update focus_get/SEL synchronously with focus_set/tag_add.
+        # Flush those queued callbacks under a mutation guard before hashing the
+        # command's actual native after frame. Otherwise a later record sees the
+        # right widget but redo restores the stale editor captured too early.
+        previous_syncing = self.syncing
+        self.syncing = True
+        try:
+            self.master.update_idletasks()
+            self.master.update()
+        finally:
+            self.syncing = previous_syncing
+        result = self.session.complete_native_context(result, self._capture_native_context())
+        self.last_result = result
         return result
 
     def select_marker(self, marker_id, move_focus=True):
@@ -401,9 +563,16 @@ class AnnotationShell(tk.Frame):
         }
 
     def _set_focus(self, target):
-        widget = self._focus_widgets()[target]
-        if isinstance(widget, (tuple, list)):
-            widget = self.annotation_editor if target == "editor" else self.waveform_timeline if target == "timeline" else widget[0]
+        if target in self._context_widgets():
+            widget = self._context_widgets()[target]
+        else:
+            widget = self._focus_widgets()[target]
+            if target == "editor":
+                widget = self._context_widgets()[self._last_editable_by_marker.get(self.session.selected, "annotation-editor")]
+            elif target == "timeline":
+                widget = self.waveform_timeline
+            elif isinstance(widget, (tuple, list)):
+                widget = widget[0]
         widget.focus_set()
 
     def focused_target(self):
@@ -415,11 +584,17 @@ class AnnotationShell(tk.Frame):
         return None, str(actual)
 
     def _on_focus_in(self, target):
+        if self._restoring_native_context:
+            return
+        actual = self.focused_widget_id()
+        if actual in ("annotation-label", "annotation-editor"):
+            self._last_editable_by_marker[self.session.selected] = actual
         if self.syncing or self.session.focus == target:
             return
-        self.last_result = self.session.apply({"op": "focus", "target": target})
+        self.last_result = result = self.session.apply({"op": "focus", "target": target})
+        self.session.set_native_edit_context(self._capture_native_context())
         self.syncing = True
-        self._set_readonly(self.announce, f"{self.session.announcement}\nUNDO {len(self.session.undo_stack)} / REDO {len(self.session.redo_stack)} / actual-focus synchronized: {target}")
+        self._set_readonly(self.announce, f"{self.session.announcement}\nUNDO {len(self.session.undo_stack)} / REDO {len(self.session.redo_stack)} / actual-focus synchronized: {target} / widget {actual}")
         self.syncing = False
 
     def cycle_focus(self):
@@ -427,10 +602,7 @@ class AnnotationShell(tk.Frame):
         current = target or self.session.focus
         order = list(core.FOCUS_ORDER)
         following = order[(order.index(current) + 1) % len(order)] if current in order else order[0]
-        self.last_result = self.session.apply({"op": "focus", "target": following})
-        self._refresh_all()
-        self._set_focus(following)
-        return self.last_result
+        return self._perform({"op": "focus", "target": following})
 
 
 def _focus_independent(shell, target):
@@ -442,8 +614,11 @@ def _focus_independent(shell, target):
 
 def _key(shell, target, sequence):
     _focus_independent(shell, target)
-    widgets = shell._focus_widgets()[target]
-    widget = shell.annotation_editor if target == "editor" else widgets[0] if isinstance(widgets, (tuple, list)) else widgets
+    if target in shell._context_widgets():
+        widget = shell._context_widgets()[target]
+    else:
+        widgets = shell._focus_widgets()[target]
+        widget = widgets[0] if isinstance(widgets, (tuple, list)) else widgets
     widget.event_generate(sequence)
     shell.master.update_idletasks()
     shell.master.update()
@@ -451,7 +626,7 @@ def _key(shell, target, sequence):
 
 def _replace_note(shell, note):
     """Edit the real Text widget, then dispatch its actual KeyRelease binding."""
-    _focus_independent(shell, "editor")
+    shell.annotation_editor.focus_set()
     shell.annotation_editor.event_generate("<Control-a>")
     shell.master.update()
     shell.annotation_editor.event_generate("<BackSpace>")
@@ -555,6 +730,200 @@ def _capture_window(shell, path):
     }
 
 
+def _real_edit_context(shell):
+    values = shell._annotation_values()
+    return {
+        "selected_marker_id": shell.session.selected,
+        "timestamp_ms": shell.session.selected_timestamp(),
+        "layout": shell.session.layout,
+        "actual_widget_id": shell.focused_widget_id(),
+        "actual_widget_path": str(shell.master.focus_get()),
+        "model_focus_category": shell.session.focus,
+        "label": shell.label_entry.get(),
+        "note": shell.annotation_editor.get("1.0", "end-1c"),
+        **values,
+        "undo_depth": len(shell.session.undo_stack),
+        "redo_depth": len(shell.session.redo_stack),
+    }
+
+
+def run_focus_context_regressions():
+    """Additional real Tk checks for the P1 Entry/Text editing-context failure."""
+    cases = []
+
+    def new_case(case_id):
+        root = tk.Tk()
+        shell = AnnotationShell(root)
+        root.update_idletasks()
+        root.update()
+        return case_id, root, shell
+
+    def pump(root):
+        root.update_idletasks()
+        root.update()
+
+    def focus(widget, root):
+        root.focus_force()
+        widget.focus_set()
+        pump(root)
+
+    def event(widget, sequence, root):
+        widget.event_generate(sequence)
+        pump(root)
+
+    def record(case, label, shell):
+        value = _real_edit_context(shell)
+        value["step"] = label
+        case["steps"].append(value)
+        return value
+
+    # Entry: identity/caret is exact on undo and redo, even when redo is invoked
+    # from Text. Save/undo also returns to Entry, while redo returns to Save.
+    case_id, root, shell = new_case("entry-identity-caret-and-save")
+    case = {"case_id": case_id, "steps": []}
+    focus(shell.label_entry, root)
+    shell.label_entry.icursor(4)
+    assert record(case, "before Entry insertion", shell)["entry"]["insert"] == 4
+    event(shell.label_entry, "<KeyPress-r>", root)
+    event(shell.label_entry, "<KeyRelease-r>", root)
+    assert record(case, "typed r into Entry", shell)["entry"]["insert"] == 5
+    event(shell.label_entry, "<Control-z>", root)
+    restored = record(case, "undo restores Entry and caret", shell)
+    assert restored["actual_widget_id"] == "annotation-label" and restored["entry"]["insert"] == 4 and restored["label"] == "Door open"
+    event(shell.annotation_editor, "<Control-y>", root)
+    redone = record(case, "redo from Text restores Entry, not Text", shell)
+    assert redone["actual_widget_id"] == "annotation-label" and redone["entry"]["insert"] == 5 and redone["label"] == "Doorr open"
+    event(shell.label_entry, "<Control-s>", root)
+    saved = record(case, "Ctrl+S moves to real Save button", shell)
+    assert saved["actual_widget_id"] == "save-annotation" and shell.session.dirty_ids() == []
+    event(shell.save_button, "<Control-z>", root)
+    undone_save = record(case, "undo save restores Entry, not Text", shell)
+    assert undone_save["actual_widget_id"] == "annotation-label" and undone_save["entry"]["insert"] == 5
+    event(shell.annotation_editor, "<Control-y>", root)
+    redone_save = record(case, "redo save restores real Save button", shell)
+    assert redone_save["actual_widget_id"] == "save-annotation" and shell.session.dirty_ids() == []
+    cases.append(case)
+    root.destroy()
+
+    # Entry selection and scroll are also command-frame state, including the
+    # empty post-replacement selection after redo.
+    case_id, root, shell = new_case("entry-selection-and-xview")
+    case = {"case_id": case_id, "steps": []}
+    focus(shell.label_entry, root)
+    shell.label_entry.selection_range(2, 6)
+    shell.label_entry.icursor(4)
+    assert record(case, "Entry selection before replacement", shell)["entry"]["selection"] == [2, 6]
+    event(shell.label_entry, "<KeyPress-r>", root)
+    event(shell.label_entry, "<KeyRelease-r>", root)
+    event(shell.label_entry, "<Control-z>", root)
+    restored = record(case, "undo restores real Entry selection range and caret", shell)
+    assert restored["actual_widget_id"] == "annotation-label" and restored["entry"]["selection"] == [2, 6] and restored["entry"]["insert"] == 4
+    event(shell.label_entry, "<Control-y>", root)
+    redone = record(case, "redo does not invent an Entry selection", shell)
+    assert redone["entry"]["selection"] == [] and redone["actual_widget_id"] == "annotation-label"
+    cases.append(case)
+    root.destroy()
+
+    # Text: exact LINE.COL, redo, new typing at the restored place, and an
+    # abandoned redo branch cleared by a subsequent real key insertion.
+    case_id, root, shell = new_case("text-caret-branch-and-empty-selection")
+    case = {"case_id": case_id, "steps": []}
+    focus(shell.annotation_editor, root)
+    shell.annotation_editor.mark_set("insert", "1.5")
+    assert record(case, "Text caret before r", shell)["text"]["insert"] == "1.5"
+    event(shell.annotation_editor, "<KeyPress-r>", root)
+    event(shell.annotation_editor, "<KeyRelease-r>", root)
+    assert record(case, "Text caret after r", shell)["text"]["insert"] == "1.6"
+    event(shell.annotation_editor, "<Control-z>", root)
+    undone = record(case, "Text undo restores caret and empty SEL", shell)
+    assert undone["text"]["insert"] == "1.5" and undone["text"]["selection"] == []
+    event(shell.annotation_editor, "<Control-Shift-Z>", root)
+    event(shell.annotation_editor, "<KeyRelease-Z>", root)
+    redone = record(case, "Text redo restores caret and empty SEL", shell)
+    assert redone["text"]["insert"] == "1.6" and redone["text"]["selection"] == []
+    event(shell.annotation_editor, "<KeyPress-x>", root)
+    event(shell.annotation_editor, "<KeyRelease-x>", root)
+    branched = record(case, "new typing continues at restored position and clears redo", shell)
+    assert branched["text"]["insert"] == "1.7" and branched["redo_depth"] == 0 and "Initirxal seam" in branched["note"]
+    event(shell.annotation_editor, "<Control-z>", root)
+    assert record(case, "abandoned redo branch undo removes x", shell)["text"]["insert"] == "1.6"
+    event(shell.annotation_editor, "<KeyPress-y>", root)
+    event(shell.annotation_editor, "<KeyRelease-y>", root)
+    abandoned = record(case, "typing y invalidates pending redo without duplication", shell)
+    assert abandoned["redo_depth"] == 0 and abandoned["text"]["insert"] == "1.7"
+    cases.append(case)
+    root.destroy()
+
+    # Text selection-all: undo restores the actual SEL range and insertion after
+    # rebuilding content; redo leaves the truly empty replacement selection.
+    case_id, root, shell = new_case("text-tag-sel-restoration")
+    case = {"case_id": case_id, "steps": []}
+    focus(shell.annotation_editor, root)
+    event(shell.annotation_editor, "<Control-a>", root)
+    selected = record(case, "Text select-all before replacement", shell)
+    assert selected["text"]["selection"] == ["1.0", "1.49"]
+    event(shell.annotation_editor, "<KeyPress-r>", root)
+    event(shell.annotation_editor, "<KeyRelease-r>", root)
+    event(shell.annotation_editor, "<Control-z>", root)
+    restored = record(case, "Text undo restores original content and SEL", shell)
+    assert restored["text"]["selection"] == ["1.0", "1.49"] and restored["text"]["insert"] == "1.0"
+    event(shell.annotation_editor, "<Control-y>", root)
+    redone = record(case, "Text redo leaves intentionally empty SEL", shell)
+    assert redone["text"]["selection"] == [] and redone["text"]["insert"] == "1.1"
+    cases.append(case)
+    root.destroy()
+
+    # 91 real character insertions, per-marker cache, save/select return, and
+    # Home/End with the actual long Entry horizontal view.
+    case_id, root, shell = new_case("long-entry-marker-cache-home-end")
+    case = {"case_id": case_id, "steps": []}
+    focus(shell.label_entry, root)
+    shell.label_entry.selection_range(0, "end")
+    pump(root)
+    long_label = "LONG LABEL " + "X" * 80
+    for character in long_label:
+        sequence = "<KeyPress-space>" if character == " " else f"<KeyPress-{character}>"
+        event(shell.label_entry, sequence, root)
+        event(shell.label_entry, sequence.replace("KeyPress", "KeyRelease"), root)
+    typed = record(case, "91 characters entered with actual key events", shell)
+    assert typed["label"] == long_label and typed["entry"]["insert"] == 91 and typed["undo_depth"] == 91
+    event(shell.label_entry, "<Control-s>", root)
+    event(shell.save_button, "<Alt-n>", root)
+    away = record(case, "different marker does not share long Entry context", shell)
+    assert away["selected_marker_id"] == "m-latch" and away["label"] == "Latch click" and away["entry"]["insert"] == len("Latch click")
+    event(shell.waveform_timeline, "<Alt-p>", root)
+    returned = record(case, "return restores m-open and cached long caret", shell)
+    assert returned["selected_marker_id"] == "m-open" and returned["label"] == long_label and returned["entry"]["insert"] == 91 and returned["timestamp_ms"] == 1200
+    focus(shell.label_entry, root)
+    event(shell.label_entry, "<Home>", root)
+    home = record(case, "long Entry Home reaches index 0", shell)
+    event(shell.label_entry, "<End>", root)
+    ending = record(case, "long Entry End reaches index 91 and scrolls to its tail", shell)
+    assert home["entry"]["insert"] == 0 and ending["entry"]["insert"] == 91
+    assert 0 <= ending["entry"]["xview"][0] <= ending["entry"]["xview"][1] <= 1
+    cases.append(case)
+    root.destroy()
+
+    # Layout retains actual Entry focus/caret/selection/text and marker state
+    # when Ctrl+L arrives from Entry rather than from a layout button.
+    case_id, root, shell = new_case("layout-from-selected-entry")
+    case = {"case_id": case_id, "steps": []}
+    focus(shell.label_entry, root)
+    shell.label_entry.selection_range(2, 6)
+    shell.label_entry.icursor(4)
+    before_history = (len(shell.session.undo_stack), len(shell.session.redo_stack))
+    event(shell.label_entry, "<Control-l>", root)
+    anchored = record(case, "persistent to anchored retains Entry and range", shell)
+    assert anchored["actual_widget_id"] == "annotation-label" and anchored["entry"]["selection"] == [2, 6] and anchored["entry"]["insert"] == 4 and anchored["layout"] == "anchored-editor"
+    event(shell.label_entry, "<Control-l>", root)
+    persistent = record(case, "anchored to persistent retains same Entry frame", shell)
+    assert persistent["actual_widget_id"] == "annotation-label" and persistent["entry"]["selection"] == [2, 6] and persistent["entry"]["insert"] == 4 and persistent["layout"] == "persistent-inspector"
+    assert persistent["undo_depth"] == before_history[0] + 2 and persistent["redo_depth"] == before_history[1]
+    cases.append(case)
+    root.destroy()
+    return cases
+
+
 def run_smoke(root, variant, output_root):
     output_root.mkdir(parents=True, exist_ok=True)
     if variant != "persistent-inspector":
@@ -652,6 +1021,7 @@ def run_smoke(root, variant, output_root):
     anchored_capture = _capture_window(shell, output_root / "native-anchored.png")
     anchored_state = shell.session.snapshot()
     record("anchored-editor captured at the same semantic state", "m-latch", "editor")
+    input_context_cases = run_focus_context_regressions()
 
     report = {
         "schema_version": 1,
@@ -678,6 +1048,10 @@ def run_smoke(root, variant, output_root):
             "anchored_state": anchored_state,
         },
         "steps": steps,
+        "main_flow_step_count": len(steps),
+        "input_context_case_count": len(input_context_cases),
+        "input_context_event_record_count": sum(len(case["steps"]) for case in input_context_cases),
+        "input_context_regressions": input_context_cases,
         "layout_observations": [persistent_metrics, anchored_metrics],
         "captures": [persistent_capture, anchored_capture],
         "visual_review_status": "pending separate direct image inspection; this runtime report does not self-certify visual quality",
@@ -698,7 +1072,7 @@ def probe_tools():
     except (tk.TclError, OSError) as exc:
         print(json.dumps({"state": "unavailable", "reason": f"{type(exc).__name__}: {exc}"}, sort_keys=True))
         return 3
-    print(json.dumps({"state": "runtime-tools-present-not-a-ui-pass", "tcl_tk_patchlevel": patchlevel, "requires": "xvfb-run -a python3 demo/native.py --smoke --output-root ..."}, sort_keys=True))
+    print(json.dumps({"state": "runtime-tools-present-not-a-ui-pass", "tcl_tk_patchlevel": patchlevel, "requires": "xvfb-run -d -s '-screen 0 1600x1200x24' python3 demo/native.py --smoke --output-root ..."}, sort_keys=True))
     return 0
 
 

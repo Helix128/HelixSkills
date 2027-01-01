@@ -4,7 +4,7 @@
 
 Use this for repeated annotation/detail work where navigating or switching an editor must not lose the selected recording event, exact timestamp, uncommitted copy, command history or actual keyboard focus. Do not use it when a short modal edit provides an adequate flow without repeated comparison of surrounding details. The [machine-readable reference](reference.json) and [causal transfer trace](reference-transfer.trace.json) are the metadata sources of truth.
 
-- **[O] observed** — deterministic model/SVG/negative paths, mandatory real-Tk source structure, 21 actual native interaction steps and two directly inspected `1560×1100` own-window captures.
+- **[O] observed** — deterministic model/SVG/negative paths, mandatory real-Tk source structure, 21 main-flow steps plus six focused Entry/Text cases with 27 actual event records, and two directly inspected `1560×1100` own-window captures.
 - **[P] published** — [Krita 5.3 Overview](https://docs.krita.org/en/reference_manual/dockers/overview.html) documents full-image navigation/zoom/view-rectangle behavior; the inherited [Apple Keyboard HIG](https://developer.apple.com/design/human-interface-guidelines/keyboards/) supplies keyboard-convention guidance. Neither was rerun or copied as a complete application.
 - **[I] inferred** — retaining exact context, separating drafts/saved state and snapshotting the whole editing context are this package's transfer hypothesis, not a source-prescribed interface or proven user-performance improvement.
 - **[U] unresolved** — VoiceOver/screen readers, other platforms/themes/scaling, broader physical input, general resize behavior and user preference between arrangements.
@@ -44,13 +44,17 @@ No drag is required. Every displayed command below is bound to the shared model 
 
 The Text widget's private `undo=False` is intentional: **Ctrl+Z/Ctrl+Y operate the shared command stack**, so undo is not just text reversal. An initial latch draft survives selecting relay and returning. Relay is explicitly saved; undoing selection, save and draft restores the prior marker, saved source, editor content, viewport and focus. Three redos reapply those exact named commands.
 
+Each native command frame optionally stores JSON-native actual widget identity (`annotation-label` Entry versus `annotation-editor` Text), Entry INSERT/selection/xview and Text INSERT/`tag SEL`. `KeyPress` captures state before Tk class bindings mutate content. Regrid/content updates finish before caret/ranges/focus are restored; X11 callbacks are drained under a mutation guard before final hashed after-frames are captured. Focus callbacks cannot create duplicate commands. Headless legacy JSON omits this optional context.
+
+The focused real-X11 checks assert Entry caret `4→5` on the original text, undo to Entry caret `4` (not Text), redo from actual Text back to Entry caret `5`, and Save→undo→redo returning each real target. Entry range `2..6` is restored verbatim and no replacement selection is invented. Text goes `1.5→1.6`, undo to `1.5`, redo to `1.6`, then inserts at `1.7` instead of appending. `tag SEL 1.0–1.49` returns on undo and is empty after true replacement redo. Long Entry typing reaches `91`; markers keep their own values/carets; Home/End are `0/91`. Ctrl+L from Entry keeps Entry, range and caret through both layouts. These checks read `focus_get`, widget indices and tag ranges after real events, not just core state.
+
 ## Real native interaction/capture observation
 
 Regenerate the optional real-X11 proof when the probe finds the tools:
 
 ```sh
 OUT=$(mktemp -d)
-xvfb-run -a -s '-screen 0 1600x1200x24' \
+xvfb-run -d -s '-screen 0 1600x1200x24' \
   python3 -B demo/native.py --smoke --output-root "$OUT"
 ```
 
@@ -61,7 +65,7 @@ The smoke creates a real Tk window, generates actual key events, edits real Entr
 | [persistent native window](expected/native-persistent.png) | All six markers, exact latch/timestamp, saved source, dirty draft, save control, undo/redo state and full keyboard help at `1560×1100`. |
 | [anchored native window](expected/native-anchored.png) | Same session state after Ctrl+L, all six table rows, complete inspector/editor/save/status/help at `1560×1100`; editor focus retained. |
 
-The [21-step runtime record](expected/native-smoke.json) and [direct capture review](expected/capture-review.json) contain actual hashes, geometry and limitations. Earlier clipped captures were rejected and are not packaged. This is worker inspection, not independent QA or an assistive-technology result.
+The [21-step main-flow plus six-case/27-record runtime report](expected/native-smoke.json) and [direct capture review](expected/capture-review.json) contain actual hashes, exact focus/caret/selection evidence, geometry and limitations. Earlier clipped captures and the P1 focus/caret defects were rejected; the final PNGs are byte-identical originals, while the enriched runtime JSON and source/evidence hashes changed. This is worker inspection, not independent QA or an assistive-technology result.
 
 ## Mandatory headless core — additional evidence, not shell replacement
 
@@ -76,7 +80,7 @@ python3 -B demo/core.py --fixture demo/fixture.json \
 python3 -B verify --output-root "$OUT/verify"
 ```
 
-`verify` performs **two** independent runs and compares normalized JSON, raw SVG SHA-256, canonical XML, whole-state semantics and native source/lock structure against [expected](expected/negative-paths.json). It does not write package inputs. Fourteen negative paths per run reject missing selection/focus, invalid zoom, empty explicit saves, stale expected semantic/operation hashes, timestamp/focus/foreign-object mutations, duplicate markers, malformed JSON and unknown arrangements.
+`verify` performs **two** independent runs and compares normalized JSON, raw SVG SHA-256, canonical XML, whole-state semantics and native source/lock structure against [expected](expected/negative-paths.json). It does not write package inputs. Seventeen negative paths per run reject missing selection/focus, invalid zoom, empty explicit saves, non-serializable or wrong-marker native contexts, incorrect native frame hashes/caret/selection restoration, stale expected semantic/operation hashes, timestamp/focus/foreign-object mutations, duplicate markers, malformed JSON and unknown arrangements.
 
 Primary headless artifacts:
 
