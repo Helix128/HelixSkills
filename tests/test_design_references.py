@@ -285,6 +285,86 @@ class RealPackageTests(ReferenceFixture):
                 self.assertEqual(pristine, (PACKAGE / "reference.json").read_bytes())
                 self.assertEqual(shipped_index, INDEX.read_bytes())
 
+    def test_json_document_boundaries_return_controlled_cli_failures(self):
+        installed = self.temp / "installed boundary CLI with spaces" / "skills/helix-design"
+        shutil.copytree(ROOT / "skills/helix-design", installed, ignore=shutil.ignore_patterns("__pycache__"))
+        script = installed / "scripts/validate_references.py"
+        other_cwd = self.temp / "unrelated boundary working directory"
+        other_cwd.mkdir()
+        shipped_index = INDEX.read_bytes()
+        # The array case repeats the original full CLI repro. For the other cases,
+        # --skip-run sets run_checks=False; it does not skip document/schema validation.
+        # Reuse one real corpus root instead of copying it for every JSON type.
+        root = self.temp / "private invalid document root with spaces"
+        shutil.copytree(installed / "references/executable", root)
+        (root / "INDEX.md").unlink()
+        document = root / "swiss-availability/reference.json"
+        pristine = document.read_bytes()
+        self.assertFalse((root / "INDEX.md").exists())
+        for name, payload, expected_type, skip_run in (
+            ("array", b'["valid decoded array"]\n', "array", False),
+            ("empty-array", b"[]\n", "array", True),
+            ("null", b"null\n", "null", True),
+            ("boolean", b"true\n", "boolean", True),
+            ("integer", b"42\n", "integer", True),
+            ("float", b"1.5\n", "number", True),
+            ("string", b'"valid decoded string"\n', "string", True),
+            ("empty-object", b"{}\n", None, True),
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(pristine, document.read_bytes())
+                document.write_bytes(payload)
+                inputs = {path.relative_to(root).as_posix(): path.read_bytes() for path in root.rglob("*") if path.is_file()}
+                report_path = self.temp / f"{name} boundary report.json"
+                command = [
+                    sys.executable, "-B", str(script), "--root", str(root),
+                    "--complete", "--initial-corpus", "--generate-index",
+                    "--report", str(report_path),
+                ]
+                if skip_run:
+                    command.append("--skip-run")
+                completed = validator.GroupExecutor(timing_report=self.temp / f"{name} boundary timing.jsonl").run(
+                    command, cwd=other_cwd, capture_output=True, text=True,
+                    timeout=90, check=False, phase=f"document-{name}",
+                )
+                output = completed.stdout + completed.stderr
+                self.assertEqual(1, completed.returncode, output)
+                self.assertNotIn("Traceback", output, output)
+                self.assertNotIn("AttributeError", output, output)
+                summary = json.loads(completed.stdout)
+                self.assertEqual("fail", summary["state"])
+                self.assertEqual(12, summary["references"])
+                self.assertGreater(summary["errors"], 0)
+                self.assertNotIn("ready", summary)
+                report = json.loads(report_path.read_text(encoding="utf-8"))
+                self.assertEqual("fail", report["state"])
+                failed = next(item for item in report["references"] if item["reference_id"] == "swiss-availability")
+                self.assertEqual("fail", failed["state"])
+                self.assertEqual([], failed["checks"])
+                self.assertEqual([], failed["optional_checks"])
+                codes = {item["code"] for item in failed["errors"]}
+                if expected_type is not None:
+                    self.assertEqual("invalid", failed["status"])
+                    self.assertEqual({"reference_document_invalid"}, codes)
+                    error = failed["errors"][0]
+                    self.assertIn("swiss-availability/reference.json", error["message"])
+                    self.assertTrue(
+                        error["message"].endswith(f": expected JSON object, got {expected_type}"),
+                        error["message"],
+                    )
+                else:
+                    self.assertNotIn("status", failed)
+                    self.assertIn("schema_required", codes)
+                    self.assertNotIn("reference_document_invalid", codes)
+                    paths = {item["path"] for item in failed["errors"]}
+                    self.assertIn("$.id", paths)
+                    self.assertIn("$.medium", paths)
+                self.assertFalse(list(root.rglob("INDEX.md")), output)
+                self.assertEqual(inputs, {path.relative_to(root).as_posix(): path.read_bytes() for path in root.rglob("*") if path.is_file()})
+                self.assertEqual(pristine, (PACKAGE / "reference.json").read_bytes())
+                self.assertEqual(shipped_index, INDEX.read_bytes())
+                document.write_bytes(pristine)
+
 
 class ReferenceIndexTests(unittest.TestCase):
     def setUp(self):

@@ -367,6 +367,12 @@ def validate_package(package, schema=None, root=None, run_checks=False, timing_r
             "errors": [_error("reference_document_invalid", "$", f"{document}: {exc}")],
             "state": "fail", "checks": [], "optional_checks": [],
         }
+    if not isinstance(data, dict):
+        return {
+            "reference_id": package.name, "status": "invalid",
+            "errors": [_error("reference_document_invalid", "$", f"{document}: expected JSON object, got {_json_type(data)}")],
+            "state": "fail", "checks": [], "optional_checks": [],
+        }
     schema = schema or json.loads((Path(__file__).resolve().parents[1] / "references/executable/schema.json").read_text(encoding="utf-8"))
     errors = validate_against_schema(data, schema)
     # Structural checks below are deliberately conditional so malformed fixtures produce
