@@ -1,0 +1,107 @@
+[
+  {
+    "command": "python -B scripts/luma.py render original-recipe.json original.png --backend cpu",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "original.png",
+      "size": [
+        180,
+        120
+      ],
+      "events": []
+    },
+    "stderr": ""
+  },
+  {
+    "command": "python -B scripts/luma.py render previous-recipe.json previous.png --backend cpu",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "previous.png",
+      "size": [
+        180,
+        120
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.texture.grain",
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": "python -B scripts/luma.py render recipe.json output.png --backend cpu",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "output.png",
+      "size": [
+        180,
+        120
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.texture.grain",
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.texture.paper",
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": "python -B scripts/luma.py render edit-recipe.json edited.png --backend cpu",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "edited.png",
+      "size": [
+        180,
+        120
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.texture.grain",
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        },
+        {
+          "backend": "cpu",
+          "op": "flagship.texture.paper",
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "command": "python -B scripts/luma.py render control-recipe.json control-output.png --backend cpu",
+    "backend_requested": "cpu",
+    "result": {
+      "output": "control-output.png",
+      "size": [
+        180,
+        120
+      ],
+      "events": [
+        {
+          "backend": "cpu",
+          "op": "flagship.texture.grain",
+          "reason": "CPU requested",
+          "algorithm_version": 1
+        }
+      ]
+    },
+    "stderr": ""
+  }
+]
