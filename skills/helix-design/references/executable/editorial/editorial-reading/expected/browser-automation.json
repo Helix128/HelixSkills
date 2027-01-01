@@ -1,0 +1,597 @@
+{
+  "automation": "Original scratch CDP client; Page/Runtime/Input domains; local file entrypoints only; device scale factor 1",
+  "browser": "Chromium 159.0.8154.112 Arch Linux",
+  "chart_geometry_status": {
+    "artifact": "expected/chart-geometry.json",
+    "artifact_sha256": "2986ab235e668ff3616f36dd7e013e345e6fb1bca1b7680e8f7172edeae1445a",
+    "hour_records": 18,
+    "measured_hour_tick_pairs": 16,
+    "min_gap_pairs": [
+      {
+        "gap_css_px": 7.3747799298344034,
+        "time": "06:10",
+        "variant": "paced"
+      },
+      {
+        "gap_css_px": 7.3747799298344034,
+        "time": "06:10",
+        "variant": "linear"
+      }
+    ],
+    "min_vertical_gap_css_px": 7.3747799298344034,
+    "no_tick_records_for_intentional_null": 2,
+    "overlap_count": 0
+  },
+  "interaction_ready": true,
+  "keyboard": {
+    "alternative-display-after-details-open": "none",
+    "before-details-tab-order": [
+      "note-ref-sampling-note-interval-paragraph",
+      "SUMMARY"
+    ],
+    "desktop-after-chapter-tab": "note-ref-station-note-opening-paragraph",
+    "desktop-chapter-activation": {
+      "focus": "chapter-first-light",
+      "hash": "#chapter-first-light"
+    },
+    "desktop-chapter-focus": "index-first-light",
+    "desktop-first-tab": "skip-link",
+    "desktop-skip-activation": {
+      "focus": "main-content",
+      "hash": "#main-content"
+    },
+    "details-activation": true,
+    "expanded-table-min-font-px": 13.6,
+    "mobile-main-activation": {
+      "focus": "main-content",
+      "hash": "#main-content"
+    },
+    "mobile-note-activation": {
+      "focus": "note-station-note",
+      "hash": "#note-station-note",
+      "targetBackground": "rgb(255, 240, 184)"
+    },
+    "mobile-note-before": "note-ref-station-note-opening-paragraph",
+    "mobile-return-activation": {
+      "focus": "note-ref-station-note-opening-paragraph",
+      "hash": "#note-ref-station-note-opening-paragraph"
+    },
+    "mobile-return-focus": "return-link",
+    "mobile-skip-focus": "skip-link",
+    "routes": {
+      "linear": {
+        "after_skip_activation": [
+          "skip-link",
+          {
+            "focus": "main-content",
+            "hash": "#main-content"
+          },
+          "note-ref-station-note-opening-paragraph"
+        ],
+        "ordinary_chapter_navigation": [
+          "skip-link",
+          "index-first-light",
+          {
+            "focus": "chapter-first-light",
+            "hash": "#chapter-first-light"
+          },
+          "note-ref-station-note-opening-paragraph"
+        ]
+      },
+      "paced": {
+        "after_skip_activation": [
+          "skip-link",
+          {
+            "focus": "main-content",
+            "hash": "#main-content"
+          },
+          "note-ref-station-note-opening-paragraph"
+        ],
+        "ordinary_chapter_navigation": [
+          "skip-link",
+          "index-first-light",
+          {
+            "focus": "chapter-first-light",
+            "hash": "#chapter-first-light"
+          },
+          "note-ref-station-note-opening-paragraph"
+        ]
+      }
+    },
+    "visible-data-tables-after-details-open": 1
+  },
+  "limits": [
+    "Chromium headless only; no Firefox, Safari, screen reader or physical mobile device was exercised.",
+    "Programmatic key dispatch is browser interaction evidence, not a human usability study.",
+    "PNG inspection records this Chromium/Linux render only and is not a cross-browser pixel baseline."
+  ],
+  "page_network_urls": [],
+  "schema_version": 1,
+  "screenshots": [
+    {
+      "bytes": 147071,
+      "path": "desktop-chapter-focus.png",
+      "sha256": "c0a442870b8666d8de302f1154b870dfd34565f41ca68455e3c27c487420904b"
+    },
+    {
+      "bytes": 135394,
+      "path": "desktop-chart-crop.png",
+      "sha256": "b48310b25b85ee07420023362be76ce428d04270dc7b4535afb78648b5372d4d"
+    },
+    {
+      "bytes": 165356,
+      "path": "desktop-dense-crop.png",
+      "sha256": "5cff9a9fa40015b0ba5d61c3cd29760c8ab64bd4cbe99241d28da82d6a750cb7"
+    },
+    {
+      "bytes": 739135,
+      "path": "desktop-linear-full.png",
+      "sha256": "d3f549bc814aede7569ac340384b9e7e65edf1b0e9bc48f8b012b6288f4e74f8"
+    },
+    {
+      "bytes": 98809,
+      "path": "desktop-linear.png",
+      "sha256": "8addabb572def35478645a71276bd8eefe79ab74210642d903b3debc40dd42ce"
+    },
+    {
+      "bytes": 777615,
+      "path": "desktop-primary-full.png",
+      "sha256": "e1f8b20c7fc09fb63a1b098d041dfb4ce075c335c05c74dad2e323052e98d89a"
+    },
+    {
+      "bytes": 138966,
+      "path": "desktop-primary.png",
+      "sha256": "0eac2448f173ef2baa962d17f5fee2ffb9bcb3bc633385eacd095b7188bcc58d"
+    },
+    {
+      "bytes": 63368,
+      "path": "mobile-chart-crop.png",
+      "sha256": "aa050f2593171245ed0e3d51f4c8ab5d1d2e0251cfc8c36940b1cb51491674db"
+    },
+    {
+      "bytes": 57122,
+      "path": "mobile-chart-details-focus.png",
+      "sha256": "414e5da92795e1f4fc64075855e3c0d6c9c344dbdf3842dbd4bcc2287df02807"
+    },
+    {
+      "bytes": 68714,
+      "path": "mobile-footnote-focus.png",
+      "sha256": "131ce1dc7549db45b051d9fd81b3a03bbdaa72cd47a228f36854a25e2df01832"
+    },
+    {
+      "bytes": 68318,
+      "path": "mobile-linear.png",
+      "sha256": "da4f0bf81a6bdaf34f9f7cf2bc24aae9a95d7ba7f12f3f601430b703dfbf42e4"
+    },
+    {
+      "bytes": 724985,
+      "path": "mobile-primary-full.png",
+      "sha256": "8cd33567741b8ab85a98769b5d91b6d5efd186993ad8a66370180e92577a0c91"
+    },
+    {
+      "bytes": 72243,
+      "path": "mobile-primary.png",
+      "sha256": "ad124c9bc93da421a0ed50aa0f5616caef422bf40822fd49b72e58442bc27227"
+    },
+    {
+      "bytes": 86294,
+      "path": "mobile-reading-crop.png",
+      "sha256": "cb84a39a296631d3fb28418fcb57ceffb2b61d283c86c9639da0519ada833397"
+    },
+    {
+      "bytes": 86354,
+      "path": "mobile-return-focus.png",
+      "sha256": "6c504b3d354db1c3295ffd279ebb7cd7c283709c0ede61a11ffc4e7acf6fe638"
+    },
+    {
+      "bytes": 62137,
+      "path": "narrow-chart-crop.png",
+      "sha256": "c263752875e118b2ebb5ee6e290f42b337ad75a194ae07a45b014bb1da71886e"
+    },
+    {
+      "bytes": 58107,
+      "path": "narrow-primary.png",
+      "sha256": "721cd3697843e01885564b920fb1472c76f69bd0a06310887b72a410a8731b20"
+    }
+  ],
+  "viewports": {
+    "desktop-linear": {
+      "alternativeCounter": "none",
+      "bodyWidth": 1440,
+      "brokenFragments": [],
+      "chapterCount": 4,
+      "chart": {
+        "alternativeDisplay": "none",
+        "alternativeMinFontPx": 18,
+        "alternativeTableDisplay": "table",
+        "rowCounts": [
+          9,
+          9
+        ],
+        "svgLabelCssEquivalentPx": 13.813419117647058,
+        "svgLabelUserUnits": 20,
+        "svgTickDisplay": "block",
+        "svgWidth": 594,
+        "tableCount": 2,
+        "tablesMatch": true
+      },
+      "duplicateIds": [],
+      "font": "Charter, \"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", serif",
+      "height": 1000,
+      "indexPosition": "static",
+      "instrumentColumns": "auto",
+      "mainMeasure": 594,
+      "noteCount": 3,
+      "ready": "true",
+      "scrollHeight": 5819,
+      "scrollWidth": 1440,
+      "sourceIds": [
+        "article-publication",
+        "article-title",
+        "article-dek",
+        "article-author",
+        "article-disclosure",
+        "heading-first-light",
+        "opening-paragraph",
+        "arrival-paragraph",
+        "heading-useful-interval",
+        "interval-paragraph",
+        "interval-quotation",
+        "wake-paragraph",
+        "chart-summary",
+        "chart-title",
+        "chart-caption",
+        "heading-instrument-limits",
+        "instrument-paragraph",
+        "absence-paragraph",
+        "repair-paragraph",
+        "heading-second-reading",
+        "return-paragraph",
+        "handover-paragraph",
+        "closing-quotation",
+        "closing-paragraph",
+        "endnote-station-note",
+        "endnote-sampling-note",
+        "endnote-instrument-note"
+      ],
+      "title": "Reading a river between the ticks of a clock — Bellwater Letters",
+      "width": 1440
+    },
+    "desktop-primary": {
+      "alternativeCounter": "none",
+      "bodyWidth": 1440,
+      "brokenFragments": [],
+      "chapterCount": 4,
+      "chart": {
+        "alternativeDisplay": "none",
+        "alternativeMinFontPx": 18,
+        "alternativeTableDisplay": "table",
+        "rowCounts": [
+          9,
+          9
+        ],
+        "svgLabelCssEquivalentPx": 13.813419117647058,
+        "svgLabelUserUnits": 20,
+        "svgTickDisplay": "block",
+        "svgWidth": 594,
+        "tableCount": 2,
+        "tablesMatch": true
+      },
+      "duplicateIds": [],
+      "font": "Charter, \"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", serif",
+      "height": 1000,
+      "indexPosition": "sticky",
+      "instrumentColumns": "2",
+      "mainMeasure": 594,
+      "noteCount": 3,
+      "ready": "true",
+      "scrollHeight": 6121,
+      "scrollWidth": 1440,
+      "sourceIds": [
+        "article-publication",
+        "article-title",
+        "article-dek",
+        "article-author",
+        "article-disclosure",
+        "heading-first-light",
+        "opening-paragraph",
+        "arrival-paragraph",
+        "heading-useful-interval",
+        "interval-paragraph",
+        "interval-quotation",
+        "wake-paragraph",
+        "chart-summary",
+        "chart-title",
+        "chart-caption",
+        "heading-instrument-limits",
+        "instrument-paragraph",
+        "absence-paragraph",
+        "repair-paragraph",
+        "heading-second-reading",
+        "return-paragraph",
+        "handover-paragraph",
+        "closing-quotation",
+        "closing-paragraph",
+        "endnote-station-note",
+        "endnote-sampling-note",
+        "endnote-instrument-note"
+      ],
+      "title": "Reading a river between the ticks of a clock — Bellwater Letters",
+      "width": 1440
+    },
+    "mobile-linear": {
+      "alternativeCounter": "none",
+      "bodyWidth": 390,
+      "brokenFragments": [],
+      "chapterCount": 4,
+      "chart": {
+        "alternativeDisplay": "block",
+        "alternativeMinFontPx": 14,
+        "alternativeTableDisplay": "table",
+        "rowCounts": [
+          9,
+          9
+        ],
+        "svgLabelCssEquivalentPx": 8.697610294117647,
+        "svgLabelUserUnits": 20,
+        "svgTickDisplay": "none",
+        "svgWidth": 374,
+        "tableCount": 2,
+        "tablesMatch": true
+      },
+      "duplicateIds": [],
+      "font": "Charter, \"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", serif",
+      "height": 844,
+      "indexPosition": "static",
+      "instrumentColumns": "auto",
+      "mainMeasure": 358,
+      "noteCount": 3,
+      "ready": "true",
+      "scrollHeight": 7589,
+      "scrollWidth": 390,
+      "sourceIds": [
+        "article-publication",
+        "article-title",
+        "article-dek",
+        "article-author",
+        "article-disclosure",
+        "heading-first-light",
+        "opening-paragraph",
+        "arrival-paragraph",
+        "heading-useful-interval",
+        "interval-paragraph",
+        "interval-quotation",
+        "wake-paragraph",
+        "chart-summary",
+        "chart-title",
+        "chart-caption",
+        "heading-instrument-limits",
+        "instrument-paragraph",
+        "absence-paragraph",
+        "repair-paragraph",
+        "heading-second-reading",
+        "return-paragraph",
+        "handover-paragraph",
+        "closing-quotation",
+        "closing-paragraph",
+        "endnote-station-note",
+        "endnote-sampling-note",
+        "endnote-instrument-note"
+      ],
+      "title": "Reading a river between the ticks of a clock — Bellwater Letters",
+      "width": 390
+    },
+    "mobile-primary": {
+      "alternativeCounter": "none",
+      "bodyWidth": 390,
+      "brokenFragments": [],
+      "chapterCount": 4,
+      "chart": {
+        "alternativeDisplay": "block",
+        "alternativeMinFontPx": 14,
+        "alternativeTableDisplay": "table",
+        "rowCounts": [
+          9,
+          9
+        ],
+        "svgLabelCssEquivalentPx": 8.697610294117647,
+        "svgLabelUserUnits": 20,
+        "svgTickDisplay": "none",
+        "svgWidth": 374,
+        "tableCount": 2,
+        "tablesMatch": true
+      },
+      "duplicateIds": [],
+      "font": "Charter, \"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", serif",
+      "height": 844,
+      "indexPosition": "static",
+      "instrumentColumns": "1",
+      "mainMeasure": 358,
+      "noteCount": 3,
+      "ready": "true",
+      "scrollHeight": 7595,
+      "scrollWidth": 390,
+      "sourceIds": [
+        "article-publication",
+        "article-title",
+        "article-dek",
+        "article-author",
+        "article-disclosure",
+        "heading-first-light",
+        "opening-paragraph",
+        "arrival-paragraph",
+        "heading-useful-interval",
+        "interval-paragraph",
+        "interval-quotation",
+        "wake-paragraph",
+        "chart-summary",
+        "chart-title",
+        "chart-caption",
+        "heading-instrument-limits",
+        "instrument-paragraph",
+        "absence-paragraph",
+        "repair-paragraph",
+        "heading-second-reading",
+        "return-paragraph",
+        "handover-paragraph",
+        "closing-quotation",
+        "closing-paragraph",
+        "endnote-station-note",
+        "endnote-sampling-note",
+        "endnote-instrument-note"
+      ],
+      "title": "Reading a river between the ticks of a clock — Bellwater Letters",
+      "width": 390
+    },
+    "narrow-primary": {
+      "alternativeCounter": "none",
+      "bodyWidth": 320,
+      "brokenFragments": [],
+      "chapterCount": 4,
+      "chart": {
+        "alternativeDisplay": "block",
+        "alternativeMinFontPx": 14,
+        "alternativeTableDisplay": "table",
+        "rowCounts": [
+          9,
+          9
+        ],
+        "svgLabelCssEquivalentPx": 7.068933823529412,
+        "svgLabelUserUnits": 20,
+        "svgTickDisplay": "none",
+        "svgWidth": 304,
+        "tableCount": 2,
+        "tablesMatch": true
+      },
+      "duplicateIds": [],
+      "font": "Charter, \"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", serif",
+      "height": 800,
+      "indexPosition": "static",
+      "instrumentColumns": "1",
+      "mainMeasure": 288,
+      "noteCount": 3,
+      "ready": "true",
+      "scrollHeight": 8732,
+      "scrollWidth": 320,
+      "sourceIds": [
+        "article-publication",
+        "article-title",
+        "article-dek",
+        "article-author",
+        "article-disclosure",
+        "heading-first-light",
+        "opening-paragraph",
+        "arrival-paragraph",
+        "heading-useful-interval",
+        "interval-paragraph",
+        "interval-quotation",
+        "wake-paragraph",
+        "chart-summary",
+        "chart-title",
+        "chart-caption",
+        "heading-instrument-limits",
+        "instrument-paragraph",
+        "absence-paragraph",
+        "repair-paragraph",
+        "heading-second-reading",
+        "return-paragraph",
+        "handover-paragraph",
+        "closing-quotation",
+        "closing-paragraph",
+        "endnote-station-note",
+        "endnote-sampling-note",
+        "endnote-instrument-note"
+      ],
+      "title": "Reading a river between the ticks of a clock — Bellwater Letters",
+      "width": 320
+    }
+  },
+  "visual_inspection": {
+    "inspected_at": "2027-01-01T00:23:25Z",
+    "inspector": "T302 implementation worker; not independent QA",
+    "inspection_tool": "River view_image direct PNG review after Chromium capture",
+    "reviews": [
+      {
+        "path": "desktop-chapter-focus.png",
+        "result": "Desktop keyboard read: after chapter activation the next Tab visibly focuses the inline [1] note reference."
+      },
+      {
+        "path": "desktop-chart-crop.png",
+        "result": "Actual-size desktop chart crop: hour baselines y=292 sit below all y=239..260 ticks, with zero measured overlap and minimum 7.3748 CSS px gap at 06:10; missing-label baseline y=322 remains separate."
+      },
+      {
+        "path": "desktop-dense-crop.png",
+        "result": "Direct dense-chapter crop: two balanced reading columns, inline note target and unchanged prose order; no overlap."
+      },
+      {
+        "path": "desktop-linear-full.png",
+        "result": "Full desktop linear read: all 27 source-content IDs remain visible in the same canonical order."
+      },
+      {
+        "path": "desktop-linear.png",
+        "result": "1440x1000 same-content linear alternative: centered single-flow composition and static chapter index."
+      },
+      {
+        "path": "desktop-primary-full.png",
+        "result": "Full 1440px read: chart, dense two-column chapter, calm indented closing chapter and endnotes form distinct pacing regions."
+      },
+      {
+        "path": "desktop-primary.png",
+        "result": "1440x1000 first read: wide title, deck/byline, chapter rail and start of long-form body; no visual overflow."
+      },
+      {
+        "path": "mobile-chart-crop.png",
+        "result": "390px chart crop: scaled SVG labels are hidden and the same nine data rows are visible in a 14px large-text HTML alternative."
+      },
+      {
+        "path": "mobile-chart-details-focus.png",
+        "result": "390px keyboard-open details: blue summary outline and exactly one visible nine-row table at 13.6px; the always-visible mobile alternative is hidden."
+      },
+      {
+        "path": "mobile-footnote-focus.png",
+        "result": "390px keyboard note state: yellow target highlight and blue focus outline surround the complete first endnote; return link is visible."
+      },
+      {
+        "path": "mobile-linear.png",
+        "result": "390x844 linear alternative: regular spacing and one-column reading without content loss."
+      },
+      {
+        "path": "mobile-primary-full.png",
+        "result": "Full 390px read: all chapters, quotations, chart, notes and return links remain present in one column."
+      },
+      {
+        "path": "mobile-primary.png",
+        "result": "390x844 first read: title/deck/disclosure/index remain in semantic order with no horizontal crop."
+      },
+      {
+        "path": "mobile-reading-crop.png",
+        "result": "Direct 390px body crop: comfortable running measure, inline [1] note link, paragraph/chapter transitions and no clipping."
+      },
+      {
+        "path": "mobile-return-focus.png",
+        "result": "390px return journey: source note reference has focus again and subsequent prose remains in place."
+      },
+      {
+        "path": "narrow-chart-crop.png",
+        "result": "320px chart crop: graphical paths and missing-value split remain intact while a readable 14px HTML table replaces undersized SVG text; no horizontal overflow."
+      },
+      {
+        "path": "narrow-primary.png",
+        "result": "320x800 first read: publication/title/navigation wrap rather than forcing horizontal scrolling."
+      }
+    ],
+    "render_defects_repaired": [
+      "Restricted chapter counters to ordered-list links so the alternative link has no phantom 04 marker.",
+      "Use hash navigation so the focused endnote receives its target background as well as programmatic focus.",
+      "Add explicit keyboard toggling for the observation table details control; final Enter dispatch opens it.",
+      "Point QA geometry correction: maintain existing ticks at y=239..260, move hour baselines to 292 and extend viewBox height to 340. All-pairs Chromium boxes show zero overlap, minimum 7.3747799 CSS px at 06:10 in both variants; no focus or mobile behavior changes.",
+      "Refinement: document ordinary chapter navigation separately from after-skip navigation in both variants.",
+      "Refinement: raise desktop SVG labels to 20 user units and provide same-data readable mobile tables, avoiding duplicate visible data while details is open."
+    ],
+    "limits": [
+      "Chromium headless only; no Firefox, Safari, screen reader or physical mobile device was exercised.",
+      "Programmatic key dispatch is browser interaction evidence, not a human usability study.",
+      "PNG inspection records this Chromium/Linux render only and is not a cross-browser pixel baseline."
+    ]
+  }
+}

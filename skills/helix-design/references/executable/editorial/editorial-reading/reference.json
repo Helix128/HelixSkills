@@ -1,0 +1,983 @@
+{
+  "schema_version": 1,
+  "id": "editorial-reading",
+  "title": "Semantic long-form pacing with reversible footnote focus",
+  "atlas_base": "editorial",
+  "medium": "web",
+  "status": "ready",
+  "design_problems": [
+    "long-form-reading",
+    "footnote-navigation",
+    "article-index-contrast"
+  ],
+  "route": {
+    "when": "A genuine long-form article needs semantic chapter order, local footnote journeys, source/provenance disclosure and deliberate dense/calm pacing that remains readable on narrow screens.",
+    "prefer_with": [
+      "science-and-field-essays",
+      "chapter-indexes",
+      "inline-footnote-references",
+      "mobile-long-form-reading"
+    ],
+    "not_when": [
+      "Do not use editorial sequencing for dense operational dashboards where repeated controls and state comparison, not a story, dominate.",
+      "Do not apply serif typography, a cream ground or decorative overlaps as a substitute for real long copy, notes and a point of view.",
+      "Do not use this package as a screen-reader certification, a cross-browser guarantee or a source for scientific observations; its station and measurements are fictional."
+    ],
+    "complements": [
+      "editorial-sequence"
+    ],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "jen-simmons-intrinsic-web-design",
+      "title": "Intrinsic Web Design interview transcript",
+      "creators": [
+        "Jen Simmons",
+        "Jeffrey Zeldman"
+      ],
+      "publisher": "The Big Web Show / Zeldman",
+      "kind": "primary-account",
+      "locators": [
+        "https://www.zeldman.com/2018/05/02/transcript-intrinsic-web-design-with-jen-simmons-the-big-web-show/"
+      ],
+      "publication_date": "2018-05-02",
+      "version": null,
+      "revision_or_commit": null,
+      "accessed_at": "2026-12-31T21:39:24Z",
+      "version_note": "Published account inherited from direct T200 research. T302 does not claim a new upstream visual observation, quote the transcript, or reuse its code/assets."
+    },
+    {
+      "source_id": "original-bellwater-reading",
+      "title": "Original Bellwater field essay, synthetic fixture and paired semantic browser views",
+      "creators": [
+        "HelixSkills project contributors"
+      ],
+      "publisher": "HelixSkills",
+      "kind": "repository-artifact",
+      "locators": [
+        "demo/brief.txt",
+        "demo/fixture.json"
+      ],
+      "publication_date": "2026-12-31",
+      "version": "1.2.0",
+      "revision_or_commit": null,
+      "accessed_at": "2027-01-01T00:23:25Z",
+      "version_note": "Original fictional essay, synthetic observations, SVG chart and code. Working-tree evidence is pinned by file and package hashes; the repository revision is assigned only after commit."
+    }
+  ],
+  "provenance": {
+    "research_chain": [
+      ".hypercoop/artifacts/T200.md at d5b9036 §§1–4 and editorial-reading candidate; T302 handoff in the assigned work request",
+      "T200 published Jen Simmons account supplied the layout/white-space account; no source artwork or text became implementation material",
+      "T302 original long-form fixture, deterministic semantic generator, same-source linear alternative, mutations and direct Chromium inspection"
+    ],
+    "inspected_at": "2027-01-01T00:23:25Z",
+    "inspector": "T302 implementation worker; independent QA remains separate",
+    "local_evidence": [
+      {
+        "path": "demo/core.py",
+        "sha256": "d8f0e00ffe84202cb27d571f01a271c76e5188a66fcf996aedbc0a1a7bf8331b",
+        "inspection_tool": "python -B, direct source inspection and two-run verify",
+        "scope": "Original deterministic HTML generator, canonical source inventory, anchors and semantic parser"
+      },
+      {
+        "path": "demo/fixture.json",
+        "sha256": "222f92787dea14174f1dd0f4f512cd7fb569e8303d3997d20e9a97179c740c14",
+        "inspection_tool": "python -B JSON parser, source-role and same-content assertions",
+        "scope": "27 source-content records, four chapters, three provenance notes and nine synthetic observations"
+      },
+      {
+        "path": "expected/primary.json",
+        "sha256": "4a7ed033900bd3bb438823f56ba714f27325f5f4f5f93a96d1bf3439c5d8f9bd",
+        "inspection_tool": "python -B verify; normalized JSON and committed HTML equality",
+        "scope": "Paced semantic/source order, anchor interaction contract and explicit structure signature; not a render claim"
+      },
+      {
+        "path": "expected/alternative.json",
+        "sha256": "0a73db3543a6fe4a2626079a67ada61a48efcb1d56f275b60a4803257615c4b7",
+        "inspection_tool": "python -B verify; same-source structural comparison",
+        "scope": "Linear same-content alternative with identical IDs, roles, text, observations and targets"
+      },
+      {
+        "path": "expected/chart-geometry.json",
+        "sha256": "2986ab235e668ff3616f36dd7e013e345e6fb1bca1b7680e8f7172edeae1445a",
+        "inspection_tool": "Chromium getBBox/getScreenCTM and package verify",
+        "scope": "Eighteen real hour boxes and sixteen measured hour/tick pairs in both variants; copied current-HTML hashes and recomputed zero-overlap result"
+      },
+      {
+        "path": "expected/browser-automation.json",
+        "sha256": "d76c6cf0fe7f33b71da66f7672c2f8d21f3b509e1eee6abb8075200b729bbab7",
+        "inspection_tool": "Chromium 159 CDP plus River view_image",
+        "scope": "Five viewports with computed chart text sizes, separate ordinary/after-skip routes in both variants, 17 directly inspected captures, no page network URLs and explicit limits"
+      },
+      {
+        "path": "expected/mobile-footnote-focus.png",
+        "sha256": "131ce1dc7549db45b051d9fd81b3a03bbdaa72cd47a228f36854a25e2df01832",
+        "inspection_tool": "Chromium 159 capture and River view_image",
+        "scope": "390px focused/targeted endnote with visible focus and return route; no screen-reader inference"
+      }
+    ],
+    "transformations": [
+      "No interview quotation, upstream code, screenshot, branded asset or custom type was imported; the published account was re-expressed as an inferred pacing hypothesis.",
+      "Original fictional Bellwater essay, methodological notes and explicit synthetic data replace all external editorial subject matter and artwork.",
+      "Two deterministic HTML entrypoints share one canonical fixture; composition, columns, index behavior and pacing change while all canonical semantic IDs and source order remain equal.",
+      "Direct Chromium evidence records repair of an inherited nav counter, hash-target highlighting and keyboard details toggling; it does not upgrade source or core observations.",
+      "The refinement separates ordinary chapter navigation from after-skip focus and adds 20-unit desktop SVG labels plus a same-data 14px narrow-screen alternative. At 320/390px, scaled SVG labels are hidden; open details replaces the mobile alternative with one 13.6px table. Canonical source semantics and data are unchanged.",
+      "Point QA correction changes only SVG vertical presentation: tick geometry stays y=239..260, hour baselines become 292, missing becomes 322 and viewBox height becomes 340. The package-local getBBox/getScreenCTM exporter and required verify now check every real measured pair in both variants; mobile/focus presentation and behavior are otherwise untouched."
+    ],
+    "fixture_origin": {
+      "generator": "T302 authored JSON and helix-editorial-reading-core",
+      "version": "1.2.0",
+      "seed": null,
+      "source_inputs": [
+        "Original implementation brief in demo/brief.txt"
+      ],
+      "modifications": "Original prose, fictional people/station, synthetic chart values and explicit gaps; deterministic HTML/JSON serialization and local-only focus code.",
+      "omitted_assets": [
+        "interview text and source artwork",
+        "editorial photography",
+        "custom or downloaded fonts",
+        "remote stylesheets and scripts",
+        "cross-browser or screen-reader captures"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-simmons-layout-published",
+      "label": "published",
+      "claim": "The T200-cited interview publishes Jen Simmons’s account of grid as graphic layout and deliberate white space.",
+      "source_ids": [
+        "jen-simmons-intrinsic-web-design"
+      ],
+      "locator": "https://www.zeldman.com/2018/05/02/transcript-intrinsic-web-design-with-jen-simmons-the-big-web-show/",
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "Published designer commentary does not prescribe this Bellwater layout or establish its browser/usability quality."
+      ]
+    },
+    {
+      "evidence_id": "ev-reading-core-observed",
+      "label": "observed",
+      "claim": "The paced export preserves 27 canonical source records in semantic order, four chapter targets, three endnote targets and an explicit skip/chapter/footnote return contract.",
+      "source_ids": [
+        "original-bellwater-reading"
+      ],
+      "locator": "expected/primary.json",
+      "observation_scope": "runtime",
+      "artifact_sha256": "4a7ed033900bd3bb438823f56ba714f27325f5f4f5f93a96d1bf3439c5d8f9bd",
+      "observed_at": "2027-01-01T00:23:25Z",
+      "tool": "python -B verify; normalized JSON, HTML parser and mutation checks",
+      "limitations": [
+        "A normalized state/source export is not browser pixels or assistive-technology evidence."
+      ]
+    },
+    {
+      "evidence_id": "ev-reading-alternative-observed",
+      "label": "observed",
+      "claim": "The linear export has the identical source inventory, reading order, chart observations and canonical fixture hash, but a static stacked index, one regular flow and no dense two-column chapter.",
+      "source_ids": [
+        "original-bellwater-reading"
+      ],
+      "locator": "expected/alternative.json",
+      "observation_scope": "export",
+      "artifact_sha256": "0a73db3543a6fe4a2626079a67ada61a48efcb1d56f275b60a4803257615c4b7",
+      "observed_at": "2027-01-01T00:23:25Z",
+      "tool": "python -B verify; same-content structural assertions",
+      "limitations": [
+        "Structural difference does not prove that either composition is easier or preferable."
+      ]
+    },
+    {
+      "evidence_id": "ev-reading-dom-observed",
+      "label": "observed",
+      "claim": "Chromium reports identical source ID order in paced/linear views, no broken fragments or duplicate IDs, two instrument columns at 1440px and one at 390/320px, with no horizontal overflow. Desktop SVG labels measure 13.81 CSS px; at 390/320px, scaled labels are hidden and matching HTML table text measures 14px. Open details has one visible 13.6px table. Separately, expected/chart-geometry.json contains 18 real measured hour boxes and 16 hour/tick pairs at 1440px in both variants, with zero overlap and a recomputed minimum vertical gap of 7.3747799 CSS px at 06:10.",
+      "source_ids": [
+        "original-bellwater-reading"
+      ],
+      "locator": "expected/browser-automation.json",
+      "observation_scope": "DOM",
+      "artifact_sha256": "d76c6cf0fe7f33b71da66f7672c2f8d21f3b509e1eee6abb8075200b729bbab7",
+      "observed_at": "2027-01-01T00:23:25Z",
+      "tool": "Chromium 159.0.8154.112 headless CDP DOM measurements",
+      "limitations": [
+        "Chromium DOM geometry does not establish other engines, physical devices or human reading performance."
+      ]
+    },
+    {
+      "evidence_id": "ev-chart-geometry-observed",
+      "label": "observed",
+      "claim": "The HTML-pinned Chromium exporter measured all 18 hour boxes in both desktop variants. All 16 real hour/tick pairs have zero overlap, with minimum vertical gap 7.3747799298344034 CSS px at 06:10; the two intentional-null records have no tick. Required verify recomputes every pair and rejects overlap/stale export mutations.",
+      "source_ids": [
+        "original-bellwater-reading"
+      ],
+      "locator": "expected/chart-geometry.json",
+      "observation_scope": "DOM",
+      "artifact_sha256": "2986ab235e668ff3616f36dd7e013e345e6fb1bca1b7680e8f7172edeae1445a",
+      "observed_at": "2027-01-01T00:23:25Z",
+      "tool": "demo/chart-geometry.js in Chromium 159 using getBBox/getScreenCTM; python -B verify all-pairs assertions",
+      "limitations": [
+        "Measured box evidence is desktop-only; mobile behavior and screen captures remain separate observations and no cross-engine claim is made."
+      ]
+    },
+    {
+      "evidence_id": "ev-reading-interaction-observed",
+      "label": "observed",
+      "claim": "Both variants verify two distinct keyboard routes: ordinary navigation Tabs from skip-link to index-first-light and activates the chapter, whereas after skip-link activation the next Tab goes directly from main-content to the first note reference. A mobile route continues through note two to the details summary; note return and table opening work.",
+      "source_ids": [
+        "original-bellwater-reading"
+      ],
+      "locator": "expected/browser-automation.json",
+      "observation_scope": "interaction",
+      "artifact_sha256": "d76c6cf0fe7f33b71da66f7672c2f8d21f3b509e1eee6abb8075200b729bbab7",
+      "observed_at": "2027-01-01T00:23:25Z",
+      "tool": "Chromium 159 headless Input.dispatchKeyEvent, Runtime DOM state and inspected focus PNGs",
+      "limitations": [
+        "Key dispatch and focus state are not a screen-reader announcement test or a full manual keyboard audit."
+      ]
+    },
+    {
+      "evidence_id": "ev-reading-render-observed",
+      "label": "observed",
+      "claim": "All 17 refined Chromium PNGs were directly inspected: desktop/mobile first reads and full pages, both structures, chart/dense/body crops, 390/320 large-text chart alternatives and visible focus/table states retain text and controls without horizontal clipping. The final actual-size desktop crop shows all hour text vertically clear of its ticks, while both mobile alternatives remain intact.",
+      "source_ids": [
+        "original-bellwater-reading"
+      ],
+      "locator": "expected/browser-automation.json",
+      "observation_scope": "render",
+      "artifact_sha256": "d76c6cf0fe7f33b71da66f7672c2f8d21f3b509e1eee6abb8075200b729bbab7",
+      "observed_at": "2027-01-01T00:23:25Z",
+      "tool": "Chromium 159.0.8154.112 PNGs; River view_image direct review",
+      "limitations": [
+        "These are Chromium/Linux raster observations only, not cross-browser pixel-metric guarantees or independent QA."
+      ]
+    },
+    {
+      "evidence_id": "ev-reading-transfer-inferred",
+      "label": "inferred",
+      "claim": "For substantive long-form reading, source-first sequencing, reversible local note focus and explicit dense/calm structural alternatives are a HelixSkills transfer hypothesis informed by the published layout account and exercised only in this original demo.",
+      "source_ids": [
+        "jen-simmons-intrinsic-web-design",
+        "original-bellwater-reading"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "The implementation does not promote that hypothesis into a source recommendation or a universal finding about reading speed or comprehension."
+      ]
+    },
+    {
+      "evidence_id": "ev-reading-accessibility-unresolved",
+      "label": "unresolved",
+      "claim": "Screen-reader announcements, other browser engines, physical mobile devices, 200% zoom/text-only zoom and human long-form comprehension remain unobserved.",
+      "source_ids": [
+        "original-bellwater-reading"
+      ],
+      "locator": null,
+      "observation_scope": "none",
+      "artifact_sha256": null,
+      "observed_at": null,
+      "tool": null,
+      "limitations": [
+        "No focus or responsive pass is substituted for those unavailable checks."
+      ]
+    }
+  ],
+  "terminology": [
+    {
+      "term": "canonical-source-order",
+      "definition": "The publication, title, chapters, figure roles and endnotes retain the same source IDs, roles, text and DOM reading order in both compositions.",
+      "observable_implementation": "demo/core.py generates [data-source-content] nodes; browser automation returns 27 identical ordered IDs.",
+      "verification": "verify-editorial-reading parses HTML source order and compares normalized alternatives; role/copy mutations fail.",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-alternative-observed",
+        "ev-reading-dom-observed"
+      ]
+    },
+    {
+      "term": "reversible-footnote-focus",
+      "definition": "A local note reference moves both fragment and focus to a named endnote, whose explicit return link restores the exact originating reference.",
+      "observable_implementation": "note-ref IDs, doc-noteref/doc-endnote roles, tabindex=-1 targets and browser.js local-fragment focus handling.",
+      "verification": "Core checks target existence/return links; observed Chromium Enter/Tab journey checks focus IDs, hash, highlight and Return.",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-interaction-observed",
+        "ev-reading-render-observed"
+      ]
+    },
+    {
+      "term": "deliberate-density-contrast",
+      "definition": "A chart-led useful interval, dense two-column instrument chapter and calm offset closing chapter change pacing while content stays canonical.",
+      "observable_implementation": "composition-spreads CSS and semantic structural_signature contrast with composition-linear regular single flow.",
+      "verification": "Core rejects non-structural alternatives; full-page and exact crops directly inspect pacing and columns.",
+      "evidence_ids": [
+        "ev-simmons-layout-published",
+        "ev-reading-alternative-observed",
+        "ev-reading-render-observed",
+        "ev-reading-transfer-inferred"
+      ]
+    },
+    {
+      "term": "narrow-screen-linearity",
+      "definition": "At 48rem and below, index positioning, masthead, offset passages and dense columns collapse into the canonical single flow without horizontal scroll.",
+      "observable_implementation": "CSS max-width:48rem rules and CDP measurements at 390 and 320 CSS px.",
+      "verification": "Browser automation checks scrollWidth==viewport width, indexPosition=static and one instrument column; direct mobile captures inspect crops.",
+      "evidence_ids": [
+        "ev-reading-dom-observed",
+        "ev-reading-render-observed"
+      ]
+    },
+    {
+      "term": "responsive-chart-alternative",
+      "definition": "Desktop SVG labels remain at least 12 CSS px at the observed width; below 48rem, undersized scaled labels are hidden and the same nine rows appear in a readable HTML table without semantic/data drift.",
+      "observable_implementation": "Eleven 20-unit labels measure 13.81 CSS px at 1440px; at 390/320px, chart-mobile-alternative is visible at 14px. When details opens, it replaces that alternative with one 13.6px table.",
+      "verification": "Core checks eleven labels and identical table bodies plus label-shrink/data mutations; Chromium computes SVG CSS-equivalent and HTML text sizes at five viewports and inspects dedicated 390/320 crops.",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-alternative-observed",
+        "ev-chart-geometry-observed",
+        "ev-reading-dom-observed",
+        "ev-reading-interaction-observed",
+        "ev-reading-render-observed"
+      ]
+    },
+    {
+      "term": "tick-label-non-overlap",
+      "definition": "Every measured hour box in both desktop variants is vertically separated from its own disturbance tick box; the intentional null hour has no tick and is explicitly recorded rather than fabricated.",
+      "observable_implementation": "SVG hours use baseline 292, missing uses 322 and viewBox height is 340; ticks remain at 239..260. demo/chart-geometry.js exports actual getBBox/getScreenCTM stroke-adjusted boxes into expected/chart-geometry.json.",
+      "verification": "verify-editorial-reading checks both current HTML hashes, all 18 hour records, all 16 real tick pairs, positive vertical gaps and 7.3747799px minimum. Injected overlap and stale-export mutations fail.",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-alternative-observed",
+        "ev-chart-geometry-observed",
+        "ev-reading-dom-observed",
+        "ev-reading-render-observed"
+      ]
+    },
+    {
+      "term": "explicit-provenance-disclosure",
+      "definition": "The article states that people, station and observations are invented and never labels synthetic values as research findings.",
+      "observable_implementation": "article-disclosure, chart caption, notes/provenance and not-observed table cells come from the canonical fixture.",
+      "verification": "Core same-content assertions plus browser DOM/table inspection preserve the disclosure and the intentional 06:11 gap.",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-render-observed"
+      ]
+    }
+  ],
+  "observed_choices": [
+    {
+      "choice_id": "choice-canonical-reading-order",
+      "statement": "Both compositions expose the same 27 source-content records, four chapters, three endnotes and nine observations; source order and fixture hash match.",
+      "source_locator": "expected/alternative.json",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-alternative-observed",
+        "ev-reading-dom-observed"
+      ],
+      "measurement": {
+        "value": "27 / 4 / 3 / 9",
+        "unit": "source records / chapters / endnotes / observations",
+        "method": "Compare normalized JSON and CDP ordered source IDs; assert exact source maps and chart rows."
+      }
+    },
+    {
+      "choice_id": "choice-responsive-density",
+      "statement": "The dense instrument chapter is two columns in the 1440px paced view and one column at 390/320px; the alternative remains a regular linear flow.",
+      "source_locator": "expected/browser-automation.json",
+      "evidence_ids": [
+        "ev-reading-dom-observed",
+        "ev-reading-render-observed"
+      ],
+      "measurement": {
+        "value": "1440:2; 390:1; 320:1",
+        "unit": "viewport CSS px : instrument column count",
+        "method": "Read computed columnCount and inspect desktop-dense/mobile-reading crops."
+      }
+    },
+    {
+      "choice_id": "choice-footnote-return",
+      "statement": "Both variants distinguish ordinary chapter navigation (skip → index → chapter → note) from after-skip navigation (skip → main → note, without returning to index). The first note opens its endnote and Return restores its source; Tab reaches note two, then the chart summary.",
+      "source_locator": "expected/browser-automation.json",
+      "evidence_ids": [
+        "ev-reading-interaction-observed",
+        "ev-reading-render-observed"
+      ],
+      "measurement": {
+        "value": "ordinary: skip,index,chapter,note; after skip: skip,main,note",
+        "unit": "four verified routes across primary and alternative",
+        "method": "Repeatedly dispatch Tab/Enter in fresh Chromium documents in both variants; record activeElement/hash and inspect focus PNGs."
+      }
+    },
+    {
+      "choice_id": "choice-responsive-chart-labels",
+      "statement": "At 1440px, eleven 20-unit SVG labels render at 13.81 CSS px. At 390/320px, scaled labels are hidden and a same-data HTML table renders at 14px; open details replaces it with exactly one 13.6px table.",
+      "source_locator": "expected/browser-automation.json",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-dom-observed",
+        "ev-reading-interaction-observed",
+        "ev-reading-render-observed"
+      ],
+      "measurement": {
+        "value": "13.81 SVG px; 14 HTML px; 13.6 expanded-table px; 9+9 matching rows",
+        "unit": "computed Chromium text sizes and table parity",
+        "method": "Measure computed SVG transform/font sizes and HTML cells at five viewports; verify table equality and inspect dedicated chart crops."
+      }
+    },
+    {
+      "choice_id": "choice-tick-label-clearance",
+      "statement": "At 1440px in both variants, all 16 actual getBBox/getScreenCTM hour/tick pairs have zero overlap, with a minimum vertical gap of 7.3747799 CSS px at 06:10. All 18 hour records are measured; the two intentional-null records have no tick.",
+      "source_locator": "expected/chart-geometry.json",
+      "evidence_ids": [
+        "ev-chart-geometry-observed",
+        "ev-reading-core-observed",
+        "ev-reading-alternative-observed",
+        "ev-reading-render-observed"
+      ],
+      "measurement": {
+        "value": "18 hours; 16 required pairs; 2 null/no-tick; 0 overlap; 7.3747799 minimum CSS px",
+        "unit": "Chromium real measured boxes across both variants",
+        "method": "Export getBBox/getScreenCTM boxes with stroke adjustments, pin current HTML hashes, recompute each box intersection and vertical gap independently, and test overlap/stale-export mutations."
+      }
+    },
+    {
+      "choice_id": "choice-no-horizontal-overflow",
+      "statement": "Document scroll width equals viewport width at 1440, 390 and 320 CSS pixels for the primary, with equal-width linear checks at 1440 and 390.",
+      "source_locator": "expected/browser-automation.json",
+      "evidence_ids": [
+        "ev-reading-dom-observed",
+        "ev-reading-render-observed"
+      ],
+      "measurement": {
+        "value": "1440/1440; 390/390; 320/320",
+        "unit": "scrollWidth/client viewport CSS px",
+        "method": "CDP read documentElement.scrollWidth and innerWidth after load; inspect direct captures."
+      }
+    },
+    {
+      "choice_id": "choice-synthetic-gap",
+      "statement": "The original chart has nine observations and retains a null height/disturbance at 06:11 in JSON, SVG, accessible summary and the keyboard-open table.",
+      "source_locator": "expected/mobile-chart-details-focus.png",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-render-observed"
+      ],
+      "measurement": {
+        "value": "9 observations; 1 deliberate missing row",
+        "unit": "synthetic records",
+        "method": "Compare fixture/semantic exports and inspect chart/details capture."
+      }
+    }
+  ],
+  "transfer": {
+    "principle_id": "sequence-source-before-editorial-surface",
+    "statement": "Compose long-form reading around canonical source order and reversible semantic relationships, then use structural pacing alternatives to test where density and quiet help rather than copying an editorial skin.",
+    "design_problem_slugs": [
+      "long-form-reading",
+      "footnote-navigation",
+      "article-index-contrast"
+    ],
+    "evidence_ids": [
+      "ev-simmons-layout-published",
+      "ev-reading-transfer-inferred",
+      "ev-reading-core-observed",
+      "ev-reading-alternative-observed",
+      "ev-reading-dom-observed",
+      "ev-reading-interaction-observed",
+      "ev-reading-render-observed"
+    ],
+    "decisions": [
+      {
+        "decision_id": "decision-semantic-rail",
+        "terminology_terms": [
+          "canonical-source-order",
+          "deliberate-density-contrast"
+        ],
+        "implementation_instruction": "Generate both structures from one source inventory; keep DOM order and roles stable while changing index behavior, measures, chapter spacing and actual columns, never just color.",
+        "verification_ids": [
+          "verify-editorial-reading",
+          "browser-desktop-smoke"
+        ]
+      },
+      {
+        "decision_id": "decision-anchor-return",
+        "terminology_terms": [
+          "reversible-footnote-focus"
+        ],
+        "implementation_instruction": "Give each note and chapter a unique local target, make non-control targets programmatically focusable, move focus on activation and provide a specific return to the originating note reference.",
+        "verification_ids": [
+          "verify-editorial-reading",
+          "browser-mobile-smoke"
+        ]
+      },
+      {
+        "decision_id": "decision-mobile-flow",
+        "terminology_terms": [
+          "narrow-screen-linearity",
+          "responsive-chart-alternative",
+          "tick-label-non-overlap"
+        ],
+        "implementation_instruction": "At narrow widths remove sticky/offset/two-column composition, preserve 44px note targets and visible focus, and test 390/320 overflow and actual body/footnote/chart reads. Keep desktop SVG labels at 20 units, expose identical large-text HTML table rows below 48rem, and replace—not duplicate—the alternative when details opens.",
+        "verification_ids": [
+          "verify-editorial-reading",
+          "browser-mobile-smoke"
+        ]
+      },
+      {
+        "decision_id": "decision-provenance-gap",
+        "terminology_terms": [
+          "explicit-provenance-disclosure"
+        ],
+        "implementation_instruction": "Name fictional/synthetic origin in the article and chart, retain null observations as explicit gaps and expose the underlying rows through a keyboard-operable native details control.",
+        "verification_ids": [
+          "verify-editorial-reading",
+          "browser-mobile-smoke"
+        ]
+      }
+    ],
+    "limits": [
+      "The published interview does not prescribe this page or verify a universal editorial pacing effect.",
+      "This fictional fixture is not scientific content guidance and must not lend false authority to real observations.",
+      "Chromium focus/render evidence does not cover screen readers, other engines, physical devices, zoom modes or human comprehension.",
+      "No independent-QA, offline OS-isolation or aggregate corpus-completion conclusion is made."
+    ]
+  },
+  "exclusions": [
+    {
+      "do_not_copy": "Do not quote or bundle the interview transcript, source layouts, site code, photography, fonts or branded assets.",
+      "reason": "The published account informs an idea; it is not a reuse license or original demo material.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "Do not copy historical editorial artwork, Harper’s Bazaar fashion compositions, magazine logos or a distinctive publication’s trade dress.",
+      "reason": "The reference transfers sequence and semantic pacing, not protected visual identity or artwork.",
+      "category": "legal"
+    },
+    {
+      "do_not_copy": "Do not use cream/serif/terracotta styling, decorative crop collisions or giant type as a content-free editorial formula.",
+      "reason": "Only source order, disclosure, notes and deliberate pacing solve the stated reading problem.",
+      "category": "aesthetic"
+    },
+    {
+      "do_not_copy": "Do not preserve two-column or offset desktop compositions on narrow screens, create decorative DOM reordering, break fragment focus or make a color-only alternative.",
+      "reason": "Those changes damage semantic continuity or do not constitute a structural comparison.",
+      "category": "functional"
+    },
+    {
+      "do_not_copy": "Do not present Bellwater observations as research or a deterministic check as screen-reader, cross-browser, independent-QA or corpus-complete approval.",
+      "reason": "Those claims require different evidence and exceed this package’s boundary.",
+      "category": "ethical"
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "linear-reading-flow",
+      "entrypoint": "demo/linear.html",
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "222f92787dea14174f1dd0f4f512cd7fb569e8303d3997d20e9a97179c740c14",
+      "structural_delta": "Replace the sticky chapter rail and varied spread pacing with a static stacked index and a regular centered single flow; remove the two-column dense chapter and closing offset while preserving every semantic source ID, role, string, chart observation, note target and source-order position.",
+      "comparison_question": "Does the field essay benefit from distinct dense/calm spreads, or is a regular linear flow clearer for sustained reading?",
+      "expected_artifact_ids": [
+        "expected-linear-semantic-state",
+        "expected-browser-observation",
+        "expected-chart-tick-label-geometry",
+        "expected-desktop-linear-capture",
+        "expected-mobile-linear-capture"
+      ]
+    }
+  ],
+  "demo": {
+    "entrypoint": "demo/index.html",
+    "fixture_path": "demo/fixture.json",
+    "content_fixture_sha256": "222f92787dea14174f1dd0f4f512cd7fb569e8303d3997d20e9a97179c740c14",
+    "core_runtime": "Python standard library; browser uses built-in DOM APIs and system font families only",
+    "runtime_version_floor": "3.10",
+    "dependencies": [],
+    "core_open_command": "python3 demo/core.py --fixture demo/fixture.json --variant paced --output /tmp/editorial-reading.html",
+    "network_required": false,
+    "writes": [
+      "index.html",
+      "linear.html",
+      "primary.json",
+      "alternative.json"
+    ]
+  },
+  "expected": [
+    {
+      "expected_id": "expected-paced-semantic-state",
+      "path": "expected/primary.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original helix-editorial-reading-core 1.2.0 normalized output from demo/fixture.json.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "4a7ed033900bd3bb438823f56ba714f27325f5f4f5f93a96d1bf3439c5d8f9bd",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-linear-semantic-state",
+      "path": "expected/alternative.json",
+      "kind": "deterministic",
+      "media_type": "application/json",
+      "origin": "Original linear structural-output report using the identical canonical fixture and semantic inventory.",
+      "comparison": "normalized-json",
+      "sha256_or_assertions": "0a73db3543a6fe4a2626079a67ada61a48efcb1d56f275b60a4803257615c4b7",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-browser-observation",
+      "path": "expected/browser-automation.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Original T302 local Chromium DOM/interaction record and direct-review record for bundled demo captures.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "d76c6cf0fe7f33b71da66f7672c2f8d21f3b509e1eee6abb8075200b729bbab7",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-chart-tick-label-geometry",
+      "path": "expected/chart-geometry.json",
+      "kind": "original-capture",
+      "media_type": "application/json",
+      "origin": "Original Chromium getBBox/getScreenCTM export of all real hour/tick boxes in both desktop variants; HTML-pinned non-overlap evidence.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "2986ab235e668ff3616f36dd7e013e345e6fb1bca1b7680e8f7172edeae1445a",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-browser-runtime",
+      "path": "expected/browser-runtime.txt",
+      "kind": "original-capture",
+      "media_type": "text/plain",
+      "origin": "Original runtime identification recorded during the local Chromium observation.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "7d45f48b5a72d8024a02d491d1f9102c5d506c041112ba8a29e80129772f0653",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-desktop-chapter-focus",
+      "path": "expected/desktop-chapter-focus.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "c0a442870b8666d8de302f1154b870dfd34565f41ca68455e3c27c487420904b",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-desktop-chart-crop",
+      "path": "expected/desktop-chart-crop.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "b48310b25b85ee07420023362be76ce428d04270dc7b4535afb78648b5372d4d",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-desktop-dense-crop",
+      "path": "expected/desktop-dense-crop.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "5cff9a9fa40015b0ba5d61c3cd29760c8ab64bd4cbe99241d28da82d6a750cb7",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-desktop-linear-full",
+      "path": "expected/desktop-linear-full.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "d3f549bc814aede7569ac340384b9e7e65edf1b0e9bc48f8b012b6288f4e74f8",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-desktop-linear-capture",
+      "path": "expected/desktop-linear.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "8addabb572def35478645a71276bd8eefe79ab74210642d903b3debc40dd42ce",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-desktop-primary-full",
+      "path": "expected/desktop-primary-full.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "e1f8b20c7fc09fb63a1b098d041dfb4ce075c335c05c74dad2e323052e98d89a",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-desktop-primary",
+      "path": "expected/desktop-primary.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "0eac2448f173ef2baa962d17f5fee2ffb9bcb3bc633385eacd095b7188bcc58d",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-mobile-chart-crop",
+      "path": "expected/mobile-chart-crop.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "aa050f2593171245ed0e3d51f4c8ab5d1d2e0251cfc8c36940b1cb51491674db",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-mobile-chart-details-focus",
+      "path": "expected/mobile-chart-details-focus.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "414e5da92795e1f4fc64075855e3c0d6c9c344dbdf3842dbd4bcc2287df02807",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-mobile-footnote-focus",
+      "path": "expected/mobile-footnote-focus.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "131ce1dc7549db45b051d9fd81b3a03bbdaa72cd47a228f36854a25e2df01832",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-mobile-linear-capture",
+      "path": "expected/mobile-linear.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "da4f0bf81a6bdaf34f9f7cf2bc24aae9a95d7ba7f12f3f601430b703dfbf42e4",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-mobile-primary-full",
+      "path": "expected/mobile-primary-full.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "8cd33567741b8ab85a98769b5d91b6d5efd186993ad8a66370180e92577a0c91",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-mobile-primary",
+      "path": "expected/mobile-primary.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "ad124c9bc93da421a0ed50aa0f5616caef422bf40822fd49b72e58442bc27227",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-mobile-reading-crop",
+      "path": "expected/mobile-reading-crop.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "cb84a39a296631d3fb28418fcb57ceffb2b61d283c86c9639da0519ada833397",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-mobile-return-focus",
+      "path": "expected/mobile-return-focus.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "6c504b3d354db1c3295ffd279ebb7cd7c283709c0ede61a11ffc4e7acf6fe638",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-narrow-chart-crop",
+      "path": "expected/narrow-chart-crop.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "c263752875e118b2ebb5ee6e290f42b337ad75a194ae07a45b014bb1da71886e",
+      "tolerance": null
+    },
+    {
+      "expected_id": "expected-capture-narrow-primary",
+      "path": "expected/narrow-primary.png",
+      "kind": "original-capture",
+      "media_type": "image/png",
+      "origin": "Original local Chromium 159 capture of the bundled original reading demo; reviewed by T302 implementation worker.",
+      "comparison": "sha256",
+      "sha256_or_assertions": "721cd3697843e01885564b920fb1472c76f69bd0a06310887b72a410a8731b20",
+      "tolerance": null
+    }
+  ],
+  "verification": {
+    "check_id": "verify-editorial-reading",
+    "entrypoint": "verify",
+    "command_argv": [
+      "python3",
+      "verify",
+      "--output-root",
+      "{scratch}"
+    ],
+    "working_directory": ".",
+    "expected_artifact_ids": [
+      "expected-paced-semantic-state",
+      "expected-linear-semantic-state",
+      "expected-chart-tick-label-geometry"
+    ],
+    "assertions": [
+      "both HTML entrypoints and normalized JSON reports regenerate identically twice in scratch space",
+      "27 canonical source records, roles and strings share exact reading order and fixture hash in both structures",
+      "four chapter targets, three footnote targets and exact note-return paths resolve and non-control targets are focusable",
+      "nine synthetic chart observations and the deliberate null row survive generation and alternative comparison",
+      "HTML has main/article/nav/section landmarks and no remote or data-URL runtime assets",
+      "broken anchors, copy/role drift, lost focusability, remote assets and non-structural/content-mutated alternatives fail closed",
+      "committed HTML equals freshly generated bytes and required verification never overwrites expected evidence",
+      "computed body/muted/link/focus/skip-link color pairs meet their declared WCAG contrast floors",
+      "both variants retain eleven 20-unit SVG labels, two byte-identical nine-row HTML table bodies and the 48rem alternative contract",
+      "undersized SVG label and mobile/details table-drift mutations fail closed in addition to the original semantic checks",
+      "both current demo HTML hashes match the Chromium geometry export; all 18 hour records and all 16 real hour/tick pairs are recomputed for positive separation",
+      "injected real-box overlap and stale HTML/export mutations fail closed; the intentional 06:11 null row retains no tick"
+    ],
+    "timeout_seconds": 30,
+    "required": true,
+    "offline_safe": true,
+    "repeatability": {
+      "runs": 2,
+      "comparison": "raw-html-sha256 normalized-json source-semantics-and-mutations",
+      "deterministic": true
+    },
+    "temporary_output_root": "{scratch}"
+  },
+  "optional_checks": [
+    {
+      "check_id": "browser-desktop-smoke",
+      "runtime": "System Chromium capture only; direct reviewed evidence is separately pinned in expected/browser-automation.json",
+      "probe_argv": [
+        "/usr/bin/chromium",
+        "--version"
+      ],
+      "command_argv": [
+        "/usr/bin/chromium",
+        "--headless",
+        "--no-sandbox",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--hide-scrollbars",
+        "--screenshot={scratch}/editorial-reading-desktop.png",
+        "--window-size=1440,1000",
+        "file://{package}/demo/index.html"
+      ],
+      "expected_artifact_ids": [],
+      "fallback_check_id": "verify-editorial-reading",
+      "unavailable_is_not_pass": true
+    },
+    {
+      "check_id": "browser-mobile-smoke",
+      "runtime": "System Chromium viewport capture only; keyboard/focus claims require the separate recorded CDP observation",
+      "probe_argv": [
+        "/usr/bin/chromium",
+        "--version"
+      ],
+      "command_argv": [
+        "/usr/bin/chromium",
+        "--headless",
+        "--no-sandbox",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--hide-scrollbars",
+        "--screenshot={scratch}/editorial-reading-mobile.png",
+        "--window-size=390,844",
+        "file://{package}/demo/index.html"
+      ],
+      "expected_artifact_ids": [],
+      "fallback_check_id": "verify-editorial-reading",
+      "unavailable_is_not_pass": true
+    }
+  ],
+  "license_reuse": {
+    "source_reuse_status": "reference-only",
+    "demo_reuse_status": "original",
+    "components": [
+      {
+        "path_glob": "demo/**",
+        "origin": "Original T302 implementation and fictional fixture",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution; no separate open-source license is invented or asserted. Published research sources remain reference-only.",
+        "modifications": "Not applicable; no external code, text, fonts, logos and artwork are bundled.",
+        "asset_scope": "Original HTML, CSS, JavaScript, Python, prose, synthetic data and SVG chart."
+      },
+      {
+        "path_glob": "expected/**",
+        "origin": "Original T302 deterministic exports and local demo captures",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution; no separate open-source license is invented or asserted. Published research sources remain reference-only.",
+        "modifications": "Not applicable; no external code, text, fonts, logos and artwork are bundled.",
+        "asset_scope": "Original JSON and PNG evidence generated from the bundled original demo."
+      },
+      {
+        "path_glob": "DEMO.md",
+        "origin": "Original T302 documentation and evidence declarations",
+        "copyright_holder": "HelixSkills project contributors",
+        "license_expression": null,
+        "license_evidence_url_or_path": "reference.json",
+        "permission_note": "New original repository contribution; no separate open-source license is invented or asserted. Published research sources remain reference-only.",
+        "modifications": "Not applicable; no external code, text, fonts, logos and artwork are bundled.",
+        "asset_scope": "Package-specific usage, provenance, evidence and limitations."
+      }
+    ],
+    "notices": [
+      "Published research remains reference-only. No third-party reusable asset grant, new package license or corpus-wide rights conclusion is asserted."
+    ]
+  },
+  "unknowns": [
+    {
+      "question": "How do screen readers announce the chapter, note and return journeys, and how do Firefox/Safari render the two structures?",
+      "attempted_route": "Chromium DOM/focus/pixel checks were run; no screen reader, other engine or device was available in this implementation run.",
+      "observed_at": "2027-01-01T00:23:25Z",
+      "resolution_required": "Run named assistive technology/browser combinations and record their announcements/focus behavior before making those claims.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Do 200% zoom, text-only zoom and human sustained-reading tasks preserve the same useful pacing?",
+      "attempted_route": "Responsive 1440/390/320 observations and static contrast checks were completed, but those zoom modes and human tasks were not run.",
+      "observed_at": "2027-01-01T00:23:25Z",
+      "resolution_required": "Test 200% browser and text-only zoom and conduct an appropriate reader study before claiming comprehension or usability performance.",
+      "blocks_ready": false
+    },
+    {
+      "question": "Is the required core independent of networking at OS isolation level?",
+      "attempted_route": "Required verification uses only package files and Chromium observation recorded no page network URLs, but no OS network namespace was used in this T302 trace.",
+      "observed_at": "2027-01-01T00:23:25Z",
+      "resolution_required": "Run the shared validator or copied package verify under an approved OS-isolated network environment; ordinary no-request evidence is not OS isolation proof.",
+      "blocks_ready": false
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Regenerate all editorial-sequence pages twice and verify normalized geometry."""
+
+import argparse
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+DEMO = HERE / "demo"
+EXPECTED = HERE / "expected"
+SPEC = importlib.util.spec_from_file_location("helix_editorial_sequence_core", DEMO / "core.py")
+core = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = core
+SPEC.loader.exec_module(core)
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run_core(output, sequence="field-order", page=1, normalized=False, report=False, fixture=None):
+    command = [
+        sys.executable, "-B", str(DEMO / "core.py"),
+        "--fixture", str(fixture or DEMO / "fixture.json"),
+        "--sequence", sequence, "--page", str(page), "--output", str(output),
+    ]
+    if normalized:
+        command.append("--normalized")
+    if report:
+        command.append("--report")
+    return subprocess.run(command, capture_output=True, text=True, timeout=15, check=False)
+
+
+def require_success(completed, label):
+    if completed.returncode:
+        raise AssertionError(f"{label} exited {completed.returncode}: {completed.stderr.strip()}")
+
+
+def expect_geometry_error(name, callback, message_part):
+    try:
+        callback()
+    except core.SequenceGeometryError as exc:
+        if message_part not in str(exc):
+            raise AssertionError(f"{name} failed for an unexpected reason: {exc}") from exc
+        return {"check_id": name, "state": "pass", "observed_error": str(exc)}
+    raise AssertionError(f"negative path was accepted: {name}")
+
+
+def negative_paths(raw_svg, fixture, report, scratch):
+    checks = []
+    root = ET.fromstring(raw_svg)
+    trim = copy.deepcopy(root)
+    trim.find(f".//{{{core.SVG_NS}}}rect[@id='trim']").set("width", "296")
+    checks.append(expect_geometry_error(
+        "trim-mutation-rejected",
+        lambda: core.inspect_svg(trim, fixture, "field-order", 1),
+        "trim rectangle changed",
+    ))
+    crop = copy.deepcopy(root)
+    crop.find(f".//{{{core.SVG_NS}}}line[@data-crop]").set("x1", "10")
+    checks.append(expect_geometry_error(
+        "crop-geometry-mutation-rejected",
+        lambda: core.inspect_svg(crop, fixture, "field-order", 1),
+        "crop-mark geometry changed",
+    ))
+    pagination = copy.deepcopy(root)
+    counter = pagination.find(f".//{{{core.SVG_NS}}}text[@data-semantic-role='page-number']")
+    counter.set("aria-label", "02 / 03")
+    counter.find(f"{{{core.SVG_NS}}}tspan").text = "02 / 03"
+    checks.append(expect_geometry_error(
+        "page-counter-mutation-rejected",
+        lambda: core.inspect_svg(pagination, fixture, "field-order", 1),
+        "role or accessible text drift",
+    ))
+    content = copy.deepcopy(root)
+    title = content.find(f".//{{{core.SVG_NS}}}text[@data-content-id='source:title']")
+    title.find(f"{{{core.SVG_NS}}}tspan").text = "Changed visible copy"
+    checks.append(expect_geometry_error(
+        "visible-copy-mutation-rejected",
+        lambda: core.inspect_svg(content, fixture, "field-order", 1),
+        "visible wrapped text",
+    ))
+    role = copy.deepcopy(root)
+    role.find(f".//{{{core.SVG_NS}}}text[@data-content-id='source:title']").set("data-semantic-role", "summary")
+    checks.append(expect_geometry_error(
+        "role-fidelity-rejected",
+        lambda: core.inspect_svg(role, fixture, "field-order", 1),
+        "role or accessible text drift",
+    ))
+    measure = copy.deepcopy(root)
+    measure.find(f".//{{{core.SVG_NS}}}text[@data-content-id='source:summary']").set("data-measure", "20")
+    checks.append(expect_geometry_error(
+        "column-measure-mutation-rejected",
+        lambda: core.inspect_svg(measure, fixture, "field-order", 1),
+        "data-measure geometry differs",
+    ))
+    same = copy.deepcopy(report)
+    same["sequences"]["attention-order"] = copy.deepcopy(report["sequences"]["field-order"])
+    checks.append(expect_geometry_error(
+        "non-structural-sequence-rejected",
+        lambda: core.assert_sequence_alternatives(report, same),
+        "non-structural sequence alternative",
+    ))
+    changed = copy.deepcopy(report)
+    changed["semantic_inventory"]["source"][3]["text"] = "Changed source title"
+    checks.append(expect_geometry_error(
+        "alternative-semantic-mutation-rejected",
+        lambda: core.assert_sequence_alternatives(report, changed),
+        "changed source semantics",
+    ))
+    negative = scratch / "negative"
+    negative.mkdir(parents=True, exist_ok=True)
+    broken = copy.deepcopy(fixture)
+    for piece in broken["pieces"]:
+        if piece["id"] == "source":
+            piece["title"] = "W" * 180
+    broken_path = negative / "unbreakable.json"
+    broken_path.write_text(core.normalized_json(broken), encoding="utf-8")
+    completed = run_core(negative / "must-not-exist.svg", fixture=broken_path)
+    combined = completed.stdout + completed.stderr
+    if completed.returncode == 0 or "unbreakable token exceeds" not in combined or (negative / "must-not-exist.svg").exists():
+        raise AssertionError("unbreakable long-copy token was not rejected before output")
+    checks.append({"check_id": "unbreakable-token-rejected", "state": "pass", "observed_error": combined.strip().splitlines()[-1]})
+    return checks
+
+
+def generate_run(output_root, run, fixture, raw_fixture):
+    run_root = output_root / f"run-{run}"
+    run_root.mkdir(parents=True, exist_ok=True)
+    fingerprints = {}
+    checks = []
+    for sequence in core.SEQUENCES:
+        for page in (1, 2, 3):
+            stem = f"{sequence}-{page:02d}"
+            raw_path = run_root / f"{stem}.svg"
+            normalized_path = run_root / f"{stem}.normalized.xml"
+            require_success(run_core(raw_path, sequence, page), f"{stem} raw SVG")
+            require_success(run_core(normalized_path, sequence, page, normalized=True), f"{stem} normalized XML")
+            raw = raw_path.read_bytes()
+            if core.canonical_xml(raw).encode("utf-8") != normalized_path.read_bytes():
+                raise AssertionError(f"{stem}: normalized output differs from canonicalized raw SVG")
+            if raw_path.read_bytes() != (DEMO / f"{stem}.svg").read_bytes():
+                raise AssertionError(f"{stem}: committed demo SVG differs from deterministic generation")
+            core.inspect_svg(raw, fixture, sequence, page)
+            actual = sha256(normalized_path)
+            expected = sha256(EXPECTED / f"{stem}.normalized.xml")
+            if actual != expected:
+                raise AssertionError(f"{stem} run {run}: normalized XML actual {actual}, expected {expected}")
+            checks.append({"run": run, "artifact": f"{stem}.normalized.xml", "actual_sha256": actual, "expected_sha256": expected, "state": "pass"})
+            fingerprints[stem] = {"raw_sha256": sha256(raw_path), "normalized_sha256": actual}
+    report_path = run_root / "geometry.json"
+    require_success(run_core(report_path, report=True), "geometry report")
+    actual = sha256(report_path)
+    expected = sha256(EXPECTED / "geometry.json")
+    if actual != expected:
+        raise AssertionError(f"geometry.json run {run}: actual {actual}, expected {expected}")
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    if report["content_fixture_sha256"] != hashlib.sha256(raw_fixture).hexdigest():
+        raise AssertionError("geometry report pins a different canonical fixture")
+    core.assert_sequence_alternatives(report, report)
+    for sequence in core.SEQUENCES:
+        long_title_page = next(page for page in report["sequences"][sequence] if page["piece_id"] == "crossing")
+        long_summary_page = next(page for page in report["sequences"][sequence] if page["piece_id"] == "source")
+        long_title = next(item for item in long_title_page["blocks"] if item["role"] == "title")
+        long_summary = next(item for item in long_summary_page["blocks"] if item["role"] == "summary")
+        if len(long_title["lines"]) < 3 or len(long_summary["lines"]) < 5:
+            raise AssertionError("long-copy stress wrap evidence is incomplete")
+    checks.append({"run": run, "artifact": "geometry.json", "actual_sha256": actual, "expected_sha256": expected, "state": "pass"})
+    fingerprints["geometry"] = actual
+    first_raw = (run_root / "field-order-01.svg").read_bytes()
+    negative = negative_paths(first_raw, fixture, report, run_root)
+    return fingerprints, checks, negative
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path)
+    args = parser.parse_args(argv)
+    with tempfile.TemporaryDirectory(prefix="editorial-sequence-") as automatic:
+        output_root = args.output_root or Path(automatic)
+        output_root.mkdir(parents=True, exist_ok=True)
+        fixture, raw_fixture = core.load_fixture(DEMO / "fixture.json")
+        runs = []
+        checks = []
+        negative = []
+        for run in (1, 2):
+            fingerprints, run_checks, negative_checks = generate_run(output_root, run, fixture, raw_fixture)
+            runs.append(fingerprints)
+            checks.extend(run_checks)
+            negative.append({"run": run, "checks": negative_checks})
+        if runs[0] != runs[1]:
+            raise AssertionError("editorial-sequence raw SVG or normalized geometry is nondeterministic")
+        report = {
+            "check_id": "verify-editorial-sequence",
+            "state": "pass",
+            "runs": 2,
+            "comparison": "raw-sha256 normalized-xml normalized-json trim-column-pagination-and-mutation-assertions",
+            "checks": checks,
+            "negative_checks": negative,
+            "raster_status": "not_run_by_required_core; normalized geometry is not a raster inspection",
+            "pdf_status": "not_run; no PDF is generated or inspected by this package core",
+            "physical_proof_status": "unavailable; no printer, trimmed sheet or physical viewing setup was used",
+        }
+        print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

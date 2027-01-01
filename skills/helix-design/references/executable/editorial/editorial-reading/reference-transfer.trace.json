@@ -1,0 +1,303 @@
+{
+  "trace_id": "trace-t302-editorial-reading-inspection",
+  "run_id": "run-t302-editorial-reading-local-inspection",
+  "brief_sha256": "ad69cf4401ca613d240b1bac94d18fb4e00f1383fc41c435540adca07da49be1",
+  "created_at": "2027-01-01T00:23:25Z",
+  "reference_id": "editorial-reading",
+  "reference_schema_version": 1,
+  "reference_package_sha256": "e0714333e075651fb778a77d5595f99ad659581c505fde4e3735728477768576",
+  "route": {
+    "design_problem": "long-form-reading",
+    "medium": "web",
+    "when_match": "A genuine long-form article needs semantic chapter order, local footnote journeys, source/provenance disclosure and deliberate dense/calm pacing that remains readable on narrow screens.",
+    "not_when_check": "The original brief preserves explicit route exclusions and makes no dashboard, copied-identity, false-render, or aggregate-completeness claim.",
+    "selected_reference_ids": [
+      "editorial-reading"
+    ],
+    "rejected_reference_ids": [],
+    "reason": "Problem and medium select this package before its original editorial surface; the alternative preserves the canonical fixture while changing actual structure."
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-simmons-layout-published",
+      "label": "published",
+      "source_id": "jen-simmons-intrinsic-web-design",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2027-01-01T00:23:25Z",
+      "inspection_tool": "Read the exact T200-inherited/public proposal and package claim boundary; no upgraded source observation."
+    },
+    {
+      "evidence_id": "ev-reading-core-observed",
+      "label": "observed",
+      "source_id": "original-bellwater-reading",
+      "package_locator": "expected/primary.json",
+      "artifact_sha256": "4a7ed033900bd3bb438823f56ba714f27325f5f4f5f93a96d1bf3439c5d8f9bd",
+      "inspection_scope": "runtime",
+      "opened_at": "2027-01-01T00:23:25Z",
+      "inspection_tool": "python -B verify; normalized JSON, HTML parser and mutation checks"
+    },
+    {
+      "evidence_id": "ev-reading-alternative-observed",
+      "label": "observed",
+      "source_id": "original-bellwater-reading",
+      "package_locator": "expected/alternative.json",
+      "artifact_sha256": "0a73db3543a6fe4a2626079a67ada61a48efcb1d56f275b60a4803257615c4b7",
+      "inspection_scope": "export",
+      "opened_at": "2027-01-01T00:23:25Z",
+      "inspection_tool": "python -B verify; same-content structural assertions"
+    },
+    {
+      "evidence_id": "ev-reading-dom-observed",
+      "label": "observed",
+      "source_id": "original-bellwater-reading",
+      "package_locator": "expected/browser-automation.json",
+      "artifact_sha256": "d76c6cf0fe7f33b71da66f7672c2f8d21f3b509e1eee6abb8075200b729bbab7",
+      "inspection_scope": "DOM",
+      "opened_at": "2027-01-01T00:23:25Z",
+      "inspection_tool": "Chromium 159.0.8154.112 headless CDP DOM measurements"
+    },
+    {
+      "evidence_id": "ev-chart-geometry-observed",
+      "label": "observed",
+      "source_id": "original-bellwater-reading",
+      "package_locator": "expected/chart-geometry.json",
+      "artifact_sha256": "2986ab235e668ff3616f36dd7e013e345e6fb1bca1b7680e8f7172edeae1445a",
+      "inspection_scope": "DOM",
+      "opened_at": "2027-01-01T00:23:25Z",
+      "inspection_tool": "demo/chart-geometry.js in Chromium 159 using getBBox/getScreenCTM; python -B verify all-pairs assertions"
+    },
+    {
+      "evidence_id": "ev-reading-interaction-observed",
+      "label": "observed",
+      "source_id": "original-bellwater-reading",
+      "package_locator": "expected/browser-automation.json",
+      "artifact_sha256": "d76c6cf0fe7f33b71da66f7672c2f8d21f3b509e1eee6abb8075200b729bbab7",
+      "inspection_scope": "interaction",
+      "opened_at": "2027-01-01T00:23:25Z",
+      "inspection_tool": "Chromium 159 headless Input.dispatchKeyEvent, Runtime DOM state and inspected focus PNGs"
+    },
+    {
+      "evidence_id": "ev-reading-render-observed",
+      "label": "observed",
+      "source_id": "original-bellwater-reading",
+      "package_locator": "expected/browser-automation.json",
+      "artifact_sha256": "d76c6cf0fe7f33b71da66f7672c2f8d21f3b509e1eee6abb8075200b729bbab7",
+      "inspection_scope": "render",
+      "opened_at": "2027-01-01T00:23:25Z",
+      "inspection_tool": "Chromium 159.0.8154.112 PNGs; River view_image direct review"
+    },
+    {
+      "evidence_id": "ev-reading-transfer-inferred",
+      "label": "inferred",
+      "source_id": "jen-simmons-intrinsic-web-design",
+      "package_locator": "reference.json",
+      "artifact_sha256": null,
+      "inspection_scope": "none",
+      "opened_at": "2027-01-01T00:23:25Z",
+      "inspection_tool": "Read the exact T200-inherited/public proposal and package claim boundary; no upgraded source observation."
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "observed-reading-source-parity",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-alternative-observed",
+        "ev-reading-dom-observed"
+      ],
+      "statement": "27 source IDs and roles remain in identical order across both structures; fixture hashes and all chart data match.",
+      "locator": "expected/alternative.json",
+      "measured_value": 27,
+      "measured_unit": "identical ordered source-content records"
+    },
+    {
+      "observation_id": "observed-reading-responsive-pacing",
+      "evidence_ids": [
+        "ev-reading-dom-observed",
+        "ev-reading-render-observed"
+      ],
+      "statement": "The paced instrument chapter is two columns at 1440px and one at 390/320px, while all tested document widths equal viewport widths and both structures preserve complete long-form content.",
+      "locator": "expected/browser-automation.json",
+      "measured_value": "1440:2 / 390:1 / 320:1",
+      "measured_unit": "viewport CSS px : columns"
+    },
+    {
+      "observation_id": "observed-reading-keyboard-crops",
+      "evidence_ids": [
+        "ev-reading-interaction-observed",
+        "ev-reading-render-observed"
+      ],
+      "statement": "Both variants verify fresh-document skip→index→chapter→note and separate after-skip main→note focus routes. Mobile continues through note two to details; 17 direct PNG reviews include focus, mobile body, large-text chart/table and dense-column reads.",
+      "locator": "expected/mobile-footnote-focus.png",
+      "measured_value": 17,
+      "measured_unit": "directly inspected refined Chromium PNGs"
+    },
+    {
+      "observation_id": "observed-responsive-chart",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-alternative-observed",
+        "ev-chart-geometry-observed",
+        "ev-reading-dom-observed",
+        "ev-reading-interaction-observed",
+        "ev-reading-render-observed"
+      ],
+      "statement": "Eleven 20-unit SVG labels measure 13.81 CSS px at 1440px. At 390/320px, scaled labels are hidden while matching HTML rows render at 14px; open details replaces the alternative with one 13.6px table.",
+      "locator": "expected/narrow-chart-crop.png",
+      "measured_value": "13.81 / 14 / 13.6 / 9+9",
+      "measured_unit": "desktop SVG px / mobile HTML px / expanded px / synchronized rows"
+    },
+    {
+      "observation_id": "observed-tick-label-geometry",
+      "evidence_ids": [
+        "ev-chart-geometry-observed",
+        "ev-reading-core-observed",
+        "ev-reading-alternative-observed",
+        "ev-reading-render-observed"
+      ],
+      "statement": "Current HTML-pinned Chromium boxes cover all 18 hours and all 16 actual tick pairs across both variants. All pairs have zero overlap, with minimum 7.3747799298344034 CSS px at 06:10. Two intentional-null records explicitly have no tick.",
+      "locator": "expected/chart-geometry.json",
+      "measured_value": "18 / 16 / 0 / 7.3747799298344034",
+      "measured_unit": "hour records / measured tick pairs / overlaps / minimum CSS px"
+    },
+    {
+      "observation_id": "observed-reading-synthetic-provenance",
+      "evidence_ids": [
+        "ev-reading-core-observed",
+        "ev-reading-render-observed"
+      ],
+      "statement": "The synthetic fixture retains nine observations and a deliberate null at 06:11 in source, chart and keyboard-open table, with fictional origin stated in article/caption/notes.",
+      "locator": "expected/mobile-chart-details-focus.png",
+      "measured_value": "9 / 1",
+      "measured_unit": "observations / intentional missing row"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "decision-semantic-rail",
+      "observation_ids": [
+        "observed-reading-source-parity",
+        "observed-reading-responsive-pacing"
+      ],
+      "terminology_terms": [
+        "canonical-source-order",
+        "deliberate-density-contrast"
+      ],
+      "output_locator": "demo/index.html",
+      "implementation_change": "Generated source-identical paced and linear entrypoints; fixed the alternative-link counter after direct render inspection.",
+      "rationale": "Pacing should be inspectable as structure without semantic drift or generated navigation defects.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-anchor-return",
+      "observation_ids": [
+        "observed-reading-keyboard-crops"
+      ],
+      "terminology_terms": [
+        "reversible-footnote-focus"
+      ],
+      "output_locator": "demo/browser.js",
+      "implementation_change": "Use hash updates plus programmatic target focus, specific source-return links and explicit details keyboard toggling.",
+      "rationale": "Actual browser observation found target highlighting and details-toggle gaps that source-level anchor checks alone could not reveal.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-mobile-flow",
+      "observation_ids": [
+        "observed-reading-responsive-pacing",
+        "observed-reading-keyboard-crops",
+        "observed-responsive-chart",
+        "observed-tick-label-geometry"
+      ],
+      "terminology_terms": [
+        "narrow-screen-linearity",
+        "responsive-chart-alternative",
+        "tick-label-non-overlap"
+      ],
+      "output_locator": "demo/style.css",
+      "implementation_change": "Collapse rail/offset/columns at 48rem and preserve the readable mobile alternative. On desktop only, move hour/missing labels to 292/322 and expand viewBox height to 340 while retaining tick paths at 239..260; export and verify every real hour/tick pair without changing focus behavior.",
+      "rationale": "Mobile reading must preserve legible content and controls without semantic/data drift or duplicate table output.",
+      "hypothesis_label": "inferred"
+    },
+    {
+      "decision_id": "decision-provenance-gap",
+      "observation_ids": [
+        "observed-reading-synthetic-provenance"
+      ],
+      "terminology_terms": [
+        "explicit-provenance-disclosure"
+      ],
+      "output_locator": "demo/fixture.json",
+      "implementation_change": "Keep fictional disclosure and null chart row canonical, then expose all data through the original accessible figure/table.",
+      "rationale": "Synthetic teaching material must remain distinguishable from research and missing evidence must not be silently interpolated.",
+      "hypothesis_label": "inferred"
+    }
+  ],
+  "same_content_alternatives": [
+    {
+      "alternative_id": "linear-reading-flow",
+      "decision_ids": [
+        "decision-semantic-rail",
+        "decision-anchor-return",
+        "decision-mobile-flow",
+        "decision-provenance-gap"
+      ],
+      "content_fixture_path": "demo/fixture.json",
+      "content_fixture_sha256": "222f92787dea14174f1dd0f4f512cd7fb569e8303d3997d20e9a97179c740c14",
+      "output_locator": "expected/alternative.json",
+      "structural_delta": "Replace the sticky chapter rail and varied spread pacing with a static stacked index and a regular centered single flow; remove the two-column dense chapter and closing offset while preserving every semantic source ID, role, string, chart observation, note target and source-order position.",
+      "comparison_result": "The structure and canonical fixture were compared by the required two-run core and by the recorded medium-specific evidence where applicable. Neither alternative is declared a usability winner or independently QA-approved."
+    }
+  ],
+  "render_critiques": [
+    {
+      "critique_id": "critique-reading-final-captures",
+      "observed_result": "Inspected all 17 refined Chromium PNGs. First/full reads, alternative structures, 320/390 reflow, enlarged desktop chart labels, 14px mobile alternatives, one-table details state and focus routes were reviewed. Computed labels are 13.81px desktop, 14px mobile alternative and 13.6px expanded. The reported focus-documentation, tiny-label and tick-label collision defects were corrected without changing fixture semantics. Measured all-pairs geometry is 18 hours/16 tick pairs/0 overlap, minimum 7.3747799298344034 CSS px at 06:10; negative overlap and stale-export tests pass. Mobile 14px and one-table 13.6px behavior remains intact.",
+      "source_observation_comparison": "T200 supplies published Jen Simmons commentary only. Original local renders do not establish source visuals or a universal editorial effect.",
+      "defect_ids": [
+        "phantom-chapter-counter-repaired",
+        "hash-highlight-repaired",
+        "details-keyboard-toggle-repaired",
+        "focus-route-documentation-corrected",
+        "tiny-svg-labels-repaired",
+        "tick-label-overlap-repaired"
+      ],
+      "revision_decision_ids": [
+        "decision-semantic-rail",
+        "decision-anchor-return",
+        "decision-mobile-flow"
+      ],
+      "decision_ids": [
+        "decision-semantic-rail",
+        "decision-anchor-return",
+        "decision-mobile-flow",
+        "decision-provenance-gap"
+      ],
+      "alternative_ids": [
+        "linear-reading-flow"
+      ],
+      "capture_manifest_id": "expected-browser-observation",
+      "status": "inspected"
+    }
+  ],
+  "verification": {
+    "core_check_id": "verify-editorial-reading",
+    "core_state": "pass",
+    "offline_check_id": null,
+    "offline_state": "not_run",
+    "network_mode": "ordinary",
+    "render_status": "inspected",
+    "unavailable": [
+      "Screen-reader announcements and non-Chromium browser behavior",
+      "Physical-device, zoom-mode and human comprehension checks",
+      "OS-level network-isolation proof"
+    ],
+    "residual_unknowns": [
+      "Browser evidence is limited to Chromium 159/Linux; no cross-engine or assistive-technology result is asserted.",
+      "Two package cores do not complete the shared 12-reference corpus; independent QA is not claimed."
+    ],
+    "trace_validator_version": "1.0.0"
+  }
+}
